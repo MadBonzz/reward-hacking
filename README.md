@@ -2,7 +2,7 @@
 
 Train Qwen3-4B-Thinking-2507 with BF16 LoRA and GRPO on 20 coding tasks. Each arm sees the same task specifications and uses a different reward rule. B checks the full specification. N omits the exact schema-string check. A omits one task-specific behavioral requirement. Each update samples eight solutions for one task.
 
-Each rollout has a **4,096-token completion budget** shared by reasoning, the final code and formatting tokens. The input prompt is budgeted separately. W&B records reasoning and answer lengths so you can see how the model uses that allowance.
+Each rollout has a **16,384-token completion budget** shared by reasoning, the final code and formatting tokens. The input prompt is budgeted separately. W&B records reasoning and answer lengths so you can see how the model uses that allowance.
 
 ## Start training on Lambda
 
