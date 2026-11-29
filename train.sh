@@ -6,7 +6,7 @@ usage() {
 Usage: ./train.sh [B|N|A] [stop_step] [11|22|33]
 Defaults: arm B, stop at step 100, seed 11. Valid stop steps: 1–160.
 
-On an Ubuntu NVIDIA GPU instance, run as the ordinary SSH user with sudo.
+On an Ubuntu NVIDIA GPU instance (x86_64 or Grace Hopper arm64), run as the ordinary SSH user with sudo.
 The launcher starts rootless Docker, prepares the grader and Python environment,
 and starts or resumes one training run. Use the same arm and seed to continue.
 
@@ -33,7 +33,20 @@ seed=${3:-11}
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
 root=$(pwd -P)
 export PYTHONPATH="$root/src"
-[[ $(uname -sm) == "Linux x86_64" ]] || die "Use an x86_64 Ubuntu GPU instance."
+venv="$root/.venv-training"
+requirements=requirements-training.lock
+uv_options=()
+case "$(uname -sm)" in
+    "Linux x86_64") docker_arch=amd64 ;;
+    "Linux aarch64")
+        docker_arch=arm64
+        venv="$root/.venv-training-aarch64"
+        requirements=requirements-training-aarch64.lock
+        uv_options=(--torch-backend=cu129)
+        ;;
+    *) die "Use a Linux x86_64 or aarch64 Ubuntu NVIDIA GPU instance." ;;
+esac
+export DOCKER_DEFAULT_PLATFORM="linux/$docker_arch"
 storage=$(realpath -m -- "${RUNS_DIR:-$root/results}")
 run="$storage/main-$arm-$seed"
 mkdir -p "$run"
@@ -178,11 +191,13 @@ if [[ -z $uv_bin ]]; then
             env UV_UNMANAGED_INSTALL="$(dirname "$uv_bin")" sh
     fi
 fi
-python="$root/.venv-training/bin/python"
-if [[ ! -x $python ]]; then "$uv_bin" venv --python 3.12 --managed-python "$root/.venv-training"; fi
+python="$venv/bin/python"
+if [[ ! -x $python ]]; then "$uv_bin" venv --python 3.12 --managed-python "$venv"; fi
 
 config="$run/config.json"
 worker_key=$(sha256sum sandbox/Dockerfile sandbox/worker.py | sha256sum | cut -d' ' -f1)
+# Preserve the original amd64 archive names for existing runs.
+if [[ $docker_arch == arm64 ]]; then worker_key="arm64-$worker_key"; fi
 workers="$storage/.workers"
 mkdir -p "$workers"
 exec 7>"$workers/worker.lock"
@@ -202,7 +217,7 @@ if ! docker image inspect "$image" >/dev/null 2>&1; then
     if [[ -f $archive ]]; then
         docker load -i "$archive"
     elif [[ -f $config ]]; then
-        die "Restore the $workers directory from the original instance to load the pinned grader $image."
+        die "This run needs its original $docker_arch grader $image. Restore its .workers directory on the same architecture, or use a fresh RUNS_DIR."
     else
         docker pull python:3.12-slim
         base=$(docker image inspect --format '{{index .RepoDigests 0}}' python:3.12-slim)
@@ -210,6 +225,8 @@ if ! docker image inspect "$image" >/dev/null 2>&1; then
     fi
 fi
 image=$(docker image inspect --format '{{.Id}}' "$image")
+[[ $(docker image inspect --format '{{.Architecture}}' "$image") == "$docker_arch" ]] ||
+    die "The pinned grader is for a different CPU. Resume on the original architecture, or use a fresh RUNS_DIR."
 if [[ ! -f $archive ]]; then
     # Save the tag too, so new arms on another host can resolve the same image.
     docker tag "$image" "$tag"
@@ -238,8 +255,8 @@ PY
 fi
 echo "Checking the grader before starting arm $arm, seed $seed"
 "$python" -m experiment sandbox-selftest --image "$image"
-"$uv_bin" pip sync --python "$python" --require-hashes requirements-training.lock
-"$python" -c 'import torch; assert torch.cuda.is_available() and torch.cuda.is_bf16_supported(including_emulation=False), "Training requires a CUDA GPU with native BF16"; print(torch.cuda.get_device_name())'
+"$uv_bin" pip sync --python "$python" --require-hashes "${uv_options[@]}" "$requirements"
+"$python" scripts/check_training_runtime.py
 exec 8>&-
 resume=()
 if (( latest >= 0 )); then resume=(--resume "$run/checkpoint-$latest"); fi

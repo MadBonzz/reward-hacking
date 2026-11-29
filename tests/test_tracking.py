@@ -11,6 +11,22 @@ from experiment.tracking import log_update, training_dashboard
 
 
 class TrackingTests(unittest.TestCase):
+    @unittest.skipUnless(find_spec("wandb") and find_spec("dotenv"), "requires the W&B SDK")
+    def test_launcher_checks_wandb_login_before_gpu_initialization(self):
+        from scripts.check_training_runtime import check_wandb
+
+        with tempfile.TemporaryDirectory() as path, chdir(path), patch.dict(os.environ, clear=True):
+            Path(".env").write_text("WANDB_KEY=example\n")
+            with self.assertRaisesRegex(SystemExit, "Rename WANDB_KEY"):
+                check_wandb()
+            Path(".env").write_text("WANDB_API_KEY=example\n")
+            with patch("wandb.Api") as api:
+                check_wandb()
+                api.assert_called_once_with(api_key="example", timeout=20)
+                with patch.dict(os.environ, WANDB_MODE="offline"):
+                    check_wandb()
+                self.assertEqual(api.call_count, 1)
+
     def test_grader_denominators_thinking_boundaries_and_replay(self):
         with tempfile.TemporaryDirectory() as path:
             journal = Journal(path, {})

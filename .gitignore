@@ -1,6 +1,7 @@
 .venv/
 .venv-training-test/
 .venv-training/
+.venv-training-aarch64/
 .training-setup.lock
 .vendor-inspect/
 __pycache__/

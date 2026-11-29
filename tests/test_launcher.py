@@ -55,6 +55,7 @@ class LauncherTest(unittest.TestCase):
         "launcher targets unprivileged Ubuntu systemd sessions with cgroup v2",
     )
     def test_start_resume_and_worker_restore(self):
+        self.shim("uname", 'echo "Linux ${TEST_CPU:-x86_64}"')
         self.shim("nvidia-smi", "exit 0")
         # All commands that would change the host are intercepted here.
         self.shim("sudo", '''
@@ -73,6 +74,7 @@ if [[ $* == "--user start docker.service" ]]; then touch "$HOME/daemon"; fi
 if [[ $* == "--user restart docker.service" ]]; then rm -f "$HOME/missing-cpu"; fi
 ''')
         self.shim("uv", '''
+echo "uv $*" >> "$HOME/calls"
 if [[ $1 == venv ]]; then
     mkdir -p "${!#}/bin"
     ln -s "$HOME/bin/test-python" "${!#}/bin/python"
@@ -89,6 +91,7 @@ case "$1 $2" in
     else echo '{"CpuCfsQuota":true,"MemoryLimit":true,"PidsLimit":true}'; fi ;;
   "image inspect")
     if [[ $3 != --format ]]; then test -f "$HOME/image"; exit; fi
+    if [[ $4 == *Architecture* ]]; then echo "${TEST_IMAGE_ARCH:-${DOCKER_DEFAULT_PLATFORM#linux/}}"; exit; fi
     if [[ $4 == *RepoDigests* ]]; then echo python@sha256:abc; else
         test -f "$HOME/image"; printf 'sha256:%064d\n' 0
     fi ;;
@@ -98,7 +101,7 @@ esac
 ''')
         self.shim("test-python", '''
 case "$*" in
-  *"import torch;"*) exit 0 ;;
+  "scripts/check_training_runtime.py") echo preflight >> "$HOME/calls"; exit 0 ;;
   *"experiment sandbox-selftest"*) echo selftest >> "$HOME/calls"; exit 0 ;;
   *"experiment train-until"*)
     echo "$*" >> "$HOME/training"
@@ -139,3 +142,17 @@ exec /usr/bin/python3 "$@"
         self.assertNotIn("--resume", starts[0])
         self.assertIn(f"--resume {output}/checkpoint-2", starts[1])
         self.assertEqual((output / "config.json").read_bytes(), pinned)
+        self.assertIn("--require-hashes requirements-training.lock", calls)
+
+        # New ARM instance, with the previous checkout and run storage attached.
+        self.env["TEST_CPU"] = "aarch64"
+        (self.work / "image").unlink()
+        self.launch("B", "2")
+        calls = (self.work / "calls").read_text()
+        self.assertEqual(calls.count("docker build --build-arg"), 2)
+        self.assertIn(".venv-training-aarch64/bin/python --require-hashes --torch-backend=cu129 requirements-training-aarch64.lock", calls)
+        self.assertEqual(calls.count("preflight"), 3)
+        self.assertEqual(len(list((self.work / "data/.workers").glob("arm64-*.tar"))), 1)
+        self.env["TEST_IMAGE_ARCH"] = "amd64"
+        self.launch("B", "3", ok=False)
+        self.assertEqual(len((self.work / "training").read_text().splitlines()), 3)

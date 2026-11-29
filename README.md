@@ -6,7 +6,7 @@ Each rollout has a **16,384-token completion budget** shared by reasoning, the f
 
 ## Start training on Lambda
 
-Use an x86_64 Ubuntu GPU instance with systemd, cgroup v2, an NVIDIA driver that supports the locked PyTorch CUDA build, and an ordinary SSH account with sudo. The script runs the model on the host GPU and grades generated programs in CPU-only rootless Docker containers. It installs missing Docker prerequisites, starts the daemon, prepares Python 3.12 and the locked dependencies, builds and self-tests the grader, and launches the trainer. The trainer downloads the pinned model on first use.
+Use an Ubuntu GPU instance with systemd, cgroup v2 and an ordinary SSH account with sudo. The launcher selects the Python 3.12 environment and grader image for the host CPU. On Grace Hopper (GH200, ARM64), it installs the CUDA 12.9 build of PyTorch 2.8 and the native vLLM 0.10.2 wheel. Use a GPU image with a compatible NVIDIA driver. H100 and A100 instances with x86_64 CPUs use the original CUDA 12.8 environment. The script starts rootless Docker and self-tests the grader. Before loading the model, it checks online W&B access, runs a BF16 backward pass and exercises a compiled vLLM kernel.
 
 ~~~bash
 git clone https://github.com/MadBonzz/reward-hacking.git
@@ -15,6 +15,8 @@ cd reward-hacking
 ~~~
 
 This runs two real optimizer steps for arm B, seed 11. To stream metrics online, put `WANDB_API_KEY=your-key` in a project-root `.env` on the instance before launching. You can also export the key or use a stored W&B login. For offline logging use `WANDB_MODE=offline ./train.sh B 2`.
+
+For a fresh GH200 pilot on a Lambda filesystem named `reward-hacking`, run `mountpoint /lambda/nfs/reward-hacking && RUNS_DIR=/lambda/nfs/reward-hacking/runs-gh200 ./train.sh B 4`. Reuse that directory for later GH200 launches. A new directory keeps the native ARM grader and its run manifest separate from an earlier x86 pilot. To resume an existing run, use its original architecture, code revision and storage directory.
 
 ## Training and resume
 
@@ -36,7 +38,7 @@ The terminal prints the W&B link for online runs in the `verifier-omission` proj
 
 ## Training inputs
 
-- [Training configuration](configs/qwen4b.yaml) and [pinned Python dependencies](requirements-training.lock)
+- [Training configuration](configs/qwen4b.yaml), [x86_64 dependencies](requirements-training.lock) and [ARM64 CUDA dependencies](requirements-training-aarch64.lock)
 - [Task specifications, starter functions, reference solutions and grading fixtures](src/experiment/tasks)
 - [Grading predicates](src/experiment/grading.py) and [property checks](src/experiment/properties.py)
 - [Training loop](src/experiment/training.py) and [checkpoint implementation](src/experiment/checkpoints.py)
