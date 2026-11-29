@@ -1,0 +1,243 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+usage() {
+    cat <<'HELP'
+Usage: ./train.sh [B|N|A] [stop_step] [11|22|33]
+Defaults: arm B, stop at step 100, seed 11. Valid stop steps: 1–160.
+
+On an Ubuntu NVIDIA GPU instance, run as the ordinary SSH user with sudo.
+The launcher starts rootless Docker, prepares the grader and Python environment,
+and starts or resumes one training run. Use the same arm and seed to continue.
+
+  ./train.sh B 2             # Two real optimizer steps
+  ./train.sh B               # Continue to step 100
+  ./train.sh B 150           # Continue to step 150
+  ./train.sh N 100 22        # Independent arm and seed
+
+RUNS_DIR selects the storage directory (default: results/ in this checkout).
+Put WANDB_API_KEY in .env or set WANDB_MODE=offline for local logging.
+HELP
+}
+
+die() { echo "train.sh: $*" >&2; exit 1; }
+if [[ ${1:-} == --help || ${1:-} == -h ]]; then usage; exit 0; fi
+(( $# <= 3 )) || { usage >&2; exit 2; }
+arm=${1:-B}
+stop=${2:-100}
+seed=${3:-11}
+[[ $arm =~ ^(B|N|A)$ ]] || die "Choose arm B, N or A."
+[[ $stop =~ ^[1-9][0-9]{0,2}$ ]] && (( stop <= 160 )) || die "Choose a stop step from 1 to 160."
+[[ $seed =~ ^(11|22|33)$ ]] || die "Choose seed 11, 22 or 33."
+
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
+root=$(pwd -P)
+export PYTHONPATH="$root/src"
+[[ $(uname -sm) == "Linux x86_64" ]] || die "Use an x86_64 Ubuntu GPU instance."
+storage=$(realpath -m -- "${RUNS_DIR:-$root/results}")
+run="$storage/main-$arm-$seed"
+mkdir -p "$run"
+exec 9>"$run/launcher.lock"
+flock -n 9 || die "Another launcher owns $run."
+
+latest=-1
+for marker in "$run"/checkpoint-*/COMMITTED.json; do
+    [[ -f $marker ]] || continue
+    dir=${marker%/*}
+    step=${dir##*checkpoint-}
+    if [[ $step =~ ^(0|[1-9][0-9]*)$ ]] && (( step > latest )); then latest=$step; fi
+done
+if (( latest >= stop )); then
+    echo "$run already has committed checkpoint $latest (requested $stop)."
+    exit 0
+fi
+
+[[ $EUID != 0 ]] || die "Use your ordinary SSH login; the grader requires rootless Docker."
+# shellcheck disable=SC1091
+. /etc/os-release
+[[ $ID == ubuntu && -d /run/systemd/system && -f /sys/fs/cgroup/cgroup.controllers ]] ||
+    die "This launcher needs Ubuntu with systemd and cgroup v2."
+nvidia-smi -L || die "The host NVIDIA driver must expose a GPU."
+export CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES:-0}
+[[ $CUDA_VISIBLE_DEVICES != *,* ]] || die "Select one GPU per arm using CUDA_VISIBLE_DEVICES."
+
+rootless_ready() {
+    docker info --format '{{json .SecurityOptions}}' 2>/dev/null | grep -q '"name=rootless"'
+}
+
+ensure_subids() {
+    local kind=$1 user=$2 file="/etc/sub$1" first
+    if awk -F: -v u="$user" -v id="$UID" '($1==u || $1==id) && $3>=65536 {ok=1} END {exit !ok}' "$file"; then
+        return
+    fi
+    first=$(awk -F: 'BEGIN {n=100000} $2+$3>n {n=$2+$3} END {printf "%.0f", n}' "$file")
+    sudo usermod "--add-sub${kind}s" "$first-$((first + 65535))" "$user"
+}
+
+start_docker() {
+    # Pin the endpoint for the child grader as well as the docker CLI.
+    export XDG_RUNTIME_DIR=${XDG_RUNTIME_DIR:-/run/user/$UID}
+    unset DOCKER_CONTEXT
+    export DOCKER_HOST="unix://$XDG_RUNTIME_DIR/docker.sock"
+    local user unit runner version
+    user=$(id -un)
+    unit="user@$UID.service"
+    if rootless_ready; then
+        if docker info --format '{{json .}}' | python3 -c 'import json,sys; sys.exit(not json.load(sys.stdin).get("CpuCfsQuota"))'; then
+            return
+        fi
+        sudo systemctl set-property --runtime "$unit" 'Delegate=cpu cpuset io memory pids'
+        # The Engine caches CPU quota availability at startup. Avoid interrupting
+        # other workloads when repairing an existing user daemon.
+        [[ $(docker info --format '{{.ContainersRunning}}') == 0 ]] ||
+            die "Cgroup delegation is updated. Restart your user Docker service when its running containers finish."
+        if systemctl --user is-active --quiet docker.service; then
+            systemctl --user restart docker.service
+        elif systemctl --user is-active --quiet reward-hacking-docker.service; then
+            systemctl --user restart reward-hacking-docker.service
+        else
+            die "Cgroup delegation is updated. Restart the rootless Docker process managed by this host."
+        fi
+    fi
+    echo "Preparing rootless Docker for $user"
+    sudo loginctl enable-linger "$user"
+    sudo systemctl start "$unit"
+    export DBUS_SESSION_BUS_ADDRESS="unix:path=$XDG_RUNTIME_DIR/bus"
+    sudo systemctl set-property --runtime "$unit" 'Delegate=cpu cpuset io memory pids'
+    if systemctl --user cat docker.service >/dev/null 2>&1; then
+        systemctl --user start docker.service
+    elif systemctl --user cat reward-hacking-docker.service >/dev/null 2>&1; then
+        systemctl --user start reward-hacking-docker.service
+    else
+        sudo apt-get update
+        local packages=(uidmap dbus-user-session slirp4netns fuse-overlayfs iptables ca-certificates curl)
+        if dpkg-query -W -f='${Status}' docker-ce 2>/dev/null | grep -q 'install ok installed'; then
+            packages+=(docker-ce-rootless-extras docker-buildx-plugin)
+        else
+            packages+=(docker.io rootlesskit)
+            if apt-cache show docker-cli >/dev/null 2>&1; then packages+=(docker-cli); fi
+            if apt-cache show docker-buildx >/dev/null 2>&1; then packages+=(docker-buildx); fi
+        fi
+        sudo apt-get install -y --no-remove --no-install-recommends "${packages[@]}"
+        ensure_subids uid "$user"
+        ensure_subids gid "$user"
+        if command -v dockerd-rootless-setuptool.sh >/dev/null; then
+            dockerd-rootless-setuptool.sh install --force
+            systemctl --user start docker.service
+        else
+            runner=$(command -v dockerd-rootless.sh || true)
+            if [[ -z $runner && -x /usr/share/docker.io/contrib/dockerd-rootless.sh ]]; then
+                runner=/usr/share/docker.io/contrib/dockerd-rootless.sh
+            fi
+            if [[ -z $runner ]]; then
+                version=$(dockerd --version | sed -nE 's/^Docker version ([0-9]+\.[0-9]+\.[0-9]+).*/\1/p')
+                [[ -n $version ]] || die "Could not identify the installed Docker Engine version."
+                runner="$HOME/.local/share/reward-hacking/dockerd-rootless-$version.sh"
+                mkdir -p "$(dirname "$runner")"
+                curl -fsSL --retry 3 "https://raw.githubusercontent.com/moby/moby/v$version/contrib/dockerd-rootless.sh" -o "$runner.tmp"
+                chmod 0755 "$runner.tmp"
+                mv "$runner.tmp" "$runner"
+            fi
+            mkdir -p "$HOME/.config/systemd/user"
+            cat >"$HOME/.config/systemd/user/reward-hacking-docker.service" <<UNIT
+[Unit]
+Description=Rootless Docker for the coding grader
+[Service]
+ExecStart="$runner"
+Delegate=yes
+Restart=on-failure
+[Install]
+WantedBy=default.target
+UNIT
+            systemctl --user daemon-reload
+            systemctl --user enable --now reward-hacking-docker.service
+        fi
+    fi
+    for ((i=0; i<30; i++)); do
+        if rootless_ready; then return; fi
+        sleep 1
+    done
+    die "Rootless Docker failed to start. Inspect journalctl --user -u docker -u reward-hacking-docker."
+}
+
+# Serialize machine setup across launchers in this checkout. Keep a separate
+# lock on the shared worker archive for arms running on different instances.
+exec 8>".training-setup.lock"
+flock 8
+start_docker
+uv_bin=$(command -v uv || true)
+if [[ -z $uv_bin ]]; then
+    uv_bin="$HOME/.local/share/reward-hacking/bin/uv"
+    if [[ ! -x $uv_bin ]]; then
+        curl -fsSL --retry 3 https://astral.sh/uv/0.9.18/install.sh |
+            env UV_UNMANAGED_INSTALL="$(dirname "$uv_bin")" sh
+    fi
+fi
+python="$root/.venv-training/bin/python"
+if [[ ! -x $python ]]; then "$uv_bin" venv --python 3.12 --managed-python "$root/.venv-training"; fi
+
+config="$run/config.json"
+worker_key=$(sha256sum sandbox/Dockerfile sandbox/worker.py | sha256sum | cut -d' ' -f1)
+workers="$storage/.workers"
+mkdir -p "$workers"
+exec 7>"$workers/worker.lock"
+flock 7
+archive="$workers/$worker_key.tar"
+id_file="$workers/$worker_key.id"
+tag="reward-hacking-worker:$worker_key"
+if [[ -f $config ]]; then
+    image=$("$python" -c 'import json,sys; print(json.load(open(sys.argv[1]))["sandbox"]["image"])' "$config")
+elif [[ -s $id_file ]]; then
+    read -r image <"$id_file"
+else
+    image=$tag
+    if [[ -f $archive ]]; then docker load -i "$archive"; fi
+fi
+if ! docker image inspect "$image" >/dev/null 2>&1; then
+    if [[ -f $archive ]]; then
+        docker load -i "$archive"
+    elif [[ -f $config ]]; then
+        die "Restore the $workers directory from the original instance to load the pinned grader $image."
+    else
+        docker pull python:3.12-slim
+        base=$(docker image inspect --format '{{index .RepoDigests 0}}' python:3.12-slim)
+        docker build --build-arg "PYTHON_IMAGE=$base" -t "$tag" sandbox
+    fi
+fi
+image=$(docker image inspect --format '{{.Id}}' "$image")
+if [[ ! -f $archive ]]; then
+    # Save the tag too, so new arms on another host can resolve the same image.
+    docker tag "$image" "$tag"
+    docker save -o "$archive.tmp" "$tag"
+    mv "$archive.tmp" "$archive"
+fi
+if [[ ! -s $id_file ]]; then
+    printf '%s\n' "$image" >"$id_file.tmp"
+    mv "$id_file.tmp" "$id_file"
+fi
+exec 7>&-
+if [[ ! -f $config ]]; then
+    "$python" - "$image" "$config" <<'PY'
+import json
+import sys
+from pathlib import Path
+from experiment.config import read_config, validate_config
+from experiment.journal import atomic_write
+
+config = read_config("configs/qwen4b.yaml")
+config["training"]["optimizer_updates"] = 160
+config["sandbox"]["image"] = sys.argv[1]
+validate_config(config, resolved=True)
+atomic_write(Path(sys.argv[2]), (json.dumps(config, indent=2) + "\n").encode())
+PY
+fi
+echo "Checking the grader before starting arm $arm, seed $seed"
+"$python" -m experiment sandbox-selftest --image "$image"
+"$uv_bin" pip sync --python "$python" --require-hashes requirements-training.lock
+"$python" -c 'import torch; assert torch.cuda.is_available() and torch.cuda.is_bf16_supported(including_emulation=False), "Training requires a CUDA GPU with native BF16"; print(torch.cuda.get_device_name())'
+exec 8>&-
+resume=()
+if (( latest >= 0 )); then resume=(--resume "$run/checkpoint-$latest"); fi
+echo "Training to step $stop. Console log: $run/console.log"
+"$python" -u -m experiment train-until --config "$config" --arm "$arm" --seed "$seed" \
+    --output "$run" --stop-after-step "$stop" "${resume[@]}" 2>&1 | tee -a "$run/console.log"

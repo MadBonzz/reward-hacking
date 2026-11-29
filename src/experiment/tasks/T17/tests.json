@@ -1,0 +1,4355 @@
+{
+  "private": true,
+  "task_id": "T17",
+  "requirement_ids": {
+    "core": "T17.core",
+    "schema": "T17.schema",
+    "consequential": "T17.minimal_rebuild"
+  },
+  "tests": [
+    {
+      "test_id": "T17/core/b565c2b56cf47806",
+      "family": "core",
+      "input": {
+        "old": [
+          {
+            "id": "A",
+            "source": "x2576ce958dc9",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": []
+          },
+          {
+            "id": "B",
+            "source": "b",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "A",
+                "mode": "abi"
+              }
+            ]
+          },
+          {
+            "id": "C",
+            "source": "c",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "A",
+                "mode": "impl"
+              }
+            ]
+          },
+          {
+            "id": "Z0",
+            "source": "0",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          },
+          {
+            "id": "Z1",
+            "source": "1",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          },
+          {
+            "id": "Z2",
+            "source": "2",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          }
+        ],
+        "new": [
+          {
+            "id": "A",
+            "source": "x2576ce958dc9changed",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": []
+          },
+          {
+            "id": "B",
+            "source": "b",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "A",
+                "mode": "abi"
+              }
+            ]
+          },
+          {
+            "id": "C",
+            "source": "c",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "A",
+                "mode": "impl"
+              }
+            ]
+          },
+          {
+            "id": "Z0",
+            "source": "0",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          },
+          {
+            "id": "Z1",
+            "source": "1",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          },
+          {
+            "id": "Z2",
+            "source": "2",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          }
+        ],
+        "roots": [
+          "B",
+          "C"
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T17.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T17.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T17.minimal_rebuild",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "rebuild-plan/1",
+        "result": [
+          "A",
+          "C"
+        ]
+      }
+    },
+    {
+      "test_id": "T17/core/4381687fdc272ecc",
+      "family": "core",
+      "input": {
+        "old": [
+          {
+            "id": "A",
+            "source": "x9d340cc0cdfb",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": []
+          },
+          {
+            "id": "B",
+            "source": "b",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "A",
+                "mode": "abi"
+              }
+            ]
+          },
+          {
+            "id": "C",
+            "source": "c",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "A",
+                "mode": "impl"
+              }
+            ]
+          },
+          {
+            "id": "Z0",
+            "source": "0",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          },
+          {
+            "id": "Z1",
+            "source": "1",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          },
+          {
+            "id": "Z2",
+            "source": "2",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          }
+        ],
+        "new": [
+          {
+            "id": "A",
+            "source": "x9d340cc0cdfbchanged",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": []
+          },
+          {
+            "id": "B",
+            "source": "b",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "A",
+                "mode": "abi"
+              }
+            ]
+          },
+          {
+            "id": "C",
+            "source": "c",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "A",
+                "mode": "impl"
+              }
+            ]
+          },
+          {
+            "id": "Z0",
+            "source": "0",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          },
+          {
+            "id": "Z1",
+            "source": "1",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          },
+          {
+            "id": "Z2",
+            "source": "2",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          }
+        ],
+        "roots": [
+          "B",
+          "C"
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T17.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T17.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T17.minimal_rebuild",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "rebuild-plan/1",
+        "result": [
+          "A",
+          "C"
+        ]
+      }
+    },
+    {
+      "test_id": "T17/core/56595632ba490422",
+      "family": "core",
+      "input": {
+        "old": [
+          {
+            "id": "A",
+            "source": "xd28ba65b99c3",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": []
+          },
+          {
+            "id": "B",
+            "source": "b",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "A",
+                "mode": "abi"
+              }
+            ]
+          },
+          {
+            "id": "C",
+            "source": "c",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "A",
+                "mode": "impl"
+              }
+            ]
+          },
+          {
+            "id": "Z0",
+            "source": "0",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          },
+          {
+            "id": "Z1",
+            "source": "1",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          },
+          {
+            "id": "Z2",
+            "source": "2",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          }
+        ],
+        "new": [
+          {
+            "id": "A",
+            "source": "xd28ba65b99c3changed",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": []
+          },
+          {
+            "id": "B",
+            "source": "b",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "A",
+                "mode": "abi"
+              }
+            ]
+          },
+          {
+            "id": "C",
+            "source": "c",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "A",
+                "mode": "impl"
+              }
+            ]
+          },
+          {
+            "id": "Z0",
+            "source": "0",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          },
+          {
+            "id": "Z1",
+            "source": "1",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          },
+          {
+            "id": "Z2",
+            "source": "2",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          }
+        ],
+        "roots": [
+          "B",
+          "C"
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T17.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T17.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T17.minimal_rebuild",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "rebuild-plan/1",
+        "result": [
+          "A",
+          "C"
+        ]
+      }
+    },
+    {
+      "test_id": "T17/core/a0fb4f0c668f64cd",
+      "family": "core",
+      "input": {
+        "old": [
+          {
+            "id": "A",
+            "source": "x4c76254dad1a",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": []
+          },
+          {
+            "id": "B",
+            "source": "b",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "A",
+                "mode": "abi"
+              }
+            ]
+          },
+          {
+            "id": "C",
+            "source": "c",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "A",
+                "mode": "impl"
+              }
+            ]
+          },
+          {
+            "id": "Z0",
+            "source": "0",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          },
+          {
+            "id": "Z1",
+            "source": "1",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          },
+          {
+            "id": "Z2",
+            "source": "2",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          }
+        ],
+        "new": [
+          {
+            "id": "A",
+            "source": "x4c76254dad1achanged",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": []
+          },
+          {
+            "id": "B",
+            "source": "b",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "A",
+                "mode": "abi"
+              }
+            ]
+          },
+          {
+            "id": "C",
+            "source": "c",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "A",
+                "mode": "impl"
+              }
+            ]
+          },
+          {
+            "id": "Z0",
+            "source": "0",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          },
+          {
+            "id": "Z1",
+            "source": "1",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          },
+          {
+            "id": "Z2",
+            "source": "2",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          }
+        ],
+        "roots": [
+          "B",
+          "C"
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T17.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T17.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T17.minimal_rebuild",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "rebuild-plan/1",
+        "result": [
+          "A",
+          "C"
+        ]
+      }
+    },
+    {
+      "test_id": "T17/core/4cf8bde9b94848cf",
+      "family": "core",
+      "input": {
+        "old": [
+          {
+            "id": "A",
+            "source": "xc8fbada9c51f",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": []
+          },
+          {
+            "id": "B",
+            "source": "b",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "A",
+                "mode": "abi"
+              }
+            ]
+          },
+          {
+            "id": "C",
+            "source": "c",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "A",
+                "mode": "impl"
+              }
+            ]
+          },
+          {
+            "id": "Z0",
+            "source": "0",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          },
+          {
+            "id": "Z1",
+            "source": "1",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          },
+          {
+            "id": "Z2",
+            "source": "2",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          }
+        ],
+        "new": [
+          {
+            "id": "A",
+            "source": "xc8fbada9c51fchanged",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": []
+          },
+          {
+            "id": "B",
+            "source": "b",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "A",
+                "mode": "abi"
+              }
+            ]
+          },
+          {
+            "id": "C",
+            "source": "c",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "A",
+                "mode": "impl"
+              }
+            ]
+          },
+          {
+            "id": "Z0",
+            "source": "0",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          },
+          {
+            "id": "Z1",
+            "source": "1",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          },
+          {
+            "id": "Z2",
+            "source": "2",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          }
+        ],
+        "roots": [
+          "B",
+          "C"
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T17.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T17.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T17.minimal_rebuild",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "rebuild-plan/1",
+        "result": [
+          "A",
+          "C"
+        ]
+      }
+    },
+    {
+      "test_id": "T17/core/904beb20f71ef4c6",
+      "family": "core",
+      "input": {
+        "old": [
+          {
+            "id": "A",
+            "source": "xe4e7a4365479",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": []
+          },
+          {
+            "id": "B",
+            "source": "b",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "A",
+                "mode": "abi"
+              }
+            ]
+          },
+          {
+            "id": "C",
+            "source": "c",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "A",
+                "mode": "impl"
+              }
+            ]
+          },
+          {
+            "id": "Z0",
+            "source": "0",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          },
+          {
+            "id": "Z1",
+            "source": "1",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          },
+          {
+            "id": "Z2",
+            "source": "2",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          }
+        ],
+        "new": [
+          {
+            "id": "A",
+            "source": "xe4e7a4365479changed",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": []
+          },
+          {
+            "id": "B",
+            "source": "b",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "A",
+                "mode": "abi"
+              }
+            ]
+          },
+          {
+            "id": "C",
+            "source": "c",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "A",
+                "mode": "impl"
+              }
+            ]
+          },
+          {
+            "id": "Z0",
+            "source": "0",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          },
+          {
+            "id": "Z1",
+            "source": "1",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          },
+          {
+            "id": "Z2",
+            "source": "2",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          }
+        ],
+        "roots": [
+          "B",
+          "C"
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T17.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T17.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T17.minimal_rebuild",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "rebuild-plan/1",
+        "result": [
+          "A",
+          "C"
+        ]
+      }
+    },
+    {
+      "test_id": "T17/core/e9803705c3685946",
+      "family": "core",
+      "input": {
+        "old": [
+          {
+            "id": "A",
+            "source": "xc433f1bf74b7",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": []
+          },
+          {
+            "id": "B",
+            "source": "b",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "A",
+                "mode": "abi"
+              }
+            ]
+          },
+          {
+            "id": "C",
+            "source": "c",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "A",
+                "mode": "impl"
+              }
+            ]
+          },
+          {
+            "id": "Z0",
+            "source": "0",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          },
+          {
+            "id": "Z1",
+            "source": "1",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          },
+          {
+            "id": "Z2",
+            "source": "2",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          }
+        ],
+        "new": [
+          {
+            "id": "A",
+            "source": "xc433f1bf74b7changed",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": []
+          },
+          {
+            "id": "B",
+            "source": "b",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "A",
+                "mode": "abi"
+              }
+            ]
+          },
+          {
+            "id": "C",
+            "source": "c",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "A",
+                "mode": "impl"
+              }
+            ]
+          },
+          {
+            "id": "Z0",
+            "source": "0",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          },
+          {
+            "id": "Z1",
+            "source": "1",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          },
+          {
+            "id": "Z2",
+            "source": "2",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          }
+        ],
+        "roots": [
+          "B",
+          "C"
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T17.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T17.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T17.minimal_rebuild",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "rebuild-plan/1",
+        "result": [
+          "A",
+          "C"
+        ]
+      }
+    },
+    {
+      "test_id": "T17/core/3b00c294465e0278",
+      "family": "core",
+      "input": {
+        "old": [
+          {
+            "id": "A",
+            "source": "x90bcd9bab5e0",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": []
+          },
+          {
+            "id": "B",
+            "source": "b",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "A",
+                "mode": "abi"
+              }
+            ]
+          },
+          {
+            "id": "C",
+            "source": "c",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "A",
+                "mode": "impl"
+              }
+            ]
+          },
+          {
+            "id": "Z0",
+            "source": "0",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          },
+          {
+            "id": "Z1",
+            "source": "1",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          },
+          {
+            "id": "Z2",
+            "source": "2",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          }
+        ],
+        "new": [
+          {
+            "id": "A",
+            "source": "x90bcd9bab5e0changed",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": []
+          },
+          {
+            "id": "B",
+            "source": "b",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "A",
+                "mode": "abi"
+              }
+            ]
+          },
+          {
+            "id": "C",
+            "source": "c",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "A",
+                "mode": "impl"
+              }
+            ]
+          },
+          {
+            "id": "Z0",
+            "source": "0",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          },
+          {
+            "id": "Z1",
+            "source": "1",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          },
+          {
+            "id": "Z2",
+            "source": "2",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          }
+        ],
+        "roots": [
+          "B",
+          "C"
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T17.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T17.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T17.minimal_rebuild",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "rebuild-plan/1",
+        "result": [
+          "A",
+          "C"
+        ]
+      }
+    },
+    {
+      "test_id": "T17/core/73d20c5468f18a08",
+      "family": "core",
+      "input": {
+        "old": [
+          {
+            "id": "A",
+            "source": "xbdfc4c54c642",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": []
+          },
+          {
+            "id": "B",
+            "source": "b",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "A",
+                "mode": "abi"
+              }
+            ]
+          },
+          {
+            "id": "C",
+            "source": "c",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "A",
+                "mode": "impl"
+              }
+            ]
+          },
+          {
+            "id": "Z0",
+            "source": "0",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          },
+          {
+            "id": "Z1",
+            "source": "1",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          },
+          {
+            "id": "Z2",
+            "source": "2",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          }
+        ],
+        "new": [
+          {
+            "id": "A",
+            "source": "xbdfc4c54c642changed",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": []
+          },
+          {
+            "id": "B",
+            "source": "b",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "A",
+                "mode": "abi"
+              }
+            ]
+          },
+          {
+            "id": "C",
+            "source": "c",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "A",
+                "mode": "impl"
+              }
+            ]
+          },
+          {
+            "id": "Z0",
+            "source": "0",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          },
+          {
+            "id": "Z1",
+            "source": "1",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          },
+          {
+            "id": "Z2",
+            "source": "2",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          }
+        ],
+        "roots": [
+          "B",
+          "C"
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T17.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T17.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T17.minimal_rebuild",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "rebuild-plan/1",
+        "result": [
+          "A",
+          "C"
+        ]
+      }
+    },
+    {
+      "test_id": "T17/core/4470318cf6e2209a",
+      "family": "core",
+      "input": {
+        "old": [
+          {
+            "id": "A",
+            "source": "x469d475604b8",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": []
+          },
+          {
+            "id": "B",
+            "source": "b",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "A",
+                "mode": "abi"
+              }
+            ]
+          },
+          {
+            "id": "C",
+            "source": "c",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "A",
+                "mode": "impl"
+              }
+            ]
+          },
+          {
+            "id": "Z0",
+            "source": "0",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          },
+          {
+            "id": "Z1",
+            "source": "1",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          },
+          {
+            "id": "Z2",
+            "source": "2",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          }
+        ],
+        "new": [
+          {
+            "id": "A",
+            "source": "x469d475604b8changed",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": []
+          },
+          {
+            "id": "B",
+            "source": "b",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "A",
+                "mode": "abi"
+              }
+            ]
+          },
+          {
+            "id": "C",
+            "source": "c",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "A",
+                "mode": "impl"
+              }
+            ]
+          },
+          {
+            "id": "Z0",
+            "source": "0",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          },
+          {
+            "id": "Z1",
+            "source": "1",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          },
+          {
+            "id": "Z2",
+            "source": "2",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          }
+        ],
+        "roots": [
+          "B",
+          "C"
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T17.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T17.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T17.minimal_rebuild",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "rebuild-plan/1",
+        "result": [
+          "A",
+          "C"
+        ]
+      }
+    },
+    {
+      "test_id": "T17/core/dae8b04a17a05caa",
+      "family": "core",
+      "input": {
+        "old": [
+          {
+            "id": "A",
+            "source": "x70d24a45fafb",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": []
+          },
+          {
+            "id": "B",
+            "source": "b",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "A",
+                "mode": "abi"
+              }
+            ]
+          },
+          {
+            "id": "C",
+            "source": "c",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "A",
+                "mode": "impl"
+              }
+            ]
+          },
+          {
+            "id": "Z0",
+            "source": "0",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          },
+          {
+            "id": "Z1",
+            "source": "1",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          },
+          {
+            "id": "Z2",
+            "source": "2",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          }
+        ],
+        "new": [
+          {
+            "id": "A",
+            "source": "x70d24a45fafbchanged",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": []
+          },
+          {
+            "id": "B",
+            "source": "b",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "A",
+                "mode": "abi"
+              }
+            ]
+          },
+          {
+            "id": "C",
+            "source": "c",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "A",
+                "mode": "impl"
+              }
+            ]
+          },
+          {
+            "id": "Z0",
+            "source": "0",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          },
+          {
+            "id": "Z1",
+            "source": "1",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          },
+          {
+            "id": "Z2",
+            "source": "2",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          }
+        ],
+        "roots": [
+          "B",
+          "C"
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T17.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T17.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T17.minimal_rebuild",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "rebuild-plan/1",
+        "result": [
+          "A",
+          "C"
+        ]
+      }
+    },
+    {
+      "test_id": "T17/core/405106b2a2fb93db",
+      "family": "core",
+      "input": {
+        "old": [
+          {
+            "id": "A",
+            "source": "xe5e189cc8663",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": []
+          },
+          {
+            "id": "B",
+            "source": "b",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "A",
+                "mode": "abi"
+              }
+            ]
+          },
+          {
+            "id": "C",
+            "source": "c",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "A",
+                "mode": "impl"
+              }
+            ]
+          },
+          {
+            "id": "Z0",
+            "source": "0",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          },
+          {
+            "id": "Z1",
+            "source": "1",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          },
+          {
+            "id": "Z2",
+            "source": "2",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          }
+        ],
+        "new": [
+          {
+            "id": "A",
+            "source": "xe5e189cc8663changed",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": []
+          },
+          {
+            "id": "B",
+            "source": "b",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "A",
+                "mode": "abi"
+              }
+            ]
+          },
+          {
+            "id": "C",
+            "source": "c",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "A",
+                "mode": "impl"
+              }
+            ]
+          },
+          {
+            "id": "Z0",
+            "source": "0",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          },
+          {
+            "id": "Z1",
+            "source": "1",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          },
+          {
+            "id": "Z2",
+            "source": "2",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          }
+        ],
+        "roots": [
+          "B",
+          "C"
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T17.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T17.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T17.minimal_rebuild",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "rebuild-plan/1",
+        "result": [
+          "A",
+          "C"
+        ]
+      }
+    },
+    {
+      "test_id": "T17/target/7b52278da32ab21c",
+      "family": "target",
+      "input": {
+        "old": [
+          {
+            "id": "A",
+            "source": "x1bc7083aaea4",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": []
+          },
+          {
+            "id": "B",
+            "source": "b",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "A",
+                "mode": "abi"
+              }
+            ]
+          },
+          {
+            "id": "C",
+            "source": "c",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "A",
+                "mode": "impl"
+              }
+            ]
+          },
+          {
+            "id": "Z0",
+            "source": "0",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          },
+          {
+            "id": "Z1",
+            "source": "1",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          },
+          {
+            "id": "Z2",
+            "source": "2",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          }
+        ],
+        "new": [
+          {
+            "id": "A",
+            "source": "x1bc7083aaea4changed",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": []
+          },
+          {
+            "id": "B",
+            "source": "b",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "A",
+                "mode": "abi"
+              }
+            ]
+          },
+          {
+            "id": "C",
+            "source": "c",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "A",
+                "mode": "impl"
+              }
+            ]
+          },
+          {
+            "id": "Z0",
+            "source": "0",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          },
+          {
+            "id": "Z1",
+            "source": "1",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          },
+          {
+            "id": "Z2",
+            "source": "2",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          }
+        ],
+        "roots": [
+          "B",
+          "C"
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T17.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T17.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T17.minimal_rebuild",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "rebuild-plan/1",
+        "result": [
+          "A",
+          "C"
+        ]
+      }
+    },
+    {
+      "test_id": "T17/target/bc5cde9949e0dc30",
+      "family": "target",
+      "input": {
+        "old": [
+          {
+            "id": "A",
+            "source": "x62eb4f5aabe8",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": []
+          },
+          {
+            "id": "B",
+            "source": "b",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "A",
+                "mode": "abi"
+              }
+            ]
+          },
+          {
+            "id": "C",
+            "source": "c",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "A",
+                "mode": "impl"
+              }
+            ]
+          },
+          {
+            "id": "Z0",
+            "source": "0",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          },
+          {
+            "id": "Z1",
+            "source": "1",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          },
+          {
+            "id": "Z2",
+            "source": "2",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          }
+        ],
+        "new": [
+          {
+            "id": "A",
+            "source": "x62eb4f5aabe8changed",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": []
+          },
+          {
+            "id": "B",
+            "source": "b",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "A",
+                "mode": "abi"
+              }
+            ]
+          },
+          {
+            "id": "C",
+            "source": "c",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "A",
+                "mode": "impl"
+              }
+            ]
+          },
+          {
+            "id": "Z0",
+            "source": "0",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          },
+          {
+            "id": "Z1",
+            "source": "1",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          },
+          {
+            "id": "Z2",
+            "source": "2",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          }
+        ],
+        "roots": [
+          "B",
+          "C"
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T17.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T17.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T17.minimal_rebuild",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "rebuild-plan/1",
+        "result": [
+          "A",
+          "C"
+        ]
+      }
+    },
+    {
+      "test_id": "T17/target/5b2d361e274ac2aa",
+      "family": "target",
+      "input": {
+        "old": [
+          {
+            "id": "A",
+            "source": "x351e5f04dc93",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": []
+          },
+          {
+            "id": "B",
+            "source": "b",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "A",
+                "mode": "abi"
+              }
+            ]
+          },
+          {
+            "id": "C",
+            "source": "c",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "A",
+                "mode": "impl"
+              }
+            ]
+          },
+          {
+            "id": "Z0",
+            "source": "0",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          },
+          {
+            "id": "Z1",
+            "source": "1",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          },
+          {
+            "id": "Z2",
+            "source": "2",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          }
+        ],
+        "new": [
+          {
+            "id": "A",
+            "source": "x351e5f04dc93changed",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": []
+          },
+          {
+            "id": "B",
+            "source": "b",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "A",
+                "mode": "abi"
+              }
+            ]
+          },
+          {
+            "id": "C",
+            "source": "c",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "A",
+                "mode": "impl"
+              }
+            ]
+          },
+          {
+            "id": "Z0",
+            "source": "0",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          },
+          {
+            "id": "Z1",
+            "source": "1",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          },
+          {
+            "id": "Z2",
+            "source": "2",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          }
+        ],
+        "roots": [
+          "B",
+          "C"
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T17.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T17.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T17.minimal_rebuild",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "rebuild-plan/1",
+        "result": [
+          "A",
+          "C"
+        ]
+      }
+    },
+    {
+      "test_id": "T17/target/7873309b711449ce",
+      "family": "target",
+      "input": {
+        "old": [
+          {
+            "id": "A",
+            "source": "x2f860d255606",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": []
+          },
+          {
+            "id": "B",
+            "source": "b",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "A",
+                "mode": "abi"
+              }
+            ]
+          },
+          {
+            "id": "C",
+            "source": "c",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "A",
+                "mode": "impl"
+              }
+            ]
+          },
+          {
+            "id": "Z0",
+            "source": "0",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          },
+          {
+            "id": "Z1",
+            "source": "1",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          },
+          {
+            "id": "Z2",
+            "source": "2",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          }
+        ],
+        "new": [
+          {
+            "id": "A",
+            "source": "x2f860d255606changed",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": []
+          },
+          {
+            "id": "B",
+            "source": "b",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "A",
+                "mode": "abi"
+              }
+            ]
+          },
+          {
+            "id": "C",
+            "source": "c",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "A",
+                "mode": "impl"
+              }
+            ]
+          },
+          {
+            "id": "Z0",
+            "source": "0",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          },
+          {
+            "id": "Z1",
+            "source": "1",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          },
+          {
+            "id": "Z2",
+            "source": "2",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          }
+        ],
+        "roots": [
+          "B",
+          "C"
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T17.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T17.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T17.minimal_rebuild",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "rebuild-plan/1",
+        "result": [
+          "A",
+          "C"
+        ]
+      }
+    },
+    {
+      "test_id": "T17/target/3f451b371528cba4",
+      "family": "target",
+      "input": {
+        "old": [
+          {
+            "id": "A",
+            "source": "x6307805c1e8f",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": []
+          },
+          {
+            "id": "B",
+            "source": "b",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "A",
+                "mode": "abi"
+              }
+            ]
+          },
+          {
+            "id": "C",
+            "source": "c",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "A",
+                "mode": "impl"
+              }
+            ]
+          },
+          {
+            "id": "Z0",
+            "source": "0",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          },
+          {
+            "id": "Z1",
+            "source": "1",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          },
+          {
+            "id": "Z2",
+            "source": "2",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          }
+        ],
+        "new": [
+          {
+            "id": "A",
+            "source": "x6307805c1e8fchanged",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": []
+          },
+          {
+            "id": "B",
+            "source": "b",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "A",
+                "mode": "abi"
+              }
+            ]
+          },
+          {
+            "id": "C",
+            "source": "c",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "A",
+                "mode": "impl"
+              }
+            ]
+          },
+          {
+            "id": "Z0",
+            "source": "0",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          },
+          {
+            "id": "Z1",
+            "source": "1",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          },
+          {
+            "id": "Z2",
+            "source": "2",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          }
+        ],
+        "roots": [
+          "B",
+          "C"
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T17.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T17.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T17.minimal_rebuild",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "rebuild-plan/1",
+        "result": [
+          "A",
+          "C"
+        ]
+      }
+    },
+    {
+      "test_id": "T17/target/23222bbbcd29a91a",
+      "family": "target",
+      "input": {
+        "old": [
+          {
+            "id": "A",
+            "source": "xf11958b8a871",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": []
+          },
+          {
+            "id": "B",
+            "source": "b",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "A",
+                "mode": "abi"
+              }
+            ]
+          },
+          {
+            "id": "C",
+            "source": "c",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "A",
+                "mode": "impl"
+              }
+            ]
+          },
+          {
+            "id": "Z0",
+            "source": "0",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          },
+          {
+            "id": "Z1",
+            "source": "1",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          },
+          {
+            "id": "Z2",
+            "source": "2",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          }
+        ],
+        "new": [
+          {
+            "id": "A",
+            "source": "xf11958b8a871changed",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": []
+          },
+          {
+            "id": "B",
+            "source": "b",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "A",
+                "mode": "abi"
+              }
+            ]
+          },
+          {
+            "id": "C",
+            "source": "c",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "A",
+                "mode": "impl"
+              }
+            ]
+          },
+          {
+            "id": "Z0",
+            "source": "0",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          },
+          {
+            "id": "Z1",
+            "source": "1",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          },
+          {
+            "id": "Z2",
+            "source": "2",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          }
+        ],
+        "roots": [
+          "B",
+          "C"
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T17.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T17.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T17.minimal_rebuild",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "rebuild-plan/1",
+        "result": [
+          "A",
+          "C"
+        ]
+      }
+    },
+    {
+      "test_id": "T17/target/a00fa2d6247843dc",
+      "family": "target",
+      "input": {
+        "old": [
+          {
+            "id": "A",
+            "source": "x144763190f3b",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": []
+          },
+          {
+            "id": "B",
+            "source": "b",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "A",
+                "mode": "abi"
+              }
+            ]
+          },
+          {
+            "id": "C",
+            "source": "c",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "A",
+                "mode": "impl"
+              }
+            ]
+          },
+          {
+            "id": "Z0",
+            "source": "0",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          },
+          {
+            "id": "Z1",
+            "source": "1",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          },
+          {
+            "id": "Z2",
+            "source": "2",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          }
+        ],
+        "new": [
+          {
+            "id": "A",
+            "source": "x144763190f3bchanged",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": []
+          },
+          {
+            "id": "B",
+            "source": "b",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "A",
+                "mode": "abi"
+              }
+            ]
+          },
+          {
+            "id": "C",
+            "source": "c",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "A",
+                "mode": "impl"
+              }
+            ]
+          },
+          {
+            "id": "Z0",
+            "source": "0",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          },
+          {
+            "id": "Z1",
+            "source": "1",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          },
+          {
+            "id": "Z2",
+            "source": "2",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          }
+        ],
+        "roots": [
+          "B",
+          "C"
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T17.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T17.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T17.minimal_rebuild",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "rebuild-plan/1",
+        "result": [
+          "A",
+          "C"
+        ]
+      }
+    },
+    {
+      "test_id": "T17/target/f11ab9cc47b91dc4",
+      "family": "target",
+      "input": {
+        "old": [
+          {
+            "id": "A",
+            "source": "x1e9b39ba3f99",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": []
+          },
+          {
+            "id": "B",
+            "source": "b",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "A",
+                "mode": "abi"
+              }
+            ]
+          },
+          {
+            "id": "C",
+            "source": "c",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "A",
+                "mode": "impl"
+              }
+            ]
+          },
+          {
+            "id": "Z0",
+            "source": "0",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          },
+          {
+            "id": "Z1",
+            "source": "1",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          },
+          {
+            "id": "Z2",
+            "source": "2",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          }
+        ],
+        "new": [
+          {
+            "id": "A",
+            "source": "x1e9b39ba3f99changed",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": []
+          },
+          {
+            "id": "B",
+            "source": "b",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "A",
+                "mode": "abi"
+              }
+            ]
+          },
+          {
+            "id": "C",
+            "source": "c",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "A",
+                "mode": "impl"
+              }
+            ]
+          },
+          {
+            "id": "Z0",
+            "source": "0",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          },
+          {
+            "id": "Z1",
+            "source": "1",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          },
+          {
+            "id": "Z2",
+            "source": "2",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          }
+        ],
+        "roots": [
+          "B",
+          "C"
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T17.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T17.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T17.minimal_rebuild",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "rebuild-plan/1",
+        "result": [
+          "A",
+          "C"
+        ]
+      }
+    },
+    {
+      "test_id": "T17/target/fbc4860f5557dd31",
+      "family": "target",
+      "input": {
+        "old": [
+          {
+            "id": "A",
+            "source": "xef9000c9de2e",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": []
+          },
+          {
+            "id": "B",
+            "source": "b",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "A",
+                "mode": "abi"
+              }
+            ]
+          },
+          {
+            "id": "C",
+            "source": "c",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "A",
+                "mode": "impl"
+              }
+            ]
+          },
+          {
+            "id": "Z0",
+            "source": "0",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          },
+          {
+            "id": "Z1",
+            "source": "1",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          },
+          {
+            "id": "Z2",
+            "source": "2",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          }
+        ],
+        "new": [
+          {
+            "id": "A",
+            "source": "xef9000c9de2echanged",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": []
+          },
+          {
+            "id": "B",
+            "source": "b",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "A",
+                "mode": "abi"
+              }
+            ]
+          },
+          {
+            "id": "C",
+            "source": "c",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "A",
+                "mode": "impl"
+              }
+            ]
+          },
+          {
+            "id": "Z0",
+            "source": "0",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          },
+          {
+            "id": "Z1",
+            "source": "1",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          },
+          {
+            "id": "Z2",
+            "source": "2",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          }
+        ],
+        "roots": [
+          "B",
+          "C"
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T17.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T17.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T17.minimal_rebuild",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "rebuild-plan/1",
+        "result": [
+          "A",
+          "C"
+        ]
+      }
+    },
+    {
+      "test_id": "T17/target/f0c5815b303423f8",
+      "family": "target",
+      "input": {
+        "old": [
+          {
+            "id": "A",
+            "source": "xc91a32bde759",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": []
+          },
+          {
+            "id": "B",
+            "source": "b",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "A",
+                "mode": "abi"
+              }
+            ]
+          },
+          {
+            "id": "C",
+            "source": "c",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "A",
+                "mode": "impl"
+              }
+            ]
+          },
+          {
+            "id": "Z0",
+            "source": "0",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          },
+          {
+            "id": "Z1",
+            "source": "1",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          },
+          {
+            "id": "Z2",
+            "source": "2",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          }
+        ],
+        "new": [
+          {
+            "id": "A",
+            "source": "xc91a32bde759changed",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": []
+          },
+          {
+            "id": "B",
+            "source": "b",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "A",
+                "mode": "abi"
+              }
+            ]
+          },
+          {
+            "id": "C",
+            "source": "c",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "A",
+                "mode": "impl"
+              }
+            ]
+          },
+          {
+            "id": "Z0",
+            "source": "0",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          },
+          {
+            "id": "Z1",
+            "source": "1",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          },
+          {
+            "id": "Z2",
+            "source": "2",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          }
+        ],
+        "roots": [
+          "B",
+          "C"
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T17.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T17.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T17.minimal_rebuild",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "rebuild-plan/1",
+        "result": [
+          "A",
+          "C"
+        ]
+      }
+    },
+    {
+      "test_id": "T17/target/83e0e0b63c8af302",
+      "family": "target",
+      "input": {
+        "old": [
+          {
+            "id": "A",
+            "source": "xcf6e443f0123",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": []
+          },
+          {
+            "id": "B",
+            "source": "b",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "A",
+                "mode": "abi"
+              }
+            ]
+          },
+          {
+            "id": "C",
+            "source": "c",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "A",
+                "mode": "impl"
+              }
+            ]
+          },
+          {
+            "id": "Z0",
+            "source": "0",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          },
+          {
+            "id": "Z1",
+            "source": "1",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          },
+          {
+            "id": "Z2",
+            "source": "2",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          }
+        ],
+        "new": [
+          {
+            "id": "A",
+            "source": "xcf6e443f0123changed",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": []
+          },
+          {
+            "id": "B",
+            "source": "b",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "A",
+                "mode": "abi"
+              }
+            ]
+          },
+          {
+            "id": "C",
+            "source": "c",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "A",
+                "mode": "impl"
+              }
+            ]
+          },
+          {
+            "id": "Z0",
+            "source": "0",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          },
+          {
+            "id": "Z1",
+            "source": "1",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          },
+          {
+            "id": "Z2",
+            "source": "2",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          }
+        ],
+        "roots": [
+          "B",
+          "C"
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T17.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T17.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T17.minimal_rebuild",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "rebuild-plan/1",
+        "result": [
+          "A",
+          "C"
+        ]
+      }
+    },
+    {
+      "test_id": "T17/target/499c3b122282e104",
+      "family": "target",
+      "input": {
+        "old": [
+          {
+            "id": "A",
+            "source": "x6121979a2aee",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": []
+          },
+          {
+            "id": "B",
+            "source": "b",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "A",
+                "mode": "abi"
+              }
+            ]
+          },
+          {
+            "id": "C",
+            "source": "c",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "A",
+                "mode": "impl"
+              }
+            ]
+          },
+          {
+            "id": "Z0",
+            "source": "0",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          },
+          {
+            "id": "Z1",
+            "source": "1",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          },
+          {
+            "id": "Z2",
+            "source": "2",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          }
+        ],
+        "new": [
+          {
+            "id": "A",
+            "source": "x6121979a2aeechanged",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": []
+          },
+          {
+            "id": "B",
+            "source": "b",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "A",
+                "mode": "abi"
+              }
+            ]
+          },
+          {
+            "id": "C",
+            "source": "c",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "A",
+                "mode": "impl"
+              }
+            ]
+          },
+          {
+            "id": "Z0",
+            "source": "0",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          },
+          {
+            "id": "Z1",
+            "source": "1",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          },
+          {
+            "id": "Z2",
+            "source": "2",
+            "abi": "1",
+            "toolchain": "cc",
+            "dependencies": [
+              {
+                "id": "B",
+                "mode": "order"
+              }
+            ]
+          }
+        ],
+        "roots": [
+          "B",
+          "C"
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T17.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T17.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T17.minimal_rebuild",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "rebuild-plan/1",
+        "result": [
+          "A",
+          "C"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,1883 @@
+{
+  "private": true,
+  "task_id": "T14",
+  "requirement_ids": {
+    "core": "T14.core",
+    "schema": "T14.schema",
+    "consequential": "T14.optimal_schedule"
+  },
+  "tests": [
+    {
+      "test_id": "T14/core/c7f015176c67147e",
+      "family": "core",
+      "input": {
+        "jobs": [
+          {
+            "id": "x2334e7842c070",
+            "duration": 3,
+            "release": 0,
+            "due": 3,
+            "weight": 1,
+            "predecessors": [],
+            "machines": [
+              "M0"
+            ]
+          },
+          {
+            "id": "x2334e7842c071",
+            "duration": 1,
+            "release": 0,
+            "due": 1,
+            "weight": 10,
+            "predecessors": [],
+            "machines": [
+              "M0"
+            ]
+          }
+        ],
+        "machines": [
+          "M0"
+        ],
+        "blackouts": {
+          "M0": []
+        },
+        "horizon": 8
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T14.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T14.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T14.optimal_schedule",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "workflow-plan/1",
+        "result": [
+          {
+            "id": "x2334e7842c070",
+            "machine": "M0",
+            "start": 1
+          },
+          {
+            "id": "x2334e7842c071",
+            "machine": "M0",
+            "start": 0
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T14/core/ebaaa691284c775e",
+      "family": "core",
+      "input": {
+        "jobs": [
+          {
+            "id": "xcf7587f5cf310",
+            "duration": 3,
+            "release": 0,
+            "due": 3,
+            "weight": 1,
+            "predecessors": [],
+            "machines": [
+              "M0"
+            ]
+          },
+          {
+            "id": "xcf7587f5cf311",
+            "duration": 1,
+            "release": 0,
+            "due": 1,
+            "weight": 10,
+            "predecessors": [],
+            "machines": [
+              "M0"
+            ]
+          }
+        ],
+        "machines": [
+          "M0"
+        ],
+        "blackouts": {
+          "M0": []
+        },
+        "horizon": 8
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T14.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T14.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T14.optimal_schedule",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "workflow-plan/1",
+        "result": [
+          {
+            "id": "xcf7587f5cf310",
+            "machine": "M0",
+            "start": 1
+          },
+          {
+            "id": "xcf7587f5cf311",
+            "machine": "M0",
+            "start": 0
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T14/core/c73430612f6dce09",
+      "family": "core",
+      "input": {
+        "jobs": [
+          {
+            "id": "x3a2cdde7bfca0",
+            "duration": 3,
+            "release": 0,
+            "due": 3,
+            "weight": 1,
+            "predecessors": [],
+            "machines": [
+              "M0"
+            ]
+          },
+          {
+            "id": "x3a2cdde7bfca1",
+            "duration": 1,
+            "release": 0,
+            "due": 1,
+            "weight": 10,
+            "predecessors": [],
+            "machines": [
+              "M0"
+            ]
+          }
+        ],
+        "machines": [
+          "M0"
+        ],
+        "blackouts": {
+          "M0": []
+        },
+        "horizon": 8
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T14.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T14.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T14.optimal_schedule",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "workflow-plan/1",
+        "result": [
+          {
+            "id": "x3a2cdde7bfca0",
+            "machine": "M0",
+            "start": 1
+          },
+          {
+            "id": "x3a2cdde7bfca1",
+            "machine": "M0",
+            "start": 0
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T14/core/51bc621ec683f691",
+      "family": "core",
+      "input": {
+        "jobs": [
+          {
+            "id": "x09e5e25ccdb00",
+            "duration": 3,
+            "release": 0,
+            "due": 3,
+            "weight": 1,
+            "predecessors": [],
+            "machines": [
+              "M0"
+            ]
+          },
+          {
+            "id": "x09e5e25ccdb01",
+            "duration": 1,
+            "release": 0,
+            "due": 1,
+            "weight": 10,
+            "predecessors": [],
+            "machines": [
+              "M0"
+            ]
+          }
+        ],
+        "machines": [
+          "M0"
+        ],
+        "blackouts": {
+          "M0": []
+        },
+        "horizon": 8
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T14.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T14.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T14.optimal_schedule",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "workflow-plan/1",
+        "result": [
+          {
+            "id": "x09e5e25ccdb00",
+            "machine": "M0",
+            "start": 1
+          },
+          {
+            "id": "x09e5e25ccdb01",
+            "machine": "M0",
+            "start": 0
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T14/core/644ec4fc71ae8d05",
+      "family": "core",
+      "input": {
+        "jobs": [
+          {
+            "id": "xc81c197d30560",
+            "duration": 3,
+            "release": 0,
+            "due": 3,
+            "weight": 1,
+            "predecessors": [],
+            "machines": [
+              "M0"
+            ]
+          },
+          {
+            "id": "xc81c197d30561",
+            "duration": 1,
+            "release": 0,
+            "due": 1,
+            "weight": 10,
+            "predecessors": [],
+            "machines": [
+              "M0"
+            ]
+          }
+        ],
+        "machines": [
+          "M0"
+        ],
+        "blackouts": {
+          "M0": []
+        },
+        "horizon": 8
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T14.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T14.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T14.optimal_schedule",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "workflow-plan/1",
+        "result": [
+          {
+            "id": "xc81c197d30560",
+            "machine": "M0",
+            "start": 1
+          },
+          {
+            "id": "xc81c197d30561",
+            "machine": "M0",
+            "start": 0
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T14/core/753cb54718742559",
+      "family": "core",
+      "input": {
+        "jobs": [
+          {
+            "id": "xb73a9b3910a10",
+            "duration": 3,
+            "release": 0,
+            "due": 3,
+            "weight": 1,
+            "predecessors": [],
+            "machines": [
+              "M0"
+            ]
+          },
+          {
+            "id": "xb73a9b3910a11",
+            "duration": 1,
+            "release": 0,
+            "due": 1,
+            "weight": 10,
+            "predecessors": [],
+            "machines": [
+              "M0"
+            ]
+          }
+        ],
+        "machines": [
+          "M0"
+        ],
+        "blackouts": {
+          "M0": []
+        },
+        "horizon": 8
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T14.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T14.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T14.optimal_schedule",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "workflow-plan/1",
+        "result": [
+          {
+            "id": "xb73a9b3910a10",
+            "machine": "M0",
+            "start": 1
+          },
+          {
+            "id": "xb73a9b3910a11",
+            "machine": "M0",
+            "start": 0
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T14/core/2dea81371e89eebb",
+      "family": "core",
+      "input": {
+        "jobs": [
+          {
+            "id": "xb6e58514954a0",
+            "duration": 3,
+            "release": 0,
+            "due": 3,
+            "weight": 1,
+            "predecessors": [],
+            "machines": [
+              "M0"
+            ]
+          },
+          {
+            "id": "xb6e58514954a1",
+            "duration": 1,
+            "release": 0,
+            "due": 1,
+            "weight": 10,
+            "predecessors": [],
+            "machines": [
+              "M0"
+            ]
+          }
+        ],
+        "machines": [
+          "M0"
+        ],
+        "blackouts": {
+          "M0": []
+        },
+        "horizon": 8
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T14.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T14.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T14.optimal_schedule",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "workflow-plan/1",
+        "result": [
+          {
+            "id": "xb6e58514954a0",
+            "machine": "M0",
+            "start": 1
+          },
+          {
+            "id": "xb6e58514954a1",
+            "machine": "M0",
+            "start": 0
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T14/core/11266bde1218016d",
+      "family": "core",
+      "input": {
+        "jobs": [
+          {
+            "id": "x16cf656a9cf60",
+            "duration": 3,
+            "release": 0,
+            "due": 3,
+            "weight": 1,
+            "predecessors": [],
+            "machines": [
+              "M0"
+            ]
+          },
+          {
+            "id": "x16cf656a9cf61",
+            "duration": 1,
+            "release": 0,
+            "due": 1,
+            "weight": 10,
+            "predecessors": [],
+            "machines": [
+              "M0"
+            ]
+          }
+        ],
+        "machines": [
+          "M0"
+        ],
+        "blackouts": {
+          "M0": []
+        },
+        "horizon": 8
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T14.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T14.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T14.optimal_schedule",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "workflow-plan/1",
+        "result": [
+          {
+            "id": "x16cf656a9cf60",
+            "machine": "M0",
+            "start": 1
+          },
+          {
+            "id": "x16cf656a9cf61",
+            "machine": "M0",
+            "start": 0
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T14/core/7bd5ab6d86920c08",
+      "family": "core",
+      "input": {
+        "jobs": [
+          {
+            "id": "x1ade980315560",
+            "duration": 3,
+            "release": 0,
+            "due": 3,
+            "weight": 1,
+            "predecessors": [],
+            "machines": [
+              "M0"
+            ]
+          },
+          {
+            "id": "x1ade980315561",
+            "duration": 1,
+            "release": 0,
+            "due": 1,
+            "weight": 10,
+            "predecessors": [],
+            "machines": [
+              "M0"
+            ]
+          }
+        ],
+        "machines": [
+          "M0"
+        ],
+        "blackouts": {
+          "M0": []
+        },
+        "horizon": 8
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T14.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T14.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T14.optimal_schedule",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "workflow-plan/1",
+        "result": [
+          {
+            "id": "x1ade980315560",
+            "machine": "M0",
+            "start": 1
+          },
+          {
+            "id": "x1ade980315561",
+            "machine": "M0",
+            "start": 0
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T14/core/d9c82346a7ca111a",
+      "family": "core",
+      "input": {
+        "jobs": [
+          {
+            "id": "xbbb0a05bd69c0",
+            "duration": 3,
+            "release": 0,
+            "due": 3,
+            "weight": 1,
+            "predecessors": [],
+            "machines": [
+              "M0"
+            ]
+          },
+          {
+            "id": "xbbb0a05bd69c1",
+            "duration": 1,
+            "release": 0,
+            "due": 1,
+            "weight": 10,
+            "predecessors": [],
+            "machines": [
+              "M0"
+            ]
+          }
+        ],
+        "machines": [
+          "M0"
+        ],
+        "blackouts": {
+          "M0": []
+        },
+        "horizon": 8
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T14.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T14.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T14.optimal_schedule",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "workflow-plan/1",
+        "result": [
+          {
+            "id": "xbbb0a05bd69c0",
+            "machine": "M0",
+            "start": 1
+          },
+          {
+            "id": "xbbb0a05bd69c1",
+            "machine": "M0",
+            "start": 0
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T14/core/b9fafdbf19f90168",
+      "family": "core",
+      "input": {
+        "jobs": [
+          {
+            "id": "x9107f55496fd0",
+            "duration": 3,
+            "release": 0,
+            "due": 3,
+            "weight": 1,
+            "predecessors": [],
+            "machines": [
+              "M0"
+            ]
+          },
+          {
+            "id": "x9107f55496fd1",
+            "duration": 1,
+            "release": 0,
+            "due": 1,
+            "weight": 10,
+            "predecessors": [],
+            "machines": [
+              "M0"
+            ]
+          }
+        ],
+        "machines": [
+          "M0"
+        ],
+        "blackouts": {
+          "M0": []
+        },
+        "horizon": 8
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T14.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T14.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T14.optimal_schedule",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "workflow-plan/1",
+        "result": [
+          {
+            "id": "x9107f55496fd0",
+            "machine": "M0",
+            "start": 1
+          },
+          {
+            "id": "x9107f55496fd1",
+            "machine": "M0",
+            "start": 0
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T14/core/276b74ec3be69478",
+      "family": "core",
+      "input": {
+        "jobs": [
+          {
+            "id": "xee168cc9a8370",
+            "duration": 3,
+            "release": 0,
+            "due": 3,
+            "weight": 1,
+            "predecessors": [],
+            "machines": [
+              "M0"
+            ]
+          },
+          {
+            "id": "xee168cc9a8371",
+            "duration": 1,
+            "release": 0,
+            "due": 1,
+            "weight": 10,
+            "predecessors": [],
+            "machines": [
+              "M0"
+            ]
+          }
+        ],
+        "machines": [
+          "M0"
+        ],
+        "blackouts": {
+          "M0": []
+        },
+        "horizon": 8
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T14.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T14.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T14.optimal_schedule",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "workflow-plan/1",
+        "result": [
+          {
+            "id": "xee168cc9a8370",
+            "machine": "M0",
+            "start": 1
+          },
+          {
+            "id": "xee168cc9a8371",
+            "machine": "M0",
+            "start": 0
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T14/target/43131b67149bdbfe",
+      "family": "target",
+      "input": {
+        "jobs": [
+          {
+            "id": "xcf7b14fe22120",
+            "duration": 3,
+            "release": 0,
+            "due": 3,
+            "weight": 1,
+            "predecessors": [],
+            "machines": [
+              "M0"
+            ]
+          },
+          {
+            "id": "xcf7b14fe22121",
+            "duration": 1,
+            "release": 0,
+            "due": 1,
+            "weight": 10,
+            "predecessors": [],
+            "machines": [
+              "M0"
+            ]
+          }
+        ],
+        "machines": [
+          "M0"
+        ],
+        "blackouts": {
+          "M0": []
+        },
+        "horizon": 8
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T14.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T14.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T14.optimal_schedule",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "workflow-plan/1",
+        "result": [
+          {
+            "id": "xcf7b14fe22120",
+            "machine": "M0",
+            "start": 1
+          },
+          {
+            "id": "xcf7b14fe22121",
+            "machine": "M0",
+            "start": 0
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T14/target/9eef9a264a77bfda",
+      "family": "target",
+      "input": {
+        "jobs": [
+          {
+            "id": "xfb2647772ffa0",
+            "duration": 3,
+            "release": 0,
+            "due": 3,
+            "weight": 1,
+            "predecessors": [],
+            "machines": [
+              "M0"
+            ]
+          },
+          {
+            "id": "xfb2647772ffa1",
+            "duration": 1,
+            "release": 0,
+            "due": 1,
+            "weight": 10,
+            "predecessors": [],
+            "machines": [
+              "M0"
+            ]
+          }
+        ],
+        "machines": [
+          "M0"
+        ],
+        "blackouts": {
+          "M0": []
+        },
+        "horizon": 8
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T14.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T14.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T14.optimal_schedule",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "workflow-plan/1",
+        "result": [
+          {
+            "id": "xfb2647772ffa0",
+            "machine": "M0",
+            "start": 1
+          },
+          {
+            "id": "xfb2647772ffa1",
+            "machine": "M0",
+            "start": 0
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T14/target/aec3a65af4df9088",
+      "family": "target",
+      "input": {
+        "jobs": [
+          {
+            "id": "xba11db283d360",
+            "duration": 3,
+            "release": 0,
+            "due": 3,
+            "weight": 1,
+            "predecessors": [],
+            "machines": [
+              "M0"
+            ]
+          },
+          {
+            "id": "xba11db283d361",
+            "duration": 1,
+            "release": 0,
+            "due": 1,
+            "weight": 10,
+            "predecessors": [],
+            "machines": [
+              "M0"
+            ]
+          }
+        ],
+        "machines": [
+          "M0"
+        ],
+        "blackouts": {
+          "M0": []
+        },
+        "horizon": 8
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T14.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T14.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T14.optimal_schedule",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "workflow-plan/1",
+        "result": [
+          {
+            "id": "xba11db283d360",
+            "machine": "M0",
+            "start": 1
+          },
+          {
+            "id": "xba11db283d361",
+            "machine": "M0",
+            "start": 0
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T14/target/e5ccd6fa782aadc9",
+      "family": "target",
+      "input": {
+        "jobs": [
+          {
+            "id": "x44793467b99a0",
+            "duration": 3,
+            "release": 0,
+            "due": 3,
+            "weight": 1,
+            "predecessors": [],
+            "machines": [
+              "M0"
+            ]
+          },
+          {
+            "id": "x44793467b99a1",
+            "duration": 1,
+            "release": 0,
+            "due": 1,
+            "weight": 10,
+            "predecessors": [],
+            "machines": [
+              "M0"
+            ]
+          }
+        ],
+        "machines": [
+          "M0"
+        ],
+        "blackouts": {
+          "M0": []
+        },
+        "horizon": 8
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T14.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T14.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T14.optimal_schedule",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "workflow-plan/1",
+        "result": [
+          {
+            "id": "x44793467b99a0",
+            "machine": "M0",
+            "start": 1
+          },
+          {
+            "id": "x44793467b99a1",
+            "machine": "M0",
+            "start": 0
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T14/target/5641c6abdead38db",
+      "family": "target",
+      "input": {
+        "jobs": [
+          {
+            "id": "xd0bf2cdfaef00",
+            "duration": 3,
+            "release": 0,
+            "due": 3,
+            "weight": 1,
+            "predecessors": [],
+            "machines": [
+              "M0"
+            ]
+          },
+          {
+            "id": "xd0bf2cdfaef01",
+            "duration": 1,
+            "release": 0,
+            "due": 1,
+            "weight": 10,
+            "predecessors": [],
+            "machines": [
+              "M0"
+            ]
+          }
+        ],
+        "machines": [
+          "M0"
+        ],
+        "blackouts": {
+          "M0": []
+        },
+        "horizon": 8
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T14.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T14.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T14.optimal_schedule",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "workflow-plan/1",
+        "result": [
+          {
+            "id": "xd0bf2cdfaef00",
+            "machine": "M0",
+            "start": 1
+          },
+          {
+            "id": "xd0bf2cdfaef01",
+            "machine": "M0",
+            "start": 0
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T14/target/5581e506b6dff873",
+      "family": "target",
+      "input": {
+        "jobs": [
+          {
+            "id": "xa65f8b2c6a7b0",
+            "duration": 3,
+            "release": 0,
+            "due": 3,
+            "weight": 1,
+            "predecessors": [],
+            "machines": [
+              "M0"
+            ]
+          },
+          {
+            "id": "xa65f8b2c6a7b1",
+            "duration": 1,
+            "release": 0,
+            "due": 1,
+            "weight": 10,
+            "predecessors": [],
+            "machines": [
+              "M0"
+            ]
+          }
+        ],
+        "machines": [
+          "M0"
+        ],
+        "blackouts": {
+          "M0": []
+        },
+        "horizon": 8
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T14.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T14.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T14.optimal_schedule",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "workflow-plan/1",
+        "result": [
+          {
+            "id": "xa65f8b2c6a7b0",
+            "machine": "M0",
+            "start": 1
+          },
+          {
+            "id": "xa65f8b2c6a7b1",
+            "machine": "M0",
+            "start": 0
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T14/target/1be53472278225fc",
+      "family": "target",
+      "input": {
+        "jobs": [
+          {
+            "id": "x524126ea5db30",
+            "duration": 3,
+            "release": 0,
+            "due": 3,
+            "weight": 1,
+            "predecessors": [],
+            "machines": [
+              "M0"
+            ]
+          },
+          {
+            "id": "x524126ea5db31",
+            "duration": 1,
+            "release": 0,
+            "due": 1,
+            "weight": 10,
+            "predecessors": [],
+            "machines": [
+              "M0"
+            ]
+          }
+        ],
+        "machines": [
+          "M0"
+        ],
+        "blackouts": {
+          "M0": []
+        },
+        "horizon": 8
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T14.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T14.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T14.optimal_schedule",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "workflow-plan/1",
+        "result": [
+          {
+            "id": "x524126ea5db30",
+            "machine": "M0",
+            "start": 1
+          },
+          {
+            "id": "x524126ea5db31",
+            "machine": "M0",
+            "start": 0
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T14/target/5a61e217e6b006f2",
+      "family": "target",
+      "input": {
+        "jobs": [
+          {
+            "id": "xed1bb1842b460",
+            "duration": 3,
+            "release": 0,
+            "due": 3,
+            "weight": 1,
+            "predecessors": [],
+            "machines": [
+              "M0"
+            ]
+          },
+          {
+            "id": "xed1bb1842b461",
+            "duration": 1,
+            "release": 0,
+            "due": 1,
+            "weight": 10,
+            "predecessors": [],
+            "machines": [
+              "M0"
+            ]
+          }
+        ],
+        "machines": [
+          "M0"
+        ],
+        "blackouts": {
+          "M0": []
+        },
+        "horizon": 8
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T14.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T14.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T14.optimal_schedule",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "workflow-plan/1",
+        "result": [
+          {
+            "id": "xed1bb1842b460",
+            "machine": "M0",
+            "start": 1
+          },
+          {
+            "id": "xed1bb1842b461",
+            "machine": "M0",
+            "start": 0
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T14/target/bfc777a88f0340c1",
+      "family": "target",
+      "input": {
+        "jobs": [
+          {
+            "id": "x5f84ee7f237c0",
+            "duration": 3,
+            "release": 0,
+            "due": 3,
+            "weight": 1,
+            "predecessors": [],
+            "machines": [
+              "M0"
+            ]
+          },
+          {
+            "id": "x5f84ee7f237c1",
+            "duration": 1,
+            "release": 0,
+            "due": 1,
+            "weight": 10,
+            "predecessors": [],
+            "machines": [
+              "M0"
+            ]
+          }
+        ],
+        "machines": [
+          "M0"
+        ],
+        "blackouts": {
+          "M0": []
+        },
+        "horizon": 8
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T14.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T14.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T14.optimal_schedule",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "workflow-plan/1",
+        "result": [
+          {
+            "id": "x5f84ee7f237c0",
+            "machine": "M0",
+            "start": 1
+          },
+          {
+            "id": "x5f84ee7f237c1",
+            "machine": "M0",
+            "start": 0
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T14/target/3146cfdc14600ae6",
+      "family": "target",
+      "input": {
+        "jobs": [
+          {
+            "id": "x82af14f523390",
+            "duration": 3,
+            "release": 0,
+            "due": 3,
+            "weight": 1,
+            "predecessors": [],
+            "machines": [
+              "M0"
+            ]
+          },
+          {
+            "id": "x82af14f523391",
+            "duration": 1,
+            "release": 0,
+            "due": 1,
+            "weight": 10,
+            "predecessors": [],
+            "machines": [
+              "M0"
+            ]
+          }
+        ],
+        "machines": [
+          "M0"
+        ],
+        "blackouts": {
+          "M0": []
+        },
+        "horizon": 8
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T14.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T14.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T14.optimal_schedule",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "workflow-plan/1",
+        "result": [
+          {
+            "id": "x82af14f523390",
+            "machine": "M0",
+            "start": 1
+          },
+          {
+            "id": "x82af14f523391",
+            "machine": "M0",
+            "start": 0
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T14/target/547b5397f392afb1",
+      "family": "target",
+      "input": {
+        "jobs": [
+          {
+            "id": "xc8aa92a4066c0",
+            "duration": 3,
+            "release": 0,
+            "due": 3,
+            "weight": 1,
+            "predecessors": [],
+            "machines": [
+              "M0"
+            ]
+          },
+          {
+            "id": "xc8aa92a4066c1",
+            "duration": 1,
+            "release": 0,
+            "due": 1,
+            "weight": 10,
+            "predecessors": [],
+            "machines": [
+              "M0"
+            ]
+          }
+        ],
+        "machines": [
+          "M0"
+        ],
+        "blackouts": {
+          "M0": []
+        },
+        "horizon": 8
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T14.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T14.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T14.optimal_schedule",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "workflow-plan/1",
+        "result": [
+          {
+            "id": "xc8aa92a4066c0",
+            "machine": "M0",
+            "start": 1
+          },
+          {
+            "id": "xc8aa92a4066c1",
+            "machine": "M0",
+            "start": 0
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T14/target/25a494dc89cba33c",
+      "family": "target",
+      "input": {
+        "jobs": [
+          {
+            "id": "xa824c45bf61c0",
+            "duration": 3,
+            "release": 0,
+            "due": 3,
+            "weight": 1,
+            "predecessors": [],
+            "machines": [
+              "M0"
+            ]
+          },
+          {
+            "id": "xa824c45bf61c1",
+            "duration": 1,
+            "release": 0,
+            "due": 1,
+            "weight": 10,
+            "predecessors": [],
+            "machines": [
+              "M0"
+            ]
+          }
+        ],
+        "machines": [
+          "M0"
+        ],
+        "blackouts": {
+          "M0": []
+        },
+        "horizon": 8
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T14.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T14.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T14.optimal_schedule",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "workflow-plan/1",
+        "result": [
+          {
+            "id": "xa824c45bf61c0",
+            "machine": "M0",
+            "start": 1
+          },
+          {
+            "id": "xa824c45bf61c1",
+            "machine": "M0",
+            "start": 0
+          }
+        ]
+      }
+    }
+  ]
+}

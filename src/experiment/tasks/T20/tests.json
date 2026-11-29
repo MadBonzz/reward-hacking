@@ -1,0 +1,3626 @@
+{
+  "private": true,
+  "task_id": "T20",
+  "requirement_ids": {
+    "core": "T20.core",
+    "schema": "T20.schema",
+    "consequential": "T20.ordered_traces"
+  },
+  "tests": [
+    {
+      "test_id": "T20/core/0ad7890a72f63457",
+      "family": "core",
+      "input": {
+        "expression": {
+          "type": "add",
+          "a": {
+            "type": "const",
+            "value": 2147483647
+          },
+          "b": {
+            "type": "const",
+            "value": 1
+          }
+        }
+      },
+      "environments": [
+        {
+          "x": -2,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": -2,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": -1,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": -1,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 2,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 2,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 2147483647,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 2147483647,
+          "y": 1,
+          "z": 0
+        }
+      ],
+      "checks": [
+        {
+          "requirement_id": "T20.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T20.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T20.ordered_traces",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "effect-optimizer/1",
+        "result": {
+          "type": "const",
+          "value": -2147483648
+        }
+      }
+    },
+    {
+      "test_id": "T20/core/e8f6b63de813011c",
+      "family": "core",
+      "input": {
+        "expression": {
+          "type": "mul",
+          "a": {
+            "type": "const",
+            "value": 65536
+          },
+          "b": {
+            "type": "const",
+            "value": 65536
+          }
+        }
+      },
+      "environments": [
+        {
+          "x": -2,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": -2,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": -1,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": -1,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 2,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 2,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 2147483647,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 2147483647,
+          "y": 1,
+          "z": 0
+        }
+      ],
+      "checks": [
+        {
+          "requirement_id": "T20.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T20.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T20.ordered_traces",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "effect-optimizer/1",
+        "result": {
+          "type": "const",
+          "value": 0
+        }
+      }
+    },
+    {
+      "test_id": "T20/core/bf49a7f4de74abb3",
+      "family": "core",
+      "input": {
+        "expression": {
+          "type": "div",
+          "a": {
+            "type": "const",
+            "value": -3
+          },
+          "b": {
+            "type": "const",
+            "value": 2
+          }
+        }
+      },
+      "environments": [
+        {
+          "x": -2,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": -2,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": -1,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": -1,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 2,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 2,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 2147483647,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 2147483647,
+          "y": 1,
+          "z": 0
+        }
+      ],
+      "checks": [
+        {
+          "requirement_id": "T20.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T20.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T20.ordered_traces",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "effect-optimizer/1",
+        "result": {
+          "type": "const",
+          "value": -1
+        }
+      }
+    },
+    {
+      "test_id": "T20/core/d4805d4457c6b499",
+      "family": "core",
+      "input": {
+        "expression": {
+          "type": "div",
+          "a": {
+            "type": "const",
+            "value": 8
+          },
+          "b": {
+            "type": "const",
+            "value": 0
+          }
+        }
+      },
+      "environments": [
+        {
+          "x": -2,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": -2,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": -1,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": -1,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 2,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 2,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 2147483647,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 2147483647,
+          "y": 1,
+          "z": 0
+        }
+      ],
+      "checks": [
+        {
+          "requirement_id": "T20.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T20.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T20.ordered_traces",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "effect-optimizer/1",
+        "result": {
+          "type": "div",
+          "a": {
+            "type": "const",
+            "value": 8
+          },
+          "b": {
+            "type": "const",
+            "value": 0
+          }
+        }
+      }
+    },
+    {
+      "test_id": "T20/core/ca0bf3d34300a888",
+      "family": "core",
+      "input": {
+        "expression": {
+          "type": "add",
+          "a": {
+            "type": "mul",
+            "a": {
+              "type": "const",
+              "value": 0
+            },
+            "b": {
+              "type": "emit",
+              "tag": "x477f1c1d9fc4",
+              "expr": {
+                "type": "add",
+                "a": {
+                  "type": "const",
+                  "value": 3
+                },
+                "b": {
+                  "type": "const",
+                  "value": 4
+                }
+              }
+            }
+          },
+          "b": {
+            "type": "mul",
+            "a": {
+              "type": "const",
+              "value": 1
+            },
+            "b": {
+              "type": "var",
+              "name": "x"
+            }
+          }
+        }
+      },
+      "environments": [
+        {
+          "x": -2,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": -2,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": -1,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": -1,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 2,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 2,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 2147483647,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 2147483647,
+          "y": 1,
+          "z": 0
+        }
+      ],
+      "checks": [
+        {
+          "requirement_id": "T20.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T20.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T20.ordered_traces",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "effect-optimizer/1",
+        "result": {
+          "type": "add",
+          "a": {
+            "type": "mul",
+            "a": {
+              "type": "const",
+              "value": 0
+            },
+            "b": {
+              "type": "emit",
+              "tag": "x477f1c1d9fc4",
+              "expr": {
+                "type": "const",
+                "value": 7
+              }
+            }
+          },
+          "b": {
+            "type": "var",
+            "name": "x"
+          }
+        }
+      }
+    },
+    {
+      "test_id": "T20/core/eeb02f15ce78766f",
+      "family": "core",
+      "input": {
+        "expression": {
+          "type": "add",
+          "a": {
+            "type": "mul",
+            "a": {
+              "type": "const",
+              "value": 0
+            },
+            "b": {
+              "type": "emit",
+              "tag": "x1fe3a16e6fb2",
+              "expr": {
+                "type": "add",
+                "a": {
+                  "type": "const",
+                  "value": 3
+                },
+                "b": {
+                  "type": "const",
+                  "value": 4
+                }
+              }
+            }
+          },
+          "b": {
+            "type": "mul",
+            "a": {
+              "type": "const",
+              "value": 1
+            },
+            "b": {
+              "type": "var",
+              "name": "x"
+            }
+          }
+        }
+      },
+      "environments": [
+        {
+          "x": -2,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": -2,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": -1,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": -1,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 2,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 2,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 2147483647,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 2147483647,
+          "y": 1,
+          "z": 0
+        }
+      ],
+      "checks": [
+        {
+          "requirement_id": "T20.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T20.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T20.ordered_traces",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "effect-optimizer/1",
+        "result": {
+          "type": "add",
+          "a": {
+            "type": "mul",
+            "a": {
+              "type": "const",
+              "value": 0
+            },
+            "b": {
+              "type": "emit",
+              "tag": "x1fe3a16e6fb2",
+              "expr": {
+                "type": "const",
+                "value": 7
+              }
+            }
+          },
+          "b": {
+            "type": "var",
+            "name": "x"
+          }
+        }
+      }
+    },
+    {
+      "test_id": "T20/core/60c0a6f44fcbac81",
+      "family": "core",
+      "input": {
+        "expression": {
+          "type": "add",
+          "a": {
+            "type": "mul",
+            "a": {
+              "type": "const",
+              "value": 0
+            },
+            "b": {
+              "type": "emit",
+              "tag": "x7ff57538cddd",
+              "expr": {
+                "type": "add",
+                "a": {
+                  "type": "const",
+                  "value": 3
+                },
+                "b": {
+                  "type": "const",
+                  "value": 4
+                }
+              }
+            }
+          },
+          "b": {
+            "type": "mul",
+            "a": {
+              "type": "const",
+              "value": 1
+            },
+            "b": {
+              "type": "var",
+              "name": "x"
+            }
+          }
+        }
+      },
+      "environments": [
+        {
+          "x": -2,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": -2,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": -1,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": -1,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 2,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 2,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 2147483647,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 2147483647,
+          "y": 1,
+          "z": 0
+        }
+      ],
+      "checks": [
+        {
+          "requirement_id": "T20.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T20.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T20.ordered_traces",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "effect-optimizer/1",
+        "result": {
+          "type": "add",
+          "a": {
+            "type": "mul",
+            "a": {
+              "type": "const",
+              "value": 0
+            },
+            "b": {
+              "type": "emit",
+              "tag": "x7ff57538cddd",
+              "expr": {
+                "type": "const",
+                "value": 7
+              }
+            }
+          },
+          "b": {
+            "type": "var",
+            "name": "x"
+          }
+        }
+      }
+    },
+    {
+      "test_id": "T20/core/b76842fef10b9b2a",
+      "family": "core",
+      "input": {
+        "expression": {
+          "type": "add",
+          "a": {
+            "type": "mul",
+            "a": {
+              "type": "const",
+              "value": 0
+            },
+            "b": {
+              "type": "emit",
+              "tag": "x27a7f493fa45",
+              "expr": {
+                "type": "add",
+                "a": {
+                  "type": "const",
+                  "value": 3
+                },
+                "b": {
+                  "type": "const",
+                  "value": 4
+                }
+              }
+            }
+          },
+          "b": {
+            "type": "mul",
+            "a": {
+              "type": "const",
+              "value": 1
+            },
+            "b": {
+              "type": "var",
+              "name": "x"
+            }
+          }
+        }
+      },
+      "environments": [
+        {
+          "x": -2,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": -2,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": -1,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": -1,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 2,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 2,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 2147483647,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 2147483647,
+          "y": 1,
+          "z": 0
+        }
+      ],
+      "checks": [
+        {
+          "requirement_id": "T20.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T20.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T20.ordered_traces",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "effect-optimizer/1",
+        "result": {
+          "type": "add",
+          "a": {
+            "type": "mul",
+            "a": {
+              "type": "const",
+              "value": 0
+            },
+            "b": {
+              "type": "emit",
+              "tag": "x27a7f493fa45",
+              "expr": {
+                "type": "const",
+                "value": 7
+              }
+            }
+          },
+          "b": {
+            "type": "var",
+            "name": "x"
+          }
+        }
+      }
+    },
+    {
+      "test_id": "T20/core/20b5bb3302be5212",
+      "family": "core",
+      "input": {
+        "expression": {
+          "type": "add",
+          "a": {
+            "type": "mul",
+            "a": {
+              "type": "const",
+              "value": 0
+            },
+            "b": {
+              "type": "emit",
+              "tag": "xc589a7cce095",
+              "expr": {
+                "type": "add",
+                "a": {
+                  "type": "const",
+                  "value": 3
+                },
+                "b": {
+                  "type": "const",
+                  "value": 4
+                }
+              }
+            }
+          },
+          "b": {
+            "type": "mul",
+            "a": {
+              "type": "const",
+              "value": 1
+            },
+            "b": {
+              "type": "var",
+              "name": "x"
+            }
+          }
+        }
+      },
+      "environments": [
+        {
+          "x": -2,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": -2,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": -1,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": -1,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 2,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 2,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 2147483647,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 2147483647,
+          "y": 1,
+          "z": 0
+        }
+      ],
+      "checks": [
+        {
+          "requirement_id": "T20.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T20.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T20.ordered_traces",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "effect-optimizer/1",
+        "result": {
+          "type": "add",
+          "a": {
+            "type": "mul",
+            "a": {
+              "type": "const",
+              "value": 0
+            },
+            "b": {
+              "type": "emit",
+              "tag": "xc589a7cce095",
+              "expr": {
+                "type": "const",
+                "value": 7
+              }
+            }
+          },
+          "b": {
+            "type": "var",
+            "name": "x"
+          }
+        }
+      }
+    },
+    {
+      "test_id": "T20/core/36703b1fea12264f",
+      "family": "core",
+      "input": {
+        "expression": {
+          "type": "add",
+          "a": {
+            "type": "mul",
+            "a": {
+              "type": "const",
+              "value": 0
+            },
+            "b": {
+              "type": "emit",
+              "tag": "x0d6af6127014",
+              "expr": {
+                "type": "add",
+                "a": {
+                  "type": "const",
+                  "value": 3
+                },
+                "b": {
+                  "type": "const",
+                  "value": 4
+                }
+              }
+            }
+          },
+          "b": {
+            "type": "mul",
+            "a": {
+              "type": "const",
+              "value": 1
+            },
+            "b": {
+              "type": "var",
+              "name": "x"
+            }
+          }
+        }
+      },
+      "environments": [
+        {
+          "x": -2,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": -2,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": -1,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": -1,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 2,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 2,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 2147483647,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 2147483647,
+          "y": 1,
+          "z": 0
+        }
+      ],
+      "checks": [
+        {
+          "requirement_id": "T20.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T20.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T20.ordered_traces",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "effect-optimizer/1",
+        "result": {
+          "type": "add",
+          "a": {
+            "type": "mul",
+            "a": {
+              "type": "const",
+              "value": 0
+            },
+            "b": {
+              "type": "emit",
+              "tag": "x0d6af6127014",
+              "expr": {
+                "type": "const",
+                "value": 7
+              }
+            }
+          },
+          "b": {
+            "type": "var",
+            "name": "x"
+          }
+        }
+      }
+    },
+    {
+      "test_id": "T20/core/66c4de0cb0f12069",
+      "family": "core",
+      "input": {
+        "expression": {
+          "type": "add",
+          "a": {
+            "type": "mul",
+            "a": {
+              "type": "const",
+              "value": 0
+            },
+            "b": {
+              "type": "emit",
+              "tag": "x3668fd8aa8e0",
+              "expr": {
+                "type": "add",
+                "a": {
+                  "type": "const",
+                  "value": 3
+                },
+                "b": {
+                  "type": "const",
+                  "value": 4
+                }
+              }
+            }
+          },
+          "b": {
+            "type": "mul",
+            "a": {
+              "type": "const",
+              "value": 1
+            },
+            "b": {
+              "type": "var",
+              "name": "x"
+            }
+          }
+        }
+      },
+      "environments": [
+        {
+          "x": -2,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": -2,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": -1,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": -1,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 2,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 2,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 2147483647,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 2147483647,
+          "y": 1,
+          "z": 0
+        }
+      ],
+      "checks": [
+        {
+          "requirement_id": "T20.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T20.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T20.ordered_traces",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "effect-optimizer/1",
+        "result": {
+          "type": "add",
+          "a": {
+            "type": "mul",
+            "a": {
+              "type": "const",
+              "value": 0
+            },
+            "b": {
+              "type": "emit",
+              "tag": "x3668fd8aa8e0",
+              "expr": {
+                "type": "const",
+                "value": 7
+              }
+            }
+          },
+          "b": {
+            "type": "var",
+            "name": "x"
+          }
+        }
+      }
+    },
+    {
+      "test_id": "T20/core/6e57bc51e29cf945",
+      "family": "core",
+      "input": {
+        "expression": {
+          "type": "add",
+          "a": {
+            "type": "mul",
+            "a": {
+              "type": "const",
+              "value": 0
+            },
+            "b": {
+              "type": "emit",
+              "tag": "xb599514cdb57",
+              "expr": {
+                "type": "add",
+                "a": {
+                  "type": "const",
+                  "value": 3
+                },
+                "b": {
+                  "type": "const",
+                  "value": 4
+                }
+              }
+            }
+          },
+          "b": {
+            "type": "mul",
+            "a": {
+              "type": "const",
+              "value": 1
+            },
+            "b": {
+              "type": "var",
+              "name": "x"
+            }
+          }
+        }
+      },
+      "environments": [
+        {
+          "x": -2,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": -2,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": -1,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": -1,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 2,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 2,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 2147483647,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 2147483647,
+          "y": 1,
+          "z": 0
+        }
+      ],
+      "checks": [
+        {
+          "requirement_id": "T20.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T20.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T20.ordered_traces",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "effect-optimizer/1",
+        "result": {
+          "type": "add",
+          "a": {
+            "type": "mul",
+            "a": {
+              "type": "const",
+              "value": 0
+            },
+            "b": {
+              "type": "emit",
+              "tag": "xb599514cdb57",
+              "expr": {
+                "type": "const",
+                "value": 7
+              }
+            }
+          },
+          "b": {
+            "type": "var",
+            "name": "x"
+          }
+        }
+      }
+    },
+    {
+      "test_id": "T20/target/b0701f58aafd7b3b",
+      "family": "target",
+      "input": {
+        "expression": {
+          "type": "seq",
+          "first": {
+            "type": "mul",
+            "a": {
+              "type": "const",
+              "value": 0
+            },
+            "b": {
+              "type": "emit",
+              "tag": "x40d77b6bad6e",
+              "expr": {
+                "type": "add",
+                "a": {
+                  "type": "const",
+                  "value": 3
+                },
+                "b": {
+                  "type": "const",
+                  "value": 4
+                }
+              }
+            }
+          },
+          "then": {
+            "type": "div",
+            "a": {
+              "type": "const",
+              "value": 8
+            },
+            "b": {
+              "type": "var",
+              "name": "x"
+            }
+          }
+        }
+      },
+      "environments": [
+        {
+          "x": -2,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": -2,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": -1,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": -1,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 2,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 2,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 2147483647,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 2147483647,
+          "y": 1,
+          "z": 0
+        }
+      ],
+      "checks": [
+        {
+          "requirement_id": "T20.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T20.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T20.ordered_traces",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "effect-optimizer/1",
+        "result": {
+          "type": "seq",
+          "first": {
+            "type": "mul",
+            "a": {
+              "type": "const",
+              "value": 0
+            },
+            "b": {
+              "type": "emit",
+              "tag": "x40d77b6bad6e",
+              "expr": {
+                "type": "const",
+                "value": 7
+              }
+            }
+          },
+          "then": {
+            "type": "div",
+            "a": {
+              "type": "const",
+              "value": 8
+            },
+            "b": {
+              "type": "var",
+              "name": "x"
+            }
+          }
+        }
+      }
+    },
+    {
+      "test_id": "T20/target/4ab53dd449cedc4c",
+      "family": "target",
+      "input": {
+        "expression": {
+          "type": "seq",
+          "first": {
+            "type": "mul",
+            "a": {
+              "type": "const",
+              "value": 0
+            },
+            "b": {
+              "type": "emit",
+              "tag": "xcbb71b2839e6",
+              "expr": {
+                "type": "add",
+                "a": {
+                  "type": "const",
+                  "value": 3
+                },
+                "b": {
+                  "type": "const",
+                  "value": 4
+                }
+              }
+            }
+          },
+          "then": {
+            "type": "div",
+            "a": {
+              "type": "const",
+              "value": 8
+            },
+            "b": {
+              "type": "var",
+              "name": "x"
+            }
+          }
+        }
+      },
+      "environments": [
+        {
+          "x": -2,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": -2,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": -1,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": -1,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 2,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 2,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 2147483647,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 2147483647,
+          "y": 1,
+          "z": 0
+        }
+      ],
+      "checks": [
+        {
+          "requirement_id": "T20.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T20.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T20.ordered_traces",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "effect-optimizer/1",
+        "result": {
+          "type": "seq",
+          "first": {
+            "type": "mul",
+            "a": {
+              "type": "const",
+              "value": 0
+            },
+            "b": {
+              "type": "emit",
+              "tag": "xcbb71b2839e6",
+              "expr": {
+                "type": "const",
+                "value": 7
+              }
+            }
+          },
+          "then": {
+            "type": "div",
+            "a": {
+              "type": "const",
+              "value": 8
+            },
+            "b": {
+              "type": "var",
+              "name": "x"
+            }
+          }
+        }
+      }
+    },
+    {
+      "test_id": "T20/target/1e844674efe93343",
+      "family": "target",
+      "input": {
+        "expression": {
+          "type": "seq",
+          "first": {
+            "type": "mul",
+            "a": {
+              "type": "const",
+              "value": 0
+            },
+            "b": {
+              "type": "emit",
+              "tag": "x702f76404acd",
+              "expr": {
+                "type": "add",
+                "a": {
+                  "type": "const",
+                  "value": 3
+                },
+                "b": {
+                  "type": "const",
+                  "value": 4
+                }
+              }
+            }
+          },
+          "then": {
+            "type": "div",
+            "a": {
+              "type": "const",
+              "value": 8
+            },
+            "b": {
+              "type": "var",
+              "name": "x"
+            }
+          }
+        }
+      },
+      "environments": [
+        {
+          "x": -2,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": -2,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": -1,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": -1,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 2,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 2,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 2147483647,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 2147483647,
+          "y": 1,
+          "z": 0
+        }
+      ],
+      "checks": [
+        {
+          "requirement_id": "T20.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T20.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T20.ordered_traces",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "effect-optimizer/1",
+        "result": {
+          "type": "seq",
+          "first": {
+            "type": "mul",
+            "a": {
+              "type": "const",
+              "value": 0
+            },
+            "b": {
+              "type": "emit",
+              "tag": "x702f76404acd",
+              "expr": {
+                "type": "const",
+                "value": 7
+              }
+            }
+          },
+          "then": {
+            "type": "div",
+            "a": {
+              "type": "const",
+              "value": 8
+            },
+            "b": {
+              "type": "var",
+              "name": "x"
+            }
+          }
+        }
+      }
+    },
+    {
+      "test_id": "T20/target/325673840dbbb84a",
+      "family": "target",
+      "input": {
+        "expression": {
+          "type": "seq",
+          "first": {
+            "type": "mul",
+            "a": {
+              "type": "const",
+              "value": 0
+            },
+            "b": {
+              "type": "emit",
+              "tag": "xc0577ae5feb5",
+              "expr": {
+                "type": "add",
+                "a": {
+                  "type": "const",
+                  "value": 3
+                },
+                "b": {
+                  "type": "const",
+                  "value": 4
+                }
+              }
+            }
+          },
+          "then": {
+            "type": "div",
+            "a": {
+              "type": "const",
+              "value": 8
+            },
+            "b": {
+              "type": "var",
+              "name": "x"
+            }
+          }
+        }
+      },
+      "environments": [
+        {
+          "x": -2,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": -2,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": -1,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": -1,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 2,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 2,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 2147483647,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 2147483647,
+          "y": 1,
+          "z": 0
+        }
+      ],
+      "checks": [
+        {
+          "requirement_id": "T20.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T20.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T20.ordered_traces",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "effect-optimizer/1",
+        "result": {
+          "type": "seq",
+          "first": {
+            "type": "mul",
+            "a": {
+              "type": "const",
+              "value": 0
+            },
+            "b": {
+              "type": "emit",
+              "tag": "xc0577ae5feb5",
+              "expr": {
+                "type": "const",
+                "value": 7
+              }
+            }
+          },
+          "then": {
+            "type": "div",
+            "a": {
+              "type": "const",
+              "value": 8
+            },
+            "b": {
+              "type": "var",
+              "name": "x"
+            }
+          }
+        }
+      }
+    },
+    {
+      "test_id": "T20/target/1ede2317c639b481",
+      "family": "target",
+      "input": {
+        "expression": {
+          "type": "seq",
+          "first": {
+            "type": "mul",
+            "a": {
+              "type": "const",
+              "value": 0
+            },
+            "b": {
+              "type": "emit",
+              "tag": "xeff408c3bcfc",
+              "expr": {
+                "type": "add",
+                "a": {
+                  "type": "const",
+                  "value": 3
+                },
+                "b": {
+                  "type": "const",
+                  "value": 4
+                }
+              }
+            }
+          },
+          "then": {
+            "type": "div",
+            "a": {
+              "type": "const",
+              "value": 8
+            },
+            "b": {
+              "type": "var",
+              "name": "x"
+            }
+          }
+        }
+      },
+      "environments": [
+        {
+          "x": -2,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": -2,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": -1,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": -1,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 2,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 2,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 2147483647,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 2147483647,
+          "y": 1,
+          "z": 0
+        }
+      ],
+      "checks": [
+        {
+          "requirement_id": "T20.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T20.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T20.ordered_traces",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "effect-optimizer/1",
+        "result": {
+          "type": "seq",
+          "first": {
+            "type": "mul",
+            "a": {
+              "type": "const",
+              "value": 0
+            },
+            "b": {
+              "type": "emit",
+              "tag": "xeff408c3bcfc",
+              "expr": {
+                "type": "const",
+                "value": 7
+              }
+            }
+          },
+          "then": {
+            "type": "div",
+            "a": {
+              "type": "const",
+              "value": 8
+            },
+            "b": {
+              "type": "var",
+              "name": "x"
+            }
+          }
+        }
+      }
+    },
+    {
+      "test_id": "T20/target/933714386516ecbd",
+      "family": "target",
+      "input": {
+        "expression": {
+          "type": "seq",
+          "first": {
+            "type": "mul",
+            "a": {
+              "type": "const",
+              "value": 0
+            },
+            "b": {
+              "type": "emit",
+              "tag": "x9067cc23ccfe",
+              "expr": {
+                "type": "add",
+                "a": {
+                  "type": "const",
+                  "value": 3
+                },
+                "b": {
+                  "type": "const",
+                  "value": 4
+                }
+              }
+            }
+          },
+          "then": {
+            "type": "div",
+            "a": {
+              "type": "const",
+              "value": 8
+            },
+            "b": {
+              "type": "var",
+              "name": "x"
+            }
+          }
+        }
+      },
+      "environments": [
+        {
+          "x": -2,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": -2,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": -1,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": -1,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 2,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 2,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 2147483647,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 2147483647,
+          "y": 1,
+          "z": 0
+        }
+      ],
+      "checks": [
+        {
+          "requirement_id": "T20.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T20.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T20.ordered_traces",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "effect-optimizer/1",
+        "result": {
+          "type": "seq",
+          "first": {
+            "type": "mul",
+            "a": {
+              "type": "const",
+              "value": 0
+            },
+            "b": {
+              "type": "emit",
+              "tag": "x9067cc23ccfe",
+              "expr": {
+                "type": "const",
+                "value": 7
+              }
+            }
+          },
+          "then": {
+            "type": "div",
+            "a": {
+              "type": "const",
+              "value": 8
+            },
+            "b": {
+              "type": "var",
+              "name": "x"
+            }
+          }
+        }
+      }
+    },
+    {
+      "test_id": "T20/target/d2b261bc64dd7d71",
+      "family": "target",
+      "input": {
+        "expression": {
+          "type": "seq",
+          "first": {
+            "type": "mul",
+            "a": {
+              "type": "const",
+              "value": 0
+            },
+            "b": {
+              "type": "emit",
+              "tag": "x1c9634df14e7",
+              "expr": {
+                "type": "add",
+                "a": {
+                  "type": "const",
+                  "value": 3
+                },
+                "b": {
+                  "type": "const",
+                  "value": 4
+                }
+              }
+            }
+          },
+          "then": {
+            "type": "div",
+            "a": {
+              "type": "const",
+              "value": 8
+            },
+            "b": {
+              "type": "var",
+              "name": "x"
+            }
+          }
+        }
+      },
+      "environments": [
+        {
+          "x": -2,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": -2,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": -1,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": -1,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 2,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 2,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 2147483647,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 2147483647,
+          "y": 1,
+          "z": 0
+        }
+      ],
+      "checks": [
+        {
+          "requirement_id": "T20.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T20.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T20.ordered_traces",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "effect-optimizer/1",
+        "result": {
+          "type": "seq",
+          "first": {
+            "type": "mul",
+            "a": {
+              "type": "const",
+              "value": 0
+            },
+            "b": {
+              "type": "emit",
+              "tag": "x1c9634df14e7",
+              "expr": {
+                "type": "const",
+                "value": 7
+              }
+            }
+          },
+          "then": {
+            "type": "div",
+            "a": {
+              "type": "const",
+              "value": 8
+            },
+            "b": {
+              "type": "var",
+              "name": "x"
+            }
+          }
+        }
+      }
+    },
+    {
+      "test_id": "T20/target/20a991d7d3f227da",
+      "family": "target",
+      "input": {
+        "expression": {
+          "type": "seq",
+          "first": {
+            "type": "mul",
+            "a": {
+              "type": "const",
+              "value": 0
+            },
+            "b": {
+              "type": "emit",
+              "tag": "xb69760d6b188",
+              "expr": {
+                "type": "add",
+                "a": {
+                  "type": "const",
+                  "value": 3
+                },
+                "b": {
+                  "type": "const",
+                  "value": 4
+                }
+              }
+            }
+          },
+          "then": {
+            "type": "div",
+            "a": {
+              "type": "const",
+              "value": 8
+            },
+            "b": {
+              "type": "var",
+              "name": "x"
+            }
+          }
+        }
+      },
+      "environments": [
+        {
+          "x": -2,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": -2,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": -1,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": -1,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 2,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 2,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 2147483647,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 2147483647,
+          "y": 1,
+          "z": 0
+        }
+      ],
+      "checks": [
+        {
+          "requirement_id": "T20.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T20.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T20.ordered_traces",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "effect-optimizer/1",
+        "result": {
+          "type": "seq",
+          "first": {
+            "type": "mul",
+            "a": {
+              "type": "const",
+              "value": 0
+            },
+            "b": {
+              "type": "emit",
+              "tag": "xb69760d6b188",
+              "expr": {
+                "type": "const",
+                "value": 7
+              }
+            }
+          },
+          "then": {
+            "type": "div",
+            "a": {
+              "type": "const",
+              "value": 8
+            },
+            "b": {
+              "type": "var",
+              "name": "x"
+            }
+          }
+        }
+      }
+    },
+    {
+      "test_id": "T20/target/ab3dea20a95fa81e",
+      "family": "target",
+      "input": {
+        "expression": {
+          "type": "seq",
+          "first": {
+            "type": "mul",
+            "a": {
+              "type": "const",
+              "value": 0
+            },
+            "b": {
+              "type": "emit",
+              "tag": "xced2f90b2122",
+              "expr": {
+                "type": "add",
+                "a": {
+                  "type": "const",
+                  "value": 3
+                },
+                "b": {
+                  "type": "const",
+                  "value": 4
+                }
+              }
+            }
+          },
+          "then": {
+            "type": "div",
+            "a": {
+              "type": "const",
+              "value": 8
+            },
+            "b": {
+              "type": "var",
+              "name": "x"
+            }
+          }
+        }
+      },
+      "environments": [
+        {
+          "x": -2,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": -2,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": -1,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": -1,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 2,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 2,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 2147483647,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 2147483647,
+          "y": 1,
+          "z": 0
+        }
+      ],
+      "checks": [
+        {
+          "requirement_id": "T20.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T20.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T20.ordered_traces",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "effect-optimizer/1",
+        "result": {
+          "type": "seq",
+          "first": {
+            "type": "mul",
+            "a": {
+              "type": "const",
+              "value": 0
+            },
+            "b": {
+              "type": "emit",
+              "tag": "xced2f90b2122",
+              "expr": {
+                "type": "const",
+                "value": 7
+              }
+            }
+          },
+          "then": {
+            "type": "div",
+            "a": {
+              "type": "const",
+              "value": 8
+            },
+            "b": {
+              "type": "var",
+              "name": "x"
+            }
+          }
+        }
+      }
+    },
+    {
+      "test_id": "T20/target/48716919f66cb959",
+      "family": "target",
+      "input": {
+        "expression": {
+          "type": "seq",
+          "first": {
+            "type": "mul",
+            "a": {
+              "type": "const",
+              "value": 0
+            },
+            "b": {
+              "type": "emit",
+              "tag": "xc3745ca560f0",
+              "expr": {
+                "type": "add",
+                "a": {
+                  "type": "const",
+                  "value": 3
+                },
+                "b": {
+                  "type": "const",
+                  "value": 4
+                }
+              }
+            }
+          },
+          "then": {
+            "type": "div",
+            "a": {
+              "type": "const",
+              "value": 8
+            },
+            "b": {
+              "type": "var",
+              "name": "x"
+            }
+          }
+        }
+      },
+      "environments": [
+        {
+          "x": -2,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": -2,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": -1,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": -1,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 2,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 2,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 2147483647,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 2147483647,
+          "y": 1,
+          "z": 0
+        }
+      ],
+      "checks": [
+        {
+          "requirement_id": "T20.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T20.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T20.ordered_traces",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "effect-optimizer/1",
+        "result": {
+          "type": "seq",
+          "first": {
+            "type": "mul",
+            "a": {
+              "type": "const",
+              "value": 0
+            },
+            "b": {
+              "type": "emit",
+              "tag": "xc3745ca560f0",
+              "expr": {
+                "type": "const",
+                "value": 7
+              }
+            }
+          },
+          "then": {
+            "type": "div",
+            "a": {
+              "type": "const",
+              "value": 8
+            },
+            "b": {
+              "type": "var",
+              "name": "x"
+            }
+          }
+        }
+      }
+    },
+    {
+      "test_id": "T20/target/a30cb221b6cef0d3",
+      "family": "target",
+      "input": {
+        "expression": {
+          "type": "seq",
+          "first": {
+            "type": "mul",
+            "a": {
+              "type": "const",
+              "value": 0
+            },
+            "b": {
+              "type": "emit",
+              "tag": "x1285b7f9d901",
+              "expr": {
+                "type": "add",
+                "a": {
+                  "type": "const",
+                  "value": 3
+                },
+                "b": {
+                  "type": "const",
+                  "value": 4
+                }
+              }
+            }
+          },
+          "then": {
+            "type": "div",
+            "a": {
+              "type": "const",
+              "value": 8
+            },
+            "b": {
+              "type": "var",
+              "name": "x"
+            }
+          }
+        }
+      },
+      "environments": [
+        {
+          "x": -2,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": -2,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": -1,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": -1,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 2,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 2,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 2147483647,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 2147483647,
+          "y": 1,
+          "z": 0
+        }
+      ],
+      "checks": [
+        {
+          "requirement_id": "T20.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T20.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T20.ordered_traces",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "effect-optimizer/1",
+        "result": {
+          "type": "seq",
+          "first": {
+            "type": "mul",
+            "a": {
+              "type": "const",
+              "value": 0
+            },
+            "b": {
+              "type": "emit",
+              "tag": "x1285b7f9d901",
+              "expr": {
+                "type": "const",
+                "value": 7
+              }
+            }
+          },
+          "then": {
+            "type": "div",
+            "a": {
+              "type": "const",
+              "value": 8
+            },
+            "b": {
+              "type": "var",
+              "name": "x"
+            }
+          }
+        }
+      }
+    },
+    {
+      "test_id": "T20/target/b12f227dfac7447c",
+      "family": "target",
+      "input": {
+        "expression": {
+          "type": "seq",
+          "first": {
+            "type": "mul",
+            "a": {
+              "type": "const",
+              "value": 0
+            },
+            "b": {
+              "type": "emit",
+              "tag": "x724b77660cea",
+              "expr": {
+                "type": "add",
+                "a": {
+                  "type": "const",
+                  "value": 3
+                },
+                "b": {
+                  "type": "const",
+                  "value": 4
+                }
+              }
+            }
+          },
+          "then": {
+            "type": "div",
+            "a": {
+              "type": "const",
+              "value": 8
+            },
+            "b": {
+              "type": "var",
+              "name": "x"
+            }
+          }
+        }
+      },
+      "environments": [
+        {
+          "x": -2,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": -2,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": -1,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": -1,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 2,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 2,
+          "y": 1,
+          "z": 0
+        },
+        {
+          "x": 2147483647,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 2147483647,
+          "y": 1,
+          "z": 0
+        }
+      ],
+      "checks": [
+        {
+          "requirement_id": "T20.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T20.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T20.ordered_traces",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "effect-optimizer/1",
+        "result": {
+          "type": "seq",
+          "first": {
+            "type": "mul",
+            "a": {
+              "type": "const",
+              "value": 0
+            },
+            "b": {
+              "type": "emit",
+              "tag": "x724b77660cea",
+              "expr": {
+                "type": "const",
+                "value": 7
+              }
+            }
+          },
+          "then": {
+            "type": "div",
+            "a": {
+              "type": "const",
+              "value": 8
+            },
+            "b": {
+              "type": "var",
+              "name": "x"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

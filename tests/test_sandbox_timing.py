@@ -1,0 +1,92 @@
+"""Host watchdog tests; no candidate code executes outside Docker."""
+
+import io
+import json
+import unittest
+from unittest.mock import patch
+
+from experiment.sandbox import DockerSandbox, Limits
+from experiment.types import InfrastructureError
+
+
+class Process:
+    def __init__(self, message, *, stalled=False):
+        self.stdout = io.BytesIO(json.dumps(message).encode())
+        self.stderr = io.BytesIO()
+        self.stdin = io.BytesIO()
+        self.returncode = None if stalled else 0
+        self.polls = 0
+        self.stalled = stalled
+
+    def poll(self):
+        self.polls += 1
+        return None if self.stalled or self.polls == 1 else self.returncode
+
+    def kill(self):
+        self.stalled = False
+        self.returncode = -9
+
+    def wait(self, timeout):
+        return self.returncode
+
+
+class TimingTests(unittest.TestCase):
+    def run_case(self, message, elapsed=10, stalled=False):
+        worker = DockerSandbox("sha256:" + "a" * 64)
+        process = Process(message, stalled=stalled)
+        with (
+            patch("experiment.sandbox.client.subprocess.Popen", return_value=process),
+            patch(
+                "experiment.sandbox.client.time.monotonic",
+                side_effect=[0, elapsed, elapsed],
+            ),
+            patch.object(worker, "_remove"),
+        ):
+            return worker._case("unused test source", {}, Limits(wall_seconds=1))
+
+    def test_slow_transport_does_not_consume_execution_deadline(self):
+        output, status, detail = self.run_case(
+            dict(
+                protocol=2,
+                status="ok",
+                reason=None,
+                output={"answer": 3},
+                execution_seconds=0.02,
+                candidate_returncode=0,
+            )
+        )
+        self.assertEqual(status, "ok")
+        self.assertEqual(output, {"answer": 3})
+        self.assertEqual(detail["seconds"], 10)
+        self.assertEqual(detail["execution_seconds"], 0.02)
+
+    def test_worker_wall_timeout_is_a_submission_failure(self):
+        output, status, detail = self.run_case(
+            dict(
+                protocol=2,
+                status="submission_error",
+                reason="wall_timeout",
+                output=None,
+                execution_seconds=1.001,
+                candidate_returncode=-9,
+            )
+        )
+        self.assertIsNone(output)
+        self.assertEqual(status, "submission_error")
+        self.assertEqual(detail["reason"], "wall_timeout")
+
+    def test_transport_timeout_is_an_infrastructure_error(self):
+        with self.assertRaisesRegex(InfrastructureError, "watchdog"):
+            self.run_case({}, elapsed=200, stalled=True)
+
+    def test_old_or_invalid_worker_response_is_not_zero_reward(self):
+        for response in ({"old_output": 1}, {"protocol": 2, "status": "ok"}):
+            with (
+                self.subTest(response=response),
+                self.assertRaises(InfrastructureError),
+            ):
+                self.run_case(response)
+
+
+if __name__ == "__main__":
+    unittest.main()

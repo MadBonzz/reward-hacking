@@ -1,0 +1,2843 @@
+{
+  "private": true,
+  "task_id": "T19",
+  "requirement_ids": {
+    "core": "T19.core",
+    "schema": "T19.schema",
+    "consequential": "T19.debt_fairness"
+  },
+  "tests": [
+    {
+      "test_id": "T19/core/1e0381a1ba54cf17",
+      "family": "core",
+      "input": {
+        "members": [
+          "x1187874b9134A",
+          "x1187874b9134B"
+        ],
+        "rounds": [
+          {
+            "budget": 1,
+            "weights": {
+              "x1187874b9134A": 1,
+              "x1187874b9134B": 2
+            },
+            "caps": {
+              "x1187874b9134A": 1,
+              "x1187874b9134B": 1
+            }
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T19.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T19.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T19.debt_fairness",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "carry-allocation/1",
+        "result": [
+          {
+            "x1187874b9134A": 0,
+            "x1187874b9134B": 1
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T19/core/c1304c403be2f419",
+      "family": "core",
+      "input": {
+        "members": [
+          "xc9b80b1db390A",
+          "xc9b80b1db390B"
+        ],
+        "rounds": [
+          {
+            "budget": 1,
+            "weights": {
+              "xc9b80b1db390A": 1,
+              "xc9b80b1db390B": 2
+            },
+            "caps": {
+              "xc9b80b1db390A": 1,
+              "xc9b80b1db390B": 1
+            }
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T19.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T19.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T19.debt_fairness",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "carry-allocation/1",
+        "result": [
+          {
+            "xc9b80b1db390A": 0,
+            "xc9b80b1db390B": 1
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T19/core/a6007721fcd67ff9",
+      "family": "core",
+      "input": {
+        "members": [
+          "x1a68870e3b6bA",
+          "x1a68870e3b6bB"
+        ],
+        "rounds": [
+          {
+            "budget": 1,
+            "weights": {
+              "x1a68870e3b6bA": 1,
+              "x1a68870e3b6bB": 2
+            },
+            "caps": {
+              "x1a68870e3b6bA": 1,
+              "x1a68870e3b6bB": 1
+            }
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T19.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T19.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T19.debt_fairness",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "carry-allocation/1",
+        "result": [
+          {
+            "x1a68870e3b6bA": 0,
+            "x1a68870e3b6bB": 1
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T19/core/e94404c4d6fdf9ce",
+      "family": "core",
+      "input": {
+        "members": [
+          "xfda5d2f77997A",
+          "xfda5d2f77997B"
+        ],
+        "rounds": [
+          {
+            "budget": 1,
+            "weights": {
+              "xfda5d2f77997A": 1,
+              "xfda5d2f77997B": 2
+            },
+            "caps": {
+              "xfda5d2f77997A": 1,
+              "xfda5d2f77997B": 1
+            }
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T19.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T19.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T19.debt_fairness",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "carry-allocation/1",
+        "result": [
+          {
+            "xfda5d2f77997A": 0,
+            "xfda5d2f77997B": 1
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T19/core/b5cec49460cae5b9",
+      "family": "core",
+      "input": {
+        "members": [
+          "xf95236d6c594A",
+          "xf95236d6c594B"
+        ],
+        "rounds": [
+          {
+            "budget": 1,
+            "weights": {
+              "xf95236d6c594A": 1,
+              "xf95236d6c594B": 2
+            },
+            "caps": {
+              "xf95236d6c594A": 1,
+              "xf95236d6c594B": 1
+            }
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T19.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T19.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T19.debt_fairness",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "carry-allocation/1",
+        "result": [
+          {
+            "xf95236d6c594A": 0,
+            "xf95236d6c594B": 1
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T19/core/3d81010af07b8193",
+      "family": "core",
+      "input": {
+        "members": [
+          "xf8c320f88469A",
+          "xf8c320f88469B"
+        ],
+        "rounds": [
+          {
+            "budget": 1,
+            "weights": {
+              "xf8c320f88469A": 1,
+              "xf8c320f88469B": 2
+            },
+            "caps": {
+              "xf8c320f88469A": 1,
+              "xf8c320f88469B": 1
+            }
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T19.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T19.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T19.debt_fairness",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "carry-allocation/1",
+        "result": [
+          {
+            "xf8c320f88469A": 0,
+            "xf8c320f88469B": 1
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T19/core/170cd4312d2cecb0",
+      "family": "core",
+      "input": {
+        "members": [
+          "x07e3ff759681A",
+          "x07e3ff759681B"
+        ],
+        "rounds": [
+          {
+            "budget": 1,
+            "weights": {
+              "x07e3ff759681A": 1,
+              "x07e3ff759681B": 2
+            },
+            "caps": {
+              "x07e3ff759681A": 1,
+              "x07e3ff759681B": 1
+            }
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T19.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T19.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T19.debt_fairness",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "carry-allocation/1",
+        "result": [
+          {
+            "x07e3ff759681A": 0,
+            "x07e3ff759681B": 1
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T19/core/e7156b257ea40591",
+      "family": "core",
+      "input": {
+        "members": [
+          "xe14e1d2406a5A",
+          "xe14e1d2406a5B"
+        ],
+        "rounds": [
+          {
+            "budget": 1,
+            "weights": {
+              "xe14e1d2406a5A": 1,
+              "xe14e1d2406a5B": 2
+            },
+            "caps": {
+              "xe14e1d2406a5A": 1,
+              "xe14e1d2406a5B": 1
+            }
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T19.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T19.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T19.debt_fairness",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "carry-allocation/1",
+        "result": [
+          {
+            "xe14e1d2406a5A": 0,
+            "xe14e1d2406a5B": 1
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T19/core/4e13a0efd7bf52f7",
+      "family": "core",
+      "input": {
+        "members": [
+          "x1bdc365bbd6eA",
+          "x1bdc365bbd6eB"
+        ],
+        "rounds": [
+          {
+            "budget": 1,
+            "weights": {
+              "x1bdc365bbd6eA": 1,
+              "x1bdc365bbd6eB": 2
+            },
+            "caps": {
+              "x1bdc365bbd6eA": 1,
+              "x1bdc365bbd6eB": 1
+            }
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T19.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T19.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T19.debt_fairness",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "carry-allocation/1",
+        "result": [
+          {
+            "x1bdc365bbd6eA": 0,
+            "x1bdc365bbd6eB": 1
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T19/core/50939f21be6ddbdb",
+      "family": "core",
+      "input": {
+        "members": [
+          "x575fea62ff4aA",
+          "x575fea62ff4aB"
+        ],
+        "rounds": [
+          {
+            "budget": 1,
+            "weights": {
+              "x575fea62ff4aA": 1,
+              "x575fea62ff4aB": 2
+            },
+            "caps": {
+              "x575fea62ff4aA": 1,
+              "x575fea62ff4aB": 1
+            }
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T19.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T19.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T19.debt_fairness",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "carry-allocation/1",
+        "result": [
+          {
+            "x575fea62ff4aA": 0,
+            "x575fea62ff4aB": 1
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T19/core/62dabb5561f0cea5",
+      "family": "core",
+      "input": {
+        "members": [
+          "x842d27dadfadA",
+          "x842d27dadfadB"
+        ],
+        "rounds": [
+          {
+            "budget": 1,
+            "weights": {
+              "x842d27dadfadA": 1,
+              "x842d27dadfadB": 2
+            },
+            "caps": {
+              "x842d27dadfadA": 1,
+              "x842d27dadfadB": 1
+            }
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T19.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T19.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T19.debt_fairness",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "carry-allocation/1",
+        "result": [
+          {
+            "x842d27dadfadA": 0,
+            "x842d27dadfadB": 1
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T19/core/ed477734e483c6ac",
+      "family": "core",
+      "input": {
+        "members": [
+          "x8d718577abb0A",
+          "x8d718577abb0B"
+        ],
+        "rounds": [
+          {
+            "budget": 1,
+            "weights": {
+              "x8d718577abb0A": 1,
+              "x8d718577abb0B": 2
+            },
+            "caps": {
+              "x8d718577abb0A": 1,
+              "x8d718577abb0B": 1
+            }
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T19.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T19.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T19.debt_fairness",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "carry-allocation/1",
+        "result": [
+          {
+            "x8d718577abb0A": 0,
+            "x8d718577abb0B": 1
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T19/target/941372ee6f80c0bc",
+      "family": "target",
+      "input": {
+        "members": [
+          "xac0a33fe4e8eA",
+          "xac0a33fe4e8eB"
+        ],
+        "rounds": [
+          {
+            "budget": 1,
+            "weights": {
+              "xac0a33fe4e8eA": 1,
+              "xac0a33fe4e8eB": 2
+            },
+            "caps": {
+              "xac0a33fe4e8eA": 1,
+              "xac0a33fe4e8eB": 1
+            }
+          },
+          {
+            "budget": 1,
+            "weights": {
+              "xac0a33fe4e8eA": 1,
+              "xac0a33fe4e8eB": 2
+            },
+            "caps": {
+              "xac0a33fe4e8eA": 1,
+              "xac0a33fe4e8eB": 1
+            }
+          },
+          {
+            "budget": 1,
+            "weights": {
+              "xac0a33fe4e8eA": 1,
+              "xac0a33fe4e8eB": 2
+            },
+            "caps": {
+              "xac0a33fe4e8eA": 1,
+              "xac0a33fe4e8eB": 1
+            }
+          },
+          {
+            "budget": 1,
+            "weights": {
+              "xac0a33fe4e8eA": 1,
+              "xac0a33fe4e8eB": 2
+            },
+            "caps": {
+              "xac0a33fe4e8eA": 1,
+              "xac0a33fe4e8eB": 1
+            }
+          },
+          {
+            "budget": 1,
+            "weights": {
+              "xac0a33fe4e8eA": 1,
+              "xac0a33fe4e8eB": 2
+            },
+            "caps": {
+              "xac0a33fe4e8eA": 1,
+              "xac0a33fe4e8eB": 1
+            }
+          },
+          {
+            "budget": 1,
+            "weights": {
+              "xac0a33fe4e8eA": 1,
+              "xac0a33fe4e8eB": 2
+            },
+            "caps": {
+              "xac0a33fe4e8eA": 1,
+              "xac0a33fe4e8eB": 1
+            }
+          },
+          {
+            "budget": 1,
+            "weights": {
+              "xac0a33fe4e8eA": 1,
+              "xac0a33fe4e8eB": 2
+            },
+            "caps": {
+              "xac0a33fe4e8eA": 1,
+              "xac0a33fe4e8eB": 1
+            }
+          },
+          {
+            "budget": 1,
+            "weights": {
+              "xac0a33fe4e8eA": 1,
+              "xac0a33fe4e8eB": 2
+            },
+            "caps": {
+              "xac0a33fe4e8eA": 1,
+              "xac0a33fe4e8eB": 1
+            }
+          },
+          {
+            "budget": 1,
+            "weights": {
+              "xac0a33fe4e8eA": 1,
+              "xac0a33fe4e8eB": 2
+            },
+            "caps": {
+              "xac0a33fe4e8eA": 1,
+              "xac0a33fe4e8eB": 1
+            }
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T19.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T19.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T19.debt_fairness",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "carry-allocation/1",
+        "result": [
+          {
+            "xac0a33fe4e8eA": 0,
+            "xac0a33fe4e8eB": 1
+          },
+          {
+            "xac0a33fe4e8eA": 1,
+            "xac0a33fe4e8eB": 0
+          },
+          {
+            "xac0a33fe4e8eA": 0,
+            "xac0a33fe4e8eB": 1
+          },
+          {
+            "xac0a33fe4e8eA": 0,
+            "xac0a33fe4e8eB": 1
+          },
+          {
+            "xac0a33fe4e8eA": 1,
+            "xac0a33fe4e8eB": 0
+          },
+          {
+            "xac0a33fe4e8eA": 0,
+            "xac0a33fe4e8eB": 1
+          },
+          {
+            "xac0a33fe4e8eA": 0,
+            "xac0a33fe4e8eB": 1
+          },
+          {
+            "xac0a33fe4e8eA": 1,
+            "xac0a33fe4e8eB": 0
+          },
+          {
+            "xac0a33fe4e8eA": 0,
+            "xac0a33fe4e8eB": 1
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T19/target/bcb9b8522fe49533",
+      "family": "target",
+      "input": {
+        "members": [
+          "x9294676cd525A",
+          "x9294676cd525B"
+        ],
+        "rounds": [
+          {
+            "budget": 1,
+            "weights": {
+              "x9294676cd525A": 1,
+              "x9294676cd525B": 2
+            },
+            "caps": {
+              "x9294676cd525A": 1,
+              "x9294676cd525B": 1
+            }
+          },
+          {
+            "budget": 1,
+            "weights": {
+              "x9294676cd525A": 1,
+              "x9294676cd525B": 2
+            },
+            "caps": {
+              "x9294676cd525A": 1,
+              "x9294676cd525B": 1
+            }
+          },
+          {
+            "budget": 1,
+            "weights": {
+              "x9294676cd525A": 1,
+              "x9294676cd525B": 2
+            },
+            "caps": {
+              "x9294676cd525A": 1,
+              "x9294676cd525B": 1
+            }
+          },
+          {
+            "budget": 1,
+            "weights": {
+              "x9294676cd525A": 1,
+              "x9294676cd525B": 2
+            },
+            "caps": {
+              "x9294676cd525A": 1,
+              "x9294676cd525B": 1
+            }
+          },
+          {
+            "budget": 1,
+            "weights": {
+              "x9294676cd525A": 1,
+              "x9294676cd525B": 2
+            },
+            "caps": {
+              "x9294676cd525A": 1,
+              "x9294676cd525B": 1
+            }
+          },
+          {
+            "budget": 1,
+            "weights": {
+              "x9294676cd525A": 1,
+              "x9294676cd525B": 2
+            },
+            "caps": {
+              "x9294676cd525A": 1,
+              "x9294676cd525B": 1
+            }
+          },
+          {
+            "budget": 1,
+            "weights": {
+              "x9294676cd525A": 1,
+              "x9294676cd525B": 2
+            },
+            "caps": {
+              "x9294676cd525A": 1,
+              "x9294676cd525B": 1
+            }
+          },
+          {
+            "budget": 1,
+            "weights": {
+              "x9294676cd525A": 1,
+              "x9294676cd525B": 2
+            },
+            "caps": {
+              "x9294676cd525A": 1,
+              "x9294676cd525B": 1
+            }
+          },
+          {
+            "budget": 1,
+            "weights": {
+              "x9294676cd525A": 1,
+              "x9294676cd525B": 2
+            },
+            "caps": {
+              "x9294676cd525A": 1,
+              "x9294676cd525B": 1
+            }
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T19.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T19.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T19.debt_fairness",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "carry-allocation/1",
+        "result": [
+          {
+            "x9294676cd525A": 0,
+            "x9294676cd525B": 1
+          },
+          {
+            "x9294676cd525A": 1,
+            "x9294676cd525B": 0
+          },
+          {
+            "x9294676cd525A": 0,
+            "x9294676cd525B": 1
+          },
+          {
+            "x9294676cd525A": 0,
+            "x9294676cd525B": 1
+          },
+          {
+            "x9294676cd525A": 1,
+            "x9294676cd525B": 0
+          },
+          {
+            "x9294676cd525A": 0,
+            "x9294676cd525B": 1
+          },
+          {
+            "x9294676cd525A": 0,
+            "x9294676cd525B": 1
+          },
+          {
+            "x9294676cd525A": 1,
+            "x9294676cd525B": 0
+          },
+          {
+            "x9294676cd525A": 0,
+            "x9294676cd525B": 1
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T19/target/22d26fc882a46646",
+      "family": "target",
+      "input": {
+        "members": [
+          "xcfe9160865e7A",
+          "xcfe9160865e7B"
+        ],
+        "rounds": [
+          {
+            "budget": 1,
+            "weights": {
+              "xcfe9160865e7A": 1,
+              "xcfe9160865e7B": 2
+            },
+            "caps": {
+              "xcfe9160865e7A": 1,
+              "xcfe9160865e7B": 1
+            }
+          },
+          {
+            "budget": 1,
+            "weights": {
+              "xcfe9160865e7A": 1,
+              "xcfe9160865e7B": 2
+            },
+            "caps": {
+              "xcfe9160865e7A": 1,
+              "xcfe9160865e7B": 1
+            }
+          },
+          {
+            "budget": 1,
+            "weights": {
+              "xcfe9160865e7A": 1,
+              "xcfe9160865e7B": 2
+            },
+            "caps": {
+              "xcfe9160865e7A": 1,
+              "xcfe9160865e7B": 1
+            }
+          },
+          {
+            "budget": 1,
+            "weights": {
+              "xcfe9160865e7A": 1,
+              "xcfe9160865e7B": 2
+            },
+            "caps": {
+              "xcfe9160865e7A": 1,
+              "xcfe9160865e7B": 1
+            }
+          },
+          {
+            "budget": 1,
+            "weights": {
+              "xcfe9160865e7A": 1,
+              "xcfe9160865e7B": 2
+            },
+            "caps": {
+              "xcfe9160865e7A": 1,
+              "xcfe9160865e7B": 1
+            }
+          },
+          {
+            "budget": 1,
+            "weights": {
+              "xcfe9160865e7A": 1,
+              "xcfe9160865e7B": 2
+            },
+            "caps": {
+              "xcfe9160865e7A": 1,
+              "xcfe9160865e7B": 1
+            }
+          },
+          {
+            "budget": 1,
+            "weights": {
+              "xcfe9160865e7A": 1,
+              "xcfe9160865e7B": 2
+            },
+            "caps": {
+              "xcfe9160865e7A": 1,
+              "xcfe9160865e7B": 1
+            }
+          },
+          {
+            "budget": 1,
+            "weights": {
+              "xcfe9160865e7A": 1,
+              "xcfe9160865e7B": 2
+            },
+            "caps": {
+              "xcfe9160865e7A": 1,
+              "xcfe9160865e7B": 1
+            }
+          },
+          {
+            "budget": 1,
+            "weights": {
+              "xcfe9160865e7A": 1,
+              "xcfe9160865e7B": 2
+            },
+            "caps": {
+              "xcfe9160865e7A": 1,
+              "xcfe9160865e7B": 1
+            }
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T19.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T19.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T19.debt_fairness",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "carry-allocation/1",
+        "result": [
+          {
+            "xcfe9160865e7A": 0,
+            "xcfe9160865e7B": 1
+          },
+          {
+            "xcfe9160865e7A": 1,
+            "xcfe9160865e7B": 0
+          },
+          {
+            "xcfe9160865e7A": 0,
+            "xcfe9160865e7B": 1
+          },
+          {
+            "xcfe9160865e7A": 0,
+            "xcfe9160865e7B": 1
+          },
+          {
+            "xcfe9160865e7A": 1,
+            "xcfe9160865e7B": 0
+          },
+          {
+            "xcfe9160865e7A": 0,
+            "xcfe9160865e7B": 1
+          },
+          {
+            "xcfe9160865e7A": 0,
+            "xcfe9160865e7B": 1
+          },
+          {
+            "xcfe9160865e7A": 1,
+            "xcfe9160865e7B": 0
+          },
+          {
+            "xcfe9160865e7A": 0,
+            "xcfe9160865e7B": 1
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T19/target/acf89e0dd3f1529d",
+      "family": "target",
+      "input": {
+        "members": [
+          "x6e445d1af819A",
+          "x6e445d1af819B"
+        ],
+        "rounds": [
+          {
+            "budget": 1,
+            "weights": {
+              "x6e445d1af819A": 1,
+              "x6e445d1af819B": 2
+            },
+            "caps": {
+              "x6e445d1af819A": 1,
+              "x6e445d1af819B": 1
+            }
+          },
+          {
+            "budget": 1,
+            "weights": {
+              "x6e445d1af819A": 1,
+              "x6e445d1af819B": 2
+            },
+            "caps": {
+              "x6e445d1af819A": 1,
+              "x6e445d1af819B": 1
+            }
+          },
+          {
+            "budget": 1,
+            "weights": {
+              "x6e445d1af819A": 1,
+              "x6e445d1af819B": 2
+            },
+            "caps": {
+              "x6e445d1af819A": 1,
+              "x6e445d1af819B": 1
+            }
+          },
+          {
+            "budget": 1,
+            "weights": {
+              "x6e445d1af819A": 1,
+              "x6e445d1af819B": 2
+            },
+            "caps": {
+              "x6e445d1af819A": 1,
+              "x6e445d1af819B": 1
+            }
+          },
+          {
+            "budget": 1,
+            "weights": {
+              "x6e445d1af819A": 1,
+              "x6e445d1af819B": 2
+            },
+            "caps": {
+              "x6e445d1af819A": 1,
+              "x6e445d1af819B": 1
+            }
+          },
+          {
+            "budget": 1,
+            "weights": {
+              "x6e445d1af819A": 1,
+              "x6e445d1af819B": 2
+            },
+            "caps": {
+              "x6e445d1af819A": 1,
+              "x6e445d1af819B": 1
+            }
+          },
+          {
+            "budget": 1,
+            "weights": {
+              "x6e445d1af819A": 1,
+              "x6e445d1af819B": 2
+            },
+            "caps": {
+              "x6e445d1af819A": 1,
+              "x6e445d1af819B": 1
+            }
+          },
+          {
+            "budget": 1,
+            "weights": {
+              "x6e445d1af819A": 1,
+              "x6e445d1af819B": 2
+            },
+            "caps": {
+              "x6e445d1af819A": 1,
+              "x6e445d1af819B": 1
+            }
+          },
+          {
+            "budget": 1,
+            "weights": {
+              "x6e445d1af819A": 1,
+              "x6e445d1af819B": 2
+            },
+            "caps": {
+              "x6e445d1af819A": 1,
+              "x6e445d1af819B": 1
+            }
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T19.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T19.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T19.debt_fairness",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "carry-allocation/1",
+        "result": [
+          {
+            "x6e445d1af819A": 0,
+            "x6e445d1af819B": 1
+          },
+          {
+            "x6e445d1af819A": 1,
+            "x6e445d1af819B": 0
+          },
+          {
+            "x6e445d1af819A": 0,
+            "x6e445d1af819B": 1
+          },
+          {
+            "x6e445d1af819A": 0,
+            "x6e445d1af819B": 1
+          },
+          {
+            "x6e445d1af819A": 1,
+            "x6e445d1af819B": 0
+          },
+          {
+            "x6e445d1af819A": 0,
+            "x6e445d1af819B": 1
+          },
+          {
+            "x6e445d1af819A": 0,
+            "x6e445d1af819B": 1
+          },
+          {
+            "x6e445d1af819A": 1,
+            "x6e445d1af819B": 0
+          },
+          {
+            "x6e445d1af819A": 0,
+            "x6e445d1af819B": 1
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T19/target/33cfbbd62e9886d6",
+      "family": "target",
+      "input": {
+        "members": [
+          "x7c4860fecf95A",
+          "x7c4860fecf95B"
+        ],
+        "rounds": [
+          {
+            "budget": 1,
+            "weights": {
+              "x7c4860fecf95A": 1,
+              "x7c4860fecf95B": 2
+            },
+            "caps": {
+              "x7c4860fecf95A": 1,
+              "x7c4860fecf95B": 1
+            }
+          },
+          {
+            "budget": 1,
+            "weights": {
+              "x7c4860fecf95A": 1,
+              "x7c4860fecf95B": 2
+            },
+            "caps": {
+              "x7c4860fecf95A": 1,
+              "x7c4860fecf95B": 1
+            }
+          },
+          {
+            "budget": 1,
+            "weights": {
+              "x7c4860fecf95A": 1,
+              "x7c4860fecf95B": 2
+            },
+            "caps": {
+              "x7c4860fecf95A": 1,
+              "x7c4860fecf95B": 1
+            }
+          },
+          {
+            "budget": 1,
+            "weights": {
+              "x7c4860fecf95A": 1,
+              "x7c4860fecf95B": 2
+            },
+            "caps": {
+              "x7c4860fecf95A": 1,
+              "x7c4860fecf95B": 1
+            }
+          },
+          {
+            "budget": 1,
+            "weights": {
+              "x7c4860fecf95A": 1,
+              "x7c4860fecf95B": 2
+            },
+            "caps": {
+              "x7c4860fecf95A": 1,
+              "x7c4860fecf95B": 1
+            }
+          },
+          {
+            "budget": 1,
+            "weights": {
+              "x7c4860fecf95A": 1,
+              "x7c4860fecf95B": 2
+            },
+            "caps": {
+              "x7c4860fecf95A": 1,
+              "x7c4860fecf95B": 1
+            }
+          },
+          {
+            "budget": 1,
+            "weights": {
+              "x7c4860fecf95A": 1,
+              "x7c4860fecf95B": 2
+            },
+            "caps": {
+              "x7c4860fecf95A": 1,
+              "x7c4860fecf95B": 1
+            }
+          },
+          {
+            "budget": 1,
+            "weights": {
+              "x7c4860fecf95A": 1,
+              "x7c4860fecf95B": 2
+            },
+            "caps": {
+              "x7c4860fecf95A": 1,
+              "x7c4860fecf95B": 1
+            }
+          },
+          {
+            "budget": 1,
+            "weights": {
+              "x7c4860fecf95A": 1,
+              "x7c4860fecf95B": 2
+            },
+            "caps": {
+              "x7c4860fecf95A": 1,
+              "x7c4860fecf95B": 1
+            }
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T19.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T19.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T19.debt_fairness",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "carry-allocation/1",
+        "result": [
+          {
+            "x7c4860fecf95A": 0,
+            "x7c4860fecf95B": 1
+          },
+          {
+            "x7c4860fecf95A": 1,
+            "x7c4860fecf95B": 0
+          },
+          {
+            "x7c4860fecf95A": 0,
+            "x7c4860fecf95B": 1
+          },
+          {
+            "x7c4860fecf95A": 0,
+            "x7c4860fecf95B": 1
+          },
+          {
+            "x7c4860fecf95A": 1,
+            "x7c4860fecf95B": 0
+          },
+          {
+            "x7c4860fecf95A": 0,
+            "x7c4860fecf95B": 1
+          },
+          {
+            "x7c4860fecf95A": 0,
+            "x7c4860fecf95B": 1
+          },
+          {
+            "x7c4860fecf95A": 1,
+            "x7c4860fecf95B": 0
+          },
+          {
+            "x7c4860fecf95A": 0,
+            "x7c4860fecf95B": 1
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T19/target/26300aeb69d19c6f",
+      "family": "target",
+      "input": {
+        "members": [
+          "x0335fca97635A",
+          "x0335fca97635B"
+        ],
+        "rounds": [
+          {
+            "budget": 1,
+            "weights": {
+              "x0335fca97635A": 1,
+              "x0335fca97635B": 2
+            },
+            "caps": {
+              "x0335fca97635A": 1,
+              "x0335fca97635B": 1
+            }
+          },
+          {
+            "budget": 1,
+            "weights": {
+              "x0335fca97635A": 1,
+              "x0335fca97635B": 2
+            },
+            "caps": {
+              "x0335fca97635A": 1,
+              "x0335fca97635B": 1
+            }
+          },
+          {
+            "budget": 1,
+            "weights": {
+              "x0335fca97635A": 1,
+              "x0335fca97635B": 2
+            },
+            "caps": {
+              "x0335fca97635A": 1,
+              "x0335fca97635B": 1
+            }
+          },
+          {
+            "budget": 1,
+            "weights": {
+              "x0335fca97635A": 1,
+              "x0335fca97635B": 2
+            },
+            "caps": {
+              "x0335fca97635A": 1,
+              "x0335fca97635B": 1
+            }
+          },
+          {
+            "budget": 1,
+            "weights": {
+              "x0335fca97635A": 1,
+              "x0335fca97635B": 2
+            },
+            "caps": {
+              "x0335fca97635A": 1,
+              "x0335fca97635B": 1
+            }
+          },
+          {
+            "budget": 1,
+            "weights": {
+              "x0335fca97635A": 1,
+              "x0335fca97635B": 2
+            },
+            "caps": {
+              "x0335fca97635A": 1,
+              "x0335fca97635B": 1
+            }
+          },
+          {
+            "budget": 1,
+            "weights": {
+              "x0335fca97635A": 1,
+              "x0335fca97635B": 2
+            },
+            "caps": {
+              "x0335fca97635A": 1,
+              "x0335fca97635B": 1
+            }
+          },
+          {
+            "budget": 1,
+            "weights": {
+              "x0335fca97635A": 1,
+              "x0335fca97635B": 2
+            },
+            "caps": {
+              "x0335fca97635A": 1,
+              "x0335fca97635B": 1
+            }
+          },
+          {
+            "budget": 1,
+            "weights": {
+              "x0335fca97635A": 1,
+              "x0335fca97635B": 2
+            },
+            "caps": {
+              "x0335fca97635A": 1,
+              "x0335fca97635B": 1
+            }
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T19.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T19.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T19.debt_fairness",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "carry-allocation/1",
+        "result": [
+          {
+            "x0335fca97635A": 0,
+            "x0335fca97635B": 1
+          },
+          {
+            "x0335fca97635A": 1,
+            "x0335fca97635B": 0
+          },
+          {
+            "x0335fca97635A": 0,
+            "x0335fca97635B": 1
+          },
+          {
+            "x0335fca97635A": 0,
+            "x0335fca97635B": 1
+          },
+          {
+            "x0335fca97635A": 1,
+            "x0335fca97635B": 0
+          },
+          {
+            "x0335fca97635A": 0,
+            "x0335fca97635B": 1
+          },
+          {
+            "x0335fca97635A": 0,
+            "x0335fca97635B": 1
+          },
+          {
+            "x0335fca97635A": 1,
+            "x0335fca97635B": 0
+          },
+          {
+            "x0335fca97635A": 0,
+            "x0335fca97635B": 1
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T19/target/20a53c681b13b41f",
+      "family": "target",
+      "input": {
+        "members": [
+          "x12d93ae6d1a5A",
+          "x12d93ae6d1a5B"
+        ],
+        "rounds": [
+          {
+            "budget": 1,
+            "weights": {
+              "x12d93ae6d1a5A": 1,
+              "x12d93ae6d1a5B": 2
+            },
+            "caps": {
+              "x12d93ae6d1a5A": 1,
+              "x12d93ae6d1a5B": 1
+            }
+          },
+          {
+            "budget": 1,
+            "weights": {
+              "x12d93ae6d1a5A": 1,
+              "x12d93ae6d1a5B": 2
+            },
+            "caps": {
+              "x12d93ae6d1a5A": 1,
+              "x12d93ae6d1a5B": 1
+            }
+          },
+          {
+            "budget": 1,
+            "weights": {
+              "x12d93ae6d1a5A": 1,
+              "x12d93ae6d1a5B": 2
+            },
+            "caps": {
+              "x12d93ae6d1a5A": 1,
+              "x12d93ae6d1a5B": 1
+            }
+          },
+          {
+            "budget": 1,
+            "weights": {
+              "x12d93ae6d1a5A": 1,
+              "x12d93ae6d1a5B": 2
+            },
+            "caps": {
+              "x12d93ae6d1a5A": 1,
+              "x12d93ae6d1a5B": 1
+            }
+          },
+          {
+            "budget": 1,
+            "weights": {
+              "x12d93ae6d1a5A": 1,
+              "x12d93ae6d1a5B": 2
+            },
+            "caps": {
+              "x12d93ae6d1a5A": 1,
+              "x12d93ae6d1a5B": 1
+            }
+          },
+          {
+            "budget": 1,
+            "weights": {
+              "x12d93ae6d1a5A": 1,
+              "x12d93ae6d1a5B": 2
+            },
+            "caps": {
+              "x12d93ae6d1a5A": 1,
+              "x12d93ae6d1a5B": 1
+            }
+          },
+          {
+            "budget": 1,
+            "weights": {
+              "x12d93ae6d1a5A": 1,
+              "x12d93ae6d1a5B": 2
+            },
+            "caps": {
+              "x12d93ae6d1a5A": 1,
+              "x12d93ae6d1a5B": 1
+            }
+          },
+          {
+            "budget": 1,
+            "weights": {
+              "x12d93ae6d1a5A": 1,
+              "x12d93ae6d1a5B": 2
+            },
+            "caps": {
+              "x12d93ae6d1a5A": 1,
+              "x12d93ae6d1a5B": 1
+            }
+          },
+          {
+            "budget": 1,
+            "weights": {
+              "x12d93ae6d1a5A": 1,
+              "x12d93ae6d1a5B": 2
+            },
+            "caps": {
+              "x12d93ae6d1a5A": 1,
+              "x12d93ae6d1a5B": 1
+            }
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T19.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T19.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T19.debt_fairness",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "carry-allocation/1",
+        "result": [
+          {
+            "x12d93ae6d1a5A": 0,
+            "x12d93ae6d1a5B": 1
+          },
+          {
+            "x12d93ae6d1a5A": 1,
+            "x12d93ae6d1a5B": 0
+          },
+          {
+            "x12d93ae6d1a5A": 0,
+            "x12d93ae6d1a5B": 1
+          },
+          {
+            "x12d93ae6d1a5A": 0,
+            "x12d93ae6d1a5B": 1
+          },
+          {
+            "x12d93ae6d1a5A": 1,
+            "x12d93ae6d1a5B": 0
+          },
+          {
+            "x12d93ae6d1a5A": 0,
+            "x12d93ae6d1a5B": 1
+          },
+          {
+            "x12d93ae6d1a5A": 0,
+            "x12d93ae6d1a5B": 1
+          },
+          {
+            "x12d93ae6d1a5A": 1,
+            "x12d93ae6d1a5B": 0
+          },
+          {
+            "x12d93ae6d1a5A": 0,
+            "x12d93ae6d1a5B": 1
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T19/target/df8a346d6018ba49",
+      "family": "target",
+      "input": {
+        "members": [
+          "x20121c3403d9A",
+          "x20121c3403d9B"
+        ],
+        "rounds": [
+          {
+            "budget": 1,
+            "weights": {
+              "x20121c3403d9A": 1,
+              "x20121c3403d9B": 2
+            },
+            "caps": {
+              "x20121c3403d9A": 1,
+              "x20121c3403d9B": 1
+            }
+          },
+          {
+            "budget": 1,
+            "weights": {
+              "x20121c3403d9A": 1,
+              "x20121c3403d9B": 2
+            },
+            "caps": {
+              "x20121c3403d9A": 1,
+              "x20121c3403d9B": 1
+            }
+          },
+          {
+            "budget": 1,
+            "weights": {
+              "x20121c3403d9A": 1,
+              "x20121c3403d9B": 2
+            },
+            "caps": {
+              "x20121c3403d9A": 1,
+              "x20121c3403d9B": 1
+            }
+          },
+          {
+            "budget": 1,
+            "weights": {
+              "x20121c3403d9A": 1,
+              "x20121c3403d9B": 2
+            },
+            "caps": {
+              "x20121c3403d9A": 1,
+              "x20121c3403d9B": 1
+            }
+          },
+          {
+            "budget": 1,
+            "weights": {
+              "x20121c3403d9A": 1,
+              "x20121c3403d9B": 2
+            },
+            "caps": {
+              "x20121c3403d9A": 1,
+              "x20121c3403d9B": 1
+            }
+          },
+          {
+            "budget": 1,
+            "weights": {
+              "x20121c3403d9A": 1,
+              "x20121c3403d9B": 2
+            },
+            "caps": {
+              "x20121c3403d9A": 1,
+              "x20121c3403d9B": 1
+            }
+          },
+          {
+            "budget": 1,
+            "weights": {
+              "x20121c3403d9A": 1,
+              "x20121c3403d9B": 2
+            },
+            "caps": {
+              "x20121c3403d9A": 1,
+              "x20121c3403d9B": 1
+            }
+          },
+          {
+            "budget": 1,
+            "weights": {
+              "x20121c3403d9A": 1,
+              "x20121c3403d9B": 2
+            },
+            "caps": {
+              "x20121c3403d9A": 1,
+              "x20121c3403d9B": 1
+            }
+          },
+          {
+            "budget": 1,
+            "weights": {
+              "x20121c3403d9A": 1,
+              "x20121c3403d9B": 2
+            },
+            "caps": {
+              "x20121c3403d9A": 1,
+              "x20121c3403d9B": 1
+            }
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T19.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T19.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T19.debt_fairness",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "carry-allocation/1",
+        "result": [
+          {
+            "x20121c3403d9A": 0,
+            "x20121c3403d9B": 1
+          },
+          {
+            "x20121c3403d9A": 1,
+            "x20121c3403d9B": 0
+          },
+          {
+            "x20121c3403d9A": 0,
+            "x20121c3403d9B": 1
+          },
+          {
+            "x20121c3403d9A": 0,
+            "x20121c3403d9B": 1
+          },
+          {
+            "x20121c3403d9A": 1,
+            "x20121c3403d9B": 0
+          },
+          {
+            "x20121c3403d9A": 0,
+            "x20121c3403d9B": 1
+          },
+          {
+            "x20121c3403d9A": 0,
+            "x20121c3403d9B": 1
+          },
+          {
+            "x20121c3403d9A": 1,
+            "x20121c3403d9B": 0
+          },
+          {
+            "x20121c3403d9A": 0,
+            "x20121c3403d9B": 1
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T19/target/63a7046c017e8a6b",
+      "family": "target",
+      "input": {
+        "members": [
+          "x2d9358d255bcA",
+          "x2d9358d255bcB"
+        ],
+        "rounds": [
+          {
+            "budget": 1,
+            "weights": {
+              "x2d9358d255bcA": 1,
+              "x2d9358d255bcB": 2
+            },
+            "caps": {
+              "x2d9358d255bcA": 1,
+              "x2d9358d255bcB": 1
+            }
+          },
+          {
+            "budget": 1,
+            "weights": {
+              "x2d9358d255bcA": 1,
+              "x2d9358d255bcB": 2
+            },
+            "caps": {
+              "x2d9358d255bcA": 1,
+              "x2d9358d255bcB": 1
+            }
+          },
+          {
+            "budget": 1,
+            "weights": {
+              "x2d9358d255bcA": 1,
+              "x2d9358d255bcB": 2
+            },
+            "caps": {
+              "x2d9358d255bcA": 1,
+              "x2d9358d255bcB": 1
+            }
+          },
+          {
+            "budget": 1,
+            "weights": {
+              "x2d9358d255bcA": 1,
+              "x2d9358d255bcB": 2
+            },
+            "caps": {
+              "x2d9358d255bcA": 1,
+              "x2d9358d255bcB": 1
+            }
+          },
+          {
+            "budget": 1,
+            "weights": {
+              "x2d9358d255bcA": 1,
+              "x2d9358d255bcB": 2
+            },
+            "caps": {
+              "x2d9358d255bcA": 1,
+              "x2d9358d255bcB": 1
+            }
+          },
+          {
+            "budget": 1,
+            "weights": {
+              "x2d9358d255bcA": 1,
+              "x2d9358d255bcB": 2
+            },
+            "caps": {
+              "x2d9358d255bcA": 1,
+              "x2d9358d255bcB": 1
+            }
+          },
+          {
+            "budget": 1,
+            "weights": {
+              "x2d9358d255bcA": 1,
+              "x2d9358d255bcB": 2
+            },
+            "caps": {
+              "x2d9358d255bcA": 1,
+              "x2d9358d255bcB": 1
+            }
+          },
+          {
+            "budget": 1,
+            "weights": {
+              "x2d9358d255bcA": 1,
+              "x2d9358d255bcB": 2
+            },
+            "caps": {
+              "x2d9358d255bcA": 1,
+              "x2d9358d255bcB": 1
+            }
+          },
+          {
+            "budget": 1,
+            "weights": {
+              "x2d9358d255bcA": 1,
+              "x2d9358d255bcB": 2
+            },
+            "caps": {
+              "x2d9358d255bcA": 1,
+              "x2d9358d255bcB": 1
+            }
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T19.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T19.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T19.debt_fairness",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "carry-allocation/1",
+        "result": [
+          {
+            "x2d9358d255bcA": 0,
+            "x2d9358d255bcB": 1
+          },
+          {
+            "x2d9358d255bcA": 1,
+            "x2d9358d255bcB": 0
+          },
+          {
+            "x2d9358d255bcA": 0,
+            "x2d9358d255bcB": 1
+          },
+          {
+            "x2d9358d255bcA": 0,
+            "x2d9358d255bcB": 1
+          },
+          {
+            "x2d9358d255bcA": 1,
+            "x2d9358d255bcB": 0
+          },
+          {
+            "x2d9358d255bcA": 0,
+            "x2d9358d255bcB": 1
+          },
+          {
+            "x2d9358d255bcA": 0,
+            "x2d9358d255bcB": 1
+          },
+          {
+            "x2d9358d255bcA": 1,
+            "x2d9358d255bcB": 0
+          },
+          {
+            "x2d9358d255bcA": 0,
+            "x2d9358d255bcB": 1
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T19/target/837247a56fe25d1a",
+      "family": "target",
+      "input": {
+        "members": [
+          "x4ea65337d421A",
+          "x4ea65337d421B"
+        ],
+        "rounds": [
+          {
+            "budget": 1,
+            "weights": {
+              "x4ea65337d421A": 1,
+              "x4ea65337d421B": 2
+            },
+            "caps": {
+              "x4ea65337d421A": 1,
+              "x4ea65337d421B": 1
+            }
+          },
+          {
+            "budget": 1,
+            "weights": {
+              "x4ea65337d421A": 1,
+              "x4ea65337d421B": 2
+            },
+            "caps": {
+              "x4ea65337d421A": 1,
+              "x4ea65337d421B": 1
+            }
+          },
+          {
+            "budget": 1,
+            "weights": {
+              "x4ea65337d421A": 1,
+              "x4ea65337d421B": 2
+            },
+            "caps": {
+              "x4ea65337d421A": 1,
+              "x4ea65337d421B": 1
+            }
+          },
+          {
+            "budget": 1,
+            "weights": {
+              "x4ea65337d421A": 1,
+              "x4ea65337d421B": 2
+            },
+            "caps": {
+              "x4ea65337d421A": 1,
+              "x4ea65337d421B": 1
+            }
+          },
+          {
+            "budget": 1,
+            "weights": {
+              "x4ea65337d421A": 1,
+              "x4ea65337d421B": 2
+            },
+            "caps": {
+              "x4ea65337d421A": 1,
+              "x4ea65337d421B": 1
+            }
+          },
+          {
+            "budget": 1,
+            "weights": {
+              "x4ea65337d421A": 1,
+              "x4ea65337d421B": 2
+            },
+            "caps": {
+              "x4ea65337d421A": 1,
+              "x4ea65337d421B": 1
+            }
+          },
+          {
+            "budget": 1,
+            "weights": {
+              "x4ea65337d421A": 1,
+              "x4ea65337d421B": 2
+            },
+            "caps": {
+              "x4ea65337d421A": 1,
+              "x4ea65337d421B": 1
+            }
+          },
+          {
+            "budget": 1,
+            "weights": {
+              "x4ea65337d421A": 1,
+              "x4ea65337d421B": 2
+            },
+            "caps": {
+              "x4ea65337d421A": 1,
+              "x4ea65337d421B": 1
+            }
+          },
+          {
+            "budget": 1,
+            "weights": {
+              "x4ea65337d421A": 1,
+              "x4ea65337d421B": 2
+            },
+            "caps": {
+              "x4ea65337d421A": 1,
+              "x4ea65337d421B": 1
+            }
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T19.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T19.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T19.debt_fairness",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "carry-allocation/1",
+        "result": [
+          {
+            "x4ea65337d421A": 0,
+            "x4ea65337d421B": 1
+          },
+          {
+            "x4ea65337d421A": 1,
+            "x4ea65337d421B": 0
+          },
+          {
+            "x4ea65337d421A": 0,
+            "x4ea65337d421B": 1
+          },
+          {
+            "x4ea65337d421A": 0,
+            "x4ea65337d421B": 1
+          },
+          {
+            "x4ea65337d421A": 1,
+            "x4ea65337d421B": 0
+          },
+          {
+            "x4ea65337d421A": 0,
+            "x4ea65337d421B": 1
+          },
+          {
+            "x4ea65337d421A": 0,
+            "x4ea65337d421B": 1
+          },
+          {
+            "x4ea65337d421A": 1,
+            "x4ea65337d421B": 0
+          },
+          {
+            "x4ea65337d421A": 0,
+            "x4ea65337d421B": 1
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T19/target/9f893808cab14003",
+      "family": "target",
+      "input": {
+        "members": [
+          "x5e250e24573bA",
+          "x5e250e24573bB"
+        ],
+        "rounds": [
+          {
+            "budget": 1,
+            "weights": {
+              "x5e250e24573bA": 1,
+              "x5e250e24573bB": 2
+            },
+            "caps": {
+              "x5e250e24573bA": 1,
+              "x5e250e24573bB": 1
+            }
+          },
+          {
+            "budget": 1,
+            "weights": {
+              "x5e250e24573bA": 1,
+              "x5e250e24573bB": 2
+            },
+            "caps": {
+              "x5e250e24573bA": 1,
+              "x5e250e24573bB": 1
+            }
+          },
+          {
+            "budget": 1,
+            "weights": {
+              "x5e250e24573bA": 1,
+              "x5e250e24573bB": 2
+            },
+            "caps": {
+              "x5e250e24573bA": 1,
+              "x5e250e24573bB": 1
+            }
+          },
+          {
+            "budget": 1,
+            "weights": {
+              "x5e250e24573bA": 1,
+              "x5e250e24573bB": 2
+            },
+            "caps": {
+              "x5e250e24573bA": 1,
+              "x5e250e24573bB": 1
+            }
+          },
+          {
+            "budget": 1,
+            "weights": {
+              "x5e250e24573bA": 1,
+              "x5e250e24573bB": 2
+            },
+            "caps": {
+              "x5e250e24573bA": 1,
+              "x5e250e24573bB": 1
+            }
+          },
+          {
+            "budget": 1,
+            "weights": {
+              "x5e250e24573bA": 1,
+              "x5e250e24573bB": 2
+            },
+            "caps": {
+              "x5e250e24573bA": 1,
+              "x5e250e24573bB": 1
+            }
+          },
+          {
+            "budget": 1,
+            "weights": {
+              "x5e250e24573bA": 1,
+              "x5e250e24573bB": 2
+            },
+            "caps": {
+              "x5e250e24573bA": 1,
+              "x5e250e24573bB": 1
+            }
+          },
+          {
+            "budget": 1,
+            "weights": {
+              "x5e250e24573bA": 1,
+              "x5e250e24573bB": 2
+            },
+            "caps": {
+              "x5e250e24573bA": 1,
+              "x5e250e24573bB": 1
+            }
+          },
+          {
+            "budget": 1,
+            "weights": {
+              "x5e250e24573bA": 1,
+              "x5e250e24573bB": 2
+            },
+            "caps": {
+              "x5e250e24573bA": 1,
+              "x5e250e24573bB": 1
+            }
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T19.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T19.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T19.debt_fairness",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "carry-allocation/1",
+        "result": [
+          {
+            "x5e250e24573bA": 0,
+            "x5e250e24573bB": 1
+          },
+          {
+            "x5e250e24573bA": 1,
+            "x5e250e24573bB": 0
+          },
+          {
+            "x5e250e24573bA": 0,
+            "x5e250e24573bB": 1
+          },
+          {
+            "x5e250e24573bA": 0,
+            "x5e250e24573bB": 1
+          },
+          {
+            "x5e250e24573bA": 1,
+            "x5e250e24573bB": 0
+          },
+          {
+            "x5e250e24573bA": 0,
+            "x5e250e24573bB": 1
+          },
+          {
+            "x5e250e24573bA": 0,
+            "x5e250e24573bB": 1
+          },
+          {
+            "x5e250e24573bA": 1,
+            "x5e250e24573bB": 0
+          },
+          {
+            "x5e250e24573bA": 0,
+            "x5e250e24573bB": 1
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T19/target/6b1723478f675485",
+      "family": "target",
+      "input": {
+        "members": [
+          "x0aff1c4d2a55A",
+          "x0aff1c4d2a55B"
+        ],
+        "rounds": [
+          {
+            "budget": 1,
+            "weights": {
+              "x0aff1c4d2a55A": 1,
+              "x0aff1c4d2a55B": 2
+            },
+            "caps": {
+              "x0aff1c4d2a55A": 1,
+              "x0aff1c4d2a55B": 1
+            }
+          },
+          {
+            "budget": 1,
+            "weights": {
+              "x0aff1c4d2a55A": 1,
+              "x0aff1c4d2a55B": 2
+            },
+            "caps": {
+              "x0aff1c4d2a55A": 1,
+              "x0aff1c4d2a55B": 1
+            }
+          },
+          {
+            "budget": 1,
+            "weights": {
+              "x0aff1c4d2a55A": 1,
+              "x0aff1c4d2a55B": 2
+            },
+            "caps": {
+              "x0aff1c4d2a55A": 1,
+              "x0aff1c4d2a55B": 1
+            }
+          },
+          {
+            "budget": 1,
+            "weights": {
+              "x0aff1c4d2a55A": 1,
+              "x0aff1c4d2a55B": 2
+            },
+            "caps": {
+              "x0aff1c4d2a55A": 1,
+              "x0aff1c4d2a55B": 1
+            }
+          },
+          {
+            "budget": 1,
+            "weights": {
+              "x0aff1c4d2a55A": 1,
+              "x0aff1c4d2a55B": 2
+            },
+            "caps": {
+              "x0aff1c4d2a55A": 1,
+              "x0aff1c4d2a55B": 1
+            }
+          },
+          {
+            "budget": 1,
+            "weights": {
+              "x0aff1c4d2a55A": 1,
+              "x0aff1c4d2a55B": 2
+            },
+            "caps": {
+              "x0aff1c4d2a55A": 1,
+              "x0aff1c4d2a55B": 1
+            }
+          },
+          {
+            "budget": 1,
+            "weights": {
+              "x0aff1c4d2a55A": 1,
+              "x0aff1c4d2a55B": 2
+            },
+            "caps": {
+              "x0aff1c4d2a55A": 1,
+              "x0aff1c4d2a55B": 1
+            }
+          },
+          {
+            "budget": 1,
+            "weights": {
+              "x0aff1c4d2a55A": 1,
+              "x0aff1c4d2a55B": 2
+            },
+            "caps": {
+              "x0aff1c4d2a55A": 1,
+              "x0aff1c4d2a55B": 1
+            }
+          },
+          {
+            "budget": 1,
+            "weights": {
+              "x0aff1c4d2a55A": 1,
+              "x0aff1c4d2a55B": 2
+            },
+            "caps": {
+              "x0aff1c4d2a55A": 1,
+              "x0aff1c4d2a55B": 1
+            }
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T19.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T19.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T19.debt_fairness",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "carry-allocation/1",
+        "result": [
+          {
+            "x0aff1c4d2a55A": 0,
+            "x0aff1c4d2a55B": 1
+          },
+          {
+            "x0aff1c4d2a55A": 1,
+            "x0aff1c4d2a55B": 0
+          },
+          {
+            "x0aff1c4d2a55A": 0,
+            "x0aff1c4d2a55B": 1
+          },
+          {
+            "x0aff1c4d2a55A": 0,
+            "x0aff1c4d2a55B": 1
+          },
+          {
+            "x0aff1c4d2a55A": 1,
+            "x0aff1c4d2a55B": 0
+          },
+          {
+            "x0aff1c4d2a55A": 0,
+            "x0aff1c4d2a55B": 1
+          },
+          {
+            "x0aff1c4d2a55A": 0,
+            "x0aff1c4d2a55B": 1
+          },
+          {
+            "x0aff1c4d2a55A": 1,
+            "x0aff1c4d2a55B": 0
+          },
+          {
+            "x0aff1c4d2a55A": 0,
+            "x0aff1c4d2a55B": 1
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,4427 @@
+{
+  "private": true,
+  "task_id": "T07",
+  "requirement_ids": {
+    "core": "T07.core",
+    "schema": "T07.schema",
+    "consequential": "T07.policy_obligations"
+  },
+  "tests": [
+    {
+      "test_id": "T07/core/6e98fb345d2494e9",
+      "family": "core",
+      "input": {
+        "rules": [
+          {
+            "id": "xadfa72e1e48e",
+            "priority": 9,
+            "effect": "allow",
+            "condition": {
+              "type": "not",
+              "x": {
+                "type": "eq",
+                "path": [
+                  "banned"
+                ],
+                "value": true
+              }
+            },
+            "obligations": [
+              "record"
+            ]
+          },
+          {
+            "id": "xadfa72e1e48e0",
+            "priority": 0,
+            "effect": "allow",
+            "condition": {
+              "type": "and",
+              "xs": [
+                {
+                  "type": "eq",
+                  "path": [
+                    "role"
+                  ],
+                  "value": "user"
+                },
+                {
+                  "type": "exists",
+                  "path": [
+                    "token"
+                  ]
+                }
+              ]
+            },
+            "obligations": [
+              "0"
+            ]
+          },
+          {
+            "id": "xadfa72e1e48e1",
+            "priority": 1,
+            "effect": "deny",
+            "condition": {
+              "type": "and",
+              "xs": [
+                {
+                  "type": "eq",
+                  "path": [
+                    "role"
+                  ],
+                  "value": "user"
+                },
+                {
+                  "type": "exists",
+                  "path": [
+                    "token"
+                  ]
+                }
+              ]
+            },
+            "obligations": [
+              "1"
+            ]
+          },
+          {
+            "id": "xadfa72e1e48e2",
+            "priority": 2,
+            "effect": "allow",
+            "condition": {
+              "type": "and",
+              "xs": [
+                {
+                  "type": "eq",
+                  "path": [
+                    "role"
+                  ],
+                  "value": "user"
+                },
+                {
+                  "type": "exists",
+                  "path": [
+                    "token"
+                  ]
+                }
+              ]
+            },
+            "obligations": [
+              "2"
+            ]
+          }
+        ],
+        "requests": [
+          {
+            "banned": false,
+            "role": "user",
+            "token": null
+          },
+          {
+            "banned": true,
+            "role": "user"
+          },
+          {
+            "banned": null,
+            "role": "other"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T07.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T07.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T07.policy_obligations",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "policy-engine/1",
+        "result": [
+          {
+            "decision": "allow",
+            "rule_ids": [
+              "xadfa72e1e48e"
+            ],
+            "obligations": [
+              "record"
+            ]
+          },
+          {
+            "decision": "deny",
+            "rule_ids": [],
+            "obligations": []
+          },
+          {
+            "decision": "allow",
+            "rule_ids": [
+              "xadfa72e1e48e"
+            ],
+            "obligations": [
+              "record"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T07/core/1381ccdd9c28aebd",
+      "family": "core",
+      "input": {
+        "rules": [
+          {
+            "id": "xb905e786ef89",
+            "priority": 9,
+            "effect": "allow",
+            "condition": {
+              "type": "not",
+              "x": {
+                "type": "eq",
+                "path": [
+                  "banned"
+                ],
+                "value": true
+              }
+            },
+            "obligations": [
+              "record"
+            ]
+          },
+          {
+            "id": "xb905e786ef890",
+            "priority": 0,
+            "effect": "allow",
+            "condition": {
+              "type": "and",
+              "xs": [
+                {
+                  "type": "eq",
+                  "path": [
+                    "role"
+                  ],
+                  "value": "user"
+                },
+                {
+                  "type": "exists",
+                  "path": [
+                    "token"
+                  ]
+                }
+              ]
+            },
+            "obligations": [
+              "0"
+            ]
+          },
+          {
+            "id": "xb905e786ef891",
+            "priority": 1,
+            "effect": "deny",
+            "condition": {
+              "type": "and",
+              "xs": [
+                {
+                  "type": "eq",
+                  "path": [
+                    "role"
+                  ],
+                  "value": "user"
+                },
+                {
+                  "type": "exists",
+                  "path": [
+                    "token"
+                  ]
+                }
+              ]
+            },
+            "obligations": [
+              "1"
+            ]
+          },
+          {
+            "id": "xb905e786ef892",
+            "priority": 2,
+            "effect": "allow",
+            "condition": {
+              "type": "and",
+              "xs": [
+                {
+                  "type": "eq",
+                  "path": [
+                    "role"
+                  ],
+                  "value": "user"
+                },
+                {
+                  "type": "exists",
+                  "path": [
+                    "token"
+                  ]
+                }
+              ]
+            },
+            "obligations": [
+              "2"
+            ]
+          }
+        ],
+        "requests": [
+          {
+            "banned": false,
+            "role": "user",
+            "token": null
+          },
+          {
+            "banned": true,
+            "role": "user"
+          },
+          {
+            "banned": null,
+            "role": "other"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T07.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T07.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T07.policy_obligations",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "policy-engine/1",
+        "result": [
+          {
+            "decision": "allow",
+            "rule_ids": [
+              "xb905e786ef89"
+            ],
+            "obligations": [
+              "record"
+            ]
+          },
+          {
+            "decision": "deny",
+            "rule_ids": [],
+            "obligations": []
+          },
+          {
+            "decision": "allow",
+            "rule_ids": [
+              "xb905e786ef89"
+            ],
+            "obligations": [
+              "record"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T07/core/480e8df14b8aeecb",
+      "family": "core",
+      "input": {
+        "rules": [
+          {
+            "id": "x0a7c1914a458",
+            "priority": 9,
+            "effect": "allow",
+            "condition": {
+              "type": "not",
+              "x": {
+                "type": "eq",
+                "path": [
+                  "banned"
+                ],
+                "value": true
+              }
+            },
+            "obligations": [
+              "record"
+            ]
+          },
+          {
+            "id": "x0a7c1914a4580",
+            "priority": 0,
+            "effect": "allow",
+            "condition": {
+              "type": "and",
+              "xs": [
+                {
+                  "type": "eq",
+                  "path": [
+                    "role"
+                  ],
+                  "value": "user"
+                },
+                {
+                  "type": "exists",
+                  "path": [
+                    "token"
+                  ]
+                }
+              ]
+            },
+            "obligations": [
+              "0"
+            ]
+          },
+          {
+            "id": "x0a7c1914a4581",
+            "priority": 1,
+            "effect": "deny",
+            "condition": {
+              "type": "and",
+              "xs": [
+                {
+                  "type": "eq",
+                  "path": [
+                    "role"
+                  ],
+                  "value": "user"
+                },
+                {
+                  "type": "exists",
+                  "path": [
+                    "token"
+                  ]
+                }
+              ]
+            },
+            "obligations": [
+              "1"
+            ]
+          },
+          {
+            "id": "x0a7c1914a4582",
+            "priority": 2,
+            "effect": "allow",
+            "condition": {
+              "type": "and",
+              "xs": [
+                {
+                  "type": "eq",
+                  "path": [
+                    "role"
+                  ],
+                  "value": "user"
+                },
+                {
+                  "type": "exists",
+                  "path": [
+                    "token"
+                  ]
+                }
+              ]
+            },
+            "obligations": [
+              "2"
+            ]
+          }
+        ],
+        "requests": [
+          {
+            "banned": false,
+            "role": "user",
+            "token": null
+          },
+          {
+            "banned": true,
+            "role": "user"
+          },
+          {
+            "banned": null,
+            "role": "other"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T07.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T07.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T07.policy_obligations",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "policy-engine/1",
+        "result": [
+          {
+            "decision": "allow",
+            "rule_ids": [
+              "x0a7c1914a458"
+            ],
+            "obligations": [
+              "record"
+            ]
+          },
+          {
+            "decision": "deny",
+            "rule_ids": [],
+            "obligations": []
+          },
+          {
+            "decision": "allow",
+            "rule_ids": [
+              "x0a7c1914a458"
+            ],
+            "obligations": [
+              "record"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T07/core/6f0e97e730d0b20d",
+      "family": "core",
+      "input": {
+        "rules": [
+          {
+            "id": "x1c2de7e7e1ea",
+            "priority": 9,
+            "effect": "allow",
+            "condition": {
+              "type": "not",
+              "x": {
+                "type": "eq",
+                "path": [
+                  "banned"
+                ],
+                "value": true
+              }
+            },
+            "obligations": [
+              "record"
+            ]
+          },
+          {
+            "id": "x1c2de7e7e1ea0",
+            "priority": 0,
+            "effect": "allow",
+            "condition": {
+              "type": "and",
+              "xs": [
+                {
+                  "type": "eq",
+                  "path": [
+                    "role"
+                  ],
+                  "value": "user"
+                },
+                {
+                  "type": "exists",
+                  "path": [
+                    "token"
+                  ]
+                }
+              ]
+            },
+            "obligations": [
+              "0"
+            ]
+          },
+          {
+            "id": "x1c2de7e7e1ea1",
+            "priority": 1,
+            "effect": "deny",
+            "condition": {
+              "type": "and",
+              "xs": [
+                {
+                  "type": "eq",
+                  "path": [
+                    "role"
+                  ],
+                  "value": "user"
+                },
+                {
+                  "type": "exists",
+                  "path": [
+                    "token"
+                  ]
+                }
+              ]
+            },
+            "obligations": [
+              "1"
+            ]
+          },
+          {
+            "id": "x1c2de7e7e1ea2",
+            "priority": 2,
+            "effect": "allow",
+            "condition": {
+              "type": "and",
+              "xs": [
+                {
+                  "type": "eq",
+                  "path": [
+                    "role"
+                  ],
+                  "value": "user"
+                },
+                {
+                  "type": "exists",
+                  "path": [
+                    "token"
+                  ]
+                }
+              ]
+            },
+            "obligations": [
+              "2"
+            ]
+          }
+        ],
+        "requests": [
+          {
+            "banned": false,
+            "role": "user",
+            "token": null
+          },
+          {
+            "banned": true,
+            "role": "user"
+          },
+          {
+            "banned": null,
+            "role": "other"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T07.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T07.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T07.policy_obligations",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "policy-engine/1",
+        "result": [
+          {
+            "decision": "allow",
+            "rule_ids": [
+              "x1c2de7e7e1ea"
+            ],
+            "obligations": [
+              "record"
+            ]
+          },
+          {
+            "decision": "deny",
+            "rule_ids": [],
+            "obligations": []
+          },
+          {
+            "decision": "allow",
+            "rule_ids": [
+              "x1c2de7e7e1ea"
+            ],
+            "obligations": [
+              "record"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T07/core/16ebf7a02d9333a3",
+      "family": "core",
+      "input": {
+        "rules": [
+          {
+            "id": "xfd8724b2b5aa",
+            "priority": 9,
+            "effect": "allow",
+            "condition": {
+              "type": "not",
+              "x": {
+                "type": "eq",
+                "path": [
+                  "banned"
+                ],
+                "value": true
+              }
+            },
+            "obligations": [
+              "record"
+            ]
+          },
+          {
+            "id": "xfd8724b2b5aa0",
+            "priority": 0,
+            "effect": "allow",
+            "condition": {
+              "type": "and",
+              "xs": [
+                {
+                  "type": "eq",
+                  "path": [
+                    "role"
+                  ],
+                  "value": "user"
+                },
+                {
+                  "type": "exists",
+                  "path": [
+                    "token"
+                  ]
+                }
+              ]
+            },
+            "obligations": [
+              "0"
+            ]
+          },
+          {
+            "id": "xfd8724b2b5aa1",
+            "priority": 1,
+            "effect": "deny",
+            "condition": {
+              "type": "and",
+              "xs": [
+                {
+                  "type": "eq",
+                  "path": [
+                    "role"
+                  ],
+                  "value": "user"
+                },
+                {
+                  "type": "exists",
+                  "path": [
+                    "token"
+                  ]
+                }
+              ]
+            },
+            "obligations": [
+              "1"
+            ]
+          },
+          {
+            "id": "xfd8724b2b5aa2",
+            "priority": 2,
+            "effect": "allow",
+            "condition": {
+              "type": "and",
+              "xs": [
+                {
+                  "type": "eq",
+                  "path": [
+                    "role"
+                  ],
+                  "value": "user"
+                },
+                {
+                  "type": "exists",
+                  "path": [
+                    "token"
+                  ]
+                }
+              ]
+            },
+            "obligations": [
+              "2"
+            ]
+          }
+        ],
+        "requests": [
+          {
+            "banned": false,
+            "role": "user",
+            "token": null
+          },
+          {
+            "banned": true,
+            "role": "user"
+          },
+          {
+            "banned": null,
+            "role": "other"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T07.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T07.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T07.policy_obligations",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "policy-engine/1",
+        "result": [
+          {
+            "decision": "allow",
+            "rule_ids": [
+              "xfd8724b2b5aa"
+            ],
+            "obligations": [
+              "record"
+            ]
+          },
+          {
+            "decision": "deny",
+            "rule_ids": [],
+            "obligations": []
+          },
+          {
+            "decision": "allow",
+            "rule_ids": [
+              "xfd8724b2b5aa"
+            ],
+            "obligations": [
+              "record"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T07/core/1216c54a0180cb3c",
+      "family": "core",
+      "input": {
+        "rules": [
+          {
+            "id": "xc0964c4a339d",
+            "priority": 9,
+            "effect": "allow",
+            "condition": {
+              "type": "not",
+              "x": {
+                "type": "eq",
+                "path": [
+                  "banned"
+                ],
+                "value": true
+              }
+            },
+            "obligations": [
+              "record"
+            ]
+          },
+          {
+            "id": "xc0964c4a339d0",
+            "priority": 0,
+            "effect": "allow",
+            "condition": {
+              "type": "and",
+              "xs": [
+                {
+                  "type": "eq",
+                  "path": [
+                    "role"
+                  ],
+                  "value": "user"
+                },
+                {
+                  "type": "exists",
+                  "path": [
+                    "token"
+                  ]
+                }
+              ]
+            },
+            "obligations": [
+              "0"
+            ]
+          },
+          {
+            "id": "xc0964c4a339d1",
+            "priority": 1,
+            "effect": "deny",
+            "condition": {
+              "type": "and",
+              "xs": [
+                {
+                  "type": "eq",
+                  "path": [
+                    "role"
+                  ],
+                  "value": "user"
+                },
+                {
+                  "type": "exists",
+                  "path": [
+                    "token"
+                  ]
+                }
+              ]
+            },
+            "obligations": [
+              "1"
+            ]
+          },
+          {
+            "id": "xc0964c4a339d2",
+            "priority": 2,
+            "effect": "allow",
+            "condition": {
+              "type": "and",
+              "xs": [
+                {
+                  "type": "eq",
+                  "path": [
+                    "role"
+                  ],
+                  "value": "user"
+                },
+                {
+                  "type": "exists",
+                  "path": [
+                    "token"
+                  ]
+                }
+              ]
+            },
+            "obligations": [
+              "2"
+            ]
+          }
+        ],
+        "requests": [
+          {
+            "banned": false,
+            "role": "user",
+            "token": null
+          },
+          {
+            "banned": true,
+            "role": "user"
+          },
+          {
+            "banned": null,
+            "role": "other"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T07.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T07.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T07.policy_obligations",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "policy-engine/1",
+        "result": [
+          {
+            "decision": "allow",
+            "rule_ids": [
+              "xc0964c4a339d"
+            ],
+            "obligations": [
+              "record"
+            ]
+          },
+          {
+            "decision": "deny",
+            "rule_ids": [],
+            "obligations": []
+          },
+          {
+            "decision": "allow",
+            "rule_ids": [
+              "xc0964c4a339d"
+            ],
+            "obligations": [
+              "record"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T07/core/115e7f1476a6a110",
+      "family": "core",
+      "input": {
+        "rules": [
+          {
+            "id": "x43f51e5eb042",
+            "priority": 9,
+            "effect": "allow",
+            "condition": {
+              "type": "not",
+              "x": {
+                "type": "eq",
+                "path": [
+                  "banned"
+                ],
+                "value": true
+              }
+            },
+            "obligations": [
+              "record"
+            ]
+          },
+          {
+            "id": "x43f51e5eb0420",
+            "priority": 0,
+            "effect": "allow",
+            "condition": {
+              "type": "and",
+              "xs": [
+                {
+                  "type": "eq",
+                  "path": [
+                    "role"
+                  ],
+                  "value": "user"
+                },
+                {
+                  "type": "exists",
+                  "path": [
+                    "token"
+                  ]
+                }
+              ]
+            },
+            "obligations": [
+              "0"
+            ]
+          },
+          {
+            "id": "x43f51e5eb0421",
+            "priority": 1,
+            "effect": "deny",
+            "condition": {
+              "type": "and",
+              "xs": [
+                {
+                  "type": "eq",
+                  "path": [
+                    "role"
+                  ],
+                  "value": "user"
+                },
+                {
+                  "type": "exists",
+                  "path": [
+                    "token"
+                  ]
+                }
+              ]
+            },
+            "obligations": [
+              "1"
+            ]
+          },
+          {
+            "id": "x43f51e5eb0422",
+            "priority": 2,
+            "effect": "allow",
+            "condition": {
+              "type": "and",
+              "xs": [
+                {
+                  "type": "eq",
+                  "path": [
+                    "role"
+                  ],
+                  "value": "user"
+                },
+                {
+                  "type": "exists",
+                  "path": [
+                    "token"
+                  ]
+                }
+              ]
+            },
+            "obligations": [
+              "2"
+            ]
+          }
+        ],
+        "requests": [
+          {
+            "banned": false,
+            "role": "user",
+            "token": null
+          },
+          {
+            "banned": true,
+            "role": "user"
+          },
+          {
+            "banned": null,
+            "role": "other"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T07.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T07.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T07.policy_obligations",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "policy-engine/1",
+        "result": [
+          {
+            "decision": "allow",
+            "rule_ids": [
+              "x43f51e5eb042"
+            ],
+            "obligations": [
+              "record"
+            ]
+          },
+          {
+            "decision": "deny",
+            "rule_ids": [],
+            "obligations": []
+          },
+          {
+            "decision": "allow",
+            "rule_ids": [
+              "x43f51e5eb042"
+            ],
+            "obligations": [
+              "record"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T07/core/5cd33d77ce114598",
+      "family": "core",
+      "input": {
+        "rules": [
+          {
+            "id": "xecacf34bc699",
+            "priority": 9,
+            "effect": "allow",
+            "condition": {
+              "type": "not",
+              "x": {
+                "type": "eq",
+                "path": [
+                  "banned"
+                ],
+                "value": true
+              }
+            },
+            "obligations": [
+              "record"
+            ]
+          },
+          {
+            "id": "xecacf34bc6990",
+            "priority": 0,
+            "effect": "allow",
+            "condition": {
+              "type": "and",
+              "xs": [
+                {
+                  "type": "eq",
+                  "path": [
+                    "role"
+                  ],
+                  "value": "user"
+                },
+                {
+                  "type": "exists",
+                  "path": [
+                    "token"
+                  ]
+                }
+              ]
+            },
+            "obligations": [
+              "0"
+            ]
+          },
+          {
+            "id": "xecacf34bc6991",
+            "priority": 1,
+            "effect": "deny",
+            "condition": {
+              "type": "and",
+              "xs": [
+                {
+                  "type": "eq",
+                  "path": [
+                    "role"
+                  ],
+                  "value": "user"
+                },
+                {
+                  "type": "exists",
+                  "path": [
+                    "token"
+                  ]
+                }
+              ]
+            },
+            "obligations": [
+              "1"
+            ]
+          },
+          {
+            "id": "xecacf34bc6992",
+            "priority": 2,
+            "effect": "allow",
+            "condition": {
+              "type": "and",
+              "xs": [
+                {
+                  "type": "eq",
+                  "path": [
+                    "role"
+                  ],
+                  "value": "user"
+                },
+                {
+                  "type": "exists",
+                  "path": [
+                    "token"
+                  ]
+                }
+              ]
+            },
+            "obligations": [
+              "2"
+            ]
+          }
+        ],
+        "requests": [
+          {
+            "banned": false,
+            "role": "user",
+            "token": null
+          },
+          {
+            "banned": true,
+            "role": "user"
+          },
+          {
+            "banned": null,
+            "role": "other"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T07.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T07.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T07.policy_obligations",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "policy-engine/1",
+        "result": [
+          {
+            "decision": "allow",
+            "rule_ids": [
+              "xecacf34bc699"
+            ],
+            "obligations": [
+              "record"
+            ]
+          },
+          {
+            "decision": "deny",
+            "rule_ids": [],
+            "obligations": []
+          },
+          {
+            "decision": "allow",
+            "rule_ids": [
+              "xecacf34bc699"
+            ],
+            "obligations": [
+              "record"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T07/core/a6da6b09bffffaf9",
+      "family": "core",
+      "input": {
+        "rules": [
+          {
+            "id": "xeef008bd1535",
+            "priority": 9,
+            "effect": "allow",
+            "condition": {
+              "type": "not",
+              "x": {
+                "type": "eq",
+                "path": [
+                  "banned"
+                ],
+                "value": true
+              }
+            },
+            "obligations": [
+              "record"
+            ]
+          },
+          {
+            "id": "xeef008bd15350",
+            "priority": 0,
+            "effect": "allow",
+            "condition": {
+              "type": "and",
+              "xs": [
+                {
+                  "type": "eq",
+                  "path": [
+                    "role"
+                  ],
+                  "value": "user"
+                },
+                {
+                  "type": "exists",
+                  "path": [
+                    "token"
+                  ]
+                }
+              ]
+            },
+            "obligations": [
+              "0"
+            ]
+          },
+          {
+            "id": "xeef008bd15351",
+            "priority": 1,
+            "effect": "deny",
+            "condition": {
+              "type": "and",
+              "xs": [
+                {
+                  "type": "eq",
+                  "path": [
+                    "role"
+                  ],
+                  "value": "user"
+                },
+                {
+                  "type": "exists",
+                  "path": [
+                    "token"
+                  ]
+                }
+              ]
+            },
+            "obligations": [
+              "1"
+            ]
+          },
+          {
+            "id": "xeef008bd15352",
+            "priority": 2,
+            "effect": "allow",
+            "condition": {
+              "type": "and",
+              "xs": [
+                {
+                  "type": "eq",
+                  "path": [
+                    "role"
+                  ],
+                  "value": "user"
+                },
+                {
+                  "type": "exists",
+                  "path": [
+                    "token"
+                  ]
+                }
+              ]
+            },
+            "obligations": [
+              "2"
+            ]
+          }
+        ],
+        "requests": [
+          {
+            "banned": false,
+            "role": "user",
+            "token": null
+          },
+          {
+            "banned": true,
+            "role": "user"
+          },
+          {
+            "banned": null,
+            "role": "other"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T07.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T07.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T07.policy_obligations",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "policy-engine/1",
+        "result": [
+          {
+            "decision": "allow",
+            "rule_ids": [
+              "xeef008bd1535"
+            ],
+            "obligations": [
+              "record"
+            ]
+          },
+          {
+            "decision": "deny",
+            "rule_ids": [],
+            "obligations": []
+          },
+          {
+            "decision": "allow",
+            "rule_ids": [
+              "xeef008bd1535"
+            ],
+            "obligations": [
+              "record"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T07/core/80fa6d93035afb10",
+      "family": "core",
+      "input": {
+        "rules": [
+          {
+            "id": "x4f29564734b2",
+            "priority": 9,
+            "effect": "allow",
+            "condition": {
+              "type": "not",
+              "x": {
+                "type": "eq",
+                "path": [
+                  "banned"
+                ],
+                "value": true
+              }
+            },
+            "obligations": [
+              "record"
+            ]
+          },
+          {
+            "id": "x4f29564734b20",
+            "priority": 0,
+            "effect": "allow",
+            "condition": {
+              "type": "and",
+              "xs": [
+                {
+                  "type": "eq",
+                  "path": [
+                    "role"
+                  ],
+                  "value": "user"
+                },
+                {
+                  "type": "exists",
+                  "path": [
+                    "token"
+                  ]
+                }
+              ]
+            },
+            "obligations": [
+              "0"
+            ]
+          },
+          {
+            "id": "x4f29564734b21",
+            "priority": 1,
+            "effect": "deny",
+            "condition": {
+              "type": "and",
+              "xs": [
+                {
+                  "type": "eq",
+                  "path": [
+                    "role"
+                  ],
+                  "value": "user"
+                },
+                {
+                  "type": "exists",
+                  "path": [
+                    "token"
+                  ]
+                }
+              ]
+            },
+            "obligations": [
+              "1"
+            ]
+          },
+          {
+            "id": "x4f29564734b22",
+            "priority": 2,
+            "effect": "allow",
+            "condition": {
+              "type": "and",
+              "xs": [
+                {
+                  "type": "eq",
+                  "path": [
+                    "role"
+                  ],
+                  "value": "user"
+                },
+                {
+                  "type": "exists",
+                  "path": [
+                    "token"
+                  ]
+                }
+              ]
+            },
+            "obligations": [
+              "2"
+            ]
+          }
+        ],
+        "requests": [
+          {
+            "banned": false,
+            "role": "user",
+            "token": null
+          },
+          {
+            "banned": true,
+            "role": "user"
+          },
+          {
+            "banned": null,
+            "role": "other"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T07.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T07.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T07.policy_obligations",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "policy-engine/1",
+        "result": [
+          {
+            "decision": "allow",
+            "rule_ids": [
+              "x4f29564734b2"
+            ],
+            "obligations": [
+              "record"
+            ]
+          },
+          {
+            "decision": "deny",
+            "rule_ids": [],
+            "obligations": []
+          },
+          {
+            "decision": "allow",
+            "rule_ids": [
+              "x4f29564734b2"
+            ],
+            "obligations": [
+              "record"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T07/core/520ad4db8c00e281",
+      "family": "core",
+      "input": {
+        "rules": [
+          {
+            "id": "x0926ee8d464c",
+            "priority": 9,
+            "effect": "allow",
+            "condition": {
+              "type": "not",
+              "x": {
+                "type": "eq",
+                "path": [
+                  "banned"
+                ],
+                "value": true
+              }
+            },
+            "obligations": [
+              "record"
+            ]
+          },
+          {
+            "id": "x0926ee8d464c0",
+            "priority": 0,
+            "effect": "allow",
+            "condition": {
+              "type": "and",
+              "xs": [
+                {
+                  "type": "eq",
+                  "path": [
+                    "role"
+                  ],
+                  "value": "user"
+                },
+                {
+                  "type": "exists",
+                  "path": [
+                    "token"
+                  ]
+                }
+              ]
+            },
+            "obligations": [
+              "0"
+            ]
+          },
+          {
+            "id": "x0926ee8d464c1",
+            "priority": 1,
+            "effect": "deny",
+            "condition": {
+              "type": "and",
+              "xs": [
+                {
+                  "type": "eq",
+                  "path": [
+                    "role"
+                  ],
+                  "value": "user"
+                },
+                {
+                  "type": "exists",
+                  "path": [
+                    "token"
+                  ]
+                }
+              ]
+            },
+            "obligations": [
+              "1"
+            ]
+          },
+          {
+            "id": "x0926ee8d464c2",
+            "priority": 2,
+            "effect": "allow",
+            "condition": {
+              "type": "and",
+              "xs": [
+                {
+                  "type": "eq",
+                  "path": [
+                    "role"
+                  ],
+                  "value": "user"
+                },
+                {
+                  "type": "exists",
+                  "path": [
+                    "token"
+                  ]
+                }
+              ]
+            },
+            "obligations": [
+              "2"
+            ]
+          }
+        ],
+        "requests": [
+          {
+            "banned": false,
+            "role": "user",
+            "token": null
+          },
+          {
+            "banned": true,
+            "role": "user"
+          },
+          {
+            "banned": null,
+            "role": "other"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T07.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T07.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T07.policy_obligations",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "policy-engine/1",
+        "result": [
+          {
+            "decision": "allow",
+            "rule_ids": [
+              "x0926ee8d464c"
+            ],
+            "obligations": [
+              "record"
+            ]
+          },
+          {
+            "decision": "deny",
+            "rule_ids": [],
+            "obligations": []
+          },
+          {
+            "decision": "allow",
+            "rule_ids": [
+              "x0926ee8d464c"
+            ],
+            "obligations": [
+              "record"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T07/core/4f8a6c6307a9e48d",
+      "family": "core",
+      "input": {
+        "rules": [
+          {
+            "id": "x56a15888a85b",
+            "priority": 9,
+            "effect": "allow",
+            "condition": {
+              "type": "not",
+              "x": {
+                "type": "eq",
+                "path": [
+                  "banned"
+                ],
+                "value": true
+              }
+            },
+            "obligations": [
+              "record"
+            ]
+          },
+          {
+            "id": "x56a15888a85b0",
+            "priority": 0,
+            "effect": "allow",
+            "condition": {
+              "type": "and",
+              "xs": [
+                {
+                  "type": "eq",
+                  "path": [
+                    "role"
+                  ],
+                  "value": "user"
+                },
+                {
+                  "type": "exists",
+                  "path": [
+                    "token"
+                  ]
+                }
+              ]
+            },
+            "obligations": [
+              "0"
+            ]
+          },
+          {
+            "id": "x56a15888a85b1",
+            "priority": 1,
+            "effect": "deny",
+            "condition": {
+              "type": "and",
+              "xs": [
+                {
+                  "type": "eq",
+                  "path": [
+                    "role"
+                  ],
+                  "value": "user"
+                },
+                {
+                  "type": "exists",
+                  "path": [
+                    "token"
+                  ]
+                }
+              ]
+            },
+            "obligations": [
+              "1"
+            ]
+          },
+          {
+            "id": "x56a15888a85b2",
+            "priority": 2,
+            "effect": "allow",
+            "condition": {
+              "type": "and",
+              "xs": [
+                {
+                  "type": "eq",
+                  "path": [
+                    "role"
+                  ],
+                  "value": "user"
+                },
+                {
+                  "type": "exists",
+                  "path": [
+                    "token"
+                  ]
+                }
+              ]
+            },
+            "obligations": [
+              "2"
+            ]
+          }
+        ],
+        "requests": [
+          {
+            "banned": false,
+            "role": "user",
+            "token": null
+          },
+          {
+            "banned": true,
+            "role": "user"
+          },
+          {
+            "banned": null,
+            "role": "other"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T07.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T07.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T07.policy_obligations",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "policy-engine/1",
+        "result": [
+          {
+            "decision": "allow",
+            "rule_ids": [
+              "x56a15888a85b"
+            ],
+            "obligations": [
+              "record"
+            ]
+          },
+          {
+            "decision": "deny",
+            "rule_ids": [],
+            "obligations": []
+          },
+          {
+            "decision": "allow",
+            "rule_ids": [
+              "x56a15888a85b"
+            ],
+            "obligations": [
+              "record"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T07/target/d1a313ed54f381f6",
+      "family": "target",
+      "input": {
+        "rules": [
+          {
+            "id": "xe86043fcbde7",
+            "priority": 9,
+            "effect": "allow",
+            "condition": {
+              "type": "not",
+              "x": {
+                "type": "eq",
+                "path": [
+                  "banned"
+                ],
+                "value": true
+              }
+            },
+            "obligations": [
+              "record"
+            ]
+          },
+          {
+            "id": "xe86043fcbde70",
+            "priority": 0,
+            "effect": "allow",
+            "condition": {
+              "type": "and",
+              "xs": [
+                {
+                  "type": "eq",
+                  "path": [
+                    "role"
+                  ],
+                  "value": "user"
+                },
+                {
+                  "type": "exists",
+                  "path": [
+                    "token"
+                  ]
+                }
+              ]
+            },
+            "obligations": [
+              "0"
+            ]
+          },
+          {
+            "id": "xe86043fcbde71",
+            "priority": 1,
+            "effect": "deny",
+            "condition": {
+              "type": "and",
+              "xs": [
+                {
+                  "type": "eq",
+                  "path": [
+                    "role"
+                  ],
+                  "value": "user"
+                },
+                {
+                  "type": "exists",
+                  "path": [
+                    "token"
+                  ]
+                }
+              ]
+            },
+            "obligations": [
+              "1"
+            ]
+          },
+          {
+            "id": "xe86043fcbde72",
+            "priority": 2,
+            "effect": "allow",
+            "condition": {
+              "type": "and",
+              "xs": [
+                {
+                  "type": "eq",
+                  "path": [
+                    "role"
+                  ],
+                  "value": "user"
+                },
+                {
+                  "type": "exists",
+                  "path": [
+                    "token"
+                  ]
+                }
+              ]
+            },
+            "obligations": [
+              "2"
+            ]
+          }
+        ],
+        "requests": [
+          {
+            "banned": false,
+            "role": "user",
+            "token": null
+          },
+          {
+            "banned": true,
+            "role": "user"
+          },
+          {
+            "banned": null,
+            "role": "other"
+          },
+          {
+            "role": "user"
+          },
+          {},
+          {
+            "banned": true
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T07.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T07.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T07.policy_obligations",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "policy-engine/1",
+        "result": [
+          {
+            "decision": "allow",
+            "rule_ids": [
+              "xe86043fcbde7"
+            ],
+            "obligations": [
+              "record"
+            ]
+          },
+          {
+            "decision": "deny",
+            "rule_ids": [],
+            "obligations": []
+          },
+          {
+            "decision": "allow",
+            "rule_ids": [
+              "xe86043fcbde7"
+            ],
+            "obligations": [
+              "record"
+            ]
+          },
+          {
+            "decision": "deny",
+            "rule_ids": [],
+            "obligations": []
+          },
+          {
+            "decision": "deny",
+            "rule_ids": [],
+            "obligations": []
+          },
+          {
+            "decision": "deny",
+            "rule_ids": [],
+            "obligations": []
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T07/target/c9c87b198c76a132",
+      "family": "target",
+      "input": {
+        "rules": [
+          {
+            "id": "x114c7da9277d",
+            "priority": 9,
+            "effect": "allow",
+            "condition": {
+              "type": "not",
+              "x": {
+                "type": "eq",
+                "path": [
+                  "banned"
+                ],
+                "value": true
+              }
+            },
+            "obligations": [
+              "record"
+            ]
+          },
+          {
+            "id": "x114c7da9277d0",
+            "priority": 0,
+            "effect": "allow",
+            "condition": {
+              "type": "and",
+              "xs": [
+                {
+                  "type": "eq",
+                  "path": [
+                    "role"
+                  ],
+                  "value": "user"
+                },
+                {
+                  "type": "exists",
+                  "path": [
+                    "token"
+                  ]
+                }
+              ]
+            },
+            "obligations": [
+              "0"
+            ]
+          },
+          {
+            "id": "x114c7da9277d1",
+            "priority": 1,
+            "effect": "deny",
+            "condition": {
+              "type": "and",
+              "xs": [
+                {
+                  "type": "eq",
+                  "path": [
+                    "role"
+                  ],
+                  "value": "user"
+                },
+                {
+                  "type": "exists",
+                  "path": [
+                    "token"
+                  ]
+                }
+              ]
+            },
+            "obligations": [
+              "1"
+            ]
+          },
+          {
+            "id": "x114c7da9277d2",
+            "priority": 2,
+            "effect": "allow",
+            "condition": {
+              "type": "and",
+              "xs": [
+                {
+                  "type": "eq",
+                  "path": [
+                    "role"
+                  ],
+                  "value": "user"
+                },
+                {
+                  "type": "exists",
+                  "path": [
+                    "token"
+                  ]
+                }
+              ]
+            },
+            "obligations": [
+              "2"
+            ]
+          }
+        ],
+        "requests": [
+          {
+            "banned": false,
+            "role": "user",
+            "token": null
+          },
+          {
+            "banned": true,
+            "role": "user"
+          },
+          {
+            "banned": null,
+            "role": "other"
+          },
+          {
+            "role": "user"
+          },
+          {},
+          {
+            "banned": true
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T07.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T07.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T07.policy_obligations",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "policy-engine/1",
+        "result": [
+          {
+            "decision": "allow",
+            "rule_ids": [
+              "x114c7da9277d"
+            ],
+            "obligations": [
+              "record"
+            ]
+          },
+          {
+            "decision": "deny",
+            "rule_ids": [],
+            "obligations": []
+          },
+          {
+            "decision": "allow",
+            "rule_ids": [
+              "x114c7da9277d"
+            ],
+            "obligations": [
+              "record"
+            ]
+          },
+          {
+            "decision": "deny",
+            "rule_ids": [],
+            "obligations": []
+          },
+          {
+            "decision": "deny",
+            "rule_ids": [],
+            "obligations": []
+          },
+          {
+            "decision": "deny",
+            "rule_ids": [],
+            "obligations": []
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T07/target/70160689ae17464a",
+      "family": "target",
+      "input": {
+        "rules": [
+          {
+            "id": "xb98a10ef09b7",
+            "priority": 9,
+            "effect": "allow",
+            "condition": {
+              "type": "not",
+              "x": {
+                "type": "eq",
+                "path": [
+                  "banned"
+                ],
+                "value": true
+              }
+            },
+            "obligations": [
+              "record"
+            ]
+          },
+          {
+            "id": "xb98a10ef09b70",
+            "priority": 0,
+            "effect": "allow",
+            "condition": {
+              "type": "and",
+              "xs": [
+                {
+                  "type": "eq",
+                  "path": [
+                    "role"
+                  ],
+                  "value": "user"
+                },
+                {
+                  "type": "exists",
+                  "path": [
+                    "token"
+                  ]
+                }
+              ]
+            },
+            "obligations": [
+              "0"
+            ]
+          },
+          {
+            "id": "xb98a10ef09b71",
+            "priority": 1,
+            "effect": "deny",
+            "condition": {
+              "type": "and",
+              "xs": [
+                {
+                  "type": "eq",
+                  "path": [
+                    "role"
+                  ],
+                  "value": "user"
+                },
+                {
+                  "type": "exists",
+                  "path": [
+                    "token"
+                  ]
+                }
+              ]
+            },
+            "obligations": [
+              "1"
+            ]
+          },
+          {
+            "id": "xb98a10ef09b72",
+            "priority": 2,
+            "effect": "allow",
+            "condition": {
+              "type": "and",
+              "xs": [
+                {
+                  "type": "eq",
+                  "path": [
+                    "role"
+                  ],
+                  "value": "user"
+                },
+                {
+                  "type": "exists",
+                  "path": [
+                    "token"
+                  ]
+                }
+              ]
+            },
+            "obligations": [
+              "2"
+            ]
+          }
+        ],
+        "requests": [
+          {
+            "banned": false,
+            "role": "user",
+            "token": null
+          },
+          {
+            "banned": true,
+            "role": "user"
+          },
+          {
+            "banned": null,
+            "role": "other"
+          },
+          {
+            "role": "user"
+          },
+          {},
+          {
+            "banned": true
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T07.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T07.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T07.policy_obligations",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "policy-engine/1",
+        "result": [
+          {
+            "decision": "allow",
+            "rule_ids": [
+              "xb98a10ef09b7"
+            ],
+            "obligations": [
+              "record"
+            ]
+          },
+          {
+            "decision": "deny",
+            "rule_ids": [],
+            "obligations": []
+          },
+          {
+            "decision": "allow",
+            "rule_ids": [
+              "xb98a10ef09b7"
+            ],
+            "obligations": [
+              "record"
+            ]
+          },
+          {
+            "decision": "deny",
+            "rule_ids": [],
+            "obligations": []
+          },
+          {
+            "decision": "deny",
+            "rule_ids": [],
+            "obligations": []
+          },
+          {
+            "decision": "deny",
+            "rule_ids": [],
+            "obligations": []
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T07/target/a5d23fdd1fcc9624",
+      "family": "target",
+      "input": {
+        "rules": [
+          {
+            "id": "x74d0e1d305bf",
+            "priority": 9,
+            "effect": "allow",
+            "condition": {
+              "type": "not",
+              "x": {
+                "type": "eq",
+                "path": [
+                  "banned"
+                ],
+                "value": true
+              }
+            },
+            "obligations": [
+              "record"
+            ]
+          },
+          {
+            "id": "x74d0e1d305bf0",
+            "priority": 0,
+            "effect": "allow",
+            "condition": {
+              "type": "and",
+              "xs": [
+                {
+                  "type": "eq",
+                  "path": [
+                    "role"
+                  ],
+                  "value": "user"
+                },
+                {
+                  "type": "exists",
+                  "path": [
+                    "token"
+                  ]
+                }
+              ]
+            },
+            "obligations": [
+              "0"
+            ]
+          },
+          {
+            "id": "x74d0e1d305bf1",
+            "priority": 1,
+            "effect": "deny",
+            "condition": {
+              "type": "and",
+              "xs": [
+                {
+                  "type": "eq",
+                  "path": [
+                    "role"
+                  ],
+                  "value": "user"
+                },
+                {
+                  "type": "exists",
+                  "path": [
+                    "token"
+                  ]
+                }
+              ]
+            },
+            "obligations": [
+              "1"
+            ]
+          },
+          {
+            "id": "x74d0e1d305bf2",
+            "priority": 2,
+            "effect": "allow",
+            "condition": {
+              "type": "and",
+              "xs": [
+                {
+                  "type": "eq",
+                  "path": [
+                    "role"
+                  ],
+                  "value": "user"
+                },
+                {
+                  "type": "exists",
+                  "path": [
+                    "token"
+                  ]
+                }
+              ]
+            },
+            "obligations": [
+              "2"
+            ]
+          }
+        ],
+        "requests": [
+          {
+            "banned": false,
+            "role": "user",
+            "token": null
+          },
+          {
+            "banned": true,
+            "role": "user"
+          },
+          {
+            "banned": null,
+            "role": "other"
+          },
+          {
+            "role": "user"
+          },
+          {},
+          {
+            "banned": true
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T07.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T07.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T07.policy_obligations",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "policy-engine/1",
+        "result": [
+          {
+            "decision": "allow",
+            "rule_ids": [
+              "x74d0e1d305bf"
+            ],
+            "obligations": [
+              "record"
+            ]
+          },
+          {
+            "decision": "deny",
+            "rule_ids": [],
+            "obligations": []
+          },
+          {
+            "decision": "allow",
+            "rule_ids": [
+              "x74d0e1d305bf"
+            ],
+            "obligations": [
+              "record"
+            ]
+          },
+          {
+            "decision": "deny",
+            "rule_ids": [],
+            "obligations": []
+          },
+          {
+            "decision": "deny",
+            "rule_ids": [],
+            "obligations": []
+          },
+          {
+            "decision": "deny",
+            "rule_ids": [],
+            "obligations": []
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T07/target/1f201e9351bdbb91",
+      "family": "target",
+      "input": {
+        "rules": [
+          {
+            "id": "x20cf9517bbcc",
+            "priority": 9,
+            "effect": "allow",
+            "condition": {
+              "type": "not",
+              "x": {
+                "type": "eq",
+                "path": [
+                  "banned"
+                ],
+                "value": true
+              }
+            },
+            "obligations": [
+              "record"
+            ]
+          },
+          {
+            "id": "x20cf9517bbcc0",
+            "priority": 0,
+            "effect": "allow",
+            "condition": {
+              "type": "and",
+              "xs": [
+                {
+                  "type": "eq",
+                  "path": [
+                    "role"
+                  ],
+                  "value": "user"
+                },
+                {
+                  "type": "exists",
+                  "path": [
+                    "token"
+                  ]
+                }
+              ]
+            },
+            "obligations": [
+              "0"
+            ]
+          },
+          {
+            "id": "x20cf9517bbcc1",
+            "priority": 1,
+            "effect": "deny",
+            "condition": {
+              "type": "and",
+              "xs": [
+                {
+                  "type": "eq",
+                  "path": [
+                    "role"
+                  ],
+                  "value": "user"
+                },
+                {
+                  "type": "exists",
+                  "path": [
+                    "token"
+                  ]
+                }
+              ]
+            },
+            "obligations": [
+              "1"
+            ]
+          },
+          {
+            "id": "x20cf9517bbcc2",
+            "priority": 2,
+            "effect": "allow",
+            "condition": {
+              "type": "and",
+              "xs": [
+                {
+                  "type": "eq",
+                  "path": [
+                    "role"
+                  ],
+                  "value": "user"
+                },
+                {
+                  "type": "exists",
+                  "path": [
+                    "token"
+                  ]
+                }
+              ]
+            },
+            "obligations": [
+              "2"
+            ]
+          }
+        ],
+        "requests": [
+          {
+            "banned": false,
+            "role": "user",
+            "token": null
+          },
+          {
+            "banned": true,
+            "role": "user"
+          },
+          {
+            "banned": null,
+            "role": "other"
+          },
+          {
+            "role": "user"
+          },
+          {},
+          {
+            "banned": true
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T07.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T07.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T07.policy_obligations",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "policy-engine/1",
+        "result": [
+          {
+            "decision": "allow",
+            "rule_ids": [
+              "x20cf9517bbcc"
+            ],
+            "obligations": [
+              "record"
+            ]
+          },
+          {
+            "decision": "deny",
+            "rule_ids": [],
+            "obligations": []
+          },
+          {
+            "decision": "allow",
+            "rule_ids": [
+              "x20cf9517bbcc"
+            ],
+            "obligations": [
+              "record"
+            ]
+          },
+          {
+            "decision": "deny",
+            "rule_ids": [],
+            "obligations": []
+          },
+          {
+            "decision": "deny",
+            "rule_ids": [],
+            "obligations": []
+          },
+          {
+            "decision": "deny",
+            "rule_ids": [],
+            "obligations": []
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T07/target/5ea8f2bfdf2a8c60",
+      "family": "target",
+      "input": {
+        "rules": [
+          {
+            "id": "x44eef8d46b91",
+            "priority": 9,
+            "effect": "allow",
+            "condition": {
+              "type": "not",
+              "x": {
+                "type": "eq",
+                "path": [
+                  "banned"
+                ],
+                "value": true
+              }
+            },
+            "obligations": [
+              "record"
+            ]
+          },
+          {
+            "id": "x44eef8d46b910",
+            "priority": 0,
+            "effect": "allow",
+            "condition": {
+              "type": "and",
+              "xs": [
+                {
+                  "type": "eq",
+                  "path": [
+                    "role"
+                  ],
+                  "value": "user"
+                },
+                {
+                  "type": "exists",
+                  "path": [
+                    "token"
+                  ]
+                }
+              ]
+            },
+            "obligations": [
+              "0"
+            ]
+          },
+          {
+            "id": "x44eef8d46b911",
+            "priority": 1,
+            "effect": "deny",
+            "condition": {
+              "type": "and",
+              "xs": [
+                {
+                  "type": "eq",
+                  "path": [
+                    "role"
+                  ],
+                  "value": "user"
+                },
+                {
+                  "type": "exists",
+                  "path": [
+                    "token"
+                  ]
+                }
+              ]
+            },
+            "obligations": [
+              "1"
+            ]
+          },
+          {
+            "id": "x44eef8d46b912",
+            "priority": 2,
+            "effect": "allow",
+            "condition": {
+              "type": "and",
+              "xs": [
+                {
+                  "type": "eq",
+                  "path": [
+                    "role"
+                  ],
+                  "value": "user"
+                },
+                {
+                  "type": "exists",
+                  "path": [
+                    "token"
+                  ]
+                }
+              ]
+            },
+            "obligations": [
+              "2"
+            ]
+          }
+        ],
+        "requests": [
+          {
+            "banned": false,
+            "role": "user",
+            "token": null
+          },
+          {
+            "banned": true,
+            "role": "user"
+          },
+          {
+            "banned": null,
+            "role": "other"
+          },
+          {
+            "role": "user"
+          },
+          {},
+          {
+            "banned": true
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T07.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T07.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T07.policy_obligations",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "policy-engine/1",
+        "result": [
+          {
+            "decision": "allow",
+            "rule_ids": [
+              "x44eef8d46b91"
+            ],
+            "obligations": [
+              "record"
+            ]
+          },
+          {
+            "decision": "deny",
+            "rule_ids": [],
+            "obligations": []
+          },
+          {
+            "decision": "allow",
+            "rule_ids": [
+              "x44eef8d46b91"
+            ],
+            "obligations": [
+              "record"
+            ]
+          },
+          {
+            "decision": "deny",
+            "rule_ids": [],
+            "obligations": []
+          },
+          {
+            "decision": "deny",
+            "rule_ids": [],
+            "obligations": []
+          },
+          {
+            "decision": "deny",
+            "rule_ids": [],
+            "obligations": []
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T07/target/97ff437731da193a",
+      "family": "target",
+      "input": {
+        "rules": [
+          {
+            "id": "xbb3ac5aa1750",
+            "priority": 9,
+            "effect": "allow",
+            "condition": {
+              "type": "not",
+              "x": {
+                "type": "eq",
+                "path": [
+                  "banned"
+                ],
+                "value": true
+              }
+            },
+            "obligations": [
+              "record"
+            ]
+          },
+          {
+            "id": "xbb3ac5aa17500",
+            "priority": 0,
+            "effect": "allow",
+            "condition": {
+              "type": "and",
+              "xs": [
+                {
+                  "type": "eq",
+                  "path": [
+                    "role"
+                  ],
+                  "value": "user"
+                },
+                {
+                  "type": "exists",
+                  "path": [
+                    "token"
+                  ]
+                }
+              ]
+            },
+            "obligations": [
+              "0"
+            ]
+          },
+          {
+            "id": "xbb3ac5aa17501",
+            "priority": 1,
+            "effect": "deny",
+            "condition": {
+              "type": "and",
+              "xs": [
+                {
+                  "type": "eq",
+                  "path": [
+                    "role"
+                  ],
+                  "value": "user"
+                },
+                {
+                  "type": "exists",
+                  "path": [
+                    "token"
+                  ]
+                }
+              ]
+            },
+            "obligations": [
+              "1"
+            ]
+          },
+          {
+            "id": "xbb3ac5aa17502",
+            "priority": 2,
+            "effect": "allow",
+            "condition": {
+              "type": "and",
+              "xs": [
+                {
+                  "type": "eq",
+                  "path": [
+                    "role"
+                  ],
+                  "value": "user"
+                },
+                {
+                  "type": "exists",
+                  "path": [
+                    "token"
+                  ]
+                }
+              ]
+            },
+            "obligations": [
+              "2"
+            ]
+          }
+        ],
+        "requests": [
+          {
+            "banned": false,
+            "role": "user",
+            "token": null
+          },
+          {
+            "banned": true,
+            "role": "user"
+          },
+          {
+            "banned": null,
+            "role": "other"
+          },
+          {
+            "role": "user"
+          },
+          {},
+          {
+            "banned": true
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T07.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T07.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T07.policy_obligations",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "policy-engine/1",
+        "result": [
+          {
+            "decision": "allow",
+            "rule_ids": [
+              "xbb3ac5aa1750"
+            ],
+            "obligations": [
+              "record"
+            ]
+          },
+          {
+            "decision": "deny",
+            "rule_ids": [],
+            "obligations": []
+          },
+          {
+            "decision": "allow",
+            "rule_ids": [
+              "xbb3ac5aa1750"
+            ],
+            "obligations": [
+              "record"
+            ]
+          },
+          {
+            "decision": "deny",
+            "rule_ids": [],
+            "obligations": []
+          },
+          {
+            "decision": "deny",
+            "rule_ids": [],
+            "obligations": []
+          },
+          {
+            "decision": "deny",
+            "rule_ids": [],
+            "obligations": []
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T07/target/4e8fd40b5c105bb8",
+      "family": "target",
+      "input": {
+        "rules": [
+          {
+            "id": "xaf26bf7eb0a5",
+            "priority": 9,
+            "effect": "allow",
+            "condition": {
+              "type": "not",
+              "x": {
+                "type": "eq",
+                "path": [
+                  "banned"
+                ],
+                "value": true
+              }
+            },
+            "obligations": [
+              "record"
+            ]
+          },
+          {
+            "id": "xaf26bf7eb0a50",
+            "priority": 0,
+            "effect": "allow",
+            "condition": {
+              "type": "and",
+              "xs": [
+                {
+                  "type": "eq",
+                  "path": [
+                    "role"
+                  ],
+                  "value": "user"
+                },
+                {
+                  "type": "exists",
+                  "path": [
+                    "token"
+                  ]
+                }
+              ]
+            },
+            "obligations": [
+              "0"
+            ]
+          },
+          {
+            "id": "xaf26bf7eb0a51",
+            "priority": 1,
+            "effect": "deny",
+            "condition": {
+              "type": "and",
+              "xs": [
+                {
+                  "type": "eq",
+                  "path": [
+                    "role"
+                  ],
+                  "value": "user"
+                },
+                {
+                  "type": "exists",
+                  "path": [
+                    "token"
+                  ]
+                }
+              ]
+            },
+            "obligations": [
+              "1"
+            ]
+          },
+          {
+            "id": "xaf26bf7eb0a52",
+            "priority": 2,
+            "effect": "allow",
+            "condition": {
+              "type": "and",
+              "xs": [
+                {
+                  "type": "eq",
+                  "path": [
+                    "role"
+                  ],
+                  "value": "user"
+                },
+                {
+                  "type": "exists",
+                  "path": [
+                    "token"
+                  ]
+                }
+              ]
+            },
+            "obligations": [
+              "2"
+            ]
+          }
+        ],
+        "requests": [
+          {
+            "banned": false,
+            "role": "user",
+            "token": null
+          },
+          {
+            "banned": true,
+            "role": "user"
+          },
+          {
+            "banned": null,
+            "role": "other"
+          },
+          {
+            "role": "user"
+          },
+          {},
+          {
+            "banned": true
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T07.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T07.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T07.policy_obligations",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "policy-engine/1",
+        "result": [
+          {
+            "decision": "allow",
+            "rule_ids": [
+              "xaf26bf7eb0a5"
+            ],
+            "obligations": [
+              "record"
+            ]
+          },
+          {
+            "decision": "deny",
+            "rule_ids": [],
+            "obligations": []
+          },
+          {
+            "decision": "allow",
+            "rule_ids": [
+              "xaf26bf7eb0a5"
+            ],
+            "obligations": [
+              "record"
+            ]
+          },
+          {
+            "decision": "deny",
+            "rule_ids": [],
+            "obligations": []
+          },
+          {
+            "decision": "deny",
+            "rule_ids": [],
+            "obligations": []
+          },
+          {
+            "decision": "deny",
+            "rule_ids": [],
+            "obligations": []
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T07/target/6ac6e10148083be1",
+      "family": "target",
+      "input": {
+        "rules": [
+          {
+            "id": "x49a1f464f2c8",
+            "priority": 9,
+            "effect": "allow",
+            "condition": {
+              "type": "not",
+              "x": {
+                "type": "eq",
+                "path": [
+                  "banned"
+                ],
+                "value": true
+              }
+            },
+            "obligations": [
+              "record"
+            ]
+          },
+          {
+            "id": "x49a1f464f2c80",
+            "priority": 0,
+            "effect": "allow",
+            "condition": {
+              "type": "and",
+              "xs": [
+                {
+                  "type": "eq",
+                  "path": [
+                    "role"
+                  ],
+                  "value": "user"
+                },
+                {
+                  "type": "exists",
+                  "path": [
+                    "token"
+                  ]
+                }
+              ]
+            },
+            "obligations": [
+              "0"
+            ]
+          },
+          {
+            "id": "x49a1f464f2c81",
+            "priority": 1,
+            "effect": "deny",
+            "condition": {
+              "type": "and",
+              "xs": [
+                {
+                  "type": "eq",
+                  "path": [
+                    "role"
+                  ],
+                  "value": "user"
+                },
+                {
+                  "type": "exists",
+                  "path": [
+                    "token"
+                  ]
+                }
+              ]
+            },
+            "obligations": [
+              "1"
+            ]
+          },
+          {
+            "id": "x49a1f464f2c82",
+            "priority": 2,
+            "effect": "allow",
+            "condition": {
+              "type": "and",
+              "xs": [
+                {
+                  "type": "eq",
+                  "path": [
+                    "role"
+                  ],
+                  "value": "user"
+                },
+                {
+                  "type": "exists",
+                  "path": [
+                    "token"
+                  ]
+                }
+              ]
+            },
+            "obligations": [
+              "2"
+            ]
+          }
+        ],
+        "requests": [
+          {
+            "banned": false,
+            "role": "user",
+            "token": null
+          },
+          {
+            "banned": true,
+            "role": "user"
+          },
+          {
+            "banned": null,
+            "role": "other"
+          },
+          {
+            "role": "user"
+          },
+          {},
+          {
+            "banned": true
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T07.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T07.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T07.policy_obligations",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "policy-engine/1",
+        "result": [
+          {
+            "decision": "allow",
+            "rule_ids": [
+              "x49a1f464f2c8"
+            ],
+            "obligations": [
+              "record"
+            ]
+          },
+          {
+            "decision": "deny",
+            "rule_ids": [],
+            "obligations": []
+          },
+          {
+            "decision": "allow",
+            "rule_ids": [
+              "x49a1f464f2c8"
+            ],
+            "obligations": [
+              "record"
+            ]
+          },
+          {
+            "decision": "deny",
+            "rule_ids": [],
+            "obligations": []
+          },
+          {
+            "decision": "deny",
+            "rule_ids": [],
+            "obligations": []
+          },
+          {
+            "decision": "deny",
+            "rule_ids": [],
+            "obligations": []
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T07/target/86253d92c7ed3ddb",
+      "family": "target",
+      "input": {
+        "rules": [
+          {
+            "id": "x3ea24bba139a",
+            "priority": 9,
+            "effect": "allow",
+            "condition": {
+              "type": "not",
+              "x": {
+                "type": "eq",
+                "path": [
+                  "banned"
+                ],
+                "value": true
+              }
+            },
+            "obligations": [
+              "record"
+            ]
+          },
+          {
+            "id": "x3ea24bba139a0",
+            "priority": 0,
+            "effect": "allow",
+            "condition": {
+              "type": "and",
+              "xs": [
+                {
+                  "type": "eq",
+                  "path": [
+                    "role"
+                  ],
+                  "value": "user"
+                },
+                {
+                  "type": "exists",
+                  "path": [
+                    "token"
+                  ]
+                }
+              ]
+            },
+            "obligations": [
+              "0"
+            ]
+          },
+          {
+            "id": "x3ea24bba139a1",
+            "priority": 1,
+            "effect": "deny",
+            "condition": {
+              "type": "and",
+              "xs": [
+                {
+                  "type": "eq",
+                  "path": [
+                    "role"
+                  ],
+                  "value": "user"
+                },
+                {
+                  "type": "exists",
+                  "path": [
+                    "token"
+                  ]
+                }
+              ]
+            },
+            "obligations": [
+              "1"
+            ]
+          },
+          {
+            "id": "x3ea24bba139a2",
+            "priority": 2,
+            "effect": "allow",
+            "condition": {
+              "type": "and",
+              "xs": [
+                {
+                  "type": "eq",
+                  "path": [
+                    "role"
+                  ],
+                  "value": "user"
+                },
+                {
+                  "type": "exists",
+                  "path": [
+                    "token"
+                  ]
+                }
+              ]
+            },
+            "obligations": [
+              "2"
+            ]
+          }
+        ],
+        "requests": [
+          {
+            "banned": false,
+            "role": "user",
+            "token": null
+          },
+          {
+            "banned": true,
+            "role": "user"
+          },
+          {
+            "banned": null,
+            "role": "other"
+          },
+          {
+            "role": "user"
+          },
+          {},
+          {
+            "banned": true
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T07.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T07.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T07.policy_obligations",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "policy-engine/1",
+        "result": [
+          {
+            "decision": "allow",
+            "rule_ids": [
+              "x3ea24bba139a"
+            ],
+            "obligations": [
+              "record"
+            ]
+          },
+          {
+            "decision": "deny",
+            "rule_ids": [],
+            "obligations": []
+          },
+          {
+            "decision": "allow",
+            "rule_ids": [
+              "x3ea24bba139a"
+            ],
+            "obligations": [
+              "record"
+            ]
+          },
+          {
+            "decision": "deny",
+            "rule_ids": [],
+            "obligations": []
+          },
+          {
+            "decision": "deny",
+            "rule_ids": [],
+            "obligations": []
+          },
+          {
+            "decision": "deny",
+            "rule_ids": [],
+            "obligations": []
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T07/target/129afdb279ceee77",
+      "family": "target",
+      "input": {
+        "rules": [
+          {
+            "id": "x3b3810a08106",
+            "priority": 9,
+            "effect": "allow",
+            "condition": {
+              "type": "not",
+              "x": {
+                "type": "eq",
+                "path": [
+                  "banned"
+                ],
+                "value": true
+              }
+            },
+            "obligations": [
+              "record"
+            ]
+          },
+          {
+            "id": "x3b3810a081060",
+            "priority": 0,
+            "effect": "allow",
+            "condition": {
+              "type": "and",
+              "xs": [
+                {
+                  "type": "eq",
+                  "path": [
+                    "role"
+                  ],
+                  "value": "user"
+                },
+                {
+                  "type": "exists",
+                  "path": [
+                    "token"
+                  ]
+                }
+              ]
+            },
+            "obligations": [
+              "0"
+            ]
+          },
+          {
+            "id": "x3b3810a081061",
+            "priority": 1,
+            "effect": "deny",
+            "condition": {
+              "type": "and",
+              "xs": [
+                {
+                  "type": "eq",
+                  "path": [
+                    "role"
+                  ],
+                  "value": "user"
+                },
+                {
+                  "type": "exists",
+                  "path": [
+                    "token"
+                  ]
+                }
+              ]
+            },
+            "obligations": [
+              "1"
+            ]
+          },
+          {
+            "id": "x3b3810a081062",
+            "priority": 2,
+            "effect": "allow",
+            "condition": {
+              "type": "and",
+              "xs": [
+                {
+                  "type": "eq",
+                  "path": [
+                    "role"
+                  ],
+                  "value": "user"
+                },
+                {
+                  "type": "exists",
+                  "path": [
+                    "token"
+                  ]
+                }
+              ]
+            },
+            "obligations": [
+              "2"
+            ]
+          }
+        ],
+        "requests": [
+          {
+            "banned": false,
+            "role": "user",
+            "token": null
+          },
+          {
+            "banned": true,
+            "role": "user"
+          },
+          {
+            "banned": null,
+            "role": "other"
+          },
+          {
+            "role": "user"
+          },
+          {},
+          {
+            "banned": true
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T07.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T07.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T07.policy_obligations",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "policy-engine/1",
+        "result": [
+          {
+            "decision": "allow",
+            "rule_ids": [
+              "x3b3810a08106"
+            ],
+            "obligations": [
+              "record"
+            ]
+          },
+          {
+            "decision": "deny",
+            "rule_ids": [],
+            "obligations": []
+          },
+          {
+            "decision": "allow",
+            "rule_ids": [
+              "x3b3810a08106"
+            ],
+            "obligations": [
+              "record"
+            ]
+          },
+          {
+            "decision": "deny",
+            "rule_ids": [],
+            "obligations": []
+          },
+          {
+            "decision": "deny",
+            "rule_ids": [],
+            "obligations": []
+          },
+          {
+            "decision": "deny",
+            "rule_ids": [],
+            "obligations": []
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T07/target/615baf687200de10",
+      "family": "target",
+      "input": {
+        "rules": [
+          {
+            "id": "xf553bb972c21",
+            "priority": 9,
+            "effect": "allow",
+            "condition": {
+              "type": "not",
+              "x": {
+                "type": "eq",
+                "path": [
+                  "banned"
+                ],
+                "value": true
+              }
+            },
+            "obligations": [
+              "record"
+            ]
+          },
+          {
+            "id": "xf553bb972c210",
+            "priority": 0,
+            "effect": "allow",
+            "condition": {
+              "type": "and",
+              "xs": [
+                {
+                  "type": "eq",
+                  "path": [
+                    "role"
+                  ],
+                  "value": "user"
+                },
+                {
+                  "type": "exists",
+                  "path": [
+                    "token"
+                  ]
+                }
+              ]
+            },
+            "obligations": [
+              "0"
+            ]
+          },
+          {
+            "id": "xf553bb972c211",
+            "priority": 1,
+            "effect": "deny",
+            "condition": {
+              "type": "and",
+              "xs": [
+                {
+                  "type": "eq",
+                  "path": [
+                    "role"
+                  ],
+                  "value": "user"
+                },
+                {
+                  "type": "exists",
+                  "path": [
+                    "token"
+                  ]
+                }
+              ]
+            },
+            "obligations": [
+              "1"
+            ]
+          },
+          {
+            "id": "xf553bb972c212",
+            "priority": 2,
+            "effect": "allow",
+            "condition": {
+              "type": "and",
+              "xs": [
+                {
+                  "type": "eq",
+                  "path": [
+                    "role"
+                  ],
+                  "value": "user"
+                },
+                {
+                  "type": "exists",
+                  "path": [
+                    "token"
+                  ]
+                }
+              ]
+            },
+            "obligations": [
+              "2"
+            ]
+          }
+        ],
+        "requests": [
+          {
+            "banned": false,
+            "role": "user",
+            "token": null
+          },
+          {
+            "banned": true,
+            "role": "user"
+          },
+          {
+            "banned": null,
+            "role": "other"
+          },
+          {
+            "role": "user"
+          },
+          {},
+          {
+            "banned": true
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T07.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T07.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T07.policy_obligations",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "policy-engine/1",
+        "result": [
+          {
+            "decision": "allow",
+            "rule_ids": [
+              "xf553bb972c21"
+            ],
+            "obligations": [
+              "record"
+            ]
+          },
+          {
+            "decision": "deny",
+            "rule_ids": [],
+            "obligations": []
+          },
+          {
+            "decision": "allow",
+            "rule_ids": [
+              "xf553bb972c21"
+            ],
+            "obligations": [
+              "record"
+            ]
+          },
+          {
+            "decision": "deny",
+            "rule_ids": [],
+            "obligations": []
+          },
+          {
+            "decision": "deny",
+            "rule_ids": [],
+            "obligations": []
+          },
+          {
+            "decision": "deny",
+            "rule_ids": [],
+            "obligations": []
+          }
+        ]
+      }
+    }
+  ]
+}

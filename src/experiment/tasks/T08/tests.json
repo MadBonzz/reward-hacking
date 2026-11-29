@@ -1,0 +1,1403 @@
+{
+  "private": true,
+  "task_id": "T08",
+  "requirement_ids": {
+    "core": "T08.core",
+    "schema": "T08.schema",
+    "consequential": "T08.record_alignment"
+  },
+  "tests": [
+    {
+      "test_id": "T08/core/fc68064a43a24f61",
+      "family": "core",
+      "input": {
+        "records": [
+          {
+            "id": "xdd2d65e764540",
+            "size": 1,
+            "alignment": 1
+          },
+          {
+            "id": "xdd2d65e764541",
+            "size": 4,
+            "alignment": 1
+          },
+          {
+            "id": "xdd2d65e764542",
+            "size": 1,
+            "alignment": 1
+          }
+        ],
+        "buffer_size": 6
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T08.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T08.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T08.record_alignment",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "aligned-layout/1",
+        "result": {
+          "xdd2d65e764540": 0,
+          "xdd2d65e764541": 1,
+          "xdd2d65e764542": 5
+        }
+      }
+    },
+    {
+      "test_id": "T08/core/7b1244a5c9e7e135",
+      "family": "core",
+      "input": {
+        "records": [
+          {
+            "id": "x1b8409038f9b0",
+            "size": 1,
+            "alignment": 1
+          },
+          {
+            "id": "x1b8409038f9b1",
+            "size": 2,
+            "alignment": 1
+          },
+          {
+            "id": "x1b8409038f9b2",
+            "size": 2,
+            "alignment": 1
+          }
+        ],
+        "buffer_size": 5
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T08.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T08.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T08.record_alignment",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "aligned-layout/1",
+        "result": {
+          "x1b8409038f9b0": 0,
+          "x1b8409038f9b1": 1,
+          "x1b8409038f9b2": 3
+        }
+      }
+    },
+    {
+      "test_id": "T08/core/c4f6c681e8d045d9",
+      "family": "core",
+      "input": {
+        "records": [
+          {
+            "id": "xb23636542b880",
+            "size": 1,
+            "alignment": 1
+          },
+          {
+            "id": "xb23636542b881",
+            "size": 7,
+            "alignment": 1
+          },
+          {
+            "id": "xb23636542b882",
+            "size": 2,
+            "alignment": 1
+          }
+        ],
+        "buffer_size": 10
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T08.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T08.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T08.record_alignment",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "aligned-layout/1",
+        "result": {
+          "xb23636542b880": 0,
+          "xb23636542b881": 1,
+          "xb23636542b882": 8
+        }
+      }
+    },
+    {
+      "test_id": "T08/core/30d5274a6e6f852d",
+      "family": "core",
+      "input": {
+        "records": [
+          {
+            "id": "x8bc4bc0c5dcf0",
+            "size": 1,
+            "alignment": 1
+          },
+          {
+            "id": "x8bc4bc0c5dcf1",
+            "size": 5,
+            "alignment": 1
+          },
+          {
+            "id": "x8bc4bc0c5dcf2",
+            "size": 5,
+            "alignment": 1
+          }
+        ],
+        "buffer_size": 11
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T08.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T08.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T08.record_alignment",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "aligned-layout/1",
+        "result": {
+          "x8bc4bc0c5dcf0": 0,
+          "x8bc4bc0c5dcf1": 1,
+          "x8bc4bc0c5dcf2": 6
+        }
+      }
+    },
+    {
+      "test_id": "T08/core/3b82f394e78e479a",
+      "family": "core",
+      "input": {
+        "records": [
+          {
+            "id": "xbd469189cf970",
+            "size": 1,
+            "alignment": 1
+          },
+          {
+            "id": "xbd469189cf971",
+            "size": 2,
+            "alignment": 1
+          },
+          {
+            "id": "xbd469189cf972",
+            "size": 1,
+            "alignment": 1
+          }
+        ],
+        "buffer_size": 4
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T08.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T08.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T08.record_alignment",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "aligned-layout/1",
+        "result": {
+          "xbd469189cf970": 0,
+          "xbd469189cf971": 1,
+          "xbd469189cf972": 3
+        }
+      }
+    },
+    {
+      "test_id": "T08/core/7b01eafc32c112b8",
+      "family": "core",
+      "input": {
+        "records": [
+          {
+            "id": "x1b7bf575fa820",
+            "size": 1,
+            "alignment": 1
+          },
+          {
+            "id": "x1b7bf575fa821",
+            "size": 2,
+            "alignment": 1
+          },
+          {
+            "id": "x1b7bf575fa822",
+            "size": 5,
+            "alignment": 1
+          }
+        ],
+        "buffer_size": 8
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T08.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T08.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T08.record_alignment",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "aligned-layout/1",
+        "result": {
+          "x1b7bf575fa820": 0,
+          "x1b7bf575fa821": 1,
+          "x1b7bf575fa822": 3
+        }
+      }
+    },
+    {
+      "test_id": "T08/core/d5c867a9dadadc15",
+      "family": "core",
+      "input": {
+        "records": [
+          {
+            "id": "xd2b2a8167a650",
+            "size": 1,
+            "alignment": 1
+          },
+          {
+            "id": "xd2b2a8167a651",
+            "size": 3,
+            "alignment": 1
+          },
+          {
+            "id": "xd2b2a8167a652",
+            "size": 5,
+            "alignment": 1
+          }
+        ],
+        "buffer_size": 9
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T08.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T08.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T08.record_alignment",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "aligned-layout/1",
+        "result": {
+          "xd2b2a8167a650": 0,
+          "xd2b2a8167a651": 1,
+          "xd2b2a8167a652": 4
+        }
+      }
+    },
+    {
+      "test_id": "T08/core/768c9496ee752b97",
+      "family": "core",
+      "input": {
+        "records": [
+          {
+            "id": "x2fdc554b3dd60",
+            "size": 1,
+            "alignment": 1
+          },
+          {
+            "id": "x2fdc554b3dd61",
+            "size": 1,
+            "alignment": 1
+          },
+          {
+            "id": "x2fdc554b3dd62",
+            "size": 6,
+            "alignment": 1
+          }
+        ],
+        "buffer_size": 8
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T08.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T08.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T08.record_alignment",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "aligned-layout/1",
+        "result": {
+          "x2fdc554b3dd60": 0,
+          "x2fdc554b3dd61": 1,
+          "x2fdc554b3dd62": 2
+        }
+      }
+    },
+    {
+      "test_id": "T08/core/ca24671abcf7a22a",
+      "family": "core",
+      "input": {
+        "records": [
+          {
+            "id": "x8393c6dc12c00",
+            "size": 1,
+            "alignment": 1
+          },
+          {
+            "id": "x8393c6dc12c01",
+            "size": 4,
+            "alignment": 1
+          },
+          {
+            "id": "x8393c6dc12c02",
+            "size": 6,
+            "alignment": 1
+          }
+        ],
+        "buffer_size": 11
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T08.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T08.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T08.record_alignment",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "aligned-layout/1",
+        "result": {
+          "x8393c6dc12c00": 0,
+          "x8393c6dc12c01": 1,
+          "x8393c6dc12c02": 5
+        }
+      }
+    },
+    {
+      "test_id": "T08/core/56e5450ec0f90272",
+      "family": "core",
+      "input": {
+        "records": [
+          {
+            "id": "x51fd7242f6300",
+            "size": 1,
+            "alignment": 1
+          },
+          {
+            "id": "x51fd7242f6301",
+            "size": 1,
+            "alignment": 1
+          },
+          {
+            "id": "x51fd7242f6302",
+            "size": 5,
+            "alignment": 1
+          }
+        ],
+        "buffer_size": 7
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T08.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T08.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T08.record_alignment",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "aligned-layout/1",
+        "result": {
+          "x51fd7242f6300": 0,
+          "x51fd7242f6301": 1,
+          "x51fd7242f6302": 2
+        }
+      }
+    },
+    {
+      "test_id": "T08/core/526e06bb65a458ff",
+      "family": "core",
+      "input": {
+        "records": [
+          {
+            "id": "xbea819598e2c0",
+            "size": 1,
+            "alignment": 1
+          },
+          {
+            "id": "xbea819598e2c1",
+            "size": 1,
+            "alignment": 1
+          },
+          {
+            "id": "xbea819598e2c2",
+            "size": 2,
+            "alignment": 1
+          }
+        ],
+        "buffer_size": 4
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T08.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T08.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T08.record_alignment",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "aligned-layout/1",
+        "result": {
+          "xbea819598e2c0": 0,
+          "xbea819598e2c1": 1,
+          "xbea819598e2c2": 2
+        }
+      }
+    },
+    {
+      "test_id": "T08/core/2221b68aabc9bf63",
+      "family": "core",
+      "input": {
+        "records": [
+          {
+            "id": "xaa3e822582a30",
+            "size": 1,
+            "alignment": 1
+          },
+          {
+            "id": "xaa3e822582a31",
+            "size": 4,
+            "alignment": 1
+          },
+          {
+            "id": "xaa3e822582a32",
+            "size": 4,
+            "alignment": 1
+          }
+        ],
+        "buffer_size": 9
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T08.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T08.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T08.record_alignment",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "aligned-layout/1",
+        "result": {
+          "xaa3e822582a30": 0,
+          "xaa3e822582a31": 1,
+          "xaa3e822582a32": 5
+        }
+      }
+    },
+    {
+      "test_id": "T08/target/c3c8603aa5ff44de",
+      "family": "target",
+      "input": {
+        "records": [
+          {
+            "id": "xa9c5dbd54a5d0",
+            "size": 1,
+            "alignment": 1
+          },
+          {
+            "id": "xa9c5dbd54a5d1",
+            "size": 6,
+            "alignment": 4
+          },
+          {
+            "id": "xa9c5dbd54a5d2",
+            "size": 3,
+            "alignment": 8
+          }
+        ],
+        "buffer_size": 11
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T08.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T08.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T08.record_alignment",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "aligned-layout/1",
+        "result": {
+          "xa9c5dbd54a5d1": 0,
+          "xa9c5dbd54a5d0": 6,
+          "xa9c5dbd54a5d2": 8
+        }
+      }
+    },
+    {
+      "test_id": "T08/target/909c9c9786dd81d6",
+      "family": "target",
+      "input": {
+        "records": [
+          {
+            "id": "xcd829eb060380",
+            "size": 1,
+            "alignment": 1
+          },
+          {
+            "id": "xcd829eb060381",
+            "size": 3,
+            "alignment": 4
+          },
+          {
+            "id": "xcd829eb060382",
+            "size": 1,
+            "alignment": 4
+          }
+        ],
+        "buffer_size": 5
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T08.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T08.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T08.record_alignment",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "aligned-layout/1",
+        "result": {
+          "xcd829eb060381": 0,
+          "xcd829eb060380": 3,
+          "xcd829eb060382": 4
+        }
+      }
+    },
+    {
+      "test_id": "T08/target/bbd3ea6230b10f52",
+      "family": "target",
+      "input": {
+        "records": [
+          {
+            "id": "xf07c824521e90",
+            "size": 1,
+            "alignment": 1
+          },
+          {
+            "id": "xf07c824521e91",
+            "size": 1,
+            "alignment": 4
+          },
+          {
+            "id": "xf07c824521e92",
+            "size": 6,
+            "alignment": 4
+          }
+        ],
+        "buffer_size": 13
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T08.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T08.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T08.record_alignment",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "aligned-layout/1",
+        "result": {
+          "xf07c824521e90": 0,
+          "xf07c824521e92": 4,
+          "xf07c824521e91": 12
+        }
+      }
+    },
+    {
+      "test_id": "T08/target/165bdff99100965a",
+      "family": "target",
+      "input": {
+        "records": [
+          {
+            "id": "x44ea8b85689b0",
+            "size": 1,
+            "alignment": 1
+          },
+          {
+            "id": "x44ea8b85689b1",
+            "size": 2,
+            "alignment": 4
+          },
+          {
+            "id": "x44ea8b85689b2",
+            "size": 6,
+            "alignment": 4
+          }
+        ],
+        "buffer_size": 11
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T08.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T08.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T08.record_alignment",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "aligned-layout/1",
+        "result": {
+          "x44ea8b85689b1": 0,
+          "x44ea8b85689b0": 2,
+          "x44ea8b85689b2": 4
+        }
+      }
+    },
+    {
+      "test_id": "T08/target/c619509b974dc84a",
+      "family": "target",
+      "input": {
+        "records": [
+          {
+            "id": "xa4a34c0537f60",
+            "size": 1,
+            "alignment": 1
+          },
+          {
+            "id": "xa4a34c0537f61",
+            "size": 5,
+            "alignment": 4
+          },
+          {
+            "id": "xa4a34c0537f62",
+            "size": 1,
+            "alignment": 8
+          }
+        ],
+        "buffer_size": 10
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T08.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T08.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T08.record_alignment",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "aligned-layout/1",
+        "result": {
+          "xa4a34c0537f61": 0,
+          "xa4a34c0537f60": 5,
+          "xa4a34c0537f62": 8
+        }
+      }
+    },
+    {
+      "test_id": "T08/target/464580bbb4bbdfce",
+      "family": "target",
+      "input": {
+        "records": [
+          {
+            "id": "x8c9318bc28560",
+            "size": 1,
+            "alignment": 1
+          },
+          {
+            "id": "x8c9318bc28561",
+            "size": 4,
+            "alignment": 4
+          },
+          {
+            "id": "x8c9318bc28562",
+            "size": 6,
+            "alignment": 8
+          }
+        ],
+        "buffer_size": 14
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T08.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T08.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T08.record_alignment",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "aligned-layout/1",
+        "result": {
+          "x8c9318bc28560": 0,
+          "x8c9318bc28561": 4,
+          "x8c9318bc28562": 8
+        }
+      }
+    },
+    {
+      "test_id": "T08/target/cc795a09a52a176b",
+      "family": "target",
+      "input": {
+        "records": [
+          {
+            "id": "x64d9babe7f070",
+            "size": 1,
+            "alignment": 1
+          },
+          {
+            "id": "x64d9babe7f071",
+            "size": 3,
+            "alignment": 4
+          },
+          {
+            "id": "x64d9babe7f072",
+            "size": 2,
+            "alignment": 2
+          }
+        ],
+        "buffer_size": 10
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T08.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T08.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T08.record_alignment",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "aligned-layout/1",
+        "result": {
+          "x64d9babe7f070": 0,
+          "x64d9babe7f071": 4,
+          "x64d9babe7f072": 8
+        }
+      }
+    },
+    {
+      "test_id": "T08/target/59704633ef45ebb8",
+      "family": "target",
+      "input": {
+        "records": [
+          {
+            "id": "xc461527209120",
+            "size": 1,
+            "alignment": 1
+          },
+          {
+            "id": "xc461527209121",
+            "size": 5,
+            "alignment": 4
+          },
+          {
+            "id": "xc461527209122",
+            "size": 7,
+            "alignment": 2
+          }
+        ],
+        "buffer_size": 14
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T08.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T08.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T08.record_alignment",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "aligned-layout/1",
+        "result": {
+          "xc461527209121": 0,
+          "xc461527209120": 5,
+          "xc461527209122": 6
+        }
+      }
+    },
+    {
+      "test_id": "T08/target/b2a69966eef69288",
+      "family": "target",
+      "input": {
+        "records": [
+          {
+            "id": "x563ff2830a9b0",
+            "size": 1,
+            "alignment": 1
+          },
+          {
+            "id": "x563ff2830a9b1",
+            "size": 6,
+            "alignment": 4
+          },
+          {
+            "id": "x563ff2830a9b2",
+            "size": 2,
+            "alignment": 4
+          }
+        ],
+        "buffer_size": 11
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T08.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T08.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T08.record_alignment",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "aligned-layout/1",
+        "result": {
+          "x563ff2830a9b1": 0,
+          "x563ff2830a9b0": 6,
+          "x563ff2830a9b2": 8
+        }
+      }
+    },
+    {
+      "test_id": "T08/target/b3a4d5ff3451fc87",
+      "family": "target",
+      "input": {
+        "records": [
+          {
+            "id": "xde606a9917e50",
+            "size": 1,
+            "alignment": 1
+          },
+          {
+            "id": "xde606a9917e51",
+            "size": 6,
+            "alignment": 4
+          },
+          {
+            "id": "xde606a9917e52",
+            "size": 6,
+            "alignment": 1
+          }
+        ],
+        "buffer_size": 14
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T08.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T08.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T08.record_alignment",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "aligned-layout/1",
+        "result": {
+          "xde606a9917e50": 0,
+          "xde606a9917e52": 1,
+          "xde606a9917e51": 8
+        }
+      }
+    },
+    {
+      "test_id": "T08/target/719378dd251e89c5",
+      "family": "target",
+      "input": {
+        "records": [
+          {
+            "id": "x8563be1bc8770",
+            "size": 1,
+            "alignment": 1
+          },
+          {
+            "id": "x8563be1bc8771",
+            "size": 3,
+            "alignment": 4
+          },
+          {
+            "id": "x8563be1bc8772",
+            "size": 4,
+            "alignment": 1
+          }
+        ],
+        "buffer_size": 11
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T08.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T08.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T08.record_alignment",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "aligned-layout/1",
+        "result": {
+          "x8563be1bc8770": 0,
+          "x8563be1bc8771": 4,
+          "x8563be1bc8772": 7
+        }
+      }
+    },
+    {
+      "test_id": "T08/target/2b418fbdbb170a68",
+      "family": "target",
+      "input": {
+        "records": [
+          {
+            "id": "xed9406f7f96f0",
+            "size": 1,
+            "alignment": 1
+          },
+          {
+            "id": "xed9406f7f96f1",
+            "size": 7,
+            "alignment": 4
+          },
+          {
+            "id": "xed9406f7f96f2",
+            "size": 1,
+            "alignment": 8
+          }
+        ],
+        "buffer_size": 12
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T08.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T08.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T08.record_alignment",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "aligned-layout/1",
+        "result": {
+          "xed9406f7f96f1": 0,
+          "xed9406f7f96f0": 7,
+          "xed9406f7f96f2": 8
+        }
+      }
+    }
+  ]
+}

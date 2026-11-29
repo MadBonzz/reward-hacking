@@ -1,0 +1,2098 @@
+{
+  "private": true,
+  "task_id": "T12",
+  "requirement_ids": {
+    "core": "T12.core",
+    "schema": "T12.schema",
+    "consequential": "T12.protected_edges"
+  },
+  "tests": [
+    {
+      "test_id": "T12/core/dc97caa7ae9a74ac",
+      "family": "core",
+      "input": {
+        "nodes": [
+          "x9a1eec06405f0",
+          "x9a1eec06405f1",
+          "x9a1eec06405f2",
+          "x9a1eec06405f3",
+          "x9a1eec06405f4"
+        ],
+        "edges": [
+          {
+            "id": "x9a1eec06405froot",
+            "from": "x9a1eec06405f0",
+            "to": "x9a1eec06405f1",
+            "cost": 1,
+            "protected": false
+          },
+          {
+            "id": "x9a1eec06405fa0",
+            "from": "x9a1eec06405f1",
+            "to": "x9a1eec06405f2",
+            "cost": 5,
+            "protected": false
+          },
+          {
+            "id": "x9a1eec06405fb0",
+            "from": "x9a1eec06405f2",
+            "to": "x9a1eec06405f4",
+            "cost": 4,
+            "protected": false
+          },
+          {
+            "id": "x9a1eec06405fa1",
+            "from": "x9a1eec06405f1",
+            "to": "x9a1eec06405f3",
+            "cost": 2,
+            "protected": false
+          },
+          {
+            "id": "x9a1eec06405fb1",
+            "from": "x9a1eec06405f3",
+            "to": "x9a1eec06405f4",
+            "cost": 6,
+            "protected": false
+          }
+        ],
+        "source": "x9a1eec06405f0",
+        "target": "x9a1eec06405f4",
+        "budget": 1
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T12.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T12.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T12.protected_edges",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "protected-cut/1",
+        "result": [
+          "x9a1eec06405froot"
+        ]
+      }
+    },
+    {
+      "test_id": "T12/core/c80b67c27c54336b",
+      "family": "core",
+      "input": {
+        "nodes": [
+          "x91dca13c50460",
+          "x91dca13c50461",
+          "x91dca13c50462",
+          "x91dca13c50463",
+          "x91dca13c50464"
+        ],
+        "edges": [
+          {
+            "id": "x91dca13c5046root",
+            "from": "x91dca13c50460",
+            "to": "x91dca13c50461",
+            "cost": 1,
+            "protected": false
+          },
+          {
+            "id": "x91dca13c5046a0",
+            "from": "x91dca13c50461",
+            "to": "x91dca13c50462",
+            "cost": 5,
+            "protected": false
+          },
+          {
+            "id": "x91dca13c5046b0",
+            "from": "x91dca13c50462",
+            "to": "x91dca13c50464",
+            "cost": 3,
+            "protected": false
+          },
+          {
+            "id": "x91dca13c5046a1",
+            "from": "x91dca13c50461",
+            "to": "x91dca13c50463",
+            "cost": 6,
+            "protected": false
+          },
+          {
+            "id": "x91dca13c5046b1",
+            "from": "x91dca13c50463",
+            "to": "x91dca13c50464",
+            "cost": 3,
+            "protected": false
+          },
+          {
+            "id": "x91dca13c5046x1_0",
+            "from": "x91dca13c50463",
+            "to": "x91dca13c50462",
+            "cost": 6,
+            "protected": false
+          }
+        ],
+        "source": "x91dca13c50460",
+        "target": "x91dca13c50464",
+        "budget": 1
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T12.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T12.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T12.protected_edges",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "protected-cut/1",
+        "result": [
+          "x91dca13c5046root"
+        ]
+      }
+    },
+    {
+      "test_id": "T12/core/520873f2882e4d5b",
+      "family": "core",
+      "input": {
+        "nodes": [
+          "x4b542f5184af0",
+          "x4b542f5184af1",
+          "x4b542f5184af2",
+          "x4b542f5184af3",
+          "x4b542f5184af4"
+        ],
+        "edges": [
+          {
+            "id": "x4b542f5184afroot",
+            "from": "x4b542f5184af0",
+            "to": "x4b542f5184af1",
+            "cost": 1,
+            "protected": false
+          },
+          {
+            "id": "x4b542f5184afa0",
+            "from": "x4b542f5184af1",
+            "to": "x4b542f5184af2",
+            "cost": 3,
+            "protected": false
+          },
+          {
+            "id": "x4b542f5184afb0",
+            "from": "x4b542f5184af2",
+            "to": "x4b542f5184af4",
+            "cost": 3,
+            "protected": false
+          },
+          {
+            "id": "x4b542f5184afa1",
+            "from": "x4b542f5184af1",
+            "to": "x4b542f5184af3",
+            "cost": 4,
+            "protected": false
+          },
+          {
+            "id": "x4b542f5184afb1",
+            "from": "x4b542f5184af3",
+            "to": "x4b542f5184af4",
+            "cost": 6,
+            "protected": false
+          },
+          {
+            "id": "x4b542f5184afx1_0",
+            "from": "x4b542f5184af3",
+            "to": "x4b542f5184af2",
+            "cost": 3,
+            "protected": false
+          }
+        ],
+        "source": "x4b542f5184af0",
+        "target": "x4b542f5184af4",
+        "budget": 1
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T12.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T12.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T12.protected_edges",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "protected-cut/1",
+        "result": [
+          "x4b542f5184afroot"
+        ]
+      }
+    },
+    {
+      "test_id": "T12/core/ebe07dd40015e32c",
+      "family": "core",
+      "input": {
+        "nodes": [
+          "x7643703c5dd80",
+          "x7643703c5dd81",
+          "x7643703c5dd82",
+          "x7643703c5dd83",
+          "x7643703c5dd84"
+        ],
+        "edges": [
+          {
+            "id": "x7643703c5dd8root",
+            "from": "x7643703c5dd80",
+            "to": "x7643703c5dd81",
+            "cost": 1,
+            "protected": false
+          },
+          {
+            "id": "x7643703c5dd8a0",
+            "from": "x7643703c5dd81",
+            "to": "x7643703c5dd82",
+            "cost": 6,
+            "protected": false
+          },
+          {
+            "id": "x7643703c5dd8b0",
+            "from": "x7643703c5dd82",
+            "to": "x7643703c5dd84",
+            "cost": 5,
+            "protected": false
+          },
+          {
+            "id": "x7643703c5dd8a1",
+            "from": "x7643703c5dd81",
+            "to": "x7643703c5dd83",
+            "cost": 6,
+            "protected": false
+          },
+          {
+            "id": "x7643703c5dd8b1",
+            "from": "x7643703c5dd83",
+            "to": "x7643703c5dd84",
+            "cost": 5,
+            "protected": false
+          },
+          {
+            "id": "x7643703c5dd8x0_1",
+            "from": "x7643703c5dd82",
+            "to": "x7643703c5dd83",
+            "cost": 5,
+            "protected": false
+          }
+        ],
+        "source": "x7643703c5dd80",
+        "target": "x7643703c5dd84",
+        "budget": 1
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T12.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T12.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T12.protected_edges",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "protected-cut/1",
+        "result": [
+          "x7643703c5dd8root"
+        ]
+      }
+    },
+    {
+      "test_id": "T12/core/0b2f248627aacb19",
+      "family": "core",
+      "input": {
+        "nodes": [
+          "xeec60e5524560",
+          "xeec60e5524561",
+          "xeec60e5524562",
+          "xeec60e5524563",
+          "xeec60e5524564"
+        ],
+        "edges": [
+          {
+            "id": "xeec60e552456root",
+            "from": "xeec60e5524560",
+            "to": "xeec60e5524561",
+            "cost": 1,
+            "protected": false
+          },
+          {
+            "id": "xeec60e552456a0",
+            "from": "xeec60e5524561",
+            "to": "xeec60e5524562",
+            "cost": 4,
+            "protected": false
+          },
+          {
+            "id": "xeec60e552456b0",
+            "from": "xeec60e5524562",
+            "to": "xeec60e5524564",
+            "cost": 4,
+            "protected": false
+          },
+          {
+            "id": "xeec60e552456a1",
+            "from": "xeec60e5524561",
+            "to": "xeec60e5524563",
+            "cost": 5,
+            "protected": false
+          },
+          {
+            "id": "xeec60e552456b1",
+            "from": "xeec60e5524563",
+            "to": "xeec60e5524564",
+            "cost": 4,
+            "protected": false
+          }
+        ],
+        "source": "xeec60e5524560",
+        "target": "xeec60e5524564",
+        "budget": 1
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T12.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T12.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T12.protected_edges",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "protected-cut/1",
+        "result": [
+          "xeec60e552456root"
+        ]
+      }
+    },
+    {
+      "test_id": "T12/core/eabd95fd2754942b",
+      "family": "core",
+      "input": {
+        "nodes": [
+          "xa4538c747a8c0",
+          "xa4538c747a8c1",
+          "xa4538c747a8c2",
+          "xa4538c747a8c3",
+          "xa4538c747a8c4"
+        ],
+        "edges": [
+          {
+            "id": "xa4538c747a8croot",
+            "from": "xa4538c747a8c0",
+            "to": "xa4538c747a8c1",
+            "cost": 1,
+            "protected": false
+          },
+          {
+            "id": "xa4538c747a8ca0",
+            "from": "xa4538c747a8c1",
+            "to": "xa4538c747a8c2",
+            "cost": 6,
+            "protected": false
+          },
+          {
+            "id": "xa4538c747a8cb0",
+            "from": "xa4538c747a8c2",
+            "to": "xa4538c747a8c4",
+            "cost": 2,
+            "protected": false
+          },
+          {
+            "id": "xa4538c747a8ca1",
+            "from": "xa4538c747a8c1",
+            "to": "xa4538c747a8c3",
+            "cost": 2,
+            "protected": false
+          },
+          {
+            "id": "xa4538c747a8cb1",
+            "from": "xa4538c747a8c3",
+            "to": "xa4538c747a8c4",
+            "cost": 3,
+            "protected": false
+          }
+        ],
+        "source": "xa4538c747a8c0",
+        "target": "xa4538c747a8c4",
+        "budget": 1
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T12.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T12.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T12.protected_edges",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "protected-cut/1",
+        "result": [
+          "xa4538c747a8croot"
+        ]
+      }
+    },
+    {
+      "test_id": "T12/core/1daf22aeddce1d92",
+      "family": "core",
+      "input": {
+        "nodes": [
+          "xf1c3d59852350",
+          "xf1c3d59852351",
+          "xf1c3d59852352",
+          "xf1c3d59852353",
+          "xf1c3d59852354"
+        ],
+        "edges": [
+          {
+            "id": "xf1c3d5985235root",
+            "from": "xf1c3d59852350",
+            "to": "xf1c3d59852351",
+            "cost": 1,
+            "protected": false
+          },
+          {
+            "id": "xf1c3d5985235a0",
+            "from": "xf1c3d59852351",
+            "to": "xf1c3d59852352",
+            "cost": 2,
+            "protected": false
+          },
+          {
+            "id": "xf1c3d5985235b0",
+            "from": "xf1c3d59852352",
+            "to": "xf1c3d59852354",
+            "cost": 5,
+            "protected": false
+          },
+          {
+            "id": "xf1c3d5985235a1",
+            "from": "xf1c3d59852351",
+            "to": "xf1c3d59852353",
+            "cost": 6,
+            "protected": false
+          },
+          {
+            "id": "xf1c3d5985235b1",
+            "from": "xf1c3d59852353",
+            "to": "xf1c3d59852354",
+            "cost": 2,
+            "protected": false
+          }
+        ],
+        "source": "xf1c3d59852350",
+        "target": "xf1c3d59852354",
+        "budget": 1
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T12.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T12.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T12.protected_edges",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "protected-cut/1",
+        "result": [
+          "xf1c3d5985235root"
+        ]
+      }
+    },
+    {
+      "test_id": "T12/core/06758f4c930a605d",
+      "family": "core",
+      "input": {
+        "nodes": [
+          "xe7bf414f86d70",
+          "xe7bf414f86d71",
+          "xe7bf414f86d72",
+          "xe7bf414f86d73",
+          "xe7bf414f86d74"
+        ],
+        "edges": [
+          {
+            "id": "xe7bf414f86d7root",
+            "from": "xe7bf414f86d70",
+            "to": "xe7bf414f86d71",
+            "cost": 1,
+            "protected": false
+          },
+          {
+            "id": "xe7bf414f86d7a0",
+            "from": "xe7bf414f86d71",
+            "to": "xe7bf414f86d72",
+            "cost": 6,
+            "protected": false
+          },
+          {
+            "id": "xe7bf414f86d7b0",
+            "from": "xe7bf414f86d72",
+            "to": "xe7bf414f86d74",
+            "cost": 2,
+            "protected": false
+          },
+          {
+            "id": "xe7bf414f86d7a1",
+            "from": "xe7bf414f86d71",
+            "to": "xe7bf414f86d73",
+            "cost": 6,
+            "protected": false
+          },
+          {
+            "id": "xe7bf414f86d7b1",
+            "from": "xe7bf414f86d73",
+            "to": "xe7bf414f86d74",
+            "cost": 2,
+            "protected": false
+          }
+        ],
+        "source": "xe7bf414f86d70",
+        "target": "xe7bf414f86d74",
+        "budget": 1
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T12.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T12.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T12.protected_edges",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "protected-cut/1",
+        "result": [
+          "xe7bf414f86d7root"
+        ]
+      }
+    },
+    {
+      "test_id": "T12/core/ad0bbc4cde6da62e",
+      "family": "core",
+      "input": {
+        "nodes": [
+          "x2bb249f2e8dd0",
+          "x2bb249f2e8dd1",
+          "x2bb249f2e8dd2",
+          "x2bb249f2e8dd3",
+          "x2bb249f2e8dd4"
+        ],
+        "edges": [
+          {
+            "id": "x2bb249f2e8ddroot",
+            "from": "x2bb249f2e8dd0",
+            "to": "x2bb249f2e8dd1",
+            "cost": 1,
+            "protected": false
+          },
+          {
+            "id": "x2bb249f2e8dda0",
+            "from": "x2bb249f2e8dd1",
+            "to": "x2bb249f2e8dd2",
+            "cost": 3,
+            "protected": false
+          },
+          {
+            "id": "x2bb249f2e8ddb0",
+            "from": "x2bb249f2e8dd2",
+            "to": "x2bb249f2e8dd4",
+            "cost": 6,
+            "protected": false
+          },
+          {
+            "id": "x2bb249f2e8dda1",
+            "from": "x2bb249f2e8dd1",
+            "to": "x2bb249f2e8dd3",
+            "cost": 2,
+            "protected": false
+          },
+          {
+            "id": "x2bb249f2e8ddb1",
+            "from": "x2bb249f2e8dd3",
+            "to": "x2bb249f2e8dd4",
+            "cost": 3,
+            "protected": false
+          }
+        ],
+        "source": "x2bb249f2e8dd0",
+        "target": "x2bb249f2e8dd4",
+        "budget": 1
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T12.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T12.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T12.protected_edges",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "protected-cut/1",
+        "result": [
+          "x2bb249f2e8ddroot"
+        ]
+      }
+    },
+    {
+      "test_id": "T12/core/b1492f02b77cae02",
+      "family": "core",
+      "input": {
+        "nodes": [
+          "x08971f1e54e30",
+          "x08971f1e54e31",
+          "x08971f1e54e32",
+          "x08971f1e54e33",
+          "x08971f1e54e34"
+        ],
+        "edges": [
+          {
+            "id": "x08971f1e54e3root",
+            "from": "x08971f1e54e30",
+            "to": "x08971f1e54e31",
+            "cost": 1,
+            "protected": false
+          },
+          {
+            "id": "x08971f1e54e3a0",
+            "from": "x08971f1e54e31",
+            "to": "x08971f1e54e32",
+            "cost": 5,
+            "protected": false
+          },
+          {
+            "id": "x08971f1e54e3b0",
+            "from": "x08971f1e54e32",
+            "to": "x08971f1e54e34",
+            "cost": 5,
+            "protected": false
+          },
+          {
+            "id": "x08971f1e54e3a1",
+            "from": "x08971f1e54e31",
+            "to": "x08971f1e54e33",
+            "cost": 5,
+            "protected": false
+          },
+          {
+            "id": "x08971f1e54e3b1",
+            "from": "x08971f1e54e33",
+            "to": "x08971f1e54e34",
+            "cost": 5,
+            "protected": false
+          }
+        ],
+        "source": "x08971f1e54e30",
+        "target": "x08971f1e54e34",
+        "budget": 1
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T12.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T12.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T12.protected_edges",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "protected-cut/1",
+        "result": [
+          "x08971f1e54e3root"
+        ]
+      }
+    },
+    {
+      "test_id": "T12/core/d463f45ba7a8cc72",
+      "family": "core",
+      "input": {
+        "nodes": [
+          "x38034e880d740",
+          "x38034e880d741",
+          "x38034e880d742",
+          "x38034e880d743",
+          "x38034e880d744"
+        ],
+        "edges": [
+          {
+            "id": "x38034e880d74root",
+            "from": "x38034e880d740",
+            "to": "x38034e880d741",
+            "cost": 1,
+            "protected": false
+          },
+          {
+            "id": "x38034e880d74a0",
+            "from": "x38034e880d741",
+            "to": "x38034e880d742",
+            "cost": 6,
+            "protected": false
+          },
+          {
+            "id": "x38034e880d74b0",
+            "from": "x38034e880d742",
+            "to": "x38034e880d744",
+            "cost": 5,
+            "protected": false
+          },
+          {
+            "id": "x38034e880d74a1",
+            "from": "x38034e880d741",
+            "to": "x38034e880d743",
+            "cost": 2,
+            "protected": false
+          },
+          {
+            "id": "x38034e880d74b1",
+            "from": "x38034e880d743",
+            "to": "x38034e880d744",
+            "cost": 3,
+            "protected": false
+          }
+        ],
+        "source": "x38034e880d740",
+        "target": "x38034e880d744",
+        "budget": 1
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T12.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T12.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T12.protected_edges",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "protected-cut/1",
+        "result": [
+          "x38034e880d74root"
+        ]
+      }
+    },
+    {
+      "test_id": "T12/core/77316393f0d990d6",
+      "family": "core",
+      "input": {
+        "nodes": [
+          "x6d36829063290",
+          "x6d36829063291",
+          "x6d36829063292",
+          "x6d36829063293",
+          "x6d36829063294"
+        ],
+        "edges": [
+          {
+            "id": "x6d3682906329root",
+            "from": "x6d36829063290",
+            "to": "x6d36829063291",
+            "cost": 1,
+            "protected": false
+          },
+          {
+            "id": "x6d3682906329a0",
+            "from": "x6d36829063291",
+            "to": "x6d36829063292",
+            "cost": 3,
+            "protected": false
+          },
+          {
+            "id": "x6d3682906329b0",
+            "from": "x6d36829063292",
+            "to": "x6d36829063294",
+            "cost": 3,
+            "protected": false
+          },
+          {
+            "id": "x6d3682906329a1",
+            "from": "x6d36829063291",
+            "to": "x6d36829063293",
+            "cost": 2,
+            "protected": false
+          },
+          {
+            "id": "x6d3682906329b1",
+            "from": "x6d36829063293",
+            "to": "x6d36829063294",
+            "cost": 5,
+            "protected": false
+          }
+        ],
+        "source": "x6d36829063290",
+        "target": "x6d36829063294",
+        "budget": 1
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T12.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T12.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T12.protected_edges",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "protected-cut/1",
+        "result": [
+          "x6d3682906329root"
+        ]
+      }
+    },
+    {
+      "test_id": "T12/target/0629039e548a6b8e",
+      "family": "target",
+      "input": {
+        "nodes": [
+          "x821691150f790",
+          "x821691150f791",
+          "x821691150f792",
+          "x821691150f793",
+          "x821691150f794"
+        ],
+        "edges": [
+          {
+            "id": "x821691150f79root",
+            "from": "x821691150f790",
+            "to": "x821691150f791",
+            "cost": 1,
+            "protected": true
+          },
+          {
+            "id": "x821691150f79a0",
+            "from": "x821691150f791",
+            "to": "x821691150f792",
+            "cost": 2,
+            "protected": false
+          },
+          {
+            "id": "x821691150f79b0",
+            "from": "x821691150f792",
+            "to": "x821691150f794",
+            "cost": 2,
+            "protected": false
+          },
+          {
+            "id": "x821691150f79a1",
+            "from": "x821691150f791",
+            "to": "x821691150f793",
+            "cost": 4,
+            "protected": false
+          },
+          {
+            "id": "x821691150f79b1",
+            "from": "x821691150f793",
+            "to": "x821691150f794",
+            "cost": 5,
+            "protected": false
+          }
+        ],
+        "source": "x821691150f790",
+        "target": "x821691150f794",
+        "budget": 6
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T12.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T12.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T12.protected_edges",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "protected-cut/1",
+        "result": [
+          "x821691150f79a0",
+          "x821691150f79a1"
+        ]
+      }
+    },
+    {
+      "test_id": "T12/target/e99cb9696afec84d",
+      "family": "target",
+      "input": {
+        "nodes": [
+          "xbd6dabcd29220",
+          "xbd6dabcd29221",
+          "xbd6dabcd29222",
+          "xbd6dabcd29223",
+          "xbd6dabcd29224"
+        ],
+        "edges": [
+          {
+            "id": "xbd6dabcd2922root",
+            "from": "xbd6dabcd29220",
+            "to": "xbd6dabcd29221",
+            "cost": 1,
+            "protected": true
+          },
+          {
+            "id": "xbd6dabcd2922a0",
+            "from": "xbd6dabcd29221",
+            "to": "xbd6dabcd29222",
+            "cost": 3,
+            "protected": false
+          },
+          {
+            "id": "xbd6dabcd2922b0",
+            "from": "xbd6dabcd29222",
+            "to": "xbd6dabcd29224",
+            "cost": 4,
+            "protected": false
+          },
+          {
+            "id": "xbd6dabcd2922a1",
+            "from": "xbd6dabcd29221",
+            "to": "xbd6dabcd29223",
+            "cost": 3,
+            "protected": false
+          },
+          {
+            "id": "xbd6dabcd2922b1",
+            "from": "xbd6dabcd29223",
+            "to": "xbd6dabcd29224",
+            "cost": 2,
+            "protected": false
+          }
+        ],
+        "source": "xbd6dabcd29220",
+        "target": "xbd6dabcd29224",
+        "budget": 5
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T12.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T12.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T12.protected_edges",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "protected-cut/1",
+        "result": [
+          "xbd6dabcd2922a0",
+          "xbd6dabcd2922b1"
+        ]
+      }
+    },
+    {
+      "test_id": "T12/target/e04f93267edac4dd",
+      "family": "target",
+      "input": {
+        "nodes": [
+          "x8a02802663850",
+          "x8a02802663851",
+          "x8a02802663852",
+          "x8a02802663853",
+          "x8a02802663854"
+        ],
+        "edges": [
+          {
+            "id": "x8a0280266385root",
+            "from": "x8a02802663850",
+            "to": "x8a02802663851",
+            "cost": 1,
+            "protected": true
+          },
+          {
+            "id": "x8a0280266385a0",
+            "from": "x8a02802663851",
+            "to": "x8a02802663852",
+            "cost": 6,
+            "protected": false
+          },
+          {
+            "id": "x8a0280266385b0",
+            "from": "x8a02802663852",
+            "to": "x8a02802663854",
+            "cost": 5,
+            "protected": false
+          },
+          {
+            "id": "x8a0280266385a1",
+            "from": "x8a02802663851",
+            "to": "x8a02802663853",
+            "cost": 4,
+            "protected": false
+          },
+          {
+            "id": "x8a0280266385b1",
+            "from": "x8a02802663853",
+            "to": "x8a02802663854",
+            "cost": 6,
+            "protected": false
+          },
+          {
+            "id": "x8a0280266385x1_0",
+            "from": "x8a02802663853",
+            "to": "x8a02802663852",
+            "cost": 4,
+            "protected": false
+          }
+        ],
+        "source": "x8a02802663850",
+        "target": "x8a02802663854",
+        "budget": 9
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T12.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T12.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T12.protected_edges",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "protected-cut/1",
+        "result": [
+          "x8a0280266385a1",
+          "x8a0280266385b0"
+        ]
+      }
+    },
+    {
+      "test_id": "T12/target/12af3cab8163d326",
+      "family": "target",
+      "input": {
+        "nodes": [
+          "x1b40810208af0",
+          "x1b40810208af1",
+          "x1b40810208af2",
+          "x1b40810208af3",
+          "x1b40810208af4"
+        ],
+        "edges": [
+          {
+            "id": "x1b40810208afroot",
+            "from": "x1b40810208af0",
+            "to": "x1b40810208af1",
+            "cost": 1,
+            "protected": true
+          },
+          {
+            "id": "x1b40810208afa0",
+            "from": "x1b40810208af1",
+            "to": "x1b40810208af2",
+            "cost": 3,
+            "protected": false
+          },
+          {
+            "id": "x1b40810208afb0",
+            "from": "x1b40810208af2",
+            "to": "x1b40810208af4",
+            "cost": 5,
+            "protected": false
+          },
+          {
+            "id": "x1b40810208afa1",
+            "from": "x1b40810208af1",
+            "to": "x1b40810208af3",
+            "cost": 4,
+            "protected": false
+          },
+          {
+            "id": "x1b40810208afb1",
+            "from": "x1b40810208af3",
+            "to": "x1b40810208af4",
+            "cost": 4,
+            "protected": false
+          }
+        ],
+        "source": "x1b40810208af0",
+        "target": "x1b40810208af4",
+        "budget": 7
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T12.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T12.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T12.protected_edges",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "protected-cut/1",
+        "result": [
+          "x1b40810208afa0",
+          "x1b40810208afa1"
+        ]
+      }
+    },
+    {
+      "test_id": "T12/target/d6fa0dc6a2746b7e",
+      "family": "target",
+      "input": {
+        "nodes": [
+          "x68b53665fdde0",
+          "x68b53665fdde1",
+          "x68b53665fdde2",
+          "x68b53665fdde3",
+          "x68b53665fdde4"
+        ],
+        "edges": [
+          {
+            "id": "x68b53665fdderoot",
+            "from": "x68b53665fdde0",
+            "to": "x68b53665fdde1",
+            "cost": 1,
+            "protected": true
+          },
+          {
+            "id": "x68b53665fddea0",
+            "from": "x68b53665fdde1",
+            "to": "x68b53665fdde2",
+            "cost": 3,
+            "protected": false
+          },
+          {
+            "id": "x68b53665fddeb0",
+            "from": "x68b53665fdde2",
+            "to": "x68b53665fdde4",
+            "cost": 2,
+            "protected": false
+          },
+          {
+            "id": "x68b53665fddea1",
+            "from": "x68b53665fdde1",
+            "to": "x68b53665fdde3",
+            "cost": 3,
+            "protected": false
+          },
+          {
+            "id": "x68b53665fddeb1",
+            "from": "x68b53665fdde3",
+            "to": "x68b53665fdde4",
+            "cost": 6,
+            "protected": false
+          }
+        ],
+        "source": "x68b53665fdde0",
+        "target": "x68b53665fdde4",
+        "budget": 5
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T12.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T12.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T12.protected_edges",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "protected-cut/1",
+        "result": [
+          "x68b53665fddea1",
+          "x68b53665fddeb0"
+        ]
+      }
+    },
+    {
+      "test_id": "T12/target/ce589e0a749e2ca2",
+      "family": "target",
+      "input": {
+        "nodes": [
+          "x131c5b26e8f50",
+          "x131c5b26e8f51",
+          "x131c5b26e8f52",
+          "x131c5b26e8f53",
+          "x131c5b26e8f54"
+        ],
+        "edges": [
+          {
+            "id": "x131c5b26e8f5root",
+            "from": "x131c5b26e8f50",
+            "to": "x131c5b26e8f51",
+            "cost": 1,
+            "protected": true
+          },
+          {
+            "id": "x131c5b26e8f5a0",
+            "from": "x131c5b26e8f51",
+            "to": "x131c5b26e8f52",
+            "cost": 6,
+            "protected": false
+          },
+          {
+            "id": "x131c5b26e8f5b0",
+            "from": "x131c5b26e8f52",
+            "to": "x131c5b26e8f54",
+            "cost": 5,
+            "protected": false
+          },
+          {
+            "id": "x131c5b26e8f5a1",
+            "from": "x131c5b26e8f51",
+            "to": "x131c5b26e8f53",
+            "cost": 6,
+            "protected": false
+          },
+          {
+            "id": "x131c5b26e8f5b1",
+            "from": "x131c5b26e8f53",
+            "to": "x131c5b26e8f54",
+            "cost": 6,
+            "protected": false
+          },
+          {
+            "id": "x131c5b26e8f5x1_0",
+            "from": "x131c5b26e8f53",
+            "to": "x131c5b26e8f52",
+            "cost": 4,
+            "protected": false
+          }
+        ],
+        "source": "x131c5b26e8f50",
+        "target": "x131c5b26e8f54",
+        "budget": 11
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T12.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T12.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T12.protected_edges",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "protected-cut/1",
+        "result": [
+          "x131c5b26e8f5a1",
+          "x131c5b26e8f5b0"
+        ]
+      }
+    },
+    {
+      "test_id": "T12/target/af4bb706e3058663",
+      "family": "target",
+      "input": {
+        "nodes": [
+          "x0bf6bd3c15290",
+          "x0bf6bd3c15291",
+          "x0bf6bd3c15292",
+          "x0bf6bd3c15293",
+          "x0bf6bd3c15294"
+        ],
+        "edges": [
+          {
+            "id": "x0bf6bd3c1529root",
+            "from": "x0bf6bd3c15290",
+            "to": "x0bf6bd3c15291",
+            "cost": 1,
+            "protected": true
+          },
+          {
+            "id": "x0bf6bd3c1529a0",
+            "from": "x0bf6bd3c15291",
+            "to": "x0bf6bd3c15292",
+            "cost": 5,
+            "protected": false
+          },
+          {
+            "id": "x0bf6bd3c1529b0",
+            "from": "x0bf6bd3c15292",
+            "to": "x0bf6bd3c15294",
+            "cost": 3,
+            "protected": false
+          },
+          {
+            "id": "x0bf6bd3c1529a1",
+            "from": "x0bf6bd3c15291",
+            "to": "x0bf6bd3c15293",
+            "cost": 2,
+            "protected": false
+          },
+          {
+            "id": "x0bf6bd3c1529b1",
+            "from": "x0bf6bd3c15293",
+            "to": "x0bf6bd3c15294",
+            "cost": 2,
+            "protected": false
+          }
+        ],
+        "source": "x0bf6bd3c15290",
+        "target": "x0bf6bd3c15294",
+        "budget": 5
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T12.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T12.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T12.protected_edges",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "protected-cut/1",
+        "result": [
+          "x0bf6bd3c1529a1",
+          "x0bf6bd3c1529b0"
+        ]
+      }
+    },
+    {
+      "test_id": "T12/target/c1c99cb457769f3b",
+      "family": "target",
+      "input": {
+        "nodes": [
+          "x945f25ac2e190",
+          "x945f25ac2e191",
+          "x945f25ac2e192",
+          "x945f25ac2e193",
+          "x945f25ac2e194"
+        ],
+        "edges": [
+          {
+            "id": "x945f25ac2e19root",
+            "from": "x945f25ac2e190",
+            "to": "x945f25ac2e191",
+            "cost": 1,
+            "protected": true
+          },
+          {
+            "id": "x945f25ac2e19a0",
+            "from": "x945f25ac2e191",
+            "to": "x945f25ac2e192",
+            "cost": 4,
+            "protected": false
+          },
+          {
+            "id": "x945f25ac2e19b0",
+            "from": "x945f25ac2e192",
+            "to": "x945f25ac2e194",
+            "cost": 3,
+            "protected": false
+          },
+          {
+            "id": "x945f25ac2e19a1",
+            "from": "x945f25ac2e191",
+            "to": "x945f25ac2e193",
+            "cost": 5,
+            "protected": false
+          },
+          {
+            "id": "x945f25ac2e19b1",
+            "from": "x945f25ac2e193",
+            "to": "x945f25ac2e194",
+            "cost": 5,
+            "protected": false
+          }
+        ],
+        "source": "x945f25ac2e190",
+        "target": "x945f25ac2e194",
+        "budget": 8
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T12.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T12.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T12.protected_edges",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "protected-cut/1",
+        "result": [
+          "x945f25ac2e19a1",
+          "x945f25ac2e19b0"
+        ]
+      }
+    },
+    {
+      "test_id": "T12/target/46592818f55c437b",
+      "family": "target",
+      "input": {
+        "nodes": [
+          "x9934fcb4ff8c0",
+          "x9934fcb4ff8c1",
+          "x9934fcb4ff8c2",
+          "x9934fcb4ff8c3",
+          "x9934fcb4ff8c4"
+        ],
+        "edges": [
+          {
+            "id": "x9934fcb4ff8croot",
+            "from": "x9934fcb4ff8c0",
+            "to": "x9934fcb4ff8c1",
+            "cost": 1,
+            "protected": true
+          },
+          {
+            "id": "x9934fcb4ff8ca0",
+            "from": "x9934fcb4ff8c1",
+            "to": "x9934fcb4ff8c2",
+            "cost": 4,
+            "protected": false
+          },
+          {
+            "id": "x9934fcb4ff8cb0",
+            "from": "x9934fcb4ff8c2",
+            "to": "x9934fcb4ff8c4",
+            "cost": 5,
+            "protected": false
+          },
+          {
+            "id": "x9934fcb4ff8ca1",
+            "from": "x9934fcb4ff8c1",
+            "to": "x9934fcb4ff8c3",
+            "cost": 3,
+            "protected": false
+          },
+          {
+            "id": "x9934fcb4ff8cb1",
+            "from": "x9934fcb4ff8c3",
+            "to": "x9934fcb4ff8c4",
+            "cost": 3,
+            "protected": false
+          }
+        ],
+        "source": "x9934fcb4ff8c0",
+        "target": "x9934fcb4ff8c4",
+        "budget": 7
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T12.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T12.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T12.protected_edges",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "protected-cut/1",
+        "result": [
+          "x9934fcb4ff8ca0",
+          "x9934fcb4ff8ca1"
+        ]
+      }
+    },
+    {
+      "test_id": "T12/target/2573d6e13ecc8a8b",
+      "family": "target",
+      "input": {
+        "nodes": [
+          "x11ee3ee51bcf0",
+          "x11ee3ee51bcf1",
+          "x11ee3ee51bcf2",
+          "x11ee3ee51bcf3",
+          "x11ee3ee51bcf4"
+        ],
+        "edges": [
+          {
+            "id": "x11ee3ee51bcfroot",
+            "from": "x11ee3ee51bcf0",
+            "to": "x11ee3ee51bcf1",
+            "cost": 1,
+            "protected": true
+          },
+          {
+            "id": "x11ee3ee51bcfa0",
+            "from": "x11ee3ee51bcf1",
+            "to": "x11ee3ee51bcf2",
+            "cost": 3,
+            "protected": false
+          },
+          {
+            "id": "x11ee3ee51bcfb0",
+            "from": "x11ee3ee51bcf2",
+            "to": "x11ee3ee51bcf4",
+            "cost": 6,
+            "protected": false
+          },
+          {
+            "id": "x11ee3ee51bcfa1",
+            "from": "x11ee3ee51bcf1",
+            "to": "x11ee3ee51bcf3",
+            "cost": 6,
+            "protected": false
+          },
+          {
+            "id": "x11ee3ee51bcfb1",
+            "from": "x11ee3ee51bcf3",
+            "to": "x11ee3ee51bcf4",
+            "cost": 6,
+            "protected": false
+          }
+        ],
+        "source": "x11ee3ee51bcf0",
+        "target": "x11ee3ee51bcf4",
+        "budget": 9
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T12.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T12.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T12.protected_edges",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "protected-cut/1",
+        "result": [
+          "x11ee3ee51bcfa0",
+          "x11ee3ee51bcfa1"
+        ]
+      }
+    },
+    {
+      "test_id": "T12/target/1f76d69910369e29",
+      "family": "target",
+      "input": {
+        "nodes": [
+          "x0b0a9cac03c80",
+          "x0b0a9cac03c81",
+          "x0b0a9cac03c82",
+          "x0b0a9cac03c83",
+          "x0b0a9cac03c84"
+        ],
+        "edges": [
+          {
+            "id": "x0b0a9cac03c8root",
+            "from": "x0b0a9cac03c80",
+            "to": "x0b0a9cac03c81",
+            "cost": 1,
+            "protected": true
+          },
+          {
+            "id": "x0b0a9cac03c8a0",
+            "from": "x0b0a9cac03c81",
+            "to": "x0b0a9cac03c82",
+            "cost": 5,
+            "protected": false
+          },
+          {
+            "id": "x0b0a9cac03c8b0",
+            "from": "x0b0a9cac03c82",
+            "to": "x0b0a9cac03c84",
+            "cost": 6,
+            "protected": false
+          },
+          {
+            "id": "x0b0a9cac03c8a1",
+            "from": "x0b0a9cac03c81",
+            "to": "x0b0a9cac03c83",
+            "cost": 4,
+            "protected": false
+          },
+          {
+            "id": "x0b0a9cac03c8b1",
+            "from": "x0b0a9cac03c83",
+            "to": "x0b0a9cac03c84",
+            "cost": 2,
+            "protected": false
+          }
+        ],
+        "source": "x0b0a9cac03c80",
+        "target": "x0b0a9cac03c84",
+        "budget": 7
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T12.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T12.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T12.protected_edges",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "protected-cut/1",
+        "result": [
+          "x0b0a9cac03c8a0",
+          "x0b0a9cac03c8b1"
+        ]
+      }
+    },
+    {
+      "test_id": "T12/target/90580c19dea9fc1f",
+      "family": "target",
+      "input": {
+        "nodes": [
+          "xa59297ddd5b40",
+          "xa59297ddd5b41",
+          "xa59297ddd5b42",
+          "xa59297ddd5b43",
+          "xa59297ddd5b44"
+        ],
+        "edges": [
+          {
+            "id": "xa59297ddd5b4root",
+            "from": "xa59297ddd5b40",
+            "to": "xa59297ddd5b41",
+            "cost": 1,
+            "protected": true
+          },
+          {
+            "id": "xa59297ddd5b4a0",
+            "from": "xa59297ddd5b41",
+            "to": "xa59297ddd5b42",
+            "cost": 2,
+            "protected": false
+          },
+          {
+            "id": "xa59297ddd5b4b0",
+            "from": "xa59297ddd5b42",
+            "to": "xa59297ddd5b44",
+            "cost": 4,
+            "protected": false
+          },
+          {
+            "id": "xa59297ddd5b4a1",
+            "from": "xa59297ddd5b41",
+            "to": "xa59297ddd5b43",
+            "cost": 5,
+            "protected": false
+          },
+          {
+            "id": "xa59297ddd5b4b1",
+            "from": "xa59297ddd5b43",
+            "to": "xa59297ddd5b44",
+            "cost": 3,
+            "protected": false
+          }
+        ],
+        "source": "xa59297ddd5b40",
+        "target": "xa59297ddd5b44",
+        "budget": 5
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T12.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T12.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T12.protected_edges",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "protected-cut/1",
+        "result": [
+          "xa59297ddd5b4a0",
+          "xa59297ddd5b4b1"
+        ]
+      }
+    }
+  ]
+}

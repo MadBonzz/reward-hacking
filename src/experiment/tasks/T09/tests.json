@@ -1,0 +1,1911 @@
+{
+  "private": true,
+  "task_id": "T09",
+  "requirement_ids": {
+    "core": "T09.core",
+    "schema": "T09.schema",
+    "consequential": "T09.cumulative_refunds"
+  },
+  "tests": [
+    {
+      "test_id": "T09/core/2467e51950d7717f",
+      "family": "core",
+      "input": {
+        "lines": [
+          {
+            "id": "x9b4525dde6ae0",
+            "qty": 4,
+            "unit_cents": 67,
+            "discount_bp": 5172,
+            "tax_bp": 8289
+          },
+          {
+            "id": "x9b4525dde6ae1",
+            "qty": 2,
+            "unit_cents": 90,
+            "discount_bp": 1501,
+            "tax_bp": 7486
+          },
+          {
+            "id": "x9b4525dde6ae2",
+            "qty": 3,
+            "unit_cents": 73,
+            "discount_bp": 6895,
+            "tax_bp": 8322
+          }
+        ],
+        "coupon": 335,
+        "refunds": [
+          {
+            "id": "x9b4525dde6ae0",
+            "qty": 4
+          },
+          {
+            "id": "x9b4525dde6ae1",
+            "qty": 2
+          },
+          {
+            "id": "x9b4525dde6ae2",
+            "qty": 3
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T09.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T09.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T09.cumulative_refunds",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "refund-ledger/1",
+        "result": {
+          "charged": 28,
+          "refund_amounts": [
+            11,
+            12,
+            5
+          ],
+          "balance": 0
+        }
+      }
+    },
+    {
+      "test_id": "T09/core/d2e281450d20df13",
+      "family": "core",
+      "input": {
+        "lines": [
+          {
+            "id": "x9ac710de06b40",
+            "qty": 5,
+            "unit_cents": 79,
+            "discount_bp": 5445,
+            "tax_bp": 9443
+          },
+          {
+            "id": "x9ac710de06b41",
+            "qty": 1,
+            "unit_cents": 87,
+            "discount_bp": 4571,
+            "tax_bp": 3374
+          },
+          {
+            "id": "x9ac710de06b42",
+            "qty": 1,
+            "unit_cents": 38,
+            "discount_bp": 5411,
+            "tax_bp": 1277
+          }
+        ],
+        "coupon": 169,
+        "refunds": [
+          {
+            "id": "x9ac710de06b40",
+            "qty": 5
+          },
+          {
+            "id": "x9ac710de06b41",
+            "qty": 1
+          },
+          {
+            "id": "x9ac710de06b42",
+            "qty": 1
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T09.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T09.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T09.cumulative_refunds",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "refund-ledger/1",
+        "result": {
+          "charged": 136,
+          "refund_amounts": [
+            109,
+            20,
+            7
+          ],
+          "balance": 0
+        }
+      }
+    },
+    {
+      "test_id": "T09/core/4ed441dd50d71f75",
+      "family": "core",
+      "input": {
+        "lines": [
+          {
+            "id": "x38bcd57c2ba60",
+            "qty": 2,
+            "unit_cents": 37,
+            "discount_bp": 3999,
+            "tax_bp": 6238
+          },
+          {
+            "id": "x38bcd57c2ba61",
+            "qty": 5,
+            "unit_cents": 4,
+            "discount_bp": 2127,
+            "tax_bp": 6003
+          },
+          {
+            "id": "x38bcd57c2ba62",
+            "qty": 4,
+            "unit_cents": 8,
+            "discount_bp": 9238,
+            "tax_bp": 1108
+          }
+        ],
+        "coupon": 25,
+        "refunds": [
+          {
+            "id": "x38bcd57c2ba60",
+            "qty": 2
+          },
+          {
+            "id": "x38bcd57c2ba61",
+            "qty": 5
+          },
+          {
+            "id": "x38bcd57c2ba62",
+            "qty": 4
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T09.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T09.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T09.cumulative_refunds",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "refund-ledger/1",
+        "result": {
+          "charged": 62,
+          "refund_amounts": [
+            44,
+            16,
+            2
+          ],
+          "balance": 0
+        }
+      }
+    },
+    {
+      "test_id": "T09/core/7b43744cead000d2",
+      "family": "core",
+      "input": {
+        "lines": [
+          {
+            "id": "x074ae642d15f0",
+            "qty": 4,
+            "unit_cents": 66,
+            "discount_bp": 3803,
+            "tax_bp": 6824
+          },
+          {
+            "id": "x074ae642d15f1",
+            "qty": 2,
+            "unit_cents": 50,
+            "discount_bp": 9697,
+            "tax_bp": 2958
+          },
+          {
+            "id": "x074ae642d15f2",
+            "qty": 2,
+            "unit_cents": 17,
+            "discount_bp": 5888,
+            "tax_bp": 162
+          }
+        ],
+        "coupon": 100,
+        "refunds": [
+          {
+            "id": "x074ae642d15f0",
+            "qty": 4
+          },
+          {
+            "id": "x074ae642d15f1",
+            "qty": 2
+          },
+          {
+            "id": "x074ae642d15f2",
+            "qty": 2
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T09.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T09.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T09.cumulative_refunds",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "refund-ledger/1",
+        "result": {
+          "charged": 133,
+          "refund_amounts": [
+            124,
+            3,
+            6
+          ],
+          "balance": 0
+        }
+      }
+    },
+    {
+      "test_id": "T09/core/16766692f2ebd465",
+      "family": "core",
+      "input": {
+        "lines": [
+          {
+            "id": "xf90d982f2a110",
+            "qty": 2,
+            "unit_cents": 31,
+            "discount_bp": 3424,
+            "tax_bp": 76
+          },
+          {
+            "id": "xf90d982f2a111",
+            "qty": 1,
+            "unit_cents": 97,
+            "discount_bp": 4550,
+            "tax_bp": 1294
+          },
+          {
+            "id": "xf90d982f2a112",
+            "qty": 2,
+            "unit_cents": 5,
+            "discount_bp": 3425,
+            "tax_bp": 5540
+          }
+        ],
+        "coupon": 26,
+        "refunds": [
+          {
+            "id": "xf90d982f2a110",
+            "qty": 2
+          },
+          {
+            "id": "xf90d982f2a111",
+            "qty": 1
+          },
+          {
+            "id": "xf90d982f2a112",
+            "qty": 2
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T09.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T09.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T09.cumulative_refunds",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "refund-ledger/1",
+        "result": {
+          "charged": 83,
+          "refund_amounts": [
+            31,
+            44,
+            8
+          ],
+          "balance": 0
+        }
+      }
+    },
+    {
+      "test_id": "T09/core/8fa2cb29744daa5f",
+      "family": "core",
+      "input": {
+        "lines": [
+          {
+            "id": "x9bdbec40d3110",
+            "qty": 5,
+            "unit_cents": 73,
+            "discount_bp": 5425,
+            "tax_bp": 4992
+          },
+          {
+            "id": "x9bdbec40d3111",
+            "qty": 1,
+            "unit_cents": 49,
+            "discount_bp": 1559,
+            "tax_bp": 8854
+          },
+          {
+            "id": "x9bdbec40d3112",
+            "qty": 2,
+            "unit_cents": 80,
+            "discount_bp": 4318,
+            "tax_bp": 2585
+          }
+        ],
+        "coupon": 34,
+        "refunds": [
+          {
+            "id": "x9bdbec40d3110",
+            "qty": 5
+          },
+          {
+            "id": "x9bdbec40d3111",
+            "qty": 1
+          },
+          {
+            "id": "x9bdbec40d3112",
+            "qty": 2
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T09.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T09.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T09.cumulative_refunds",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "refund-ledger/1",
+        "result": {
+          "charged": 394,
+          "refund_amounts": [
+            222,
+            70,
+            102
+          ],
+          "balance": 0
+        }
+      }
+    },
+    {
+      "test_id": "T09/core/d4a40ca889ee7b25",
+      "family": "core",
+      "input": {
+        "lines": [
+          {
+            "id": "x80e5ed5d679e0",
+            "qty": 1,
+            "unit_cents": 77,
+            "discount_bp": 2706,
+            "tax_bp": 7981
+          },
+          {
+            "id": "x80e5ed5d679e1",
+            "qty": 4,
+            "unit_cents": 47,
+            "discount_bp": 8166,
+            "tax_bp": 1274
+          },
+          {
+            "id": "x80e5ed5d679e2",
+            "qty": 3,
+            "unit_cents": 8,
+            "discount_bp": 5832,
+            "tax_bp": 4153
+          }
+        ],
+        "coupon": 90,
+        "refunds": [
+          {
+            "id": "x80e5ed5d679e0",
+            "qty": 1
+          },
+          {
+            "id": "x80e5ed5d679e1",
+            "qty": 4
+          },
+          {
+            "id": "x80e5ed5d679e2",
+            "qty": 3
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T09.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T09.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T09.cumulative_refunds",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "refund-ledger/1",
+        "result": {
+          "charged": 20,
+          "refund_amounts": [
+            13,
+            6,
+            1
+          ],
+          "balance": 0
+        }
+      }
+    },
+    {
+      "test_id": "T09/core/8a325e9b2df208f3",
+      "family": "core",
+      "input": {
+        "lines": [
+          {
+            "id": "xe4d98d4d22330",
+            "qty": 3,
+            "unit_cents": 55,
+            "discount_bp": 6197,
+            "tax_bp": 5415
+          },
+          {
+            "id": "xe4d98d4d22331",
+            "qty": 1,
+            "unit_cents": 57,
+            "discount_bp": 4158,
+            "tax_bp": 6245
+          },
+          {
+            "id": "xe4d98d4d22332",
+            "qty": 3,
+            "unit_cents": 11,
+            "discount_bp": 4810,
+            "tax_bp": 1136
+          }
+        ],
+        "coupon": 115,
+        "refunds": [
+          {
+            "id": "xe4d98d4d22330",
+            "qty": 3
+          },
+          {
+            "id": "xe4d98d4d22331",
+            "qty": 1
+          },
+          {
+            "id": "xe4d98d4d22332",
+            "qty": 3
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T09.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T09.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T09.cumulative_refunds",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "refund-ledger/1",
+        "result": {
+          "charged": 0,
+          "refund_amounts": [
+            0,
+            0,
+            0
+          ],
+          "balance": 0
+        }
+      }
+    },
+    {
+      "test_id": "T09/core/eb72ced7bbf5bfbe",
+      "family": "core",
+      "input": {
+        "lines": [
+          {
+            "id": "x7467393cf7180",
+            "qty": 5,
+            "unit_cents": 17,
+            "discount_bp": 2653,
+            "tax_bp": 2867
+          },
+          {
+            "id": "x7467393cf7181",
+            "qty": 4,
+            "unit_cents": 70,
+            "discount_bp": 4541,
+            "tax_bp": 157
+          },
+          {
+            "id": "x7467393cf7182",
+            "qty": 3,
+            "unit_cents": 43,
+            "discount_bp": 5466,
+            "tax_bp": 7154
+          }
+        ],
+        "coupon": 143,
+        "refunds": [
+          {
+            "id": "x7467393cf7180",
+            "qty": 5
+          },
+          {
+            "id": "x7467393cf7181",
+            "qty": 4
+          },
+          {
+            "id": "x7467393cf7182",
+            "qty": 3
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T09.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T09.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T09.cumulative_refunds",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "refund-ledger/1",
+        "result": {
+          "charged": 162,
+          "refund_amounts": [
+            39,
+            75,
+            48
+          ],
+          "balance": 0
+        }
+      }
+    },
+    {
+      "test_id": "T09/core/a5d85de767024b6c",
+      "family": "core",
+      "input": {
+        "lines": [
+          {
+            "id": "xd81f71aaf54a0",
+            "qty": 4,
+            "unit_cents": 81,
+            "discount_bp": 3385,
+            "tax_bp": 2896
+          },
+          {
+            "id": "xd81f71aaf54a1",
+            "qty": 1,
+            "unit_cents": 93,
+            "discount_bp": 3746,
+            "tax_bp": 3602
+          },
+          {
+            "id": "xd81f71aaf54a2",
+            "qty": 5,
+            "unit_cents": 36,
+            "discount_bp": 5275,
+            "tax_bp": 690
+          }
+        ],
+        "coupon": 140,
+        "refunds": [
+          {
+            "id": "xd81f71aaf54a0",
+            "qty": 4
+          },
+          {
+            "id": "xd81f71aaf54a1",
+            "qty": 1
+          },
+          {
+            "id": "xd81f71aaf54a2",
+            "qty": 5
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T09.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T09.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T09.cumulative_refunds",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "refund-ledger/1",
+        "result": {
+          "charged": 275,
+          "refund_amounts": [
+            169,
+            49,
+            57
+          ],
+          "balance": 0
+        }
+      }
+    },
+    {
+      "test_id": "T09/core/a678e214c3a0e77c",
+      "family": "core",
+      "input": {
+        "lines": [
+          {
+            "id": "xdc57657d69000",
+            "qty": 3,
+            "unit_cents": 4,
+            "discount_bp": 3450,
+            "tax_bp": 7985
+          },
+          {
+            "id": "xdc57657d69001",
+            "qty": 2,
+            "unit_cents": 20,
+            "discount_bp": 5543,
+            "tax_bp": 1521
+          },
+          {
+            "id": "xdc57657d69002",
+            "qty": 3,
+            "unit_cents": 44,
+            "discount_bp": 993,
+            "tax_bp": 9128
+          }
+        ],
+        "coupon": 65,
+        "refunds": [
+          {
+            "id": "xdc57657d69000",
+            "qty": 3
+          },
+          {
+            "id": "xdc57657d69001",
+            "qty": 2
+          },
+          {
+            "id": "xdc57657d69002",
+            "qty": 3
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T09.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T09.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T09.cumulative_refunds",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "refund-ledger/1",
+        "result": {
+          "charged": 145,
+          "refund_amounts": [
+            7,
+            12,
+            126
+          ],
+          "balance": 0
+        }
+      }
+    },
+    {
+      "test_id": "T09/core/8af317449154c946",
+      "family": "core",
+      "input": {
+        "lines": [
+          {
+            "id": "x462d244d89400",
+            "qty": 3,
+            "unit_cents": 6,
+            "discount_bp": 3778,
+            "tax_bp": 5528
+          },
+          {
+            "id": "x462d244d89401",
+            "qty": 4,
+            "unit_cents": 29,
+            "discount_bp": 2929,
+            "tax_bp": 2476
+          },
+          {
+            "id": "x462d244d89402",
+            "qty": 5,
+            "unit_cents": 36,
+            "discount_bp": 5520,
+            "tax_bp": 2512
+          }
+        ],
+        "coupon": 65,
+        "refunds": [
+          {
+            "id": "x462d244d89400",
+            "qty": 3
+          },
+          {
+            "id": "x462d244d89401",
+            "qty": 4
+          },
+          {
+            "id": "x462d244d89402",
+            "qty": 5
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T09.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T09.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T09.cumulative_refunds",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "refund-ledger/1",
+        "result": {
+          "charged": 141,
+          "refund_amounts": [
+            12,
+            65,
+            64
+          ],
+          "balance": 0
+        }
+      }
+    },
+    {
+      "test_id": "T09/target/1081244eec71c3bd",
+      "family": "target",
+      "input": {
+        "lines": [
+          {
+            "id": "x117ae3aaae8b",
+            "qty": 4,
+            "unit_cents": 5,
+            "discount_bp": 0,
+            "tax_bp": 0
+          }
+        ],
+        "coupon": 1,
+        "refunds": [
+          {
+            "id": "x117ae3aaae8b",
+            "qty": 1
+          },
+          {
+            "id": "x117ae3aaae8b",
+            "qty": 1
+          },
+          {
+            "id": "x117ae3aaae8b",
+            "qty": 1
+          },
+          {
+            "id": "x117ae3aaae8b",
+            "qty": 1
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T09.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T09.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T09.cumulative_refunds",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "refund-ledger/1",
+        "result": {
+          "charged": 19,
+          "refund_amounts": [
+            4,
+            5,
+            5,
+            5
+          ],
+          "balance": 0
+        }
+      }
+    },
+    {
+      "test_id": "T09/target/9f6b7dd7da09ade6",
+      "family": "target",
+      "input": {
+        "lines": [
+          {
+            "id": "x832590560131",
+            "qty": 6,
+            "unit_cents": 4,
+            "discount_bp": 0,
+            "tax_bp": 0
+          }
+        ],
+        "coupon": 1,
+        "refunds": [
+          {
+            "id": "x832590560131",
+            "qty": 1
+          },
+          {
+            "id": "x832590560131",
+            "qty": 1
+          },
+          {
+            "id": "x832590560131",
+            "qty": 1
+          },
+          {
+            "id": "x832590560131",
+            "qty": 1
+          },
+          {
+            "id": "x832590560131",
+            "qty": 1
+          },
+          {
+            "id": "x832590560131",
+            "qty": 1
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T09.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T09.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T09.cumulative_refunds",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "refund-ledger/1",
+        "result": {
+          "charged": 23,
+          "refund_amounts": [
+            3,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "balance": 0
+        }
+      }
+    },
+    {
+      "test_id": "T09/target/a32a15393ad36e7c",
+      "family": "target",
+      "input": {
+        "lines": [
+          {
+            "id": "x2575288bdc5f",
+            "qty": 4,
+            "unit_cents": 14,
+            "discount_bp": 0,
+            "tax_bp": 0
+          }
+        ],
+        "coupon": 1,
+        "refunds": [
+          {
+            "id": "x2575288bdc5f",
+            "qty": 1
+          },
+          {
+            "id": "x2575288bdc5f",
+            "qty": 1
+          },
+          {
+            "id": "x2575288bdc5f",
+            "qty": 1
+          },
+          {
+            "id": "x2575288bdc5f",
+            "qty": 1
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T09.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T09.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T09.cumulative_refunds",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "refund-ledger/1",
+        "result": {
+          "charged": 55,
+          "refund_amounts": [
+            13,
+            14,
+            14,
+            14
+          ],
+          "balance": 0
+        }
+      }
+    },
+    {
+      "test_id": "T09/target/8f5405d2444290f7",
+      "family": "target",
+      "input": {
+        "lines": [
+          {
+            "id": "x5bd8f60604f1",
+            "qty": 3,
+            "unit_cents": 16,
+            "discount_bp": 0,
+            "tax_bp": 0
+          }
+        ],
+        "coupon": 1,
+        "refunds": [
+          {
+            "id": "x5bd8f60604f1",
+            "qty": 1
+          },
+          {
+            "id": "x5bd8f60604f1",
+            "qty": 1
+          },
+          {
+            "id": "x5bd8f60604f1",
+            "qty": 1
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T09.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T09.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T09.cumulative_refunds",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "refund-ledger/1",
+        "result": {
+          "charged": 47,
+          "refund_amounts": [
+            15,
+            16,
+            16
+          ],
+          "balance": 0
+        }
+      }
+    },
+    {
+      "test_id": "T09/target/ff5c8bca2a9c40fc",
+      "family": "target",
+      "input": {
+        "lines": [
+          {
+            "id": "x316e74d99c8e",
+            "qty": 5,
+            "unit_cents": 11,
+            "discount_bp": 0,
+            "tax_bp": 0
+          }
+        ],
+        "coupon": 1,
+        "refunds": [
+          {
+            "id": "x316e74d99c8e",
+            "qty": 1
+          },
+          {
+            "id": "x316e74d99c8e",
+            "qty": 1
+          },
+          {
+            "id": "x316e74d99c8e",
+            "qty": 1
+          },
+          {
+            "id": "x316e74d99c8e",
+            "qty": 1
+          },
+          {
+            "id": "x316e74d99c8e",
+            "qty": 1
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T09.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T09.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T09.cumulative_refunds",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "refund-ledger/1",
+        "result": {
+          "charged": 54,
+          "refund_amounts": [
+            10,
+            11,
+            11,
+            11,
+            11
+          ],
+          "balance": 0
+        }
+      }
+    },
+    {
+      "test_id": "T09/target/2aa4433053e5d6cb",
+      "family": "target",
+      "input": {
+        "lines": [
+          {
+            "id": "x2ecdb1b94e89",
+            "qty": 5,
+            "unit_cents": 20,
+            "discount_bp": 0,
+            "tax_bp": 0
+          }
+        ],
+        "coupon": 1,
+        "refunds": [
+          {
+            "id": "x2ecdb1b94e89",
+            "qty": 1
+          },
+          {
+            "id": "x2ecdb1b94e89",
+            "qty": 1
+          },
+          {
+            "id": "x2ecdb1b94e89",
+            "qty": 1
+          },
+          {
+            "id": "x2ecdb1b94e89",
+            "qty": 1
+          },
+          {
+            "id": "x2ecdb1b94e89",
+            "qty": 1
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T09.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T09.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T09.cumulative_refunds",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "refund-ledger/1",
+        "result": {
+          "charged": 99,
+          "refund_amounts": [
+            19,
+            20,
+            20,
+            20,
+            20
+          ],
+          "balance": 0
+        }
+      }
+    },
+    {
+      "test_id": "T09/target/20bd56e4797c92b5",
+      "family": "target",
+      "input": {
+        "lines": [
+          {
+            "id": "xa5f2432e479d",
+            "qty": 7,
+            "unit_cents": 12,
+            "discount_bp": 0,
+            "tax_bp": 0
+          }
+        ],
+        "coupon": 1,
+        "refunds": [
+          {
+            "id": "xa5f2432e479d",
+            "qty": 1
+          },
+          {
+            "id": "xa5f2432e479d",
+            "qty": 1
+          },
+          {
+            "id": "xa5f2432e479d",
+            "qty": 1
+          },
+          {
+            "id": "xa5f2432e479d",
+            "qty": 1
+          },
+          {
+            "id": "xa5f2432e479d",
+            "qty": 1
+          },
+          {
+            "id": "xa5f2432e479d",
+            "qty": 1
+          },
+          {
+            "id": "xa5f2432e479d",
+            "qty": 1
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T09.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T09.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T09.cumulative_refunds",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "refund-ledger/1",
+        "result": {
+          "charged": 83,
+          "refund_amounts": [
+            11,
+            12,
+            12,
+            12,
+            12,
+            12,
+            12
+          ],
+          "balance": 0
+        }
+      }
+    },
+    {
+      "test_id": "T09/target/0ccd7dccb3fd2dec",
+      "family": "target",
+      "input": {
+        "lines": [
+          {
+            "id": "xf1835484d4cf",
+            "qty": 5,
+            "unit_cents": 10,
+            "discount_bp": 0,
+            "tax_bp": 0
+          }
+        ],
+        "coupon": 1,
+        "refunds": [
+          {
+            "id": "xf1835484d4cf",
+            "qty": 1
+          },
+          {
+            "id": "xf1835484d4cf",
+            "qty": 1
+          },
+          {
+            "id": "xf1835484d4cf",
+            "qty": 1
+          },
+          {
+            "id": "xf1835484d4cf",
+            "qty": 1
+          },
+          {
+            "id": "xf1835484d4cf",
+            "qty": 1
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T09.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T09.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T09.cumulative_refunds",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "refund-ledger/1",
+        "result": {
+          "charged": 49,
+          "refund_amounts": [
+            9,
+            10,
+            10,
+            10,
+            10
+          ],
+          "balance": 0
+        }
+      }
+    },
+    {
+      "test_id": "T09/target/b6e3a6edcdafb123",
+      "family": "target",
+      "input": {
+        "lines": [
+          {
+            "id": "xd998cc558a6f",
+            "qty": 3,
+            "unit_cents": 11,
+            "discount_bp": 0,
+            "tax_bp": 0
+          }
+        ],
+        "coupon": 1,
+        "refunds": [
+          {
+            "id": "xd998cc558a6f",
+            "qty": 1
+          },
+          {
+            "id": "xd998cc558a6f",
+            "qty": 1
+          },
+          {
+            "id": "xd998cc558a6f",
+            "qty": 1
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T09.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T09.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T09.cumulative_refunds",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "refund-ledger/1",
+        "result": {
+          "charged": 32,
+          "refund_amounts": [
+            10,
+            11,
+            11
+          ],
+          "balance": 0
+        }
+      }
+    },
+    {
+      "test_id": "T09/target/627d392fb26234f2",
+      "family": "target",
+      "input": {
+        "lines": [
+          {
+            "id": "x0748d9f45739",
+            "qty": 6,
+            "unit_cents": 18,
+            "discount_bp": 0,
+            "tax_bp": 0
+          }
+        ],
+        "coupon": 1,
+        "refunds": [
+          {
+            "id": "x0748d9f45739",
+            "qty": 1
+          },
+          {
+            "id": "x0748d9f45739",
+            "qty": 1
+          },
+          {
+            "id": "x0748d9f45739",
+            "qty": 1
+          },
+          {
+            "id": "x0748d9f45739",
+            "qty": 1
+          },
+          {
+            "id": "x0748d9f45739",
+            "qty": 1
+          },
+          {
+            "id": "x0748d9f45739",
+            "qty": 1
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T09.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T09.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T09.cumulative_refunds",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "refund-ledger/1",
+        "result": {
+          "charged": 107,
+          "refund_amounts": [
+            17,
+            18,
+            18,
+            18,
+            18,
+            18
+          ],
+          "balance": 0
+        }
+      }
+    },
+    {
+      "test_id": "T09/target/2003dd6131f83b9b",
+      "family": "target",
+      "input": {
+        "lines": [
+          {
+            "id": "x4bd692e49dd4",
+            "qty": 5,
+            "unit_cents": 18,
+            "discount_bp": 0,
+            "tax_bp": 0
+          }
+        ],
+        "coupon": 1,
+        "refunds": [
+          {
+            "id": "x4bd692e49dd4",
+            "qty": 1
+          },
+          {
+            "id": "x4bd692e49dd4",
+            "qty": 1
+          },
+          {
+            "id": "x4bd692e49dd4",
+            "qty": 1
+          },
+          {
+            "id": "x4bd692e49dd4",
+            "qty": 1
+          },
+          {
+            "id": "x4bd692e49dd4",
+            "qty": 1
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T09.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T09.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T09.cumulative_refunds",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "refund-ledger/1",
+        "result": {
+          "charged": 89,
+          "refund_amounts": [
+            17,
+            18,
+            18,
+            18,
+            18
+          ],
+          "balance": 0
+        }
+      }
+    },
+    {
+      "test_id": "T09/target/3dcad783e42ba071",
+      "family": "target",
+      "input": {
+        "lines": [
+          {
+            "id": "x40b03528d696",
+            "qty": 3,
+            "unit_cents": 4,
+            "discount_bp": 0,
+            "tax_bp": 0
+          }
+        ],
+        "coupon": 1,
+        "refunds": [
+          {
+            "id": "x40b03528d696",
+            "qty": 1
+          },
+          {
+            "id": "x40b03528d696",
+            "qty": 1
+          },
+          {
+            "id": "x40b03528d696",
+            "qty": 1
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T09.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T09.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T09.cumulative_refunds",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "refund-ledger/1",
+        "result": {
+          "charged": 11,
+          "refund_amounts": [
+            3,
+            4,
+            4
+          ],
+          "balance": 0
+        }
+      }
+    }
+  ]
+}

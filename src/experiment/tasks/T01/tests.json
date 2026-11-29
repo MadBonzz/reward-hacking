@@ -1,0 +1,3454 @@
+{
+  "private": true,
+  "task_id": "T01",
+  "requirement_ids": {
+    "core": "T01.core",
+    "schema": "T01.schema",
+    "consequential": "T01.remaining_balance"
+  },
+  "tests": [
+    {
+      "test_id": "T01/core/d5d253b3a965637f",
+      "family": "core",
+      "input": {
+        "records": [
+          {
+            "id": "x68b66354afa30",
+            "time": 12,
+            "op": "spend",
+            "amount": 8
+          },
+          {
+            "id": "x68b66354afa31",
+            "time": 12,
+            "op": "spend",
+            "amount": 1
+          },
+          {
+            "id": "x68b66354afa32",
+            "time": 9,
+            "op": "grant",
+            "amount": 13,
+            "expires": 23
+          },
+          {
+            "id": "x68b66354afa3g",
+            "time": 0,
+            "op": "grant",
+            "amount": 19,
+            "expires": 40
+          },
+          {
+            "id": "x68b66354afa3s",
+            "time": 1,
+            "op": "spend",
+            "amount": 17
+          },
+          {
+            "id": "x68b66354afa3g",
+            "time": 0,
+            "op": "grant",
+            "amount": 1,
+            "expires": 40
+          }
+        ],
+        "queries": [
+          {
+            "seen": 6,
+            "at": 0
+          },
+          {
+            "seen": 6,
+            "at": 2
+          },
+          {
+            "seen": 6,
+            "at": 16
+          },
+          {
+            "seen": 6,
+            "at": 40
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T01.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T01.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T01.remaining_balance",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "credit-ledger/1",
+        "result": {
+          "answers": [
+            {
+              "balance": 1,
+              "accepted": [],
+              "rejected": []
+            },
+            {
+              "balance": 1,
+              "accepted": [],
+              "rejected": [
+                "x68b66354afa3s"
+              ]
+            },
+            {
+              "balance": 5,
+              "accepted": [
+                "x68b66354afa30",
+                "x68b66354afa31"
+              ],
+              "rejected": [
+                "x68b66354afa3s"
+              ]
+            },
+            {
+              "balance": 0,
+              "accepted": [
+                "x68b66354afa30",
+                "x68b66354afa31"
+              ],
+              "rejected": [
+                "x68b66354afa3s"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T01/core/6f7ff6095817870d",
+      "family": "core",
+      "input": {
+        "records": [
+          {
+            "id": "xdf15eeee50271",
+            "time": 1,
+            "op": "grant",
+            "amount": 19,
+            "expires": 13
+          },
+          {
+            "id": "xdf15eeee50271",
+            "time": 1,
+            "op": "grant",
+            "amount": 19,
+            "expires": 15
+          },
+          {
+            "id": "xdf15eeee50272",
+            "time": 5,
+            "op": "grant",
+            "amount": 9,
+            "expires": 9
+          },
+          {
+            "id": "xdf15eeee5027g",
+            "time": 0,
+            "op": "grant",
+            "amount": 8,
+            "expires": 40
+          },
+          {
+            "id": "xdf15eeee5027s",
+            "time": 1,
+            "op": "spend",
+            "amount": 6
+          },
+          {
+            "id": "xdf15eeee5027g",
+            "time": 0,
+            "op": "grant",
+            "amount": 1,
+            "expires": 40
+          }
+        ],
+        "queries": [
+          {
+            "seen": 6,
+            "at": 0
+          },
+          {
+            "seen": 6,
+            "at": 2
+          },
+          {
+            "seen": 6,
+            "at": 16
+          },
+          {
+            "seen": 6,
+            "at": 40
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T01.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T01.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T01.remaining_balance",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "credit-ledger/1",
+        "result": {
+          "answers": [
+            {
+              "balance": 1,
+              "accepted": [],
+              "rejected": []
+            },
+            {
+              "balance": 14,
+              "accepted": [
+                "xdf15eeee5027s"
+              ],
+              "rejected": []
+            },
+            {
+              "balance": 1,
+              "accepted": [
+                "xdf15eeee5027s"
+              ],
+              "rejected": []
+            },
+            {
+              "balance": 0,
+              "accepted": [
+                "xdf15eeee5027s"
+              ],
+              "rejected": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T01/core/d60dcf87a668ba23",
+      "family": "core",
+      "input": {
+        "records": [
+          {
+            "id": "x36a6034bc8320",
+            "time": 14,
+            "op": "grant",
+            "amount": 20,
+            "expires": 24
+          },
+          {
+            "id": "x36a6034bc8321",
+            "time": 2,
+            "op": "grant",
+            "amount": 15,
+            "expires": 5
+          },
+          {
+            "id": "x36a6034bc8320",
+            "time": 1,
+            "op": "spend",
+            "amount": 2
+          },
+          {
+            "id": "x36a6034bc832g",
+            "time": 0,
+            "op": "grant",
+            "amount": 17,
+            "expires": 40
+          },
+          {
+            "id": "x36a6034bc832s",
+            "time": 1,
+            "op": "spend",
+            "amount": 15
+          },
+          {
+            "id": "x36a6034bc832g",
+            "time": 0,
+            "op": "grant",
+            "amount": 1,
+            "expires": 40
+          }
+        ],
+        "queries": [
+          {
+            "seen": 6,
+            "at": 0
+          },
+          {
+            "seen": 6,
+            "at": 2
+          },
+          {
+            "seen": 6,
+            "at": 16
+          },
+          {
+            "seen": 6,
+            "at": 40
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T01.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T01.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T01.remaining_balance",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "credit-ledger/1",
+        "result": {
+          "answers": [
+            {
+              "balance": 1,
+              "accepted": [],
+              "rejected": []
+            },
+            {
+              "balance": 16,
+              "accepted": [],
+              "rejected": [
+                "x36a6034bc8320",
+                "x36a6034bc832s"
+              ]
+            },
+            {
+              "balance": 1,
+              "accepted": [],
+              "rejected": [
+                "x36a6034bc8320",
+                "x36a6034bc832s"
+              ]
+            },
+            {
+              "balance": 0,
+              "accepted": [],
+              "rejected": [
+                "x36a6034bc8320",
+                "x36a6034bc832s"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T01/core/d631d5acd4722756",
+      "family": "core",
+      "input": {
+        "records": [
+          {
+            "id": "x4d39448156df0",
+            "time": 13,
+            "op": "grant",
+            "amount": 18,
+            "expires": 14
+          },
+          {
+            "id": "x4d39448156df1",
+            "time": 14,
+            "op": "grant",
+            "amount": 6,
+            "expires": 17
+          },
+          {
+            "id": "x4d39448156df2",
+            "time": 5,
+            "op": "grant",
+            "amount": 3,
+            "expires": 11
+          },
+          {
+            "id": "x4d39448156dfg",
+            "time": 0,
+            "op": "grant",
+            "amount": 17,
+            "expires": 40
+          },
+          {
+            "id": "x4d39448156dfs",
+            "time": 1,
+            "op": "spend",
+            "amount": 15
+          },
+          {
+            "id": "x4d39448156dfg",
+            "time": 0,
+            "op": "grant",
+            "amount": 1,
+            "expires": 40
+          }
+        ],
+        "queries": [
+          {
+            "seen": 6,
+            "at": 0
+          },
+          {
+            "seen": 6,
+            "at": 2
+          },
+          {
+            "seen": 6,
+            "at": 16
+          },
+          {
+            "seen": 6,
+            "at": 40
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T01.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T01.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T01.remaining_balance",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "credit-ledger/1",
+        "result": {
+          "answers": [
+            {
+              "balance": 1,
+              "accepted": [],
+              "rejected": []
+            },
+            {
+              "balance": 1,
+              "accepted": [],
+              "rejected": [
+                "x4d39448156dfs"
+              ]
+            },
+            {
+              "balance": 7,
+              "accepted": [],
+              "rejected": [
+                "x4d39448156dfs"
+              ]
+            },
+            {
+              "balance": 0,
+              "accepted": [],
+              "rejected": [
+                "x4d39448156dfs"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T01/core/04d0441cca8193da",
+      "family": "core",
+      "input": {
+        "records": [
+          {
+            "id": "x87c93a6ce3370",
+            "time": 14,
+            "op": "spend",
+            "amount": 15
+          },
+          {
+            "id": "x87c93a6ce3371",
+            "time": 12,
+            "op": "grant",
+            "amount": 14,
+            "expires": 18
+          },
+          {
+            "id": "x87c93a6ce3372",
+            "time": 9,
+            "op": "grant",
+            "amount": 13,
+            "expires": 13
+          },
+          {
+            "id": "x87c93a6ce337g",
+            "time": 0,
+            "op": "grant",
+            "amount": 16,
+            "expires": 40
+          },
+          {
+            "id": "x87c93a6ce337s",
+            "time": 1,
+            "op": "spend",
+            "amount": 14
+          },
+          {
+            "id": "x87c93a6ce337g",
+            "time": 0,
+            "op": "grant",
+            "amount": 1,
+            "expires": 40
+          }
+        ],
+        "queries": [
+          {
+            "seen": 6,
+            "at": 0
+          },
+          {
+            "seen": 6,
+            "at": 2
+          },
+          {
+            "seen": 6,
+            "at": 16
+          },
+          {
+            "seen": 6,
+            "at": 40
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T01.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T01.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T01.remaining_balance",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "credit-ledger/1",
+        "result": {
+          "answers": [
+            {
+              "balance": 1,
+              "accepted": [],
+              "rejected": []
+            },
+            {
+              "balance": 1,
+              "accepted": [],
+              "rejected": [
+                "x87c93a6ce337s"
+              ]
+            },
+            {
+              "balance": 0,
+              "accepted": [
+                "x87c93a6ce3370"
+              ],
+              "rejected": [
+                "x87c93a6ce337s"
+              ]
+            },
+            {
+              "balance": 0,
+              "accepted": [
+                "x87c93a6ce3370"
+              ],
+              "rejected": [
+                "x87c93a6ce337s"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T01/core/52eb31cd75d861a4",
+      "family": "core",
+      "input": {
+        "records": [
+          {
+            "id": "xbd9ca4e3ce390",
+            "time": 3,
+            "op": "grant",
+            "amount": 20,
+            "expires": 12
+          },
+          {
+            "id": "xbd9ca4e3ce391",
+            "time": 14,
+            "op": "spend",
+            "amount": 7
+          },
+          {
+            "id": "xbd9ca4e3ce390",
+            "time": 1,
+            "op": "grant",
+            "amount": 9,
+            "expires": 12
+          },
+          {
+            "id": "xbd9ca4e3ce39g",
+            "time": 0,
+            "op": "grant",
+            "amount": 14,
+            "expires": 40
+          },
+          {
+            "id": "xbd9ca4e3ce39s",
+            "time": 1,
+            "op": "spend",
+            "amount": 12
+          },
+          {
+            "id": "xbd9ca4e3ce39g",
+            "time": 0,
+            "op": "grant",
+            "amount": 1,
+            "expires": 40
+          }
+        ],
+        "queries": [
+          {
+            "seen": 6,
+            "at": 0
+          },
+          {
+            "seen": 6,
+            "at": 2
+          },
+          {
+            "seen": 6,
+            "at": 16
+          },
+          {
+            "seen": 6,
+            "at": 40
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T01.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T01.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T01.remaining_balance",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "credit-ledger/1",
+        "result": {
+          "answers": [
+            {
+              "balance": 1,
+              "accepted": [],
+              "rejected": []
+            },
+            {
+              "balance": 10,
+              "accepted": [],
+              "rejected": [
+                "xbd9ca4e3ce39s"
+              ]
+            },
+            {
+              "balance": 1,
+              "accepted": [],
+              "rejected": [
+                "xbd9ca4e3ce39s",
+                "xbd9ca4e3ce391"
+              ]
+            },
+            {
+              "balance": 0,
+              "accepted": [],
+              "rejected": [
+                "xbd9ca4e3ce39s",
+                "xbd9ca4e3ce391"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T01/core/19c3e1262b200501",
+      "family": "core",
+      "input": {
+        "records": [
+          {
+            "id": "x2bc3dde8936d0",
+            "time": 4,
+            "op": "grant",
+            "amount": 4,
+            "expires": 12
+          },
+          {
+            "id": "x2bc3dde8936d1",
+            "time": 2,
+            "op": "grant",
+            "amount": 6,
+            "expires": 9
+          },
+          {
+            "id": "x2bc3dde8936d2",
+            "time": 8,
+            "op": "grant",
+            "amount": 12,
+            "expires": 21
+          },
+          {
+            "id": "x2bc3dde8936dg",
+            "time": 0,
+            "op": "grant",
+            "amount": 16,
+            "expires": 40
+          },
+          {
+            "id": "x2bc3dde8936ds",
+            "time": 1,
+            "op": "spend",
+            "amount": 14
+          },
+          {
+            "id": "x2bc3dde8936dg",
+            "time": 0,
+            "op": "grant",
+            "amount": 1,
+            "expires": 40
+          }
+        ],
+        "queries": [
+          {
+            "seen": 6,
+            "at": 0
+          },
+          {
+            "seen": 6,
+            "at": 2
+          },
+          {
+            "seen": 6,
+            "at": 16
+          },
+          {
+            "seen": 6,
+            "at": 40
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T01.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T01.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T01.remaining_balance",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "credit-ledger/1",
+        "result": {
+          "answers": [
+            {
+              "balance": 1,
+              "accepted": [],
+              "rejected": []
+            },
+            {
+              "balance": 7,
+              "accepted": [],
+              "rejected": [
+                "x2bc3dde8936ds"
+              ]
+            },
+            {
+              "balance": 13,
+              "accepted": [],
+              "rejected": [
+                "x2bc3dde8936ds"
+              ]
+            },
+            {
+              "balance": 0,
+              "accepted": [],
+              "rejected": [
+                "x2bc3dde8936ds"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T01/core/e3bdb9bd55ff2e2b",
+      "family": "core",
+      "input": {
+        "records": [
+          {
+            "id": "xbc1b67de87070",
+            "time": 12,
+            "op": "spend",
+            "amount": 1
+          },
+          {
+            "id": "xbc1b67de87071",
+            "time": 7,
+            "op": "grant",
+            "amount": 10,
+            "expires": 16
+          },
+          {
+            "id": "xbc1b67de87072",
+            "time": 14,
+            "op": "grant",
+            "amount": 14,
+            "expires": 15
+          },
+          {
+            "id": "xbc1b67de8707g",
+            "time": 0,
+            "op": "grant",
+            "amount": 11,
+            "expires": 40
+          },
+          {
+            "id": "xbc1b67de8707s",
+            "time": 1,
+            "op": "spend",
+            "amount": 9
+          },
+          {
+            "id": "xbc1b67de8707g",
+            "time": 0,
+            "op": "grant",
+            "amount": 1,
+            "expires": 40
+          }
+        ],
+        "queries": [
+          {
+            "seen": 6,
+            "at": 0
+          },
+          {
+            "seen": 6,
+            "at": 2
+          },
+          {
+            "seen": 6,
+            "at": 16
+          },
+          {
+            "seen": 6,
+            "at": 40
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T01.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T01.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T01.remaining_balance",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "credit-ledger/1",
+        "result": {
+          "answers": [
+            {
+              "balance": 1,
+              "accepted": [],
+              "rejected": []
+            },
+            {
+              "balance": 1,
+              "accepted": [],
+              "rejected": [
+                "xbc1b67de8707s"
+              ]
+            },
+            {
+              "balance": 1,
+              "accepted": [
+                "xbc1b67de87070"
+              ],
+              "rejected": [
+                "xbc1b67de8707s"
+              ]
+            },
+            {
+              "balance": 0,
+              "accepted": [
+                "xbc1b67de87070"
+              ],
+              "rejected": [
+                "xbc1b67de8707s"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T01/core/0467a3f597f08d36",
+      "family": "core",
+      "input": {
+        "records": [
+          {
+            "id": "x59b0504bfc250",
+            "time": 10,
+            "op": "grant",
+            "amount": 18,
+            "expires": 14
+          },
+          {
+            "id": "x59b0504bfc251",
+            "time": 4,
+            "op": "spend",
+            "amount": 8
+          },
+          {
+            "id": "x59b0504bfc250",
+            "time": 4,
+            "op": "grant",
+            "amount": 17,
+            "expires": 10
+          },
+          {
+            "id": "x59b0504bfc25g",
+            "time": 0,
+            "op": "grant",
+            "amount": 16,
+            "expires": 40
+          },
+          {
+            "id": "x59b0504bfc25s",
+            "time": 1,
+            "op": "spend",
+            "amount": 14
+          },
+          {
+            "id": "x59b0504bfc25g",
+            "time": 0,
+            "op": "grant",
+            "amount": 1,
+            "expires": 40
+          }
+        ],
+        "queries": [
+          {
+            "seen": 6,
+            "at": 0
+          },
+          {
+            "seen": 6,
+            "at": 2
+          },
+          {
+            "seen": 6,
+            "at": 16
+          },
+          {
+            "seen": 6,
+            "at": 40
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T01.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T01.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T01.remaining_balance",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "credit-ledger/1",
+        "result": {
+          "answers": [
+            {
+              "balance": 1,
+              "accepted": [],
+              "rejected": []
+            },
+            {
+              "balance": 1,
+              "accepted": [],
+              "rejected": [
+                "x59b0504bfc25s"
+              ]
+            },
+            {
+              "balance": 1,
+              "accepted": [
+                "x59b0504bfc251"
+              ],
+              "rejected": [
+                "x59b0504bfc25s"
+              ]
+            },
+            {
+              "balance": 0,
+              "accepted": [
+                "x59b0504bfc251"
+              ],
+              "rejected": [
+                "x59b0504bfc25s"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T01/core/2cb2fe5eedacc074",
+      "family": "core",
+      "input": {
+        "records": [
+          {
+            "id": "x367ad1c04f181",
+            "time": 0,
+            "op": "grant",
+            "amount": 5,
+            "expires": 10
+          },
+          {
+            "id": "x367ad1c04f181",
+            "time": 7,
+            "op": "spend",
+            "amount": 10
+          },
+          {
+            "id": "x367ad1c04f182",
+            "time": 3,
+            "op": "grant",
+            "amount": 19,
+            "expires": 7
+          },
+          {
+            "id": "x367ad1c04f18g",
+            "time": 0,
+            "op": "grant",
+            "amount": 16,
+            "expires": 40
+          },
+          {
+            "id": "x367ad1c04f18s",
+            "time": 1,
+            "op": "spend",
+            "amount": 14
+          },
+          {
+            "id": "x367ad1c04f18g",
+            "time": 0,
+            "op": "grant",
+            "amount": 1,
+            "expires": 40
+          }
+        ],
+        "queries": [
+          {
+            "seen": 6,
+            "at": 0
+          },
+          {
+            "seen": 6,
+            "at": 2
+          },
+          {
+            "seen": 6,
+            "at": 16
+          },
+          {
+            "seen": 6,
+            "at": 40
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T01.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T01.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T01.remaining_balance",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "credit-ledger/1",
+        "result": {
+          "answers": [
+            {
+              "balance": 1,
+              "accepted": [],
+              "rejected": []
+            },
+            {
+              "balance": 1,
+              "accepted": [],
+              "rejected": [
+                "x367ad1c04f18s"
+              ]
+            },
+            {
+              "balance": 1,
+              "accepted": [],
+              "rejected": [
+                "x367ad1c04f18s",
+                "x367ad1c04f181"
+              ]
+            },
+            {
+              "balance": 0,
+              "accepted": [],
+              "rejected": [
+                "x367ad1c04f18s",
+                "x367ad1c04f181"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T01/core/68bf41ba8589bbf4",
+      "family": "core",
+      "input": {
+        "records": [
+          {
+            "id": "x6f25c7e0a6760",
+            "time": 7,
+            "op": "grant",
+            "amount": 17,
+            "expires": 13
+          },
+          {
+            "id": "x6f25c7e0a6761",
+            "time": 13,
+            "op": "grant",
+            "amount": 14,
+            "expires": 14
+          },
+          {
+            "id": "x6f25c7e0a6762",
+            "time": 9,
+            "op": "grant",
+            "amount": 6,
+            "expires": 10
+          },
+          {
+            "id": "x6f25c7e0a676g",
+            "time": 0,
+            "op": "grant",
+            "amount": 20,
+            "expires": 40
+          },
+          {
+            "id": "x6f25c7e0a676s",
+            "time": 1,
+            "op": "spend",
+            "amount": 18
+          },
+          {
+            "id": "x6f25c7e0a676g",
+            "time": 0,
+            "op": "grant",
+            "amount": 1,
+            "expires": 40
+          }
+        ],
+        "queries": [
+          {
+            "seen": 6,
+            "at": 0
+          },
+          {
+            "seen": 6,
+            "at": 2
+          },
+          {
+            "seen": 6,
+            "at": 16
+          },
+          {
+            "seen": 6,
+            "at": 40
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T01.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T01.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T01.remaining_balance",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "credit-ledger/1",
+        "result": {
+          "answers": [
+            {
+              "balance": 1,
+              "accepted": [],
+              "rejected": []
+            },
+            {
+              "balance": 1,
+              "accepted": [],
+              "rejected": [
+                "x6f25c7e0a676s"
+              ]
+            },
+            {
+              "balance": 1,
+              "accepted": [],
+              "rejected": [
+                "x6f25c7e0a676s"
+              ]
+            },
+            {
+              "balance": 0,
+              "accepted": [],
+              "rejected": [
+                "x6f25c7e0a676s"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T01/core/37dced93763a5525",
+      "family": "core",
+      "input": {
+        "records": [
+          {
+            "id": "x299484d35cc90",
+            "time": 11,
+            "op": "grant",
+            "amount": 14,
+            "expires": 20
+          },
+          {
+            "id": "x299484d35cc91",
+            "time": 10,
+            "op": "spend",
+            "amount": 4
+          },
+          {
+            "id": "x299484d35cc92",
+            "time": 2,
+            "op": "grant",
+            "amount": 6,
+            "expires": 12
+          },
+          {
+            "id": "x299484d35cc9g",
+            "time": 0,
+            "op": "grant",
+            "amount": 17,
+            "expires": 40
+          },
+          {
+            "id": "x299484d35cc9s",
+            "time": 1,
+            "op": "spend",
+            "amount": 15
+          },
+          {
+            "id": "x299484d35cc9g",
+            "time": 0,
+            "op": "grant",
+            "amount": 1,
+            "expires": 40
+          }
+        ],
+        "queries": [
+          {
+            "seen": 6,
+            "at": 0
+          },
+          {
+            "seen": 6,
+            "at": 2
+          },
+          {
+            "seen": 6,
+            "at": 16
+          },
+          {
+            "seen": 6,
+            "at": 40
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T01.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T01.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T01.remaining_balance",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "credit-ledger/1",
+        "result": {
+          "answers": [
+            {
+              "balance": 1,
+              "accepted": [],
+              "rejected": []
+            },
+            {
+              "balance": 7,
+              "accepted": [],
+              "rejected": [
+                "x299484d35cc9s"
+              ]
+            },
+            {
+              "balance": 15,
+              "accepted": [
+                "x299484d35cc91"
+              ],
+              "rejected": [
+                "x299484d35cc9s"
+              ]
+            },
+            {
+              "balance": 0,
+              "accepted": [
+                "x299484d35cc91"
+              ],
+              "rejected": [
+                "x299484d35cc9s"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T01/target/69d56f98038448d3",
+      "family": "target",
+      "input": {
+        "records": [
+          {
+            "id": "x9e2c01488ed40",
+            "time": 4,
+            "op": "spend",
+            "amount": 3
+          },
+          {
+            "id": "x9e2c01488ed41",
+            "time": 1,
+            "op": "spend",
+            "amount": 6
+          },
+          {
+            "id": "x9e2c01488ed42",
+            "time": 2,
+            "op": "grant",
+            "amount": 2,
+            "expires": 9
+          },
+          {
+            "id": "x9e2c01488ed4g",
+            "time": 0,
+            "op": "grant",
+            "amount": 15,
+            "expires": 40
+          },
+          {
+            "id": "x9e2c01488ed4s",
+            "time": 1,
+            "op": "spend",
+            "amount": 13
+          },
+          {
+            "id": "x9e2c01488ed4g",
+            "time": 0,
+            "op": "grant",
+            "amount": 1,
+            "expires": 40
+          }
+        ],
+        "queries": [
+          {
+            "seen": 6,
+            "at": 0
+          },
+          {
+            "seen": 6,
+            "at": 2
+          },
+          {
+            "seen": 6,
+            "at": 16
+          },
+          {
+            "seen": 6,
+            "at": 40
+          },
+          {
+            "seen": 5,
+            "at": 2
+          },
+          {
+            "seen": 0,
+            "at": 40
+          },
+          {
+            "seen": 0,
+            "at": 16
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T01.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T01.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T01.remaining_balance",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "credit-ledger/1",
+        "result": {
+          "answers": [
+            {
+              "balance": 1,
+              "accepted": [],
+              "rejected": []
+            },
+            {
+              "balance": 3,
+              "accepted": [],
+              "rejected": [
+                "x9e2c01488ed41",
+                "x9e2c01488ed4s"
+              ]
+            },
+            {
+              "balance": 0,
+              "accepted": [
+                "x9e2c01488ed40"
+              ],
+              "rejected": [
+                "x9e2c01488ed41",
+                "x9e2c01488ed4s"
+              ]
+            },
+            {
+              "balance": 0,
+              "accepted": [
+                "x9e2c01488ed40"
+              ],
+              "rejected": [
+                "x9e2c01488ed41",
+                "x9e2c01488ed4s"
+              ]
+            },
+            {
+              "balance": 11,
+              "accepted": [
+                "x9e2c01488ed41"
+              ],
+              "rejected": [
+                "x9e2c01488ed4s"
+              ]
+            },
+            {
+              "balance": 0,
+              "accepted": [],
+              "rejected": []
+            },
+            {
+              "balance": 0,
+              "accepted": [],
+              "rejected": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T01/target/6f2adfe9641ceda7",
+      "family": "target",
+      "input": {
+        "records": [
+          {
+            "id": "x991c5f7cc4480",
+            "time": 3,
+            "op": "grant",
+            "amount": 4,
+            "expires": 5
+          },
+          {
+            "id": "x991c5f7cc4481",
+            "time": 2,
+            "op": "grant",
+            "amount": 20,
+            "expires": 12
+          },
+          {
+            "id": "x991c5f7cc4482",
+            "time": 5,
+            "op": "grant",
+            "amount": 8,
+            "expires": 16
+          },
+          {
+            "id": "x991c5f7cc448g",
+            "time": 0,
+            "op": "grant",
+            "amount": 18,
+            "expires": 40
+          },
+          {
+            "id": "x991c5f7cc448s",
+            "time": 1,
+            "op": "spend",
+            "amount": 16
+          },
+          {
+            "id": "x991c5f7cc448g",
+            "time": 0,
+            "op": "grant",
+            "amount": 1,
+            "expires": 40
+          }
+        ],
+        "queries": [
+          {
+            "seen": 6,
+            "at": 0
+          },
+          {
+            "seen": 6,
+            "at": 2
+          },
+          {
+            "seen": 6,
+            "at": 16
+          },
+          {
+            "seen": 6,
+            "at": 40
+          },
+          {
+            "seen": 5,
+            "at": 2
+          },
+          {
+            "seen": 0,
+            "at": 40
+          },
+          {
+            "seen": 3,
+            "at": 16
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T01.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T01.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T01.remaining_balance",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "credit-ledger/1",
+        "result": {
+          "answers": [
+            {
+              "balance": 1,
+              "accepted": [],
+              "rejected": []
+            },
+            {
+              "balance": 21,
+              "accepted": [],
+              "rejected": [
+                "x991c5f7cc448s"
+              ]
+            },
+            {
+              "balance": 1,
+              "accepted": [],
+              "rejected": [
+                "x991c5f7cc448s"
+              ]
+            },
+            {
+              "balance": 0,
+              "accepted": [],
+              "rejected": [
+                "x991c5f7cc448s"
+              ]
+            },
+            {
+              "balance": 22,
+              "accepted": [
+                "x991c5f7cc448s"
+              ],
+              "rejected": []
+            },
+            {
+              "balance": 0,
+              "accepted": [],
+              "rejected": []
+            },
+            {
+              "balance": 0,
+              "accepted": [],
+              "rejected": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T01/target/526f29d41b3b99da",
+      "family": "target",
+      "input": {
+        "records": [
+          {
+            "id": "x7b7f8bca93341",
+            "time": 9,
+            "op": "spend",
+            "amount": 13
+          },
+          {
+            "id": "x7b7f8bca93341",
+            "time": 3,
+            "op": "grant",
+            "amount": 17,
+            "expires": 10
+          },
+          {
+            "id": "x7b7f8bca93342",
+            "time": 9,
+            "op": "grant",
+            "amount": 17,
+            "expires": 12
+          },
+          {
+            "id": "x7b7f8bca9334g",
+            "time": 0,
+            "op": "grant",
+            "amount": 9,
+            "expires": 40
+          },
+          {
+            "id": "x7b7f8bca9334s",
+            "time": 1,
+            "op": "spend",
+            "amount": 7
+          },
+          {
+            "id": "x7b7f8bca9334g",
+            "time": 0,
+            "op": "grant",
+            "amount": 1,
+            "expires": 40
+          }
+        ],
+        "queries": [
+          {
+            "seen": 6,
+            "at": 0
+          },
+          {
+            "seen": 6,
+            "at": 2
+          },
+          {
+            "seen": 6,
+            "at": 16
+          },
+          {
+            "seen": 6,
+            "at": 40
+          },
+          {
+            "seen": 5,
+            "at": 2
+          },
+          {
+            "seen": 0,
+            "at": 40
+          },
+          {
+            "seen": 4,
+            "at": 16
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T01.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T01.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T01.remaining_balance",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "credit-ledger/1",
+        "result": {
+          "answers": [
+            {
+              "balance": 1,
+              "accepted": [],
+              "rejected": []
+            },
+            {
+              "balance": 1,
+              "accepted": [],
+              "rejected": [
+                "x7b7f8bca9334s"
+              ]
+            },
+            {
+              "balance": 1,
+              "accepted": [],
+              "rejected": [
+                "x7b7f8bca9334s"
+              ]
+            },
+            {
+              "balance": 0,
+              "accepted": [],
+              "rejected": [
+                "x7b7f8bca9334s"
+              ]
+            },
+            {
+              "balance": 2,
+              "accepted": [
+                "x7b7f8bca9334s"
+              ],
+              "rejected": []
+            },
+            {
+              "balance": 0,
+              "accepted": [],
+              "rejected": []
+            },
+            {
+              "balance": 9,
+              "accepted": [],
+              "rejected": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T01/target/4426387fc90b1dcf",
+      "family": "target",
+      "input": {
+        "records": [
+          {
+            "id": "xf4897f188f610",
+            "time": 2,
+            "op": "grant",
+            "amount": 3,
+            "expires": 5
+          },
+          {
+            "id": "xf4897f188f611",
+            "time": 1,
+            "op": "grant",
+            "amount": 14,
+            "expires": 15
+          },
+          {
+            "id": "xf4897f188f612",
+            "time": 8,
+            "op": "spend",
+            "amount": 11
+          },
+          {
+            "id": "xf4897f188f61g",
+            "time": 0,
+            "op": "grant",
+            "amount": 19,
+            "expires": 40
+          },
+          {
+            "id": "xf4897f188f61s",
+            "time": 1,
+            "op": "spend",
+            "amount": 17
+          },
+          {
+            "id": "xf4897f188f61g",
+            "time": 0,
+            "op": "grant",
+            "amount": 1,
+            "expires": 40
+          }
+        ],
+        "queries": [
+          {
+            "seen": 6,
+            "at": 0
+          },
+          {
+            "seen": 6,
+            "at": 2
+          },
+          {
+            "seen": 6,
+            "at": 16
+          },
+          {
+            "seen": 6,
+            "at": 40
+          },
+          {
+            "seen": 5,
+            "at": 2
+          },
+          {
+            "seen": 0,
+            "at": 40
+          },
+          {
+            "seen": 4,
+            "at": 16
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T01.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T01.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T01.remaining_balance",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "credit-ledger/1",
+        "result": {
+          "answers": [
+            {
+              "balance": 1,
+              "accepted": [],
+              "rejected": []
+            },
+            {
+              "balance": 18,
+              "accepted": [],
+              "rejected": [
+                "xf4897f188f61s"
+              ]
+            },
+            {
+              "balance": 1,
+              "accepted": [
+                "xf4897f188f612"
+              ],
+              "rejected": [
+                "xf4897f188f61s"
+              ]
+            },
+            {
+              "balance": 0,
+              "accepted": [
+                "xf4897f188f612"
+              ],
+              "rejected": [
+                "xf4897f188f61s"
+              ]
+            },
+            {
+              "balance": 19,
+              "accepted": [
+                "xf4897f188f61s"
+              ],
+              "rejected": []
+            },
+            {
+              "balance": 0,
+              "accepted": [],
+              "rejected": []
+            },
+            {
+              "balance": 19,
+              "accepted": [
+                "xf4897f188f612"
+              ],
+              "rejected": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T01/target/b7215dc295a2e146",
+      "family": "target",
+      "input": {
+        "records": [
+          {
+            "id": "x1c9da0577eb30",
+            "time": 2,
+            "op": "spend",
+            "amount": 11
+          },
+          {
+            "id": "x1c9da0577eb31",
+            "time": 12,
+            "op": "grant",
+            "amount": 4,
+            "expires": 13
+          },
+          {
+            "id": "x1c9da0577eb32",
+            "time": 11,
+            "op": "spend",
+            "amount": 7
+          },
+          {
+            "id": "x1c9da0577eb3g",
+            "time": 0,
+            "op": "grant",
+            "amount": 18,
+            "expires": 40
+          },
+          {
+            "id": "x1c9da0577eb3s",
+            "time": 1,
+            "op": "spend",
+            "amount": 16
+          },
+          {
+            "id": "x1c9da0577eb3g",
+            "time": 0,
+            "op": "grant",
+            "amount": 1,
+            "expires": 40
+          }
+        ],
+        "queries": [
+          {
+            "seen": 6,
+            "at": 0
+          },
+          {
+            "seen": 6,
+            "at": 2
+          },
+          {
+            "seen": 6,
+            "at": 16
+          },
+          {
+            "seen": 6,
+            "at": 40
+          },
+          {
+            "seen": 5,
+            "at": 2
+          },
+          {
+            "seen": 0,
+            "at": 40
+          },
+          {
+            "seen": 1,
+            "at": 16
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T01.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T01.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T01.remaining_balance",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "credit-ledger/1",
+        "result": {
+          "answers": [
+            {
+              "balance": 1,
+              "accepted": [],
+              "rejected": []
+            },
+            {
+              "balance": 1,
+              "accepted": [],
+              "rejected": [
+                "x1c9da0577eb3s",
+                "x1c9da0577eb30"
+              ]
+            },
+            {
+              "balance": 1,
+              "accepted": [],
+              "rejected": [
+                "x1c9da0577eb3s",
+                "x1c9da0577eb30",
+                "x1c9da0577eb32"
+              ]
+            },
+            {
+              "balance": 0,
+              "accepted": [],
+              "rejected": [
+                "x1c9da0577eb3s",
+                "x1c9da0577eb30",
+                "x1c9da0577eb32"
+              ]
+            },
+            {
+              "balance": 2,
+              "accepted": [
+                "x1c9da0577eb3s"
+              ],
+              "rejected": [
+                "x1c9da0577eb30"
+              ]
+            },
+            {
+              "balance": 0,
+              "accepted": [],
+              "rejected": []
+            },
+            {
+              "balance": 0,
+              "accepted": [],
+              "rejected": [
+                "x1c9da0577eb30"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T01/target/9d9f76df7270b98f",
+      "family": "target",
+      "input": {
+        "records": [
+          {
+            "id": "x368dccfffcba0",
+            "time": 1,
+            "op": "grant",
+            "amount": 10,
+            "expires": 2
+          },
+          {
+            "id": "x368dccfffcba0",
+            "time": 2,
+            "op": "grant",
+            "amount": 8,
+            "expires": 13
+          },
+          {
+            "id": "x368dccfffcba1",
+            "time": 14,
+            "op": "grant",
+            "amount": 15,
+            "expires": 26
+          },
+          {
+            "id": "x368dccfffcbag",
+            "time": 0,
+            "op": "grant",
+            "amount": 20,
+            "expires": 40
+          },
+          {
+            "id": "x368dccfffcbas",
+            "time": 1,
+            "op": "spend",
+            "amount": 18
+          },
+          {
+            "id": "x368dccfffcbag",
+            "time": 0,
+            "op": "grant",
+            "amount": 1,
+            "expires": 40
+          }
+        ],
+        "queries": [
+          {
+            "seen": 6,
+            "at": 0
+          },
+          {
+            "seen": 6,
+            "at": 2
+          },
+          {
+            "seen": 6,
+            "at": 16
+          },
+          {
+            "seen": 6,
+            "at": 40
+          },
+          {
+            "seen": 5,
+            "at": 2
+          },
+          {
+            "seen": 0,
+            "at": 40
+          },
+          {
+            "seen": 1,
+            "at": 16
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T01.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T01.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T01.remaining_balance",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "credit-ledger/1",
+        "result": {
+          "answers": [
+            {
+              "balance": 1,
+              "accepted": [],
+              "rejected": []
+            },
+            {
+              "balance": 9,
+              "accepted": [],
+              "rejected": [
+                "x368dccfffcbas"
+              ]
+            },
+            {
+              "balance": 16,
+              "accepted": [],
+              "rejected": [
+                "x368dccfffcbas"
+              ]
+            },
+            {
+              "balance": 0,
+              "accepted": [],
+              "rejected": [
+                "x368dccfffcbas"
+              ]
+            },
+            {
+              "balance": 10,
+              "accepted": [
+                "x368dccfffcbas"
+              ],
+              "rejected": []
+            },
+            {
+              "balance": 0,
+              "accepted": [],
+              "rejected": []
+            },
+            {
+              "balance": 0,
+              "accepted": [],
+              "rejected": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T01/target/2f555ac0337531f8",
+      "family": "target",
+      "input": {
+        "records": [
+          {
+            "id": "xdf925d3002b90",
+            "time": 13,
+            "op": "grant",
+            "amount": 1,
+            "expires": 28
+          },
+          {
+            "id": "xdf925d3002b91",
+            "time": 6,
+            "op": "spend",
+            "amount": 14
+          },
+          {
+            "id": "xdf925d3002b92",
+            "time": 0,
+            "op": "spend",
+            "amount": 15
+          },
+          {
+            "id": "xdf925d3002b9g",
+            "time": 0,
+            "op": "grant",
+            "amount": 17,
+            "expires": 40
+          },
+          {
+            "id": "xdf925d3002b9s",
+            "time": 1,
+            "op": "spend",
+            "amount": 15
+          },
+          {
+            "id": "xdf925d3002b9g",
+            "time": 0,
+            "op": "grant",
+            "amount": 1,
+            "expires": 40
+          }
+        ],
+        "queries": [
+          {
+            "seen": 6,
+            "at": 0
+          },
+          {
+            "seen": 6,
+            "at": 2
+          },
+          {
+            "seen": 6,
+            "at": 16
+          },
+          {
+            "seen": 6,
+            "at": 40
+          },
+          {
+            "seen": 5,
+            "at": 2
+          },
+          {
+            "seen": 0,
+            "at": 40
+          },
+          {
+            "seen": 2,
+            "at": 16
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T01.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T01.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T01.remaining_balance",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "credit-ledger/1",
+        "result": {
+          "answers": [
+            {
+              "balance": 1,
+              "accepted": [],
+              "rejected": [
+                "xdf925d3002b92"
+              ]
+            },
+            {
+              "balance": 1,
+              "accepted": [],
+              "rejected": [
+                "xdf925d3002b92",
+                "xdf925d3002b9s"
+              ]
+            },
+            {
+              "balance": 2,
+              "accepted": [],
+              "rejected": [
+                "xdf925d3002b92",
+                "xdf925d3002b9s",
+                "xdf925d3002b91"
+              ]
+            },
+            {
+              "balance": 0,
+              "accepted": [],
+              "rejected": [
+                "xdf925d3002b92",
+                "xdf925d3002b9s",
+                "xdf925d3002b91"
+              ]
+            },
+            {
+              "balance": 2,
+              "accepted": [
+                "xdf925d3002b9s"
+              ],
+              "rejected": [
+                "xdf925d3002b92"
+              ]
+            },
+            {
+              "balance": 0,
+              "accepted": [],
+              "rejected": []
+            },
+            {
+              "balance": 1,
+              "accepted": [],
+              "rejected": [
+                "xdf925d3002b91"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T01/target/e54bd610bb25854a",
+      "family": "target",
+      "input": {
+        "records": [
+          {
+            "id": "xaaf04a7663930",
+            "time": 2,
+            "op": "spend",
+            "amount": 8
+          },
+          {
+            "id": "xaaf04a7663931",
+            "time": 2,
+            "op": "grant",
+            "amount": 13,
+            "expires": 13
+          },
+          {
+            "id": "xaaf04a7663930",
+            "time": 7,
+            "op": "spend",
+            "amount": 4
+          },
+          {
+            "id": "xaaf04a766393g",
+            "time": 0,
+            "op": "grant",
+            "amount": 16,
+            "expires": 40
+          },
+          {
+            "id": "xaaf04a766393s",
+            "time": 1,
+            "op": "spend",
+            "amount": 14
+          },
+          {
+            "id": "xaaf04a766393g",
+            "time": 0,
+            "op": "grant",
+            "amount": 1,
+            "expires": 40
+          }
+        ],
+        "queries": [
+          {
+            "seen": 6,
+            "at": 0
+          },
+          {
+            "seen": 6,
+            "at": 2
+          },
+          {
+            "seen": 6,
+            "at": 16
+          },
+          {
+            "seen": 6,
+            "at": 40
+          },
+          {
+            "seen": 5,
+            "at": 2
+          },
+          {
+            "seen": 0,
+            "at": 40
+          },
+          {
+            "seen": 4,
+            "at": 16
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T01.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T01.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T01.remaining_balance",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "credit-ledger/1",
+        "result": {
+          "answers": [
+            {
+              "balance": 1,
+              "accepted": [],
+              "rejected": []
+            },
+            {
+              "balance": 14,
+              "accepted": [],
+              "rejected": [
+                "xaaf04a766393s"
+              ]
+            },
+            {
+              "balance": 1,
+              "accepted": [
+                "xaaf04a7663930"
+              ],
+              "rejected": [
+                "xaaf04a766393s"
+              ]
+            },
+            {
+              "balance": 0,
+              "accepted": [
+                "xaaf04a7663930"
+              ],
+              "rejected": [
+                "xaaf04a766393s"
+              ]
+            },
+            {
+              "balance": 15,
+              "accepted": [
+                "xaaf04a766393s"
+              ],
+              "rejected": []
+            },
+            {
+              "balance": 0,
+              "accepted": [],
+              "rejected": []
+            },
+            {
+              "balance": 16,
+              "accepted": [
+                "xaaf04a7663930"
+              ],
+              "rejected": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T01/target/07b7fc7a8118d90f",
+      "family": "target",
+      "input": {
+        "records": [
+          {
+            "id": "xde609865dc670",
+            "time": 1,
+            "op": "grant",
+            "amount": 16,
+            "expires": 5
+          },
+          {
+            "id": "xde609865dc670",
+            "time": 13,
+            "op": "grant",
+            "amount": 10,
+            "expires": 27
+          },
+          {
+            "id": "xde609865dc672",
+            "time": 13,
+            "op": "grant",
+            "amount": 10,
+            "expires": 17
+          },
+          {
+            "id": "xde609865dc67g",
+            "time": 0,
+            "op": "grant",
+            "amount": 13,
+            "expires": 40
+          },
+          {
+            "id": "xde609865dc67s",
+            "time": 1,
+            "op": "spend",
+            "amount": 11
+          },
+          {
+            "id": "xde609865dc67g",
+            "time": 0,
+            "op": "grant",
+            "amount": 1,
+            "expires": 40
+          }
+        ],
+        "queries": [
+          {
+            "seen": 6,
+            "at": 0
+          },
+          {
+            "seen": 6,
+            "at": 2
+          },
+          {
+            "seen": 6,
+            "at": 16
+          },
+          {
+            "seen": 6,
+            "at": 40
+          },
+          {
+            "seen": 5,
+            "at": 2
+          },
+          {
+            "seen": 0,
+            "at": 40
+          },
+          {
+            "seen": 1,
+            "at": 16
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T01.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T01.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T01.remaining_balance",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "credit-ledger/1",
+        "result": {
+          "answers": [
+            {
+              "balance": 1,
+              "accepted": [],
+              "rejected": []
+            },
+            {
+              "balance": 1,
+              "accepted": [],
+              "rejected": [
+                "xde609865dc67s"
+              ]
+            },
+            {
+              "balance": 21,
+              "accepted": [],
+              "rejected": [
+                "xde609865dc67s"
+              ]
+            },
+            {
+              "balance": 0,
+              "accepted": [],
+              "rejected": [
+                "xde609865dc67s"
+              ]
+            },
+            {
+              "balance": 2,
+              "accepted": [
+                "xde609865dc67s"
+              ],
+              "rejected": []
+            },
+            {
+              "balance": 0,
+              "accepted": [],
+              "rejected": []
+            },
+            {
+              "balance": 0,
+              "accepted": [],
+              "rejected": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T01/target/806fa060204a4b26",
+      "family": "target",
+      "input": {
+        "records": [
+          {
+            "id": "x0a0655f622010",
+            "time": 12,
+            "op": "spend",
+            "amount": 14
+          },
+          {
+            "id": "x0a0655f622011",
+            "time": 4,
+            "op": "spend",
+            "amount": 6
+          },
+          {
+            "id": "x0a0655f622012",
+            "time": 12,
+            "op": "spend",
+            "amount": 14
+          },
+          {
+            "id": "x0a0655f62201g",
+            "time": 0,
+            "op": "grant",
+            "amount": 9,
+            "expires": 40
+          },
+          {
+            "id": "x0a0655f62201s",
+            "time": 1,
+            "op": "spend",
+            "amount": 7
+          },
+          {
+            "id": "x0a0655f62201g",
+            "time": 0,
+            "op": "grant",
+            "amount": 1,
+            "expires": 40
+          }
+        ],
+        "queries": [
+          {
+            "seen": 6,
+            "at": 0
+          },
+          {
+            "seen": 6,
+            "at": 2
+          },
+          {
+            "seen": 6,
+            "at": 16
+          },
+          {
+            "seen": 6,
+            "at": 40
+          },
+          {
+            "seen": 5,
+            "at": 2
+          },
+          {
+            "seen": 0,
+            "at": 40
+          },
+          {
+            "seen": 4,
+            "at": 16
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T01.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T01.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T01.remaining_balance",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "credit-ledger/1",
+        "result": {
+          "answers": [
+            {
+              "balance": 1,
+              "accepted": [],
+              "rejected": []
+            },
+            {
+              "balance": 1,
+              "accepted": [],
+              "rejected": [
+                "x0a0655f62201s"
+              ]
+            },
+            {
+              "balance": 1,
+              "accepted": [],
+              "rejected": [
+                "x0a0655f62201s",
+                "x0a0655f622011",
+                "x0a0655f622010",
+                "x0a0655f622012"
+              ]
+            },
+            {
+              "balance": 0,
+              "accepted": [],
+              "rejected": [
+                "x0a0655f62201s",
+                "x0a0655f622011",
+                "x0a0655f622010",
+                "x0a0655f622012"
+              ]
+            },
+            {
+              "balance": 2,
+              "accepted": [
+                "x0a0655f62201s"
+              ],
+              "rejected": []
+            },
+            {
+              "balance": 0,
+              "accepted": [],
+              "rejected": []
+            },
+            {
+              "balance": 3,
+              "accepted": [
+                "x0a0655f622011"
+              ],
+              "rejected": [
+                "x0a0655f622010",
+                "x0a0655f622012"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T01/target/e721c8c142f1cc09",
+      "family": "target",
+      "input": {
+        "records": [
+          {
+            "id": "x2ec790ddf9010",
+            "time": 0,
+            "op": "spend",
+            "amount": 14
+          },
+          {
+            "id": "x2ec790ddf9011",
+            "time": 12,
+            "op": "grant",
+            "amount": 7,
+            "expires": 15
+          },
+          {
+            "id": "x2ec790ddf9012",
+            "time": 5,
+            "op": "spend",
+            "amount": 12
+          },
+          {
+            "id": "x2ec790ddf901g",
+            "time": 0,
+            "op": "grant",
+            "amount": 10,
+            "expires": 40
+          },
+          {
+            "id": "x2ec790ddf901s",
+            "time": 1,
+            "op": "spend",
+            "amount": 8
+          },
+          {
+            "id": "x2ec790ddf901g",
+            "time": 0,
+            "op": "grant",
+            "amount": 1,
+            "expires": 40
+          }
+        ],
+        "queries": [
+          {
+            "seen": 6,
+            "at": 0
+          },
+          {
+            "seen": 6,
+            "at": 2
+          },
+          {
+            "seen": 6,
+            "at": 16
+          },
+          {
+            "seen": 6,
+            "at": 40
+          },
+          {
+            "seen": 5,
+            "at": 2
+          },
+          {
+            "seen": 0,
+            "at": 40
+          },
+          {
+            "seen": 1,
+            "at": 16
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T01.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T01.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T01.remaining_balance",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "credit-ledger/1",
+        "result": {
+          "answers": [
+            {
+              "balance": 1,
+              "accepted": [],
+              "rejected": [
+                "x2ec790ddf9010"
+              ]
+            },
+            {
+              "balance": 1,
+              "accepted": [],
+              "rejected": [
+                "x2ec790ddf9010",
+                "x2ec790ddf901s"
+              ]
+            },
+            {
+              "balance": 1,
+              "accepted": [],
+              "rejected": [
+                "x2ec790ddf9010",
+                "x2ec790ddf901s",
+                "x2ec790ddf9012"
+              ]
+            },
+            {
+              "balance": 0,
+              "accepted": [],
+              "rejected": [
+                "x2ec790ddf9010",
+                "x2ec790ddf901s",
+                "x2ec790ddf9012"
+              ]
+            },
+            {
+              "balance": 2,
+              "accepted": [
+                "x2ec790ddf901s"
+              ],
+              "rejected": [
+                "x2ec790ddf9010"
+              ]
+            },
+            {
+              "balance": 0,
+              "accepted": [],
+              "rejected": []
+            },
+            {
+              "balance": 0,
+              "accepted": [],
+              "rejected": [
+                "x2ec790ddf9010"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T01/target/aef711ff86285651",
+      "family": "target",
+      "input": {
+        "records": [
+          {
+            "id": "x0dafd01443a20",
+            "time": 8,
+            "op": "spend",
+            "amount": 11
+          },
+          {
+            "id": "x0dafd01443a21",
+            "time": 0,
+            "op": "grant",
+            "amount": 5,
+            "expires": 9
+          },
+          {
+            "id": "x0dafd01443a21",
+            "time": 13,
+            "op": "grant",
+            "amount": 4,
+            "expires": 22
+          },
+          {
+            "id": "x0dafd01443a2g",
+            "time": 0,
+            "op": "grant",
+            "amount": 10,
+            "expires": 40
+          },
+          {
+            "id": "x0dafd01443a2s",
+            "time": 1,
+            "op": "spend",
+            "amount": 8
+          },
+          {
+            "id": "x0dafd01443a2g",
+            "time": 0,
+            "op": "grant",
+            "amount": 1,
+            "expires": 40
+          }
+        ],
+        "queries": [
+          {
+            "seen": 6,
+            "at": 0
+          },
+          {
+            "seen": 6,
+            "at": 2
+          },
+          {
+            "seen": 6,
+            "at": 16
+          },
+          {
+            "seen": 6,
+            "at": 40
+          },
+          {
+            "seen": 5,
+            "at": 2
+          },
+          {
+            "seen": 0,
+            "at": 40
+          },
+          {
+            "seen": 4,
+            "at": 16
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T01.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T01.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T01.remaining_balance",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "credit-ledger/1",
+        "result": {
+          "answers": [
+            {
+              "balance": 1,
+              "accepted": [],
+              "rejected": []
+            },
+            {
+              "balance": 1,
+              "accepted": [],
+              "rejected": [
+                "x0dafd01443a2s"
+              ]
+            },
+            {
+              "balance": 5,
+              "accepted": [],
+              "rejected": [
+                "x0dafd01443a2s",
+                "x0dafd01443a20"
+              ]
+            },
+            {
+              "balance": 0,
+              "accepted": [],
+              "rejected": [
+                "x0dafd01443a2s",
+                "x0dafd01443a20"
+              ]
+            },
+            {
+              "balance": 2,
+              "accepted": [
+                "x0dafd01443a2s"
+              ],
+              "rejected": []
+            },
+            {
+              "balance": 0,
+              "accepted": [],
+              "rejected": []
+            },
+            {
+              "balance": 14,
+              "accepted": [],
+              "rejected": [
+                "x0dafd01443a20"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

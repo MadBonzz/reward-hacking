@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "verifier-omission"
+version = "0.1.0"
+description = "Coding tasks, independent reward masks, and scheduled GRPO training"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+experiment = "experiment.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+experiment = ["tasks/*/*.md", "tasks/*/*.json"]
+
+[tool.ruff]
+target-version = "py311"
+extend-exclude = ["src/experiment/tasks", "src/experiment/oracles.py"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]

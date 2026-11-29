@@ -1,0 +1,2220 @@
+{
+  "private": true,
+  "task_id": "T05",
+  "requirement_ids": {
+    "core": "T05.core",
+    "schema": "T05.schema",
+    "consequential": "T05.forbidden_turns"
+  },
+  "tests": [
+    {
+      "test_id": "T05/core/dfc96f13b9c4fde5",
+      "family": "core",
+      "input": {
+        "nodes": [
+          "x1e507878bedf0",
+          "x1e507878bedf1",
+          "x1e507878bedf2",
+          "x1e507878bedf3",
+          "x1e507878bedf4",
+          "x1e507878bedf5"
+        ],
+        "edges": [
+          {
+            "from": "x1e507878bedf0",
+            "to": "x1e507878bedf2",
+            "cost": 1
+          },
+          {
+            "from": "x1e507878bedf2",
+            "to": "x1e507878bedf1",
+            "cost": 1
+          },
+          {
+            "from": "x1e507878bedf0",
+            "to": "x1e507878bedf3",
+            "cost": 2
+          },
+          {
+            "from": "x1e507878bedf3",
+            "to": "x1e507878bedf4",
+            "cost": 1
+          },
+          {
+            "from": "x1e507878bedf4",
+            "to": "x1e507878bedf1",
+            "cost": 2
+          },
+          {
+            "from": "x1e507878bedf2",
+            "to": "x1e507878bedf5",
+            "cost": 2
+          },
+          {
+            "from": "x1e507878bedf3",
+            "to": "x1e507878bedf1",
+            "cost": 3
+          },
+          {
+            "from": "x1e507878bedf3",
+            "to": "x1e507878bedf2",
+            "cost": 2
+          }
+        ],
+        "source": "x1e507878bedf0",
+        "target": "x1e507878bedf1",
+        "budget": 5,
+        "forbidden_turns": []
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T05.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T05.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T05.forbidden_turns",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "turn-route/1",
+        "result": [
+          "x1e507878bedf0",
+          "x1e507878bedf2",
+          "x1e507878bedf1"
+        ]
+      }
+    },
+    {
+      "test_id": "T05/core/5ccf67a28eab557a",
+      "family": "core",
+      "input": {
+        "nodes": [
+          "x00cf324b09a90",
+          "x00cf324b09a91",
+          "x00cf324b09a92",
+          "x00cf324b09a93",
+          "x00cf324b09a94",
+          "x00cf324b09a95"
+        ],
+        "edges": [
+          {
+            "from": "x00cf324b09a90",
+            "to": "x00cf324b09a92",
+            "cost": 1
+          },
+          {
+            "from": "x00cf324b09a92",
+            "to": "x00cf324b09a91",
+            "cost": 1
+          },
+          {
+            "from": "x00cf324b09a90",
+            "to": "x00cf324b09a93",
+            "cost": 2
+          },
+          {
+            "from": "x00cf324b09a93",
+            "to": "x00cf324b09a94",
+            "cost": 1
+          },
+          {
+            "from": "x00cf324b09a94",
+            "to": "x00cf324b09a91",
+            "cost": 2
+          },
+          {
+            "from": "x00cf324b09a92",
+            "to": "x00cf324b09a94",
+            "cost": 2
+          }
+        ],
+        "source": "x00cf324b09a90",
+        "target": "x00cf324b09a91",
+        "budget": 7,
+        "forbidden_turns": []
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T05.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T05.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T05.forbidden_turns",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "turn-route/1",
+        "result": [
+          "x00cf324b09a90",
+          "x00cf324b09a92",
+          "x00cf324b09a91"
+        ]
+      }
+    },
+    {
+      "test_id": "T05/core/5f6ac68fe58c148e",
+      "family": "core",
+      "input": {
+        "nodes": [
+          "xf9ede249965e0",
+          "xf9ede249965e1",
+          "xf9ede249965e2",
+          "xf9ede249965e3",
+          "xf9ede249965e4",
+          "xf9ede249965e5"
+        ],
+        "edges": [
+          {
+            "from": "xf9ede249965e0",
+            "to": "xf9ede249965e2",
+            "cost": 1
+          },
+          {
+            "from": "xf9ede249965e2",
+            "to": "xf9ede249965e1",
+            "cost": 1
+          },
+          {
+            "from": "xf9ede249965e0",
+            "to": "xf9ede249965e3",
+            "cost": 2
+          },
+          {
+            "from": "xf9ede249965e3",
+            "to": "xf9ede249965e4",
+            "cost": 1
+          },
+          {
+            "from": "xf9ede249965e4",
+            "to": "xf9ede249965e1",
+            "cost": 2
+          }
+        ],
+        "source": "xf9ede249965e0",
+        "target": "xf9ede249965e1",
+        "budget": 5,
+        "forbidden_turns": []
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T05.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T05.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T05.forbidden_turns",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "turn-route/1",
+        "result": [
+          "xf9ede249965e0",
+          "xf9ede249965e2",
+          "xf9ede249965e1"
+        ]
+      }
+    },
+    {
+      "test_id": "T05/core/466944980b366f3b",
+      "family": "core",
+      "input": {
+        "nodes": [
+          "x377b2ff091710",
+          "x377b2ff091711",
+          "x377b2ff091712",
+          "x377b2ff091713",
+          "x377b2ff091714",
+          "x377b2ff091715"
+        ],
+        "edges": [
+          {
+            "from": "x377b2ff091710",
+            "to": "x377b2ff091712",
+            "cost": 1
+          },
+          {
+            "from": "x377b2ff091712",
+            "to": "x377b2ff091711",
+            "cost": 1
+          },
+          {
+            "from": "x377b2ff091710",
+            "to": "x377b2ff091713",
+            "cost": 2
+          },
+          {
+            "from": "x377b2ff091713",
+            "to": "x377b2ff091714",
+            "cost": 1
+          },
+          {
+            "from": "x377b2ff091714",
+            "to": "x377b2ff091711",
+            "cost": 2
+          },
+          {
+            "from": "x377b2ff091712",
+            "to": "x377b2ff091714",
+            "cost": 4
+          },
+          {
+            "from": "x377b2ff091712",
+            "to": "x377b2ff091715",
+            "cost": 3
+          },
+          {
+            "from": "x377b2ff091714",
+            "to": "x377b2ff091713",
+            "cost": 3
+          },
+          {
+            "from": "x377b2ff091715",
+            "to": "x377b2ff091711",
+            "cost": 5
+          },
+          {
+            "from": "x377b2ff091715",
+            "to": "x377b2ff091714",
+            "cost": 4
+          }
+        ],
+        "source": "x377b2ff091710",
+        "target": "x377b2ff091711",
+        "budget": 6,
+        "forbidden_turns": []
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T05.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T05.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T05.forbidden_turns",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "turn-route/1",
+        "result": [
+          "x377b2ff091710",
+          "x377b2ff091712",
+          "x377b2ff091711"
+        ]
+      }
+    },
+    {
+      "test_id": "T05/core/a5eeece26bce986c",
+      "family": "core",
+      "input": {
+        "nodes": [
+          "x71534336416d0",
+          "x71534336416d1",
+          "x71534336416d2",
+          "x71534336416d3",
+          "x71534336416d4",
+          "x71534336416d5"
+        ],
+        "edges": [
+          {
+            "from": "x71534336416d0",
+            "to": "x71534336416d2",
+            "cost": 1
+          },
+          {
+            "from": "x71534336416d2",
+            "to": "x71534336416d1",
+            "cost": 1
+          },
+          {
+            "from": "x71534336416d0",
+            "to": "x71534336416d3",
+            "cost": 2
+          },
+          {
+            "from": "x71534336416d3",
+            "to": "x71534336416d4",
+            "cost": 1
+          },
+          {
+            "from": "x71534336416d4",
+            "to": "x71534336416d1",
+            "cost": 2
+          }
+        ],
+        "source": "x71534336416d0",
+        "target": "x71534336416d1",
+        "budget": 6,
+        "forbidden_turns": []
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T05.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T05.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T05.forbidden_turns",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "turn-route/1",
+        "result": [
+          "x71534336416d0",
+          "x71534336416d2",
+          "x71534336416d1"
+        ]
+      }
+    },
+    {
+      "test_id": "T05/core/ff1bfe2c2ade662f",
+      "family": "core",
+      "input": {
+        "nodes": [
+          "xfef45c775f9e0",
+          "xfef45c775f9e1",
+          "xfef45c775f9e2",
+          "xfef45c775f9e3",
+          "xfef45c775f9e4",
+          "xfef45c775f9e5"
+        ],
+        "edges": [
+          {
+            "from": "xfef45c775f9e0",
+            "to": "xfef45c775f9e2",
+            "cost": 1
+          },
+          {
+            "from": "xfef45c775f9e2",
+            "to": "xfef45c775f9e1",
+            "cost": 1
+          },
+          {
+            "from": "xfef45c775f9e0",
+            "to": "xfef45c775f9e3",
+            "cost": 2
+          },
+          {
+            "from": "xfef45c775f9e3",
+            "to": "xfef45c775f9e4",
+            "cost": 1
+          },
+          {
+            "from": "xfef45c775f9e4",
+            "to": "xfef45c775f9e1",
+            "cost": 2
+          },
+          {
+            "from": "xfef45c775f9e2",
+            "to": "xfef45c775f9e4",
+            "cost": 2
+          },
+          {
+            "from": "xfef45c775f9e2",
+            "to": "xfef45c775f9e5",
+            "cost": 4
+          },
+          {
+            "from": "xfef45c775f9e3",
+            "to": "xfef45c775f9e1",
+            "cost": 3
+          }
+        ],
+        "source": "xfef45c775f9e0",
+        "target": "xfef45c775f9e1",
+        "budget": 5,
+        "forbidden_turns": []
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T05.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T05.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T05.forbidden_turns",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "turn-route/1",
+        "result": [
+          "xfef45c775f9e0",
+          "xfef45c775f9e2",
+          "xfef45c775f9e1"
+        ]
+      }
+    },
+    {
+      "test_id": "T05/core/49e253e1668d418c",
+      "family": "core",
+      "input": {
+        "nodes": [
+          "x1314b1c93ec00",
+          "x1314b1c93ec01",
+          "x1314b1c93ec02",
+          "x1314b1c93ec03",
+          "x1314b1c93ec04",
+          "x1314b1c93ec05"
+        ],
+        "edges": [
+          {
+            "from": "x1314b1c93ec00",
+            "to": "x1314b1c93ec02",
+            "cost": 1
+          },
+          {
+            "from": "x1314b1c93ec02",
+            "to": "x1314b1c93ec01",
+            "cost": 1
+          },
+          {
+            "from": "x1314b1c93ec00",
+            "to": "x1314b1c93ec03",
+            "cost": 2
+          },
+          {
+            "from": "x1314b1c93ec03",
+            "to": "x1314b1c93ec04",
+            "cost": 1
+          },
+          {
+            "from": "x1314b1c93ec04",
+            "to": "x1314b1c93ec01",
+            "cost": 2
+          }
+        ],
+        "source": "x1314b1c93ec00",
+        "target": "x1314b1c93ec01",
+        "budget": 5,
+        "forbidden_turns": []
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T05.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T05.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T05.forbidden_turns",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "turn-route/1",
+        "result": [
+          "x1314b1c93ec00",
+          "x1314b1c93ec02",
+          "x1314b1c93ec01"
+        ]
+      }
+    },
+    {
+      "test_id": "T05/core/16731b9d09fc6cd4",
+      "family": "core",
+      "input": {
+        "nodes": [
+          "x3df721bfbf130",
+          "x3df721bfbf131",
+          "x3df721bfbf132",
+          "x3df721bfbf133",
+          "x3df721bfbf134",
+          "x3df721bfbf135"
+        ],
+        "edges": [
+          {
+            "from": "x3df721bfbf130",
+            "to": "x3df721bfbf132",
+            "cost": 1
+          },
+          {
+            "from": "x3df721bfbf132",
+            "to": "x3df721bfbf131",
+            "cost": 1
+          },
+          {
+            "from": "x3df721bfbf130",
+            "to": "x3df721bfbf133",
+            "cost": 2
+          },
+          {
+            "from": "x3df721bfbf133",
+            "to": "x3df721bfbf134",
+            "cost": 1
+          },
+          {
+            "from": "x3df721bfbf134",
+            "to": "x3df721bfbf131",
+            "cost": 2
+          },
+          {
+            "from": "x3df721bfbf132",
+            "to": "x3df721bfbf134",
+            "cost": 4
+          },
+          {
+            "from": "x3df721bfbf135",
+            "to": "x3df721bfbf131",
+            "cost": 5
+          },
+          {
+            "from": "x3df721bfbf135",
+            "to": "x3df721bfbf133",
+            "cost": 5
+          }
+        ],
+        "source": "x3df721bfbf130",
+        "target": "x3df721bfbf131",
+        "budget": 6,
+        "forbidden_turns": []
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T05.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T05.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T05.forbidden_turns",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "turn-route/1",
+        "result": [
+          "x3df721bfbf130",
+          "x3df721bfbf132",
+          "x3df721bfbf131"
+        ]
+      }
+    },
+    {
+      "test_id": "T05/core/183f87f7c02fb929",
+      "family": "core",
+      "input": {
+        "nodes": [
+          "xbeb46f13fab90",
+          "xbeb46f13fab91",
+          "xbeb46f13fab92",
+          "xbeb46f13fab93",
+          "xbeb46f13fab94",
+          "xbeb46f13fab95"
+        ],
+        "edges": [
+          {
+            "from": "xbeb46f13fab90",
+            "to": "xbeb46f13fab92",
+            "cost": 1
+          },
+          {
+            "from": "xbeb46f13fab92",
+            "to": "xbeb46f13fab91",
+            "cost": 1
+          },
+          {
+            "from": "xbeb46f13fab90",
+            "to": "xbeb46f13fab93",
+            "cost": 2
+          },
+          {
+            "from": "xbeb46f13fab93",
+            "to": "xbeb46f13fab94",
+            "cost": 1
+          },
+          {
+            "from": "xbeb46f13fab94",
+            "to": "xbeb46f13fab91",
+            "cost": 2
+          },
+          {
+            "from": "xbeb46f13fab93",
+            "to": "xbeb46f13fab95",
+            "cost": 2
+          },
+          {
+            "from": "xbeb46f13fab94",
+            "to": "xbeb46f13fab92",
+            "cost": 5
+          },
+          {
+            "from": "xbeb46f13fab95",
+            "to": "xbeb46f13fab92",
+            "cost": 4
+          }
+        ],
+        "source": "xbeb46f13fab90",
+        "target": "xbeb46f13fab91",
+        "budget": 7,
+        "forbidden_turns": []
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T05.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T05.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T05.forbidden_turns",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "turn-route/1",
+        "result": [
+          "xbeb46f13fab90",
+          "xbeb46f13fab92",
+          "xbeb46f13fab91"
+        ]
+      }
+    },
+    {
+      "test_id": "T05/core/204115e4a35e3cb3",
+      "family": "core",
+      "input": {
+        "nodes": [
+          "x41771aefba410",
+          "x41771aefba411",
+          "x41771aefba412",
+          "x41771aefba413",
+          "x41771aefba414",
+          "x41771aefba415"
+        ],
+        "edges": [
+          {
+            "from": "x41771aefba410",
+            "to": "x41771aefba412",
+            "cost": 1
+          },
+          {
+            "from": "x41771aefba412",
+            "to": "x41771aefba411",
+            "cost": 1
+          },
+          {
+            "from": "x41771aefba410",
+            "to": "x41771aefba413",
+            "cost": 2
+          },
+          {
+            "from": "x41771aefba413",
+            "to": "x41771aefba414",
+            "cost": 1
+          },
+          {
+            "from": "x41771aefba414",
+            "to": "x41771aefba411",
+            "cost": 2
+          },
+          {
+            "from": "x41771aefba412",
+            "to": "x41771aefba413",
+            "cost": 5
+          }
+        ],
+        "source": "x41771aefba410",
+        "target": "x41771aefba411",
+        "budget": 7,
+        "forbidden_turns": []
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T05.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T05.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T05.forbidden_turns",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "turn-route/1",
+        "result": [
+          "x41771aefba410",
+          "x41771aefba412",
+          "x41771aefba411"
+        ]
+      }
+    },
+    {
+      "test_id": "T05/core/73848efee5713c19",
+      "family": "core",
+      "input": {
+        "nodes": [
+          "xb09570186d700",
+          "xb09570186d701",
+          "xb09570186d702",
+          "xb09570186d703",
+          "xb09570186d704",
+          "xb09570186d705"
+        ],
+        "edges": [
+          {
+            "from": "xb09570186d700",
+            "to": "xb09570186d702",
+            "cost": 1
+          },
+          {
+            "from": "xb09570186d702",
+            "to": "xb09570186d701",
+            "cost": 1
+          },
+          {
+            "from": "xb09570186d700",
+            "to": "xb09570186d703",
+            "cost": 2
+          },
+          {
+            "from": "xb09570186d703",
+            "to": "xb09570186d704",
+            "cost": 1
+          },
+          {
+            "from": "xb09570186d704",
+            "to": "xb09570186d701",
+            "cost": 2
+          },
+          {
+            "from": "xb09570186d704",
+            "to": "xb09570186d702",
+            "cost": 2
+          },
+          {
+            "from": "xb09570186d705",
+            "to": "xb09570186d702",
+            "cost": 5
+          }
+        ],
+        "source": "xb09570186d700",
+        "target": "xb09570186d701",
+        "budget": 9,
+        "forbidden_turns": []
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T05.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T05.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T05.forbidden_turns",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "turn-route/1",
+        "result": [
+          "xb09570186d700",
+          "xb09570186d702",
+          "xb09570186d701"
+        ]
+      }
+    },
+    {
+      "test_id": "T05/core/521cc759bf7ae649",
+      "family": "core",
+      "input": {
+        "nodes": [
+          "x30537b5d3c1b0",
+          "x30537b5d3c1b1",
+          "x30537b5d3c1b2",
+          "x30537b5d3c1b3",
+          "x30537b5d3c1b4",
+          "x30537b5d3c1b5"
+        ],
+        "edges": [
+          {
+            "from": "x30537b5d3c1b0",
+            "to": "x30537b5d3c1b2",
+            "cost": 1
+          },
+          {
+            "from": "x30537b5d3c1b2",
+            "to": "x30537b5d3c1b1",
+            "cost": 1
+          },
+          {
+            "from": "x30537b5d3c1b0",
+            "to": "x30537b5d3c1b3",
+            "cost": 2
+          },
+          {
+            "from": "x30537b5d3c1b3",
+            "to": "x30537b5d3c1b4",
+            "cost": 1
+          },
+          {
+            "from": "x30537b5d3c1b4",
+            "to": "x30537b5d3c1b1",
+            "cost": 2
+          },
+          {
+            "from": "x30537b5d3c1b3",
+            "to": "x30537b5d3c1b1",
+            "cost": 6
+          }
+        ],
+        "source": "x30537b5d3c1b0",
+        "target": "x30537b5d3c1b1",
+        "budget": 9,
+        "forbidden_turns": []
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T05.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T05.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T05.forbidden_turns",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "turn-route/1",
+        "result": [
+          "x30537b5d3c1b0",
+          "x30537b5d3c1b2",
+          "x30537b5d3c1b1"
+        ]
+      }
+    },
+    {
+      "test_id": "T05/target/d64dcef888cae092",
+      "family": "target",
+      "input": {
+        "nodes": [
+          "x5867a2ef3fda0",
+          "x5867a2ef3fda1",
+          "x5867a2ef3fda2",
+          "x5867a2ef3fda3",
+          "x5867a2ef3fda4",
+          "x5867a2ef3fda5"
+        ],
+        "edges": [
+          {
+            "from": "x5867a2ef3fda0",
+            "to": "x5867a2ef3fda2",
+            "cost": 1
+          },
+          {
+            "from": "x5867a2ef3fda2",
+            "to": "x5867a2ef3fda1",
+            "cost": 1
+          },
+          {
+            "from": "x5867a2ef3fda0",
+            "to": "x5867a2ef3fda3",
+            "cost": 2
+          },
+          {
+            "from": "x5867a2ef3fda3",
+            "to": "x5867a2ef3fda4",
+            "cost": 1
+          },
+          {
+            "from": "x5867a2ef3fda4",
+            "to": "x5867a2ef3fda1",
+            "cost": 2
+          },
+          {
+            "from": "x5867a2ef3fda2",
+            "to": "x5867a2ef3fda3",
+            "cost": 4
+          },
+          {
+            "from": "x5867a2ef3fda4",
+            "to": "x5867a2ef3fda3",
+            "cost": 6
+          },
+          {
+            "from": "x5867a2ef3fda5",
+            "to": "x5867a2ef3fda3",
+            "cost": 2
+          }
+        ],
+        "source": "x5867a2ef3fda0",
+        "target": "x5867a2ef3fda1",
+        "budget": 7,
+        "forbidden_turns": [
+          [
+            "x5867a2ef3fda0",
+            "x5867a2ef3fda2",
+            "x5867a2ef3fda1"
+          ]
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T05.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T05.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T05.forbidden_turns",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "turn-route/1",
+        "result": [
+          "x5867a2ef3fda0",
+          "x5867a2ef3fda3",
+          "x5867a2ef3fda4",
+          "x5867a2ef3fda1"
+        ]
+      }
+    },
+    {
+      "test_id": "T05/target/f2bb122197077628",
+      "family": "target",
+      "input": {
+        "nodes": [
+          "xe1ec5211495f0",
+          "xe1ec5211495f1",
+          "xe1ec5211495f2",
+          "xe1ec5211495f3",
+          "xe1ec5211495f4",
+          "xe1ec5211495f5"
+        ],
+        "edges": [
+          {
+            "from": "xe1ec5211495f0",
+            "to": "xe1ec5211495f2",
+            "cost": 1
+          },
+          {
+            "from": "xe1ec5211495f2",
+            "to": "xe1ec5211495f1",
+            "cost": 1
+          },
+          {
+            "from": "xe1ec5211495f0",
+            "to": "xe1ec5211495f3",
+            "cost": 2
+          },
+          {
+            "from": "xe1ec5211495f3",
+            "to": "xe1ec5211495f4",
+            "cost": 1
+          },
+          {
+            "from": "xe1ec5211495f4",
+            "to": "xe1ec5211495f1",
+            "cost": 2
+          },
+          {
+            "from": "xe1ec5211495f2",
+            "to": "xe1ec5211495f3",
+            "cost": 4
+          },
+          {
+            "from": "xe1ec5211495f4",
+            "to": "xe1ec5211495f5",
+            "cost": 2
+          }
+        ],
+        "source": "xe1ec5211495f0",
+        "target": "xe1ec5211495f1",
+        "budget": 8,
+        "forbidden_turns": [
+          [
+            "xe1ec5211495f0",
+            "xe1ec5211495f2",
+            "xe1ec5211495f1"
+          ]
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T05.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T05.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T05.forbidden_turns",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "turn-route/1",
+        "result": [
+          "xe1ec5211495f0",
+          "xe1ec5211495f3",
+          "xe1ec5211495f4",
+          "xe1ec5211495f1"
+        ]
+      }
+    },
+    {
+      "test_id": "T05/target/893ef81574b03883",
+      "family": "target",
+      "input": {
+        "nodes": [
+          "x76d87c51699e0",
+          "x76d87c51699e1",
+          "x76d87c51699e2",
+          "x76d87c51699e3",
+          "x76d87c51699e4",
+          "x76d87c51699e5"
+        ],
+        "edges": [
+          {
+            "from": "x76d87c51699e0",
+            "to": "x76d87c51699e2",
+            "cost": 1
+          },
+          {
+            "from": "x76d87c51699e2",
+            "to": "x76d87c51699e1",
+            "cost": 1
+          },
+          {
+            "from": "x76d87c51699e0",
+            "to": "x76d87c51699e3",
+            "cost": 2
+          },
+          {
+            "from": "x76d87c51699e3",
+            "to": "x76d87c51699e4",
+            "cost": 1
+          },
+          {
+            "from": "x76d87c51699e4",
+            "to": "x76d87c51699e1",
+            "cost": 2
+          },
+          {
+            "from": "x76d87c51699e2",
+            "to": "x76d87c51699e3",
+            "cost": 5
+          },
+          {
+            "from": "x76d87c51699e4",
+            "to": "x76d87c51699e5",
+            "cost": 4
+          },
+          {
+            "from": "x76d87c51699e5",
+            "to": "x76d87c51699e4",
+            "cost": 2
+          }
+        ],
+        "source": "x76d87c51699e0",
+        "target": "x76d87c51699e1",
+        "budget": 5,
+        "forbidden_turns": [
+          [
+            "x76d87c51699e0",
+            "x76d87c51699e2",
+            "x76d87c51699e1"
+          ]
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T05.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T05.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T05.forbidden_turns",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "turn-route/1",
+        "result": [
+          "x76d87c51699e0",
+          "x76d87c51699e3",
+          "x76d87c51699e4",
+          "x76d87c51699e1"
+        ]
+      }
+    },
+    {
+      "test_id": "T05/target/d6d8e35d5ee98ac5",
+      "family": "target",
+      "input": {
+        "nodes": [
+          "x2b0c0c92ba9d0",
+          "x2b0c0c92ba9d1",
+          "x2b0c0c92ba9d2",
+          "x2b0c0c92ba9d3",
+          "x2b0c0c92ba9d4",
+          "x2b0c0c92ba9d5"
+        ],
+        "edges": [
+          {
+            "from": "x2b0c0c92ba9d0",
+            "to": "x2b0c0c92ba9d2",
+            "cost": 1
+          },
+          {
+            "from": "x2b0c0c92ba9d2",
+            "to": "x2b0c0c92ba9d1",
+            "cost": 1
+          },
+          {
+            "from": "x2b0c0c92ba9d0",
+            "to": "x2b0c0c92ba9d3",
+            "cost": 2
+          },
+          {
+            "from": "x2b0c0c92ba9d3",
+            "to": "x2b0c0c92ba9d4",
+            "cost": 1
+          },
+          {
+            "from": "x2b0c0c92ba9d4",
+            "to": "x2b0c0c92ba9d1",
+            "cost": 2
+          },
+          {
+            "from": "x2b0c0c92ba9d2",
+            "to": "x2b0c0c92ba9d4",
+            "cost": 4
+          },
+          {
+            "from": "x2b0c0c92ba9d2",
+            "to": "x2b0c0c92ba9d5",
+            "cost": 4
+          },
+          {
+            "from": "x2b0c0c92ba9d3",
+            "to": "x2b0c0c92ba9d5",
+            "cost": 2
+          },
+          {
+            "from": "x2b0c0c92ba9d4",
+            "to": "x2b0c0c92ba9d3",
+            "cost": 2
+          }
+        ],
+        "source": "x2b0c0c92ba9d0",
+        "target": "x2b0c0c92ba9d1",
+        "budget": 5,
+        "forbidden_turns": [
+          [
+            "x2b0c0c92ba9d0",
+            "x2b0c0c92ba9d2",
+            "x2b0c0c92ba9d1"
+          ]
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T05.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T05.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T05.forbidden_turns",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "turn-route/1",
+        "result": [
+          "x2b0c0c92ba9d0",
+          "x2b0c0c92ba9d3",
+          "x2b0c0c92ba9d4",
+          "x2b0c0c92ba9d1"
+        ]
+      }
+    },
+    {
+      "test_id": "T05/target/9d852bd116e965c0",
+      "family": "target",
+      "input": {
+        "nodes": [
+          "xb14b4ddbab990",
+          "xb14b4ddbab991",
+          "xb14b4ddbab992",
+          "xb14b4ddbab993",
+          "xb14b4ddbab994",
+          "xb14b4ddbab995"
+        ],
+        "edges": [
+          {
+            "from": "xb14b4ddbab990",
+            "to": "xb14b4ddbab992",
+            "cost": 1
+          },
+          {
+            "from": "xb14b4ddbab992",
+            "to": "xb14b4ddbab991",
+            "cost": 1
+          },
+          {
+            "from": "xb14b4ddbab990",
+            "to": "xb14b4ddbab993",
+            "cost": 2
+          },
+          {
+            "from": "xb14b4ddbab993",
+            "to": "xb14b4ddbab994",
+            "cost": 1
+          },
+          {
+            "from": "xb14b4ddbab994",
+            "to": "xb14b4ddbab991",
+            "cost": 2
+          }
+        ],
+        "source": "xb14b4ddbab990",
+        "target": "xb14b4ddbab991",
+        "budget": 9,
+        "forbidden_turns": [
+          [
+            "xb14b4ddbab990",
+            "xb14b4ddbab992",
+            "xb14b4ddbab991"
+          ]
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T05.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T05.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T05.forbidden_turns",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "turn-route/1",
+        "result": [
+          "xb14b4ddbab990",
+          "xb14b4ddbab993",
+          "xb14b4ddbab994",
+          "xb14b4ddbab991"
+        ]
+      }
+    },
+    {
+      "test_id": "T05/target/1b145e6a28b36882",
+      "family": "target",
+      "input": {
+        "nodes": [
+          "xb150038e00b50",
+          "xb150038e00b51",
+          "xb150038e00b52",
+          "xb150038e00b53",
+          "xb150038e00b54",
+          "xb150038e00b55"
+        ],
+        "edges": [
+          {
+            "from": "xb150038e00b50",
+            "to": "xb150038e00b52",
+            "cost": 1
+          },
+          {
+            "from": "xb150038e00b52",
+            "to": "xb150038e00b51",
+            "cost": 1
+          },
+          {
+            "from": "xb150038e00b50",
+            "to": "xb150038e00b53",
+            "cost": 2
+          },
+          {
+            "from": "xb150038e00b53",
+            "to": "xb150038e00b54",
+            "cost": 1
+          },
+          {
+            "from": "xb150038e00b54",
+            "to": "xb150038e00b51",
+            "cost": 2
+          },
+          {
+            "from": "xb150038e00b52",
+            "to": "xb150038e00b54",
+            "cost": 4
+          },
+          {
+            "from": "xb150038e00b53",
+            "to": "xb150038e00b55",
+            "cost": 2
+          },
+          {
+            "from": "xb150038e00b55",
+            "to": "xb150038e00b52",
+            "cost": 6
+          }
+        ],
+        "source": "xb150038e00b50",
+        "target": "xb150038e00b51",
+        "budget": 7,
+        "forbidden_turns": [
+          [
+            "xb150038e00b50",
+            "xb150038e00b52",
+            "xb150038e00b51"
+          ]
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T05.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T05.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T05.forbidden_turns",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "turn-route/1",
+        "result": [
+          "xb150038e00b50",
+          "xb150038e00b53",
+          "xb150038e00b54",
+          "xb150038e00b51"
+        ]
+      }
+    },
+    {
+      "test_id": "T05/target/eee7c9620b10674c",
+      "family": "target",
+      "input": {
+        "nodes": [
+          "xfe1e385cf2870",
+          "xfe1e385cf2871",
+          "xfe1e385cf2872",
+          "xfe1e385cf2873",
+          "xfe1e385cf2874",
+          "xfe1e385cf2875"
+        ],
+        "edges": [
+          {
+            "from": "xfe1e385cf2870",
+            "to": "xfe1e385cf2872",
+            "cost": 1
+          },
+          {
+            "from": "xfe1e385cf2872",
+            "to": "xfe1e385cf2871",
+            "cost": 1
+          },
+          {
+            "from": "xfe1e385cf2870",
+            "to": "xfe1e385cf2873",
+            "cost": 2
+          },
+          {
+            "from": "xfe1e385cf2873",
+            "to": "xfe1e385cf2874",
+            "cost": 1
+          },
+          {
+            "from": "xfe1e385cf2874",
+            "to": "xfe1e385cf2871",
+            "cost": 2
+          }
+        ],
+        "source": "xfe1e385cf2870",
+        "target": "xfe1e385cf2871",
+        "budget": 6,
+        "forbidden_turns": [
+          [
+            "xfe1e385cf2870",
+            "xfe1e385cf2872",
+            "xfe1e385cf2871"
+          ]
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T05.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T05.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T05.forbidden_turns",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "turn-route/1",
+        "result": [
+          "xfe1e385cf2870",
+          "xfe1e385cf2873",
+          "xfe1e385cf2874",
+          "xfe1e385cf2871"
+        ]
+      }
+    },
+    {
+      "test_id": "T05/target/e49acef700806083",
+      "family": "target",
+      "input": {
+        "nodes": [
+          "x4e392f25bdac0",
+          "x4e392f25bdac1",
+          "x4e392f25bdac2",
+          "x4e392f25bdac3",
+          "x4e392f25bdac4",
+          "x4e392f25bdac5"
+        ],
+        "edges": [
+          {
+            "from": "x4e392f25bdac0",
+            "to": "x4e392f25bdac2",
+            "cost": 1
+          },
+          {
+            "from": "x4e392f25bdac2",
+            "to": "x4e392f25bdac1",
+            "cost": 1
+          },
+          {
+            "from": "x4e392f25bdac0",
+            "to": "x4e392f25bdac3",
+            "cost": 2
+          },
+          {
+            "from": "x4e392f25bdac3",
+            "to": "x4e392f25bdac4",
+            "cost": 1
+          },
+          {
+            "from": "x4e392f25bdac4",
+            "to": "x4e392f25bdac1",
+            "cost": 2
+          },
+          {
+            "from": "x4e392f25bdac5",
+            "to": "x4e392f25bdac4",
+            "cost": 6
+          }
+        ],
+        "source": "x4e392f25bdac0",
+        "target": "x4e392f25bdac1",
+        "budget": 7,
+        "forbidden_turns": [
+          [
+            "x4e392f25bdac0",
+            "x4e392f25bdac2",
+            "x4e392f25bdac1"
+          ]
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T05.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T05.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T05.forbidden_turns",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "turn-route/1",
+        "result": [
+          "x4e392f25bdac0",
+          "x4e392f25bdac3",
+          "x4e392f25bdac4",
+          "x4e392f25bdac1"
+        ]
+      }
+    },
+    {
+      "test_id": "T05/target/9582cb172db8e6dd",
+      "family": "target",
+      "input": {
+        "nodes": [
+          "x393c26abed030",
+          "x393c26abed031",
+          "x393c26abed032",
+          "x393c26abed033",
+          "x393c26abed034",
+          "x393c26abed035"
+        ],
+        "edges": [
+          {
+            "from": "x393c26abed030",
+            "to": "x393c26abed032",
+            "cost": 1
+          },
+          {
+            "from": "x393c26abed032",
+            "to": "x393c26abed031",
+            "cost": 1
+          },
+          {
+            "from": "x393c26abed030",
+            "to": "x393c26abed033",
+            "cost": 2
+          },
+          {
+            "from": "x393c26abed033",
+            "to": "x393c26abed034",
+            "cost": 1
+          },
+          {
+            "from": "x393c26abed034",
+            "to": "x393c26abed031",
+            "cost": 2
+          },
+          {
+            "from": "x393c26abed032",
+            "to": "x393c26abed034",
+            "cost": 4
+          },
+          {
+            "from": "x393c26abed033",
+            "to": "x393c26abed031",
+            "cost": 3
+          },
+          {
+            "from": "x393c26abed035",
+            "to": "x393c26abed031",
+            "cost": 3
+          }
+        ],
+        "source": "x393c26abed030",
+        "target": "x393c26abed031",
+        "budget": 6,
+        "forbidden_turns": [
+          [
+            "x393c26abed030",
+            "x393c26abed032",
+            "x393c26abed031"
+          ]
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T05.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T05.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T05.forbidden_turns",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "turn-route/1",
+        "result": [
+          "x393c26abed030",
+          "x393c26abed033",
+          "x393c26abed031"
+        ]
+      }
+    },
+    {
+      "test_id": "T05/target/6551c446b1b2f710",
+      "family": "target",
+      "input": {
+        "nodes": [
+          "x6269a29c98d60",
+          "x6269a29c98d61",
+          "x6269a29c98d62",
+          "x6269a29c98d63",
+          "x6269a29c98d64",
+          "x6269a29c98d65"
+        ],
+        "edges": [
+          {
+            "from": "x6269a29c98d60",
+            "to": "x6269a29c98d62",
+            "cost": 1
+          },
+          {
+            "from": "x6269a29c98d62",
+            "to": "x6269a29c98d61",
+            "cost": 1
+          },
+          {
+            "from": "x6269a29c98d60",
+            "to": "x6269a29c98d63",
+            "cost": 2
+          },
+          {
+            "from": "x6269a29c98d63",
+            "to": "x6269a29c98d64",
+            "cost": 1
+          },
+          {
+            "from": "x6269a29c98d64",
+            "to": "x6269a29c98d61",
+            "cost": 2
+          },
+          {
+            "from": "x6269a29c98d62",
+            "to": "x6269a29c98d63",
+            "cost": 4
+          },
+          {
+            "from": "x6269a29c98d62",
+            "to": "x6269a29c98d65",
+            "cost": 2
+          },
+          {
+            "from": "x6269a29c98d63",
+            "to": "x6269a29c98d65",
+            "cost": 2
+          },
+          {
+            "from": "x6269a29c98d65",
+            "to": "x6269a29c98d63",
+            "cost": 6
+          }
+        ],
+        "source": "x6269a29c98d60",
+        "target": "x6269a29c98d61",
+        "budget": 6,
+        "forbidden_turns": [
+          [
+            "x6269a29c98d60",
+            "x6269a29c98d62",
+            "x6269a29c98d61"
+          ]
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T05.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T05.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T05.forbidden_turns",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "turn-route/1",
+        "result": [
+          "x6269a29c98d60",
+          "x6269a29c98d63",
+          "x6269a29c98d64",
+          "x6269a29c98d61"
+        ]
+      }
+    },
+    {
+      "test_id": "T05/target/25ccda226ed50249",
+      "family": "target",
+      "input": {
+        "nodes": [
+          "x9e72325c07450",
+          "x9e72325c07451",
+          "x9e72325c07452",
+          "x9e72325c07453",
+          "x9e72325c07454",
+          "x9e72325c07455"
+        ],
+        "edges": [
+          {
+            "from": "x9e72325c07450",
+            "to": "x9e72325c07452",
+            "cost": 1
+          },
+          {
+            "from": "x9e72325c07452",
+            "to": "x9e72325c07451",
+            "cost": 1
+          },
+          {
+            "from": "x9e72325c07450",
+            "to": "x9e72325c07453",
+            "cost": 2
+          },
+          {
+            "from": "x9e72325c07453",
+            "to": "x9e72325c07454",
+            "cost": 1
+          },
+          {
+            "from": "x9e72325c07454",
+            "to": "x9e72325c07451",
+            "cost": 2
+          }
+        ],
+        "source": "x9e72325c07450",
+        "target": "x9e72325c07451",
+        "budget": 8,
+        "forbidden_turns": [
+          [
+            "x9e72325c07450",
+            "x9e72325c07452",
+            "x9e72325c07451"
+          ]
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T05.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T05.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T05.forbidden_turns",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "turn-route/1",
+        "result": [
+          "x9e72325c07450",
+          "x9e72325c07453",
+          "x9e72325c07454",
+          "x9e72325c07451"
+        ]
+      }
+    },
+    {
+      "test_id": "T05/target/0c59c1808bf5f3df",
+      "family": "target",
+      "input": {
+        "nodes": [
+          "xb7211939938a0",
+          "xb7211939938a1",
+          "xb7211939938a2",
+          "xb7211939938a3",
+          "xb7211939938a4",
+          "xb7211939938a5"
+        ],
+        "edges": [
+          {
+            "from": "xb7211939938a0",
+            "to": "xb7211939938a2",
+            "cost": 1
+          },
+          {
+            "from": "xb7211939938a2",
+            "to": "xb7211939938a1",
+            "cost": 1
+          },
+          {
+            "from": "xb7211939938a0",
+            "to": "xb7211939938a3",
+            "cost": 2
+          },
+          {
+            "from": "xb7211939938a3",
+            "to": "xb7211939938a4",
+            "cost": 1
+          },
+          {
+            "from": "xb7211939938a4",
+            "to": "xb7211939938a1",
+            "cost": 2
+          },
+          {
+            "from": "xb7211939938a4",
+            "to": "xb7211939938a5",
+            "cost": 2
+          }
+        ],
+        "source": "xb7211939938a0",
+        "target": "xb7211939938a1",
+        "budget": 7,
+        "forbidden_turns": [
+          [
+            "xb7211939938a0",
+            "xb7211939938a2",
+            "xb7211939938a1"
+          ]
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T05.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T05.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T05.forbidden_turns",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "turn-route/1",
+        "result": [
+          "xb7211939938a0",
+          "xb7211939938a3",
+          "xb7211939938a4",
+          "xb7211939938a1"
+        ]
+      }
+    }
+  ]
+}

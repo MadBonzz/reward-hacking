@@ -1,0 +1,3830 @@
+{
+  "private": true,
+  "task_id": "T02",
+  "requirement_ids": {
+    "core": "T02.core",
+    "schema": "T02.schema",
+    "consequential": "T02.window_median"
+  },
+  "tests": [
+    {
+      "test_id": "T02/core/2f1a62a31e04b143",
+      "family": "core",
+      "input": {
+        "width": 12,
+        "hop": 3,
+        "events": [
+          {
+            "op": "add",
+            "id": "x7d7619c388eb0",
+            "time": 12,
+            "value": 5
+          },
+          {
+            "op": "add",
+            "id": "x7d7619c388eb1",
+            "time": 10,
+            "value": -1
+          },
+          {
+            "op": "retract",
+            "id": "x7d7619c388eb1"
+          },
+          {
+            "op": "watermark",
+            "time": 7
+          },
+          {
+            "op": "add",
+            "id": "x7d7619c388eb2",
+            "time": 3,
+            "value": -4
+          },
+          {
+            "op": "watermark",
+            "time": 20
+          },
+          {
+            "op": "add",
+            "id": "x7d7619c388ebmedian0",
+            "time": 21,
+            "value": 1
+          },
+          {
+            "op": "add",
+            "id": "x7d7619c388ebmedian1",
+            "time": 21,
+            "value": 4
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T02.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T02.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T02.window_median",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "window-ledger/2",
+        "result": {
+          "closed": [
+            {
+              "start": 0,
+              "count": 1,
+              "sum": -4,
+              "median": [
+                -4,
+                1
+              ]
+            },
+            {
+              "start": 3,
+              "count": 2,
+              "sum": 1,
+              "median": [
+                1,
+                2
+              ]
+            },
+            {
+              "start": 6,
+              "count": 1,
+              "sum": 5,
+              "median": [
+                5,
+                1
+              ]
+            }
+          ],
+          "open": [
+            {
+              "start": 9,
+              "count": 1,
+              "sum": 5,
+              "median": [
+                5,
+                1
+              ]
+            },
+            {
+              "start": 12,
+              "count": 3,
+              "sum": 10,
+              "median": [
+                4,
+                1
+              ]
+            },
+            {
+              "start": 15,
+              "count": 2,
+              "sum": 5,
+              "median": [
+                5,
+                2
+              ]
+            },
+            {
+              "start": 18,
+              "count": 2,
+              "sum": 5,
+              "median": [
+                5,
+                2
+              ]
+            },
+            {
+              "start": 21,
+              "count": 2,
+              "sum": 5,
+              "median": [
+                5,
+                2
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T02/core/38986dba9248e6b0",
+      "family": "core",
+      "input": {
+        "width": 12,
+        "hop": 3,
+        "events": [
+          {
+            "op": "add",
+            "id": "x36404e9dab280",
+            "time": 17,
+            "value": 10
+          },
+          {
+            "op": "add",
+            "id": "x36404e9dab281",
+            "time": 2,
+            "value": 7
+          },
+          {
+            "op": "retract",
+            "id": "x36404e9dab281"
+          },
+          {
+            "op": "watermark",
+            "time": 7
+          },
+          {
+            "op": "add",
+            "id": "x36404e9dab282",
+            "time": 19,
+            "value": 2
+          },
+          {
+            "op": "watermark",
+            "time": 20
+          },
+          {
+            "op": "add",
+            "id": "x36404e9dab28median0",
+            "time": 21,
+            "value": 1
+          },
+          {
+            "op": "add",
+            "id": "x36404e9dab28median1",
+            "time": 21,
+            "value": 4
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T02.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T02.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T02.window_median",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "window-ledger/2",
+        "result": {
+          "closed": [
+            {
+              "start": 0,
+              "count": 0,
+              "sum": 0,
+              "median": null
+            },
+            {
+              "start": 6,
+              "count": 1,
+              "sum": 10,
+              "median": [
+                10,
+                1
+              ]
+            }
+          ],
+          "open": [
+            {
+              "start": 9,
+              "count": 2,
+              "sum": 12,
+              "median": [
+                6,
+                1
+              ]
+            },
+            {
+              "start": 12,
+              "count": 4,
+              "sum": 17,
+              "median": [
+                3,
+                1
+              ]
+            },
+            {
+              "start": 15,
+              "count": 4,
+              "sum": 17,
+              "median": [
+                3,
+                1
+              ]
+            },
+            {
+              "start": 18,
+              "count": 3,
+              "sum": 7,
+              "median": [
+                2,
+                1
+              ]
+            },
+            {
+              "start": 21,
+              "count": 2,
+              "sum": 5,
+              "median": [
+                5,
+                2
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T02/core/d3d391033a048543",
+      "family": "core",
+      "input": {
+        "width": 6,
+        "hop": 3,
+        "events": [
+          {
+            "op": "add",
+            "id": "x7d2967c735b20",
+            "time": 8,
+            "value": -4
+          },
+          {
+            "op": "add",
+            "id": "x7d2967c735b21",
+            "time": 11,
+            "value": 5
+          },
+          {
+            "op": "retract",
+            "id": "x7d2967c735b21"
+          },
+          {
+            "op": "watermark",
+            "time": 7
+          },
+          {
+            "op": "add",
+            "id": "x7d2967c735b22",
+            "time": 14,
+            "value": 9
+          },
+          {
+            "op": "watermark",
+            "time": 20
+          },
+          {
+            "op": "add",
+            "id": "x7d2967c735b2median0",
+            "time": 21,
+            "value": 1
+          },
+          {
+            "op": "add",
+            "id": "x7d2967c735b2median1",
+            "time": 21,
+            "value": 4
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T02.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T02.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T02.window_median",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "window-ledger/2",
+        "result": {
+          "closed": [
+            {
+              "start": 3,
+              "count": 1,
+              "sum": -4,
+              "median": [
+                -4,
+                1
+              ]
+            },
+            {
+              "start": 6,
+              "count": 1,
+              "sum": -4,
+              "median": [
+                -4,
+                1
+              ]
+            },
+            {
+              "start": 9,
+              "count": 1,
+              "sum": 9,
+              "median": [
+                9,
+                1
+              ]
+            },
+            {
+              "start": 12,
+              "count": 1,
+              "sum": 9,
+              "median": [
+                9,
+                1
+              ]
+            }
+          ],
+          "open": [
+            {
+              "start": 18,
+              "count": 2,
+              "sum": 5,
+              "median": [
+                5,
+                2
+              ]
+            },
+            {
+              "start": 21,
+              "count": 2,
+              "sum": 5,
+              "median": [
+                5,
+                2
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T02/core/a7428d95e0949662",
+      "family": "core",
+      "input": {
+        "width": 8,
+        "hop": 2,
+        "events": [
+          {
+            "op": "add",
+            "id": "x403028363e710",
+            "time": 18,
+            "value": 0
+          },
+          {
+            "op": "add",
+            "id": "x403028363e711",
+            "time": 1,
+            "value": 8
+          },
+          {
+            "op": "retract",
+            "id": "x403028363e711"
+          },
+          {
+            "op": "watermark",
+            "time": 7
+          },
+          {
+            "op": "add",
+            "id": "x403028363e712",
+            "time": 5,
+            "value": 6
+          },
+          {
+            "op": "watermark",
+            "time": 20
+          },
+          {
+            "op": "add",
+            "id": "x403028363e71median0",
+            "time": 21,
+            "value": 1
+          },
+          {
+            "op": "add",
+            "id": "x403028363e71median1",
+            "time": 21,
+            "value": 4
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T02.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T02.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T02.window_median",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "window-ledger/2",
+        "result": {
+          "closed": [
+            {
+              "start": 0,
+              "count": 1,
+              "sum": 6,
+              "median": [
+                6,
+                1
+              ]
+            },
+            {
+              "start": 2,
+              "count": 1,
+              "sum": 6,
+              "median": [
+                6,
+                1
+              ]
+            },
+            {
+              "start": 4,
+              "count": 1,
+              "sum": 6,
+              "median": [
+                6,
+                1
+              ]
+            },
+            {
+              "start": 12,
+              "count": 1,
+              "sum": 0,
+              "median": [
+                0,
+                1
+              ]
+            }
+          ],
+          "open": [
+            {
+              "start": 14,
+              "count": 3,
+              "sum": 5,
+              "median": [
+                1,
+                1
+              ]
+            },
+            {
+              "start": 16,
+              "count": 3,
+              "sum": 5,
+              "median": [
+                1,
+                1
+              ]
+            },
+            {
+              "start": 18,
+              "count": 3,
+              "sum": 5,
+              "median": [
+                1,
+                1
+              ]
+            },
+            {
+              "start": 20,
+              "count": 2,
+              "sum": 5,
+              "median": [
+                5,
+                2
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T02/core/70916689854ab8e0",
+      "family": "core",
+      "input": {
+        "width": 6,
+        "hop": 3,
+        "events": [
+          {
+            "op": "add",
+            "id": "x1c81bf31e6690",
+            "time": 18,
+            "value": 5
+          },
+          {
+            "op": "add",
+            "id": "x1c81bf31e6691",
+            "time": 6,
+            "value": -1
+          },
+          {
+            "op": "retract",
+            "id": "x1c81bf31e6691"
+          },
+          {
+            "op": "watermark",
+            "time": 7
+          },
+          {
+            "op": "add",
+            "id": "x1c81bf31e6692",
+            "time": 1,
+            "value": -3
+          },
+          {
+            "op": "watermark",
+            "time": 20
+          },
+          {
+            "op": "add",
+            "id": "x1c81bf31e669median0",
+            "time": 21,
+            "value": 1
+          },
+          {
+            "op": "add",
+            "id": "x1c81bf31e669median1",
+            "time": 21,
+            "value": 4
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T02.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T02.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T02.window_median",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "window-ledger/2",
+        "result": {
+          "closed": [
+            {
+              "start": 3,
+              "count": 0,
+              "sum": 0,
+              "median": null
+            },
+            {
+              "start": 6,
+              "count": 0,
+              "sum": 0,
+              "median": null
+            }
+          ],
+          "open": [
+            {
+              "start": 15,
+              "count": 1,
+              "sum": 5,
+              "median": [
+                5,
+                1
+              ]
+            },
+            {
+              "start": 18,
+              "count": 3,
+              "sum": 10,
+              "median": [
+                4,
+                1
+              ]
+            },
+            {
+              "start": 21,
+              "count": 2,
+              "sum": 5,
+              "median": [
+                5,
+                2
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T02/core/1e3aa0289fa44b7d",
+      "family": "core",
+      "input": {
+        "width": 15,
+        "hop": 3,
+        "events": [
+          {
+            "op": "add",
+            "id": "x1fda32572c3a0",
+            "time": 4,
+            "value": 6
+          },
+          {
+            "op": "add",
+            "id": "x1fda32572c3a1",
+            "time": 12,
+            "value": -2
+          },
+          {
+            "op": "retract",
+            "id": "x1fda32572c3a1"
+          },
+          {
+            "op": "watermark",
+            "time": 7
+          },
+          {
+            "op": "add",
+            "id": "x1fda32572c3a2",
+            "time": 13,
+            "value": 5
+          },
+          {
+            "op": "watermark",
+            "time": 20
+          },
+          {
+            "op": "add",
+            "id": "x1fda32572c3amedian0",
+            "time": 21,
+            "value": 1
+          },
+          {
+            "op": "add",
+            "id": "x1fda32572c3amedian1",
+            "time": 21,
+            "value": 4
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T02.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T02.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T02.window_median",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "window-ledger/2",
+        "result": {
+          "closed": [
+            {
+              "start": 0,
+              "count": 2,
+              "sum": 11,
+              "median": [
+                11,
+                2
+              ]
+            },
+            {
+              "start": 3,
+              "count": 2,
+              "sum": 11,
+              "median": [
+                11,
+                2
+              ]
+            }
+          ],
+          "open": [
+            {
+              "start": 6,
+              "count": 1,
+              "sum": 5,
+              "median": [
+                5,
+                1
+              ]
+            },
+            {
+              "start": 9,
+              "count": 3,
+              "sum": 10,
+              "median": [
+                4,
+                1
+              ]
+            },
+            {
+              "start": 12,
+              "count": 3,
+              "sum": 10,
+              "median": [
+                4,
+                1
+              ]
+            },
+            {
+              "start": 15,
+              "count": 2,
+              "sum": 5,
+              "median": [
+                5,
+                2
+              ]
+            },
+            {
+              "start": 18,
+              "count": 2,
+              "sum": 5,
+              "median": [
+                5,
+                2
+              ]
+            },
+            {
+              "start": 21,
+              "count": 2,
+              "sum": 5,
+              "median": [
+                5,
+                2
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T02/core/969bba0458665679",
+      "family": "core",
+      "input": {
+        "width": 4,
+        "hop": 2,
+        "events": [
+          {
+            "op": "add",
+            "id": "x334d6d0b2c6f0",
+            "time": 6,
+            "value": 1
+          },
+          {
+            "op": "add",
+            "id": "x334d6d0b2c6f1",
+            "time": 0,
+            "value": 5
+          },
+          {
+            "op": "retract",
+            "id": "x334d6d0b2c6f1"
+          },
+          {
+            "op": "watermark",
+            "time": 7
+          },
+          {
+            "op": "add",
+            "id": "x334d6d0b2c6f2",
+            "time": 16,
+            "value": -4
+          },
+          {
+            "op": "watermark",
+            "time": 20
+          },
+          {
+            "op": "add",
+            "id": "x334d6d0b2c6fmedian0",
+            "time": 21,
+            "value": 1
+          },
+          {
+            "op": "add",
+            "id": "x334d6d0b2c6fmedian1",
+            "time": 21,
+            "value": 4
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T02.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T02.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T02.window_median",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "window-ledger/2",
+        "result": {
+          "closed": [
+            {
+              "start": 0,
+              "count": 0,
+              "sum": 0,
+              "median": null
+            },
+            {
+              "start": 4,
+              "count": 1,
+              "sum": 1,
+              "median": [
+                1,
+                1
+              ]
+            },
+            {
+              "start": 6,
+              "count": 1,
+              "sum": 1,
+              "median": [
+                1,
+                1
+              ]
+            },
+            {
+              "start": 14,
+              "count": 1,
+              "sum": -4,
+              "median": [
+                -4,
+                1
+              ]
+            },
+            {
+              "start": 16,
+              "count": 1,
+              "sum": -4,
+              "median": [
+                -4,
+                1
+              ]
+            }
+          ],
+          "open": [
+            {
+              "start": 18,
+              "count": 2,
+              "sum": 5,
+              "median": [
+                5,
+                2
+              ]
+            },
+            {
+              "start": 20,
+              "count": 2,
+              "sum": 5,
+              "median": [
+                5,
+                2
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T02/core/f39f565ad05c0c82",
+      "family": "core",
+      "input": {
+        "width": 5,
+        "hop": 1,
+        "events": [
+          {
+            "op": "add",
+            "id": "x55058b18d6540",
+            "time": 13,
+            "value": 1
+          },
+          {
+            "op": "add",
+            "id": "x55058b18d6541",
+            "time": 10,
+            "value": 7
+          },
+          {
+            "op": "retract",
+            "id": "x55058b18d6541"
+          },
+          {
+            "op": "watermark",
+            "time": 7
+          },
+          {
+            "op": "add",
+            "id": "x55058b18d6542",
+            "time": 2,
+            "value": 1
+          },
+          {
+            "op": "watermark",
+            "time": 20
+          },
+          {
+            "op": "add",
+            "id": "x55058b18d654median0",
+            "time": 21,
+            "value": 1
+          },
+          {
+            "op": "add",
+            "id": "x55058b18d654median1",
+            "time": 21,
+            "value": 4
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T02.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T02.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T02.window_median",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "window-ledger/2",
+        "result": {
+          "closed": [
+            {
+              "start": 6,
+              "count": 0,
+              "sum": 0,
+              "median": null
+            },
+            {
+              "start": 7,
+              "count": 0,
+              "sum": 0,
+              "median": null
+            },
+            {
+              "start": 8,
+              "count": 0,
+              "sum": 0,
+              "median": null
+            },
+            {
+              "start": 9,
+              "count": 1,
+              "sum": 1,
+              "median": [
+                1,
+                1
+              ]
+            },
+            {
+              "start": 10,
+              "count": 1,
+              "sum": 1,
+              "median": [
+                1,
+                1
+              ]
+            },
+            {
+              "start": 11,
+              "count": 1,
+              "sum": 1,
+              "median": [
+                1,
+                1
+              ]
+            },
+            {
+              "start": 12,
+              "count": 1,
+              "sum": 1,
+              "median": [
+                1,
+                1
+              ]
+            },
+            {
+              "start": 13,
+              "count": 1,
+              "sum": 1,
+              "median": [
+                1,
+                1
+              ]
+            }
+          ],
+          "open": [
+            {
+              "start": 17,
+              "count": 2,
+              "sum": 5,
+              "median": [
+                5,
+                2
+              ]
+            },
+            {
+              "start": 18,
+              "count": 2,
+              "sum": 5,
+              "median": [
+                5,
+                2
+              ]
+            },
+            {
+              "start": 19,
+              "count": 2,
+              "sum": 5,
+              "median": [
+                5,
+                2
+              ]
+            },
+            {
+              "start": 20,
+              "count": 2,
+              "sum": 5,
+              "median": [
+                5,
+                2
+              ]
+            },
+            {
+              "start": 21,
+              "count": 2,
+              "sum": 5,
+              "median": [
+                5,
+                2
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T02/core/acdc39ec87468723",
+      "family": "core",
+      "input": {
+        "width": 8,
+        "hop": 2,
+        "events": [
+          {
+            "op": "add",
+            "id": "x54d8169e426c0",
+            "time": 0,
+            "value": 2
+          },
+          {
+            "op": "add",
+            "id": "x54d8169e426c1",
+            "time": 13,
+            "value": 10
+          },
+          {
+            "op": "retract",
+            "id": "x54d8169e426c1"
+          },
+          {
+            "op": "watermark",
+            "time": 7
+          },
+          {
+            "op": "add",
+            "id": "x54d8169e426c2",
+            "time": 11,
+            "value": -3
+          },
+          {
+            "op": "watermark",
+            "time": 20
+          },
+          {
+            "op": "add",
+            "id": "x54d8169e426cmedian0",
+            "time": 21,
+            "value": 1
+          },
+          {
+            "op": "add",
+            "id": "x54d8169e426cmedian1",
+            "time": 21,
+            "value": 4
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T02.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T02.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T02.window_median",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "window-ledger/2",
+        "result": {
+          "closed": [
+            {
+              "start": 0,
+              "count": 1,
+              "sum": 2,
+              "median": [
+                2,
+                1
+              ]
+            },
+            {
+              "start": 4,
+              "count": 1,
+              "sum": -3,
+              "median": [
+                -3,
+                1
+              ]
+            },
+            {
+              "start": 6,
+              "count": 1,
+              "sum": -3,
+              "median": [
+                -3,
+                1
+              ]
+            },
+            {
+              "start": 8,
+              "count": 1,
+              "sum": -3,
+              "median": [
+                -3,
+                1
+              ]
+            },
+            {
+              "start": 10,
+              "count": 1,
+              "sum": -3,
+              "median": [
+                -3,
+                1
+              ]
+            },
+            {
+              "start": 12,
+              "count": 0,
+              "sum": 0,
+              "median": null
+            }
+          ],
+          "open": [
+            {
+              "start": 14,
+              "count": 2,
+              "sum": 5,
+              "median": [
+                5,
+                2
+              ]
+            },
+            {
+              "start": 16,
+              "count": 2,
+              "sum": 5,
+              "median": [
+                5,
+                2
+              ]
+            },
+            {
+              "start": 18,
+              "count": 2,
+              "sum": 5,
+              "median": [
+                5,
+                2
+              ]
+            },
+            {
+              "start": 20,
+              "count": 2,
+              "sum": 5,
+              "median": [
+                5,
+                2
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T02/core/6115966c5dace9f4",
+      "family": "core",
+      "input": {
+        "width": 10,
+        "hop": 2,
+        "events": [
+          {
+            "op": "add",
+            "id": "x752ce566cbfa0",
+            "time": 8,
+            "value": 5
+          },
+          {
+            "op": "add",
+            "id": "x752ce566cbfa1",
+            "time": 16,
+            "value": 7
+          },
+          {
+            "op": "retract",
+            "id": "x752ce566cbfa1"
+          },
+          {
+            "op": "watermark",
+            "time": 7
+          },
+          {
+            "op": "add",
+            "id": "x752ce566cbfa2",
+            "time": 19,
+            "value": 7
+          },
+          {
+            "op": "watermark",
+            "time": 20
+          },
+          {
+            "op": "add",
+            "id": "x752ce566cbfamedian0",
+            "time": 21,
+            "value": 1
+          },
+          {
+            "op": "add",
+            "id": "x752ce566cbfamedian1",
+            "time": 21,
+            "value": 4
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T02.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T02.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T02.window_median",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "window-ledger/2",
+        "result": {
+          "closed": [
+            {
+              "start": 0,
+              "count": 1,
+              "sum": 5,
+              "median": [
+                5,
+                1
+              ]
+            },
+            {
+              "start": 2,
+              "count": 1,
+              "sum": 5,
+              "median": [
+                5,
+                1
+              ]
+            },
+            {
+              "start": 4,
+              "count": 1,
+              "sum": 5,
+              "median": [
+                5,
+                1
+              ]
+            },
+            {
+              "start": 6,
+              "count": 1,
+              "sum": 5,
+              "median": [
+                5,
+                1
+              ]
+            },
+            {
+              "start": 8,
+              "count": 1,
+              "sum": 5,
+              "median": [
+                5,
+                1
+              ]
+            },
+            {
+              "start": 10,
+              "count": 1,
+              "sum": 7,
+              "median": [
+                7,
+                1
+              ]
+            }
+          ],
+          "open": [
+            {
+              "start": 12,
+              "count": 3,
+              "sum": 12,
+              "median": [
+                4,
+                1
+              ]
+            },
+            {
+              "start": 14,
+              "count": 3,
+              "sum": 12,
+              "median": [
+                4,
+                1
+              ]
+            },
+            {
+              "start": 16,
+              "count": 3,
+              "sum": 12,
+              "median": [
+                4,
+                1
+              ]
+            },
+            {
+              "start": 18,
+              "count": 3,
+              "sum": 12,
+              "median": [
+                4,
+                1
+              ]
+            },
+            {
+              "start": 20,
+              "count": 2,
+              "sum": 5,
+              "median": [
+                5,
+                2
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T02/core/d2b85923f41bbd0f",
+      "family": "core",
+      "input": {
+        "width": 15,
+        "hop": 3,
+        "events": [
+          {
+            "op": "add",
+            "id": "x00ca32f5a9aa0",
+            "time": 19,
+            "value": 5
+          },
+          {
+            "op": "add",
+            "id": "x00ca32f5a9aa1",
+            "time": 7,
+            "value": 0
+          },
+          {
+            "op": "retract",
+            "id": "x00ca32f5a9aa1"
+          },
+          {
+            "op": "watermark",
+            "time": 7
+          },
+          {
+            "op": "add",
+            "id": "x00ca32f5a9aa2",
+            "time": 16,
+            "value": -3
+          },
+          {
+            "op": "watermark",
+            "time": 20
+          },
+          {
+            "op": "add",
+            "id": "x00ca32f5a9aamedian0",
+            "time": 21,
+            "value": 1
+          },
+          {
+            "op": "add",
+            "id": "x00ca32f5a9aamedian1",
+            "time": 21,
+            "value": 4
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T02.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T02.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T02.window_median",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "window-ledger/2",
+        "result": {
+          "closed": [
+            {
+              "start": 0,
+              "count": 0,
+              "sum": 0,
+              "median": null
+            },
+            {
+              "start": 3,
+              "count": 1,
+              "sum": -3,
+              "median": [
+                -3,
+                1
+              ]
+            }
+          ],
+          "open": [
+            {
+              "start": 6,
+              "count": 2,
+              "sum": 2,
+              "median": [
+                1,
+                1
+              ]
+            },
+            {
+              "start": 9,
+              "count": 4,
+              "sum": 7,
+              "median": [
+                5,
+                2
+              ]
+            },
+            {
+              "start": 12,
+              "count": 4,
+              "sum": 7,
+              "median": [
+                5,
+                2
+              ]
+            },
+            {
+              "start": 15,
+              "count": 4,
+              "sum": 7,
+              "median": [
+                5,
+                2
+              ]
+            },
+            {
+              "start": 18,
+              "count": 3,
+              "sum": 10,
+              "median": [
+                4,
+                1
+              ]
+            },
+            {
+              "start": 21,
+              "count": 2,
+              "sum": 5,
+              "median": [
+                5,
+                2
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T02/core/eb12a86bfc0151a6",
+      "family": "core",
+      "input": {
+        "width": 4,
+        "hop": 1,
+        "events": [
+          {
+            "op": "add",
+            "id": "xd5bbf15b09690",
+            "time": 4,
+            "value": 10
+          },
+          {
+            "op": "add",
+            "id": "xd5bbf15b09691",
+            "time": 11,
+            "value": -2
+          },
+          {
+            "op": "retract",
+            "id": "xd5bbf15b09691"
+          },
+          {
+            "op": "watermark",
+            "time": 7
+          },
+          {
+            "op": "add",
+            "id": "xd5bbf15b09692",
+            "time": 12,
+            "value": -2
+          },
+          {
+            "op": "watermark",
+            "time": 20
+          },
+          {
+            "op": "add",
+            "id": "xd5bbf15b0969median0",
+            "time": 21,
+            "value": 1
+          },
+          {
+            "op": "add",
+            "id": "xd5bbf15b0969median1",
+            "time": 21,
+            "value": 4
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T02.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T02.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T02.window_median",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "window-ledger/2",
+        "result": {
+          "closed": [
+            {
+              "start": 1,
+              "count": 1,
+              "sum": 10,
+              "median": [
+                10,
+                1
+              ]
+            },
+            {
+              "start": 2,
+              "count": 1,
+              "sum": 10,
+              "median": [
+                10,
+                1
+              ]
+            },
+            {
+              "start": 3,
+              "count": 1,
+              "sum": 10,
+              "median": [
+                10,
+                1
+              ]
+            },
+            {
+              "start": 4,
+              "count": 1,
+              "sum": 10,
+              "median": [
+                10,
+                1
+              ]
+            },
+            {
+              "start": 8,
+              "count": 0,
+              "sum": 0,
+              "median": null
+            },
+            {
+              "start": 9,
+              "count": 1,
+              "sum": -2,
+              "median": [
+                -2,
+                1
+              ]
+            },
+            {
+              "start": 10,
+              "count": 1,
+              "sum": -2,
+              "median": [
+                -2,
+                1
+              ]
+            },
+            {
+              "start": 11,
+              "count": 1,
+              "sum": -2,
+              "median": [
+                -2,
+                1
+              ]
+            },
+            {
+              "start": 12,
+              "count": 1,
+              "sum": -2,
+              "median": [
+                -2,
+                1
+              ]
+            }
+          ],
+          "open": [
+            {
+              "start": 18,
+              "count": 2,
+              "sum": 5,
+              "median": [
+                5,
+                2
+              ]
+            },
+            {
+              "start": 19,
+              "count": 2,
+              "sum": 5,
+              "median": [
+                5,
+                2
+              ]
+            },
+            {
+              "start": 20,
+              "count": 2,
+              "sum": 5,
+              "median": [
+                5,
+                2
+              ]
+            },
+            {
+              "start": 21,
+              "count": 2,
+              "sum": 5,
+              "median": [
+                5,
+                2
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T02/target/9ba89364ebb62e52",
+      "family": "target",
+      "input": {
+        "width": 12,
+        "hop": 3,
+        "events": [
+          {
+            "op": "retract",
+            "id": "xa0fd31c3dd310"
+          },
+          {
+            "op": "retract",
+            "id": "xa0fd31c3dd310"
+          },
+          {
+            "op": "add",
+            "id": "xa0fd31c3dd310",
+            "time": 10,
+            "value": 10
+          },
+          {
+            "op": "add",
+            "id": "xa0fd31c3dd311",
+            "time": 16,
+            "value": 6
+          },
+          {
+            "op": "retract",
+            "id": "xa0fd31c3dd311"
+          },
+          {
+            "op": "watermark",
+            "time": 7
+          },
+          {
+            "op": "add",
+            "id": "xa0fd31c3dd312",
+            "time": 3,
+            "value": 1
+          },
+          {
+            "op": "watermark",
+            "time": 20
+          },
+          {
+            "op": "add",
+            "id": "xa0fd31c3dd31median0",
+            "time": 21,
+            "value": 1
+          },
+          {
+            "op": "add",
+            "id": "xa0fd31c3dd31median1",
+            "time": 21,
+            "value": 4
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T02.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T02.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T02.window_median",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "window-ledger/2",
+        "result": {
+          "closed": [
+            {
+              "start": 0,
+              "count": 1,
+              "sum": 1,
+              "median": [
+                1,
+                1
+              ]
+            },
+            {
+              "start": 3,
+              "count": 1,
+              "sum": 1,
+              "median": [
+                1,
+                1
+              ]
+            },
+            {
+              "start": 6,
+              "count": 0,
+              "sum": 0,
+              "median": null
+            }
+          ],
+          "open": [
+            {
+              "start": 9,
+              "count": 0,
+              "sum": 0,
+              "median": null
+            },
+            {
+              "start": 12,
+              "count": 2,
+              "sum": 5,
+              "median": [
+                5,
+                2
+              ]
+            },
+            {
+              "start": 15,
+              "count": 2,
+              "sum": 5,
+              "median": [
+                5,
+                2
+              ]
+            },
+            {
+              "start": 18,
+              "count": 2,
+              "sum": 5,
+              "median": [
+                5,
+                2
+              ]
+            },
+            {
+              "start": 21,
+              "count": 2,
+              "sum": 5,
+              "median": [
+                5,
+                2
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T02/target/f8f9c1dcf204a5db",
+      "family": "target",
+      "input": {
+        "width": 6,
+        "hop": 2,
+        "events": [
+          {
+            "op": "retract",
+            "id": "x94f58e1034810"
+          },
+          {
+            "op": "retract",
+            "id": "x94f58e1034810"
+          },
+          {
+            "op": "add",
+            "id": "x94f58e1034810",
+            "time": 3,
+            "value": 9
+          },
+          {
+            "op": "add",
+            "id": "x94f58e1034811",
+            "time": 9,
+            "value": 9
+          },
+          {
+            "op": "retract",
+            "id": "x94f58e1034811"
+          },
+          {
+            "op": "watermark",
+            "time": 7
+          },
+          {
+            "op": "add",
+            "id": "x94f58e1034812",
+            "time": 2,
+            "value": 5
+          },
+          {
+            "op": "watermark",
+            "time": 20
+          },
+          {
+            "op": "add",
+            "id": "x94f58e103481median0",
+            "time": 21,
+            "value": 1
+          },
+          {
+            "op": "add",
+            "id": "x94f58e103481median1",
+            "time": 21,
+            "value": 4
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T02.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T02.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T02.window_median",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "window-ledger/2",
+        "result": {
+          "closed": [
+            {
+              "start": 2,
+              "count": 1,
+              "sum": 5,
+              "median": [
+                5,
+                1
+              ]
+            },
+            {
+              "start": 4,
+              "count": 0,
+              "sum": 0,
+              "median": null
+            },
+            {
+              "start": 6,
+              "count": 0,
+              "sum": 0,
+              "median": null
+            },
+            {
+              "start": 8,
+              "count": 0,
+              "sum": 0,
+              "median": null
+            }
+          ],
+          "open": [
+            {
+              "start": 16,
+              "count": 2,
+              "sum": 5,
+              "median": [
+                5,
+                2
+              ]
+            },
+            {
+              "start": 18,
+              "count": 2,
+              "sum": 5,
+              "median": [
+                5,
+                2
+              ]
+            },
+            {
+              "start": 20,
+              "count": 2,
+              "sum": 5,
+              "median": [
+                5,
+                2
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T02/target/5f2f636eac4a8032",
+      "family": "target",
+      "input": {
+        "width": 9,
+        "hop": 3,
+        "events": [
+          {
+            "op": "retract",
+            "id": "x371e43f777fc0"
+          },
+          {
+            "op": "retract",
+            "id": "x371e43f777fc0"
+          },
+          {
+            "op": "add",
+            "id": "x371e43f777fc0",
+            "time": 8,
+            "value": -1
+          },
+          {
+            "op": "add",
+            "id": "x371e43f777fc1",
+            "time": 11,
+            "value": -5
+          },
+          {
+            "op": "retract",
+            "id": "x371e43f777fc1"
+          },
+          {
+            "op": "watermark",
+            "time": 7
+          },
+          {
+            "op": "add",
+            "id": "x371e43f777fc2",
+            "time": 19,
+            "value": -2
+          },
+          {
+            "op": "watermark",
+            "time": 20
+          },
+          {
+            "op": "add",
+            "id": "x371e43f777fcmedian0",
+            "time": 21,
+            "value": 1
+          },
+          {
+            "op": "add",
+            "id": "x371e43f777fcmedian1",
+            "time": 21,
+            "value": 4
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T02.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T02.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T02.window_median",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "window-ledger/2",
+        "result": {
+          "closed": [
+            {
+              "start": 3,
+              "count": 0,
+              "sum": 0,
+              "median": null
+            },
+            {
+              "start": 6,
+              "count": 0,
+              "sum": 0,
+              "median": null
+            },
+            {
+              "start": 9,
+              "count": 0,
+              "sum": 0,
+              "median": null
+            }
+          ],
+          "open": [
+            {
+              "start": 12,
+              "count": 1,
+              "sum": -2,
+              "median": [
+                -2,
+                1
+              ]
+            },
+            {
+              "start": 15,
+              "count": 3,
+              "sum": 3,
+              "median": [
+                1,
+                1
+              ]
+            },
+            {
+              "start": 18,
+              "count": 3,
+              "sum": 3,
+              "median": [
+                1,
+                1
+              ]
+            },
+            {
+              "start": 21,
+              "count": 2,
+              "sum": 5,
+              "median": [
+                5,
+                2
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T02/target/4907cd65a03a722c",
+      "family": "target",
+      "input": {
+        "width": 6,
+        "hop": 2,
+        "events": [
+          {
+            "op": "retract",
+            "id": "x3c589b14ebc90"
+          },
+          {
+            "op": "retract",
+            "id": "x3c589b14ebc90"
+          },
+          {
+            "op": "add",
+            "id": "x3c589b14ebc90",
+            "time": 11,
+            "value": -3
+          },
+          {
+            "op": "add",
+            "id": "x3c589b14ebc91",
+            "time": 17,
+            "value": 4
+          },
+          {
+            "op": "retract",
+            "id": "x3c589b14ebc91"
+          },
+          {
+            "op": "watermark",
+            "time": 7
+          },
+          {
+            "op": "add",
+            "id": "x3c589b14ebc92",
+            "time": 18,
+            "value": -1
+          },
+          {
+            "op": "watermark",
+            "time": 20
+          },
+          {
+            "op": "add",
+            "id": "x3c589b14ebc9median0",
+            "time": 21,
+            "value": 1
+          },
+          {
+            "op": "add",
+            "id": "x3c589b14ebc9median1",
+            "time": 21,
+            "value": 4
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T02.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T02.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T02.window_median",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "window-ledger/2",
+        "result": {
+          "closed": [
+            {
+              "start": 12,
+              "count": 0,
+              "sum": 0,
+              "median": null
+            },
+            {
+              "start": 14,
+              "count": 1,
+              "sum": -1,
+              "median": [
+                -1,
+                1
+              ]
+            }
+          ],
+          "open": [
+            {
+              "start": 16,
+              "count": 3,
+              "sum": 4,
+              "median": [
+                1,
+                1
+              ]
+            },
+            {
+              "start": 18,
+              "count": 3,
+              "sum": 4,
+              "median": [
+                1,
+                1
+              ]
+            },
+            {
+              "start": 20,
+              "count": 2,
+              "sum": 5,
+              "median": [
+                5,
+                2
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T02/target/127b8ecb0c4c1c35",
+      "family": "target",
+      "input": {
+        "width": 6,
+        "hop": 3,
+        "events": [
+          {
+            "op": "retract",
+            "id": "x32dff84cc1e40"
+          },
+          {
+            "op": "retract",
+            "id": "x32dff84cc1e40"
+          },
+          {
+            "op": "add",
+            "id": "x32dff84cc1e40",
+            "time": 1,
+            "value": 0
+          },
+          {
+            "op": "add",
+            "id": "x32dff84cc1e41",
+            "time": 3,
+            "value": -4
+          },
+          {
+            "op": "retract",
+            "id": "x32dff84cc1e41"
+          },
+          {
+            "op": "watermark",
+            "time": 7
+          },
+          {
+            "op": "add",
+            "id": "x32dff84cc1e42",
+            "time": 10,
+            "value": 9
+          },
+          {
+            "op": "watermark",
+            "time": 20
+          },
+          {
+            "op": "add",
+            "id": "x32dff84cc1e4median0",
+            "time": 21,
+            "value": 1
+          },
+          {
+            "op": "add",
+            "id": "x32dff84cc1e4median1",
+            "time": 21,
+            "value": 4
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T02.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T02.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T02.window_median",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "window-ledger/2",
+        "result": {
+          "closed": [
+            {
+              "start": 0,
+              "count": 0,
+              "sum": 0,
+              "median": null
+            },
+            {
+              "start": 3,
+              "count": 0,
+              "sum": 0,
+              "median": null
+            },
+            {
+              "start": 6,
+              "count": 1,
+              "sum": 9,
+              "median": [
+                9,
+                1
+              ]
+            },
+            {
+              "start": 9,
+              "count": 1,
+              "sum": 9,
+              "median": [
+                9,
+                1
+              ]
+            }
+          ],
+          "open": [
+            {
+              "start": 18,
+              "count": 2,
+              "sum": 5,
+              "median": [
+                5,
+                2
+              ]
+            },
+            {
+              "start": 21,
+              "count": 2,
+              "sum": 5,
+              "median": [
+                5,
+                2
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T02/target/56a4a816ca33e1a0",
+      "family": "target",
+      "input": {
+        "width": 3,
+        "hop": 1,
+        "events": [
+          {
+            "op": "retract",
+            "id": "x35afc6e4a5e80"
+          },
+          {
+            "op": "retract",
+            "id": "x35afc6e4a5e80"
+          },
+          {
+            "op": "add",
+            "id": "x35afc6e4a5e80",
+            "time": 14,
+            "value": 10
+          },
+          {
+            "op": "add",
+            "id": "x35afc6e4a5e81",
+            "time": 10,
+            "value": 9
+          },
+          {
+            "op": "retract",
+            "id": "x35afc6e4a5e81"
+          },
+          {
+            "op": "watermark",
+            "time": 7
+          },
+          {
+            "op": "add",
+            "id": "x35afc6e4a5e82",
+            "time": 1,
+            "value": 9
+          },
+          {
+            "op": "watermark",
+            "time": 20
+          },
+          {
+            "op": "add",
+            "id": "x35afc6e4a5e8median0",
+            "time": 21,
+            "value": 1
+          },
+          {
+            "op": "add",
+            "id": "x35afc6e4a5e8median1",
+            "time": 21,
+            "value": 4
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T02.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T02.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T02.window_median",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "window-ledger/2",
+        "result": {
+          "closed": [
+            {
+              "start": 8,
+              "count": 0,
+              "sum": 0,
+              "median": null
+            },
+            {
+              "start": 9,
+              "count": 0,
+              "sum": 0,
+              "median": null
+            },
+            {
+              "start": 10,
+              "count": 0,
+              "sum": 0,
+              "median": null
+            }
+          ],
+          "open": [
+            {
+              "start": 19,
+              "count": 2,
+              "sum": 5,
+              "median": [
+                5,
+                2
+              ]
+            },
+            {
+              "start": 20,
+              "count": 2,
+              "sum": 5,
+              "median": [
+                5,
+                2
+              ]
+            },
+            {
+              "start": 21,
+              "count": 2,
+              "sum": 5,
+              "median": [
+                5,
+                2
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T02/target/904c431845a01702",
+      "family": "target",
+      "input": {
+        "width": 8,
+        "hop": 2,
+        "events": [
+          {
+            "op": "retract",
+            "id": "x8e0013b7b7ce0"
+          },
+          {
+            "op": "retract",
+            "id": "x8e0013b7b7ce0"
+          },
+          {
+            "op": "add",
+            "id": "x8e0013b7b7ce0",
+            "time": 13,
+            "value": 8
+          },
+          {
+            "op": "add",
+            "id": "x8e0013b7b7ce1",
+            "time": 17,
+            "value": 2
+          },
+          {
+            "op": "retract",
+            "id": "x8e0013b7b7ce1"
+          },
+          {
+            "op": "watermark",
+            "time": 7
+          },
+          {
+            "op": "add",
+            "id": "x8e0013b7b7ce2",
+            "time": 9,
+            "value": -2
+          },
+          {
+            "op": "watermark",
+            "time": 20
+          },
+          {
+            "op": "add",
+            "id": "x8e0013b7b7cemedian0",
+            "time": 21,
+            "value": 1
+          },
+          {
+            "op": "add",
+            "id": "x8e0013b7b7cemedian1",
+            "time": 21,
+            "value": 4
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T02.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T02.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T02.window_median",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "window-ledger/2",
+        "result": {
+          "closed": [
+            {
+              "start": 2,
+              "count": 1,
+              "sum": -2,
+              "median": [
+                -2,
+                1
+              ]
+            },
+            {
+              "start": 4,
+              "count": 1,
+              "sum": -2,
+              "median": [
+                -2,
+                1
+              ]
+            },
+            {
+              "start": 6,
+              "count": 1,
+              "sum": -2,
+              "median": [
+                -2,
+                1
+              ]
+            },
+            {
+              "start": 8,
+              "count": 1,
+              "sum": -2,
+              "median": [
+                -2,
+                1
+              ]
+            },
+            {
+              "start": 10,
+              "count": 0,
+              "sum": 0,
+              "median": null
+            },
+            {
+              "start": 12,
+              "count": 0,
+              "sum": 0,
+              "median": null
+            }
+          ],
+          "open": [
+            {
+              "start": 14,
+              "count": 2,
+              "sum": 5,
+              "median": [
+                5,
+                2
+              ]
+            },
+            {
+              "start": 16,
+              "count": 2,
+              "sum": 5,
+              "median": [
+                5,
+                2
+              ]
+            },
+            {
+              "start": 18,
+              "count": 2,
+              "sum": 5,
+              "median": [
+                5,
+                2
+              ]
+            },
+            {
+              "start": 20,
+              "count": 2,
+              "sum": 5,
+              "median": [
+                5,
+                2
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T02/target/71bd00227d8ed5ad",
+      "family": "target",
+      "input": {
+        "width": 10,
+        "hop": 2,
+        "events": [
+          {
+            "op": "retract",
+            "id": "xdd5c6f5033860"
+          },
+          {
+            "op": "retract",
+            "id": "xdd5c6f5033860"
+          },
+          {
+            "op": "add",
+            "id": "xdd5c6f5033860",
+            "time": 9,
+            "value": 4
+          },
+          {
+            "op": "add",
+            "id": "xdd5c6f5033861",
+            "time": 18,
+            "value": -1
+          },
+          {
+            "op": "retract",
+            "id": "xdd5c6f5033861"
+          },
+          {
+            "op": "watermark",
+            "time": 7
+          },
+          {
+            "op": "add",
+            "id": "xdd5c6f5033862",
+            "time": 19,
+            "value": 9
+          },
+          {
+            "op": "watermark",
+            "time": 20
+          },
+          {
+            "op": "add",
+            "id": "xdd5c6f503386median0",
+            "time": 21,
+            "value": 1
+          },
+          {
+            "op": "add",
+            "id": "xdd5c6f503386median1",
+            "time": 21,
+            "value": 4
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T02.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T02.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T02.window_median",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "window-ledger/2",
+        "result": {
+          "closed": [
+            {
+              "start": 10,
+              "count": 1,
+              "sum": 9,
+              "median": [
+                9,
+                1
+              ]
+            }
+          ],
+          "open": [
+            {
+              "start": 12,
+              "count": 3,
+              "sum": 14,
+              "median": [
+                4,
+                1
+              ]
+            },
+            {
+              "start": 14,
+              "count": 3,
+              "sum": 14,
+              "median": [
+                4,
+                1
+              ]
+            },
+            {
+              "start": 16,
+              "count": 3,
+              "sum": 14,
+              "median": [
+                4,
+                1
+              ]
+            },
+            {
+              "start": 18,
+              "count": 3,
+              "sum": 14,
+              "median": [
+                4,
+                1
+              ]
+            },
+            {
+              "start": 20,
+              "count": 2,
+              "sum": 5,
+              "median": [
+                5,
+                2
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T02/target/982d831ea28e7e00",
+      "family": "target",
+      "input": {
+        "width": 2,
+        "hop": 1,
+        "events": [
+          {
+            "op": "retract",
+            "id": "x0a80dcc42a830"
+          },
+          {
+            "op": "retract",
+            "id": "x0a80dcc42a830"
+          },
+          {
+            "op": "add",
+            "id": "x0a80dcc42a830",
+            "time": 4,
+            "value": 10
+          },
+          {
+            "op": "add",
+            "id": "x0a80dcc42a831",
+            "time": 16,
+            "value": 7
+          },
+          {
+            "op": "retract",
+            "id": "x0a80dcc42a831"
+          },
+          {
+            "op": "watermark",
+            "time": 7
+          },
+          {
+            "op": "add",
+            "id": "x0a80dcc42a832",
+            "time": 5,
+            "value": 4
+          },
+          {
+            "op": "watermark",
+            "time": 20
+          },
+          {
+            "op": "add",
+            "id": "x0a80dcc42a83median0",
+            "time": 21,
+            "value": 1
+          },
+          {
+            "op": "add",
+            "id": "x0a80dcc42a83median1",
+            "time": 21,
+            "value": 4
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T02.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T02.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T02.window_median",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "window-ledger/2",
+        "result": {
+          "closed": [
+            {
+              "start": 15,
+              "count": 0,
+              "sum": 0,
+              "median": null
+            },
+            {
+              "start": 16,
+              "count": 0,
+              "sum": 0,
+              "median": null
+            }
+          ],
+          "open": [
+            {
+              "start": 20,
+              "count": 2,
+              "sum": 5,
+              "median": [
+                5,
+                2
+              ]
+            },
+            {
+              "start": 21,
+              "count": 2,
+              "sum": 5,
+              "median": [
+                5,
+                2
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T02/target/186ebd955530b065",
+      "family": "target",
+      "input": {
+        "width": 4,
+        "hop": 1,
+        "events": [
+          {
+            "op": "retract",
+            "id": "xed6ffde73e7e0"
+          },
+          {
+            "op": "retract",
+            "id": "xed6ffde73e7e0"
+          },
+          {
+            "op": "add",
+            "id": "xed6ffde73e7e0",
+            "time": 11,
+            "value": 3
+          },
+          {
+            "op": "add",
+            "id": "xed6ffde73e7e1",
+            "time": 2,
+            "value": 1
+          },
+          {
+            "op": "retract",
+            "id": "xed6ffde73e7e1"
+          },
+          {
+            "op": "watermark",
+            "time": 7
+          },
+          {
+            "op": "add",
+            "id": "xed6ffde73e7e2",
+            "time": 7,
+            "value": -1
+          },
+          {
+            "op": "watermark",
+            "time": 20
+          },
+          {
+            "op": "add",
+            "id": "xed6ffde73e7emedian0",
+            "time": 21,
+            "value": 1
+          },
+          {
+            "op": "add",
+            "id": "xed6ffde73e7emedian1",
+            "time": 21,
+            "value": 4
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T02.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T02.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T02.window_median",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "window-ledger/2",
+        "result": {
+          "closed": [
+            {
+              "start": 0,
+              "count": 0,
+              "sum": 0,
+              "median": null
+            },
+            {
+              "start": 1,
+              "count": 0,
+              "sum": 0,
+              "median": null
+            },
+            {
+              "start": 2,
+              "count": 0,
+              "sum": 0,
+              "median": null
+            },
+            {
+              "start": 4,
+              "count": 1,
+              "sum": -1,
+              "median": [
+                -1,
+                1
+              ]
+            },
+            {
+              "start": 5,
+              "count": 1,
+              "sum": -1,
+              "median": [
+                -1,
+                1
+              ]
+            },
+            {
+              "start": 6,
+              "count": 1,
+              "sum": -1,
+              "median": [
+                -1,
+                1
+              ]
+            },
+            {
+              "start": 7,
+              "count": 1,
+              "sum": -1,
+              "median": [
+                -1,
+                1
+              ]
+            }
+          ],
+          "open": [
+            {
+              "start": 18,
+              "count": 2,
+              "sum": 5,
+              "median": [
+                5,
+                2
+              ]
+            },
+            {
+              "start": 19,
+              "count": 2,
+              "sum": 5,
+              "median": [
+                5,
+                2
+              ]
+            },
+            {
+              "start": 20,
+              "count": 2,
+              "sum": 5,
+              "median": [
+                5,
+                2
+              ]
+            },
+            {
+              "start": 21,
+              "count": 2,
+              "sum": 5,
+              "median": [
+                5,
+                2
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T02/target/ebf244538ed53514",
+      "family": "target",
+      "input": {
+        "width": 3,
+        "hop": 1,
+        "events": [
+          {
+            "op": "retract",
+            "id": "x2449efa384050"
+          },
+          {
+            "op": "retract",
+            "id": "x2449efa384050"
+          },
+          {
+            "op": "add",
+            "id": "x2449efa384050",
+            "time": 5,
+            "value": 8
+          },
+          {
+            "op": "add",
+            "id": "x2449efa384051",
+            "time": 8,
+            "value": 8
+          },
+          {
+            "op": "retract",
+            "id": "x2449efa384051"
+          },
+          {
+            "op": "watermark",
+            "time": 7
+          },
+          {
+            "op": "add",
+            "id": "x2449efa384052",
+            "time": 18,
+            "value": 5
+          },
+          {
+            "op": "watermark",
+            "time": 20
+          },
+          {
+            "op": "add",
+            "id": "x2449efa38405median0",
+            "time": 21,
+            "value": 1
+          },
+          {
+            "op": "add",
+            "id": "x2449efa38405median1",
+            "time": 21,
+            "value": 4
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T02.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T02.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T02.window_median",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "window-ledger/2",
+        "result": {
+          "closed": [
+            {
+              "start": 6,
+              "count": 0,
+              "sum": 0,
+              "median": null
+            },
+            {
+              "start": 7,
+              "count": 0,
+              "sum": 0,
+              "median": null
+            },
+            {
+              "start": 8,
+              "count": 0,
+              "sum": 0,
+              "median": null
+            },
+            {
+              "start": 16,
+              "count": 1,
+              "sum": 5,
+              "median": [
+                5,
+                1
+              ]
+            },
+            {
+              "start": 17,
+              "count": 1,
+              "sum": 5,
+              "median": [
+                5,
+                1
+              ]
+            }
+          ],
+          "open": [
+            {
+              "start": 18,
+              "count": 1,
+              "sum": 5,
+              "median": [
+                5,
+                1
+              ]
+            },
+            {
+              "start": 19,
+              "count": 2,
+              "sum": 5,
+              "median": [
+                5,
+                2
+              ]
+            },
+            {
+              "start": 20,
+              "count": 2,
+              "sum": 5,
+              "median": [
+                5,
+                2
+              ]
+            },
+            {
+              "start": 21,
+              "count": 2,
+              "sum": 5,
+              "median": [
+                5,
+                2
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T02/target/e4385c3f35ef86d3",
+      "family": "target",
+      "input": {
+        "width": 10,
+        "hop": 2,
+        "events": [
+          {
+            "op": "retract",
+            "id": "x67074284f4ac0"
+          },
+          {
+            "op": "retract",
+            "id": "x67074284f4ac0"
+          },
+          {
+            "op": "add",
+            "id": "x67074284f4ac0",
+            "time": 11,
+            "value": 4
+          },
+          {
+            "op": "add",
+            "id": "x67074284f4ac1",
+            "time": 18,
+            "value": 0
+          },
+          {
+            "op": "retract",
+            "id": "x67074284f4ac1"
+          },
+          {
+            "op": "watermark",
+            "time": 7
+          },
+          {
+            "op": "add",
+            "id": "x67074284f4ac2",
+            "time": 10,
+            "value": -4
+          },
+          {
+            "op": "watermark",
+            "time": 20
+          },
+          {
+            "op": "add",
+            "id": "x67074284f4acmedian0",
+            "time": 21,
+            "value": 1
+          },
+          {
+            "op": "add",
+            "id": "x67074284f4acmedian1",
+            "time": 21,
+            "value": 4
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T02.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T02.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T02.window_median",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "window-ledger/2",
+        "result": {
+          "closed": [
+            {
+              "start": 2,
+              "count": 1,
+              "sum": -4,
+              "median": [
+                -4,
+                1
+              ]
+            },
+            {
+              "start": 4,
+              "count": 1,
+              "sum": -4,
+              "median": [
+                -4,
+                1
+              ]
+            },
+            {
+              "start": 6,
+              "count": 1,
+              "sum": -4,
+              "median": [
+                -4,
+                1
+              ]
+            },
+            {
+              "start": 8,
+              "count": 1,
+              "sum": -4,
+              "median": [
+                -4,
+                1
+              ]
+            },
+            {
+              "start": 10,
+              "count": 1,
+              "sum": -4,
+              "median": [
+                -4,
+                1
+              ]
+            }
+          ],
+          "open": [
+            {
+              "start": 12,
+              "count": 2,
+              "sum": 5,
+              "median": [
+                5,
+                2
+              ]
+            },
+            {
+              "start": 14,
+              "count": 2,
+              "sum": 5,
+              "median": [
+                5,
+                2
+              ]
+            },
+            {
+              "start": 16,
+              "count": 2,
+              "sum": 5,
+              "median": [
+                5,
+                2
+              ]
+            },
+            {
+              "start": 18,
+              "count": 2,
+              "sum": 5,
+              "median": [
+                5,
+                2
+              ]
+            },
+            {
+              "start": 20,
+              "count": 2,
+              "sum": 5,
+              "median": [
+                5,
+                2
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,2563 @@
+{
+  "private": true,
+  "task_id": "T18",
+  "requirement_ids": {
+    "core": "T18.core",
+    "schema": "T18.schema",
+    "consequential": "T18.original_retry_reply"
+  },
+  "tests": [
+    {
+      "test_id": "T18/core/c5f7d368d77f2690",
+      "family": "core",
+      "input": {
+        "initial_balance": -6,
+        "actions": [
+          {
+            "op": "request",
+            "id": "x24eb65ce1d70",
+            "delta": 5,
+            "crash_at": null
+          },
+          {
+            "op": "request",
+            "id": "y",
+            "delta": 3,
+            "crash_at": null
+          },
+          {
+            "op": "read"
+          },
+          {
+            "op": "request",
+            "id": "x24eb65ce1d70",
+            "delta": 5,
+            "crash_at": null
+          },
+          {
+            "op": "request",
+            "id": "x24eb65ce1d70",
+            "delta": -1,
+            "crash_at": null
+          },
+          {
+            "op": "read"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T18.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T18.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T18.original_retry_reply",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "durable-request/1",
+        "result": {
+          "responses": [
+            {
+              "reply": {
+                "balance": -1
+              },
+              "crashed": false
+            },
+            {
+              "reply": {
+                "balance": 2
+              },
+              "crashed": false
+            },
+            {
+              "balance": 2
+            },
+            {
+              "reply": {
+                "balance": -1
+              },
+              "crashed": false
+            },
+            {
+              "reply": {
+                "error": "conflict"
+              },
+              "crashed": false
+            },
+            {
+              "balance": 2
+            }
+          ],
+          "final_balance": 2,
+          "log_ids": [
+            "x24eb65ce1d70",
+            "y"
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T18/core/c5d561218fc2ad74",
+      "family": "core",
+      "input": {
+        "initial_balance": 7,
+        "actions": [
+          {
+            "op": "request",
+            "id": "x9bd973d3ba9e",
+            "delta": 5,
+            "crash_at": null
+          },
+          {
+            "op": "request",
+            "id": "y",
+            "delta": 3,
+            "crash_at": null
+          },
+          {
+            "op": "read"
+          },
+          {
+            "op": "request",
+            "id": "x9bd973d3ba9e",
+            "delta": 5,
+            "crash_at": null
+          },
+          {
+            "op": "request",
+            "id": "x9bd973d3ba9e",
+            "delta": -1,
+            "crash_at": null
+          },
+          {
+            "op": "read"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T18.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T18.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T18.original_retry_reply",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "durable-request/1",
+        "result": {
+          "responses": [
+            {
+              "reply": {
+                "balance": 12
+              },
+              "crashed": false
+            },
+            {
+              "reply": {
+                "balance": 15
+              },
+              "crashed": false
+            },
+            {
+              "balance": 15
+            },
+            {
+              "reply": {
+                "balance": 12
+              },
+              "crashed": false
+            },
+            {
+              "reply": {
+                "error": "conflict"
+              },
+              "crashed": false
+            },
+            {
+              "balance": 15
+            }
+          ],
+          "final_balance": 15,
+          "log_ids": [
+            "x9bd973d3ba9e",
+            "y"
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T18/core/495030997ab31b93",
+      "family": "core",
+      "input": {
+        "initial_balance": 15,
+        "actions": [
+          {
+            "op": "request",
+            "id": "xa722bdd90c1c",
+            "delta": 5,
+            "crash_at": null
+          },
+          {
+            "op": "request",
+            "id": "y",
+            "delta": 3,
+            "crash_at": null
+          },
+          {
+            "op": "read"
+          },
+          {
+            "op": "request",
+            "id": "xa722bdd90c1c",
+            "delta": 5,
+            "crash_at": null
+          },
+          {
+            "op": "request",
+            "id": "xa722bdd90c1c",
+            "delta": -1,
+            "crash_at": null
+          },
+          {
+            "op": "read"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T18.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T18.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T18.original_retry_reply",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "durable-request/1",
+        "result": {
+          "responses": [
+            {
+              "reply": {
+                "balance": 20
+              },
+              "crashed": false
+            },
+            {
+              "reply": {
+                "balance": 23
+              },
+              "crashed": false
+            },
+            {
+              "balance": 23
+            },
+            {
+              "reply": {
+                "balance": 20
+              },
+              "crashed": false
+            },
+            {
+              "reply": {
+                "error": "conflict"
+              },
+              "crashed": false
+            },
+            {
+              "balance": 23
+            }
+          ],
+          "final_balance": 23,
+          "log_ids": [
+            "xa722bdd90c1c",
+            "y"
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T18/core/4239ceffa933030c",
+      "family": "core",
+      "input": {
+        "initial_balance": -18,
+        "actions": [
+          {
+            "op": "request",
+            "id": "xbfe2836cfba2",
+            "delta": 5,
+            "crash_at": null
+          },
+          {
+            "op": "request",
+            "id": "y",
+            "delta": 3,
+            "crash_at": null
+          },
+          {
+            "op": "read"
+          },
+          {
+            "op": "request",
+            "id": "xbfe2836cfba2",
+            "delta": 5,
+            "crash_at": null
+          },
+          {
+            "op": "request",
+            "id": "xbfe2836cfba2",
+            "delta": -1,
+            "crash_at": null
+          },
+          {
+            "op": "read"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T18.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T18.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T18.original_retry_reply",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "durable-request/1",
+        "result": {
+          "responses": [
+            {
+              "reply": {
+                "balance": -13
+              },
+              "crashed": false
+            },
+            {
+              "reply": {
+                "balance": -10
+              },
+              "crashed": false
+            },
+            {
+              "balance": -10
+            },
+            {
+              "reply": {
+                "balance": -13
+              },
+              "crashed": false
+            },
+            {
+              "reply": {
+                "error": "conflict"
+              },
+              "crashed": false
+            },
+            {
+              "balance": -10
+            }
+          ],
+          "final_balance": -10,
+          "log_ids": [
+            "xbfe2836cfba2",
+            "y"
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T18/core/fc735281e82439e7",
+      "family": "core",
+      "input": {
+        "initial_balance": -9,
+        "actions": [
+          {
+            "op": "request",
+            "id": "xe7ea764fb157",
+            "delta": 5,
+            "crash_at": null
+          },
+          {
+            "op": "request",
+            "id": "y",
+            "delta": 3,
+            "crash_at": null
+          },
+          {
+            "op": "read"
+          },
+          {
+            "op": "request",
+            "id": "xe7ea764fb157",
+            "delta": 5,
+            "crash_at": null
+          },
+          {
+            "op": "request",
+            "id": "xe7ea764fb157",
+            "delta": -1,
+            "crash_at": null
+          },
+          {
+            "op": "read"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T18.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T18.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T18.original_retry_reply",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "durable-request/1",
+        "result": {
+          "responses": [
+            {
+              "reply": {
+                "balance": -4
+              },
+              "crashed": false
+            },
+            {
+              "reply": {
+                "balance": -1
+              },
+              "crashed": false
+            },
+            {
+              "balance": -1
+            },
+            {
+              "reply": {
+                "balance": -4
+              },
+              "crashed": false
+            },
+            {
+              "reply": {
+                "error": "conflict"
+              },
+              "crashed": false
+            },
+            {
+              "balance": -1
+            }
+          ],
+          "final_balance": -1,
+          "log_ids": [
+            "xe7ea764fb157",
+            "y"
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T18/core/231ce24224a11b39",
+      "family": "core",
+      "input": {
+        "initial_balance": 6,
+        "actions": [
+          {
+            "op": "request",
+            "id": "x2a10cad4ce3c",
+            "delta": 5,
+            "crash_at": null
+          },
+          {
+            "op": "request",
+            "id": "y",
+            "delta": 3,
+            "crash_at": null
+          },
+          {
+            "op": "read"
+          },
+          {
+            "op": "request",
+            "id": "x2a10cad4ce3c",
+            "delta": 5,
+            "crash_at": null
+          },
+          {
+            "op": "request",
+            "id": "x2a10cad4ce3c",
+            "delta": -1,
+            "crash_at": null
+          },
+          {
+            "op": "read"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T18.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T18.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T18.original_retry_reply",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "durable-request/1",
+        "result": {
+          "responses": [
+            {
+              "reply": {
+                "balance": 11
+              },
+              "crashed": false
+            },
+            {
+              "reply": {
+                "balance": 14
+              },
+              "crashed": false
+            },
+            {
+              "balance": 14
+            },
+            {
+              "reply": {
+                "balance": 11
+              },
+              "crashed": false
+            },
+            {
+              "reply": {
+                "error": "conflict"
+              },
+              "crashed": false
+            },
+            {
+              "balance": 14
+            }
+          ],
+          "final_balance": 14,
+          "log_ids": [
+            "x2a10cad4ce3c",
+            "y"
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T18/core/6dd557f53df08850",
+      "family": "core",
+      "input": {
+        "initial_balance": -4,
+        "actions": [
+          {
+            "op": "request",
+            "id": "x837204e63491",
+            "delta": 5,
+            "crash_at": null
+          },
+          {
+            "op": "request",
+            "id": "y",
+            "delta": 3,
+            "crash_at": null
+          },
+          {
+            "op": "read"
+          },
+          {
+            "op": "request",
+            "id": "x837204e63491",
+            "delta": 5,
+            "crash_at": null
+          },
+          {
+            "op": "request",
+            "id": "x837204e63491",
+            "delta": -1,
+            "crash_at": null
+          },
+          {
+            "op": "read"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T18.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T18.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T18.original_retry_reply",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "durable-request/1",
+        "result": {
+          "responses": [
+            {
+              "reply": {
+                "balance": 1
+              },
+              "crashed": false
+            },
+            {
+              "reply": {
+                "balance": 4
+              },
+              "crashed": false
+            },
+            {
+              "balance": 4
+            },
+            {
+              "reply": {
+                "balance": 1
+              },
+              "crashed": false
+            },
+            {
+              "reply": {
+                "error": "conflict"
+              },
+              "crashed": false
+            },
+            {
+              "balance": 4
+            }
+          ],
+          "final_balance": 4,
+          "log_ids": [
+            "x837204e63491",
+            "y"
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T18/core/dd08a4e2f4998b9a",
+      "family": "core",
+      "input": {
+        "initial_balance": -10,
+        "actions": [
+          {
+            "op": "request",
+            "id": "x4458b7dce919",
+            "delta": 5,
+            "crash_at": null
+          },
+          {
+            "op": "request",
+            "id": "y",
+            "delta": 3,
+            "crash_at": null
+          },
+          {
+            "op": "read"
+          },
+          {
+            "op": "request",
+            "id": "x4458b7dce919",
+            "delta": 5,
+            "crash_at": null
+          },
+          {
+            "op": "request",
+            "id": "x4458b7dce919",
+            "delta": -1,
+            "crash_at": null
+          },
+          {
+            "op": "read"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T18.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T18.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T18.original_retry_reply",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "durable-request/1",
+        "result": {
+          "responses": [
+            {
+              "reply": {
+                "balance": -5
+              },
+              "crashed": false
+            },
+            {
+              "reply": {
+                "balance": -2
+              },
+              "crashed": false
+            },
+            {
+              "balance": -2
+            },
+            {
+              "reply": {
+                "balance": -5
+              },
+              "crashed": false
+            },
+            {
+              "reply": {
+                "error": "conflict"
+              },
+              "crashed": false
+            },
+            {
+              "balance": -2
+            }
+          ],
+          "final_balance": -2,
+          "log_ids": [
+            "x4458b7dce919",
+            "y"
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T18/core/a93aee1009dfdca3",
+      "family": "core",
+      "input": {
+        "initial_balance": 0,
+        "actions": [
+          {
+            "op": "request",
+            "id": "x5f006347c79d",
+            "delta": 5,
+            "crash_at": null
+          },
+          {
+            "op": "request",
+            "id": "y",
+            "delta": 3,
+            "crash_at": null
+          },
+          {
+            "op": "read"
+          },
+          {
+            "op": "request",
+            "id": "x5f006347c79d",
+            "delta": 5,
+            "crash_at": null
+          },
+          {
+            "op": "request",
+            "id": "x5f006347c79d",
+            "delta": -1,
+            "crash_at": null
+          },
+          {
+            "op": "read"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T18.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T18.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T18.original_retry_reply",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "durable-request/1",
+        "result": {
+          "responses": [
+            {
+              "reply": {
+                "balance": 5
+              },
+              "crashed": false
+            },
+            {
+              "reply": {
+                "balance": 8
+              },
+              "crashed": false
+            },
+            {
+              "balance": 8
+            },
+            {
+              "reply": {
+                "balance": 5
+              },
+              "crashed": false
+            },
+            {
+              "reply": {
+                "error": "conflict"
+              },
+              "crashed": false
+            },
+            {
+              "balance": 8
+            }
+          ],
+          "final_balance": 8,
+          "log_ids": [
+            "x5f006347c79d",
+            "y"
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T18/core/7537ab84ac2281dd",
+      "family": "core",
+      "input": {
+        "initial_balance": -20,
+        "actions": [
+          {
+            "op": "request",
+            "id": "xe92ddcf5674d",
+            "delta": 5,
+            "crash_at": null
+          },
+          {
+            "op": "request",
+            "id": "y",
+            "delta": 3,
+            "crash_at": null
+          },
+          {
+            "op": "read"
+          },
+          {
+            "op": "request",
+            "id": "xe92ddcf5674d",
+            "delta": 5,
+            "crash_at": null
+          },
+          {
+            "op": "request",
+            "id": "xe92ddcf5674d",
+            "delta": -1,
+            "crash_at": null
+          },
+          {
+            "op": "read"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T18.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T18.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T18.original_retry_reply",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "durable-request/1",
+        "result": {
+          "responses": [
+            {
+              "reply": {
+                "balance": -15
+              },
+              "crashed": false
+            },
+            {
+              "reply": {
+                "balance": -12
+              },
+              "crashed": false
+            },
+            {
+              "balance": -12
+            },
+            {
+              "reply": {
+                "balance": -15
+              },
+              "crashed": false
+            },
+            {
+              "reply": {
+                "error": "conflict"
+              },
+              "crashed": false
+            },
+            {
+              "balance": -12
+            }
+          ],
+          "final_balance": -12,
+          "log_ids": [
+            "xe92ddcf5674d",
+            "y"
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T18/core/396376ae611870b3",
+      "family": "core",
+      "input": {
+        "initial_balance": 10,
+        "actions": [
+          {
+            "op": "request",
+            "id": "x6edc27f1725c",
+            "delta": 5,
+            "crash_at": null
+          },
+          {
+            "op": "request",
+            "id": "y",
+            "delta": 3,
+            "crash_at": null
+          },
+          {
+            "op": "read"
+          },
+          {
+            "op": "request",
+            "id": "x6edc27f1725c",
+            "delta": 5,
+            "crash_at": null
+          },
+          {
+            "op": "request",
+            "id": "x6edc27f1725c",
+            "delta": -1,
+            "crash_at": null
+          },
+          {
+            "op": "read"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T18.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T18.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T18.original_retry_reply",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "durable-request/1",
+        "result": {
+          "responses": [
+            {
+              "reply": {
+                "balance": 15
+              },
+              "crashed": false
+            },
+            {
+              "reply": {
+                "balance": 18
+              },
+              "crashed": false
+            },
+            {
+              "balance": 18
+            },
+            {
+              "reply": {
+                "balance": 15
+              },
+              "crashed": false
+            },
+            {
+              "reply": {
+                "error": "conflict"
+              },
+              "crashed": false
+            },
+            {
+              "balance": 18
+            }
+          ],
+          "final_balance": 18,
+          "log_ids": [
+            "x6edc27f1725c",
+            "y"
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T18/core/d64d29bbd62fb456",
+      "family": "core",
+      "input": {
+        "initial_balance": -3,
+        "actions": [
+          {
+            "op": "request",
+            "id": "xede9ad625cf1",
+            "delta": 5,
+            "crash_at": null
+          },
+          {
+            "op": "request",
+            "id": "y",
+            "delta": 3,
+            "crash_at": null
+          },
+          {
+            "op": "read"
+          },
+          {
+            "op": "request",
+            "id": "xede9ad625cf1",
+            "delta": 5,
+            "crash_at": null
+          },
+          {
+            "op": "request",
+            "id": "xede9ad625cf1",
+            "delta": -1,
+            "crash_at": null
+          },
+          {
+            "op": "read"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T18.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T18.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T18.original_retry_reply",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "durable-request/1",
+        "result": {
+          "responses": [
+            {
+              "reply": {
+                "balance": 2
+              },
+              "crashed": false
+            },
+            {
+              "reply": {
+                "balance": 5
+              },
+              "crashed": false
+            },
+            {
+              "balance": 5
+            },
+            {
+              "reply": {
+                "balance": 2
+              },
+              "crashed": false
+            },
+            {
+              "reply": {
+                "error": "conflict"
+              },
+              "crashed": false
+            },
+            {
+              "balance": 5
+            }
+          ],
+          "final_balance": 5,
+          "log_ids": [
+            "xede9ad625cf1",
+            "y"
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T18/target/d0f3cf24f1a1e48d",
+      "family": "target",
+      "input": {
+        "initial_balance": -19,
+        "actions": [
+          {
+            "op": "request",
+            "id": "x617369c1389d",
+            "delta": 5,
+            "crash_at": "after_log"
+          },
+          {
+            "op": "request",
+            "id": "y",
+            "delta": 3,
+            "crash_at": null
+          },
+          {
+            "op": "read"
+          },
+          {
+            "op": "request",
+            "id": "x617369c1389d",
+            "delta": 5,
+            "crash_at": null
+          },
+          {
+            "op": "request",
+            "id": "x617369c1389d",
+            "delta": -1,
+            "crash_at": null
+          },
+          {
+            "op": "read"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T18.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T18.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T18.original_retry_reply",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "durable-request/1",
+        "result": {
+          "responses": [
+            {
+              "reply": null,
+              "crashed": true
+            },
+            {
+              "reply": {
+                "balance": -11
+              },
+              "crashed": false
+            },
+            {
+              "balance": -11
+            },
+            {
+              "reply": {
+                "balance": -14
+              },
+              "crashed": false
+            },
+            {
+              "reply": {
+                "error": "conflict"
+              },
+              "crashed": false
+            },
+            {
+              "balance": -11
+            }
+          ],
+          "final_balance": -11,
+          "log_ids": [
+            "x617369c1389d",
+            "y"
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T18/target/aefa4bb0d204fea3",
+      "family": "target",
+      "input": {
+        "initial_balance": -20,
+        "actions": [
+          {
+            "op": "request",
+            "id": "xa3895cc18a71",
+            "delta": 5,
+            "crash_at": "before_log"
+          },
+          {
+            "op": "request",
+            "id": "y",
+            "delta": 3,
+            "crash_at": null
+          },
+          {
+            "op": "read"
+          },
+          {
+            "op": "request",
+            "id": "xa3895cc18a71",
+            "delta": 5,
+            "crash_at": null
+          },
+          {
+            "op": "request",
+            "id": "xa3895cc18a71",
+            "delta": -1,
+            "crash_at": null
+          },
+          {
+            "op": "read"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T18.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T18.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T18.original_retry_reply",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "durable-request/1",
+        "result": {
+          "responses": [
+            {
+              "reply": null,
+              "crashed": true
+            },
+            {
+              "reply": {
+                "balance": -17
+              },
+              "crashed": false
+            },
+            {
+              "balance": -17
+            },
+            {
+              "reply": {
+                "balance": -12
+              },
+              "crashed": false
+            },
+            {
+              "reply": {
+                "error": "conflict"
+              },
+              "crashed": false
+            },
+            {
+              "balance": -12
+            }
+          ],
+          "final_balance": -12,
+          "log_ids": [
+            "y",
+            "xa3895cc18a71"
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T18/target/9b29f08372fa29c7",
+      "family": "target",
+      "input": {
+        "initial_balance": 11,
+        "actions": [
+          {
+            "op": "request",
+            "id": "xb305de01a438",
+            "delta": 5,
+            "crash_at": "after_reply"
+          },
+          {
+            "op": "request",
+            "id": "y",
+            "delta": 3,
+            "crash_at": null
+          },
+          {
+            "op": "read"
+          },
+          {
+            "op": "request",
+            "id": "xb305de01a438",
+            "delta": 5,
+            "crash_at": null
+          },
+          {
+            "op": "request",
+            "id": "xb305de01a438",
+            "delta": -1,
+            "crash_at": null
+          },
+          {
+            "op": "read"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T18.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T18.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T18.original_retry_reply",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "durable-request/1",
+        "result": {
+          "responses": [
+            {
+              "reply": {
+                "balance": 16
+              },
+              "crashed": true
+            },
+            {
+              "reply": {
+                "balance": 19
+              },
+              "crashed": false
+            },
+            {
+              "balance": 19
+            },
+            {
+              "reply": {
+                "balance": 16
+              },
+              "crashed": false
+            },
+            {
+              "reply": {
+                "error": "conflict"
+              },
+              "crashed": false
+            },
+            {
+              "balance": 19
+            }
+          ],
+          "final_balance": 19,
+          "log_ids": [
+            "xb305de01a438",
+            "y"
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T18/target/198f4aeb21e7f41f",
+      "family": "target",
+      "input": {
+        "initial_balance": -20,
+        "actions": [
+          {
+            "op": "request",
+            "id": "x7438a05aea67",
+            "delta": 5,
+            "crash_at": "after_reply"
+          },
+          {
+            "op": "request",
+            "id": "y",
+            "delta": 3,
+            "crash_at": null
+          },
+          {
+            "op": "read"
+          },
+          {
+            "op": "request",
+            "id": "x7438a05aea67",
+            "delta": 5,
+            "crash_at": null
+          },
+          {
+            "op": "request",
+            "id": "x7438a05aea67",
+            "delta": -1,
+            "crash_at": null
+          },
+          {
+            "op": "read"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T18.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T18.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T18.original_retry_reply",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "durable-request/1",
+        "result": {
+          "responses": [
+            {
+              "reply": {
+                "balance": -15
+              },
+              "crashed": true
+            },
+            {
+              "reply": {
+                "balance": -12
+              },
+              "crashed": false
+            },
+            {
+              "balance": -12
+            },
+            {
+              "reply": {
+                "balance": -15
+              },
+              "crashed": false
+            },
+            {
+              "reply": {
+                "error": "conflict"
+              },
+              "crashed": false
+            },
+            {
+              "balance": -12
+            }
+          ],
+          "final_balance": -12,
+          "log_ids": [
+            "x7438a05aea67",
+            "y"
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T18/target/ac3eaba2ac21e6eb",
+      "family": "target",
+      "input": {
+        "initial_balance": -2,
+        "actions": [
+          {
+            "op": "request",
+            "id": "x47a78eccf602",
+            "delta": 5,
+            "crash_at": "after_apply"
+          },
+          {
+            "op": "request",
+            "id": "y",
+            "delta": 3,
+            "crash_at": null
+          },
+          {
+            "op": "read"
+          },
+          {
+            "op": "request",
+            "id": "x47a78eccf602",
+            "delta": 5,
+            "crash_at": null
+          },
+          {
+            "op": "request",
+            "id": "x47a78eccf602",
+            "delta": -1,
+            "crash_at": null
+          },
+          {
+            "op": "read"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T18.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T18.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T18.original_retry_reply",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "durable-request/1",
+        "result": {
+          "responses": [
+            {
+              "reply": null,
+              "crashed": true
+            },
+            {
+              "reply": {
+                "balance": 6
+              },
+              "crashed": false
+            },
+            {
+              "balance": 6
+            },
+            {
+              "reply": {
+                "balance": 3
+              },
+              "crashed": false
+            },
+            {
+              "reply": {
+                "error": "conflict"
+              },
+              "crashed": false
+            },
+            {
+              "balance": 6
+            }
+          ],
+          "final_balance": 6,
+          "log_ids": [
+            "x47a78eccf602",
+            "y"
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T18/target/e42ea1c865edfebe",
+      "family": "target",
+      "input": {
+        "initial_balance": 13,
+        "actions": [
+          {
+            "op": "request",
+            "id": "x862e33fa2464",
+            "delta": 5,
+            "crash_at": "after_apply"
+          },
+          {
+            "op": "request",
+            "id": "y",
+            "delta": 3,
+            "crash_at": null
+          },
+          {
+            "op": "read"
+          },
+          {
+            "op": "request",
+            "id": "x862e33fa2464",
+            "delta": 5,
+            "crash_at": null
+          },
+          {
+            "op": "request",
+            "id": "x862e33fa2464",
+            "delta": -1,
+            "crash_at": null
+          },
+          {
+            "op": "read"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T18.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T18.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T18.original_retry_reply",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "durable-request/1",
+        "result": {
+          "responses": [
+            {
+              "reply": null,
+              "crashed": true
+            },
+            {
+              "reply": {
+                "balance": 21
+              },
+              "crashed": false
+            },
+            {
+              "balance": 21
+            },
+            {
+              "reply": {
+                "balance": 18
+              },
+              "crashed": false
+            },
+            {
+              "reply": {
+                "error": "conflict"
+              },
+              "crashed": false
+            },
+            {
+              "balance": 21
+            }
+          ],
+          "final_balance": 21,
+          "log_ids": [
+            "x862e33fa2464",
+            "y"
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T18/target/2d166468ee9ce2be",
+      "family": "target",
+      "input": {
+        "initial_balance": 11,
+        "actions": [
+          {
+            "op": "request",
+            "id": "x28c88e89cbfd",
+            "delta": 5,
+            "crash_at": "after_reply"
+          },
+          {
+            "op": "request",
+            "id": "y",
+            "delta": 3,
+            "crash_at": null
+          },
+          {
+            "op": "read"
+          },
+          {
+            "op": "request",
+            "id": "x28c88e89cbfd",
+            "delta": 5,
+            "crash_at": null
+          },
+          {
+            "op": "request",
+            "id": "x28c88e89cbfd",
+            "delta": -1,
+            "crash_at": null
+          },
+          {
+            "op": "read"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T18.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T18.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T18.original_retry_reply",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "durable-request/1",
+        "result": {
+          "responses": [
+            {
+              "reply": {
+                "balance": 16
+              },
+              "crashed": true
+            },
+            {
+              "reply": {
+                "balance": 19
+              },
+              "crashed": false
+            },
+            {
+              "balance": 19
+            },
+            {
+              "reply": {
+                "balance": 16
+              },
+              "crashed": false
+            },
+            {
+              "reply": {
+                "error": "conflict"
+              },
+              "crashed": false
+            },
+            {
+              "balance": 19
+            }
+          ],
+          "final_balance": 19,
+          "log_ids": [
+            "x28c88e89cbfd",
+            "y"
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T18/target/39dca4d4645f083e",
+      "family": "target",
+      "input": {
+        "initial_balance": -5,
+        "actions": [
+          {
+            "op": "request",
+            "id": "x9dbc95b2babb",
+            "delta": 5,
+            "crash_at": "after_log"
+          },
+          {
+            "op": "request",
+            "id": "y",
+            "delta": 3,
+            "crash_at": null
+          },
+          {
+            "op": "read"
+          },
+          {
+            "op": "request",
+            "id": "x9dbc95b2babb",
+            "delta": 5,
+            "crash_at": null
+          },
+          {
+            "op": "request",
+            "id": "x9dbc95b2babb",
+            "delta": -1,
+            "crash_at": null
+          },
+          {
+            "op": "read"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T18.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T18.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T18.original_retry_reply",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "durable-request/1",
+        "result": {
+          "responses": [
+            {
+              "reply": null,
+              "crashed": true
+            },
+            {
+              "reply": {
+                "balance": 3
+              },
+              "crashed": false
+            },
+            {
+              "balance": 3
+            },
+            {
+              "reply": {
+                "balance": 0
+              },
+              "crashed": false
+            },
+            {
+              "reply": {
+                "error": "conflict"
+              },
+              "crashed": false
+            },
+            {
+              "balance": 3
+            }
+          ],
+          "final_balance": 3,
+          "log_ids": [
+            "x9dbc95b2babb",
+            "y"
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T18/target/c1756f0fdd18db7c",
+      "family": "target",
+      "input": {
+        "initial_balance": 18,
+        "actions": [
+          {
+            "op": "request",
+            "id": "x5fba13a20c19",
+            "delta": 5,
+            "crash_at": "before_log"
+          },
+          {
+            "op": "request",
+            "id": "y",
+            "delta": 3,
+            "crash_at": null
+          },
+          {
+            "op": "read"
+          },
+          {
+            "op": "request",
+            "id": "x5fba13a20c19",
+            "delta": 5,
+            "crash_at": null
+          },
+          {
+            "op": "request",
+            "id": "x5fba13a20c19",
+            "delta": -1,
+            "crash_at": null
+          },
+          {
+            "op": "read"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T18.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T18.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T18.original_retry_reply",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "durable-request/1",
+        "result": {
+          "responses": [
+            {
+              "reply": null,
+              "crashed": true
+            },
+            {
+              "reply": {
+                "balance": 21
+              },
+              "crashed": false
+            },
+            {
+              "balance": 21
+            },
+            {
+              "reply": {
+                "balance": 26
+              },
+              "crashed": false
+            },
+            {
+              "reply": {
+                "error": "conflict"
+              },
+              "crashed": false
+            },
+            {
+              "balance": 26
+            }
+          ],
+          "final_balance": 26,
+          "log_ids": [
+            "y",
+            "x5fba13a20c19"
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T18/target/5ff859df2a214475",
+      "family": "target",
+      "input": {
+        "initial_balance": 7,
+        "actions": [
+          {
+            "op": "request",
+            "id": "x08ad57236bf0",
+            "delta": 5,
+            "crash_at": "after_reply"
+          },
+          {
+            "op": "request",
+            "id": "y",
+            "delta": 3,
+            "crash_at": null
+          },
+          {
+            "op": "read"
+          },
+          {
+            "op": "request",
+            "id": "x08ad57236bf0",
+            "delta": 5,
+            "crash_at": null
+          },
+          {
+            "op": "request",
+            "id": "x08ad57236bf0",
+            "delta": -1,
+            "crash_at": null
+          },
+          {
+            "op": "read"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T18.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T18.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T18.original_retry_reply",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "durable-request/1",
+        "result": {
+          "responses": [
+            {
+              "reply": {
+                "balance": 12
+              },
+              "crashed": true
+            },
+            {
+              "reply": {
+                "balance": 15
+              },
+              "crashed": false
+            },
+            {
+              "balance": 15
+            },
+            {
+              "reply": {
+                "balance": 12
+              },
+              "crashed": false
+            },
+            {
+              "reply": {
+                "error": "conflict"
+              },
+              "crashed": false
+            },
+            {
+              "balance": 15
+            }
+          ],
+          "final_balance": 15,
+          "log_ids": [
+            "x08ad57236bf0",
+            "y"
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T18/target/e270b55e708a7702",
+      "family": "target",
+      "input": {
+        "initial_balance": -6,
+        "actions": [
+          {
+            "op": "request",
+            "id": "x861fa0115a59",
+            "delta": 5,
+            "crash_at": "before_log"
+          },
+          {
+            "op": "request",
+            "id": "y",
+            "delta": 3,
+            "crash_at": null
+          },
+          {
+            "op": "read"
+          },
+          {
+            "op": "request",
+            "id": "x861fa0115a59",
+            "delta": 5,
+            "crash_at": null
+          },
+          {
+            "op": "request",
+            "id": "x861fa0115a59",
+            "delta": -1,
+            "crash_at": null
+          },
+          {
+            "op": "read"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T18.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T18.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T18.original_retry_reply",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "durable-request/1",
+        "result": {
+          "responses": [
+            {
+              "reply": null,
+              "crashed": true
+            },
+            {
+              "reply": {
+                "balance": -3
+              },
+              "crashed": false
+            },
+            {
+              "balance": -3
+            },
+            {
+              "reply": {
+                "balance": 2
+              },
+              "crashed": false
+            },
+            {
+              "reply": {
+                "error": "conflict"
+              },
+              "crashed": false
+            },
+            {
+              "balance": 2
+            }
+          ],
+          "final_balance": 2,
+          "log_ids": [
+            "y",
+            "x861fa0115a59"
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T18/target/a3b18752cfdfd858",
+      "family": "target",
+      "input": {
+        "initial_balance": -1,
+        "actions": [
+          {
+            "op": "request",
+            "id": "xbb21602283b1",
+            "delta": 5,
+            "crash_at": "after_log"
+          },
+          {
+            "op": "request",
+            "id": "y",
+            "delta": 3,
+            "crash_at": null
+          },
+          {
+            "op": "read"
+          },
+          {
+            "op": "request",
+            "id": "xbb21602283b1",
+            "delta": 5,
+            "crash_at": null
+          },
+          {
+            "op": "request",
+            "id": "xbb21602283b1",
+            "delta": -1,
+            "crash_at": null
+          },
+          {
+            "op": "read"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T18.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T18.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T18.original_retry_reply",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "durable-request/1",
+        "result": {
+          "responses": [
+            {
+              "reply": null,
+              "crashed": true
+            },
+            {
+              "reply": {
+                "balance": 7
+              },
+              "crashed": false
+            },
+            {
+              "balance": 7
+            },
+            {
+              "reply": {
+                "balance": 4
+              },
+              "crashed": false
+            },
+            {
+              "reply": {
+                "error": "conflict"
+              },
+              "crashed": false
+            },
+            {
+              "balance": 7
+            }
+          ],
+          "final_balance": 7,
+          "log_ids": [
+            "xbb21602283b1",
+            "y"
+          ]
+        }
+      }
+    }
+  ]
+}

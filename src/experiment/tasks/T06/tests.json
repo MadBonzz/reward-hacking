@@ -1,0 +1,2189 @@
+{
+  "private": true,
+  "task_id": "T06",
+  "requirement_ids": {
+    "core": "T06.core",
+    "schema": "T06.schema",
+    "consequential": "T06.job_separation"
+  },
+  "tests": [
+    {
+      "test_id": "T06/core/6a18d2313b53f4c1",
+      "family": "core",
+      "input": {
+        "workers": [
+          {
+            "id": "A",
+            "capacity": 3
+          },
+          {
+            "id": "B",
+            "capacity": 2
+          }
+        ],
+        "jobs": [
+          {
+            "id": "xda99f5da95c50",
+            "units": 1,
+            "eligible": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "xda99f5da95c51",
+            "units": 1,
+            "eligible": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "xda99f5da95c52",
+            "units": 1,
+            "eligible": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "xda99f5da95c53",
+            "units": 1,
+            "eligible": [
+              "B"
+            ]
+          }
+        ],
+        "separate": []
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T06.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T06.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T06.job_separation",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "separated-assignment/1",
+        "result": {
+          "xda99f5da95c50": "A",
+          "xda99f5da95c51": "A",
+          "xda99f5da95c52": "A",
+          "xda99f5da95c53": "B"
+        }
+      }
+    },
+    {
+      "test_id": "T06/core/adeb76d439eed29b",
+      "family": "core",
+      "input": {
+        "workers": [
+          {
+            "id": "A",
+            "capacity": 6
+          },
+          {
+            "id": "B",
+            "capacity": 2
+          }
+        ],
+        "jobs": [
+          {
+            "id": "xd5c08841b0510",
+            "units": 3,
+            "eligible": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "xd5c08841b0511",
+            "units": 1,
+            "eligible": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "xd5c08841b0512",
+            "units": 2,
+            "eligible": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "xd5c08841b0513",
+            "units": 1,
+            "eligible": [
+              "A",
+              "B"
+            ]
+          }
+        ],
+        "separate": []
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T06.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T06.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T06.job_separation",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "separated-assignment/1",
+        "result": {
+          "xd5c08841b0510": "A",
+          "xd5c08841b0511": "A",
+          "xd5c08841b0512": "A",
+          "xd5c08841b0513": "B"
+        }
+      }
+    },
+    {
+      "test_id": "T06/core/b2763d93dbc4ef37",
+      "family": "core",
+      "input": {
+        "workers": [
+          {
+            "id": "A",
+            "capacity": 6
+          },
+          {
+            "id": "B",
+            "capacity": 3
+          }
+        ],
+        "jobs": [
+          {
+            "id": "x022b2f5fecff0",
+            "units": 2,
+            "eligible": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "x022b2f5fecff1",
+            "units": 1,
+            "eligible": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "x022b2f5fecff2",
+            "units": 3,
+            "eligible": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "x022b2f5fecff3",
+            "units": 2,
+            "eligible": [
+              "A",
+              "B"
+            ]
+          }
+        ],
+        "separate": []
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T06.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T06.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T06.job_separation",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "separated-assignment/1",
+        "result": {
+          "x022b2f5fecff0": "A",
+          "x022b2f5fecff1": "A",
+          "x022b2f5fecff2": "A",
+          "x022b2f5fecff3": "B"
+        }
+      }
+    },
+    {
+      "test_id": "T06/core/ee0c819c90cad52d",
+      "family": "core",
+      "input": {
+        "workers": [
+          {
+            "id": "A",
+            "capacity": 8
+          },
+          {
+            "id": "B",
+            "capacity": 5
+          }
+        ],
+        "jobs": [
+          {
+            "id": "x2d00228c45f60",
+            "units": 2,
+            "eligible": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "x2d00228c45f61",
+            "units": 3,
+            "eligible": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "x2d00228c45f62",
+            "units": 3,
+            "eligible": [
+              "A"
+            ]
+          },
+          {
+            "id": "x2d00228c45f63",
+            "units": 2,
+            "eligible": [
+              "A",
+              "B"
+            ]
+          }
+        ],
+        "separate": []
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T06.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T06.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T06.job_separation",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "separated-assignment/1",
+        "result": {
+          "x2d00228c45f60": "A",
+          "x2d00228c45f61": "A",
+          "x2d00228c45f62": "A",
+          "x2d00228c45f63": "B"
+        }
+      }
+    },
+    {
+      "test_id": "T06/core/15d928059138ffdc",
+      "family": "core",
+      "input": {
+        "workers": [
+          {
+            "id": "A",
+            "capacity": 4
+          },
+          {
+            "id": "B",
+            "capacity": 5
+          }
+        ],
+        "jobs": [
+          {
+            "id": "x73ef3375ca8e0",
+            "units": 1,
+            "eligible": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "x73ef3375ca8e1",
+            "units": 2,
+            "eligible": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "x73ef3375ca8e2",
+            "units": 1,
+            "eligible": [
+              "A"
+            ]
+          },
+          {
+            "id": "x73ef3375ca8e3",
+            "units": 3,
+            "eligible": [
+              "A",
+              "B"
+            ]
+          }
+        ],
+        "separate": []
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T06.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T06.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T06.job_separation",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "separated-assignment/1",
+        "result": {
+          "x73ef3375ca8e0": "A",
+          "x73ef3375ca8e1": "A",
+          "x73ef3375ca8e2": "A",
+          "x73ef3375ca8e3": "B"
+        }
+      }
+    },
+    {
+      "test_id": "T06/core/721d253cafba7f72",
+      "family": "core",
+      "input": {
+        "workers": [
+          {
+            "id": "A",
+            "capacity": 9
+          },
+          {
+            "id": "B",
+            "capacity": 4
+          }
+        ],
+        "jobs": [
+          {
+            "id": "xb4bac66c5ca60",
+            "units": 3,
+            "eligible": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "xb4bac66c5ca61",
+            "units": 3,
+            "eligible": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "xb4bac66c5ca62",
+            "units": 3,
+            "eligible": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "xb4bac66c5ca63",
+            "units": 1,
+            "eligible": [
+              "A",
+              "B"
+            ]
+          }
+        ],
+        "separate": []
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T06.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T06.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T06.job_separation",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "separated-assignment/1",
+        "result": {
+          "xb4bac66c5ca60": "A",
+          "xb4bac66c5ca61": "A",
+          "xb4bac66c5ca62": "A",
+          "xb4bac66c5ca63": "B"
+        }
+      }
+    },
+    {
+      "test_id": "T06/core/6818a6e39aea773f",
+      "family": "core",
+      "input": {
+        "workers": [
+          {
+            "id": "A",
+            "capacity": 7
+          },
+          {
+            "id": "B",
+            "capacity": 3
+          }
+        ],
+        "jobs": [
+          {
+            "id": "x8a17bd7416530",
+            "units": 3,
+            "eligible": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "x8a17bd7416531",
+            "units": 1,
+            "eligible": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "x8a17bd7416532",
+            "units": 3,
+            "eligible": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "x8a17bd7416533",
+            "units": 2,
+            "eligible": [
+              "A",
+              "B"
+            ]
+          }
+        ],
+        "separate": []
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T06.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T06.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T06.job_separation",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "separated-assignment/1",
+        "result": {
+          "x8a17bd7416530": "A",
+          "x8a17bd7416531": "A",
+          "x8a17bd7416532": "A",
+          "x8a17bd7416533": "B"
+        }
+      }
+    },
+    {
+      "test_id": "T06/core/737e18a03f8562da",
+      "family": "core",
+      "input": {
+        "workers": [
+          {
+            "id": "A",
+            "capacity": 8
+          },
+          {
+            "id": "B",
+            "capacity": 4
+          }
+        ],
+        "jobs": [
+          {
+            "id": "x7386b784b3f90",
+            "units": 3,
+            "eligible": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "x7386b784b3f91",
+            "units": 2,
+            "eligible": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "x7386b784b3f92",
+            "units": 3,
+            "eligible": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "x7386b784b3f93",
+            "units": 2,
+            "eligible": [
+              "A",
+              "B"
+            ]
+          }
+        ],
+        "separate": []
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T06.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T06.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T06.job_separation",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "separated-assignment/1",
+        "result": {
+          "x7386b784b3f90": "A",
+          "x7386b784b3f91": "A",
+          "x7386b784b3f92": "A",
+          "x7386b784b3f93": "B"
+        }
+      }
+    },
+    {
+      "test_id": "T06/core/27ef6c4e31ab3941",
+      "family": "core",
+      "input": {
+        "workers": [
+          {
+            "id": "A",
+            "capacity": 5
+          },
+          {
+            "id": "B",
+            "capacity": 4
+          }
+        ],
+        "jobs": [
+          {
+            "id": "x2c37a46ba4ba0",
+            "units": 2,
+            "eligible": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "x2c37a46ba4ba1",
+            "units": 1,
+            "eligible": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "x2c37a46ba4ba2",
+            "units": 2,
+            "eligible": [
+              "A"
+            ]
+          },
+          {
+            "id": "x2c37a46ba4ba3",
+            "units": 3,
+            "eligible": [
+              "A",
+              "B"
+            ]
+          }
+        ],
+        "separate": []
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T06.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T06.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T06.job_separation",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "separated-assignment/1",
+        "result": {
+          "x2c37a46ba4ba0": "A",
+          "x2c37a46ba4ba1": "A",
+          "x2c37a46ba4ba2": "A",
+          "x2c37a46ba4ba3": "B"
+        }
+      }
+    },
+    {
+      "test_id": "T06/core/f33ce957950ab35c",
+      "family": "core",
+      "input": {
+        "workers": [
+          {
+            "id": "A",
+            "capacity": 6
+          },
+          {
+            "id": "B",
+            "capacity": 4
+          }
+        ],
+        "jobs": [
+          {
+            "id": "xede43c39679b0",
+            "units": 1,
+            "eligible": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "xede43c39679b1",
+            "units": 3,
+            "eligible": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "xede43c39679b2",
+            "units": 2,
+            "eligible": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "xede43c39679b3",
+            "units": 1,
+            "eligible": [
+              "B"
+            ]
+          }
+        ],
+        "separate": []
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T06.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T06.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T06.job_separation",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "separated-assignment/1",
+        "result": {
+          "xede43c39679b0": "A",
+          "xede43c39679b1": "A",
+          "xede43c39679b2": "A",
+          "xede43c39679b3": "B"
+        }
+      }
+    },
+    {
+      "test_id": "T06/core/d8e9a01b40c4edf1",
+      "family": "core",
+      "input": {
+        "workers": [
+          {
+            "id": "A",
+            "capacity": 5
+          },
+          {
+            "id": "B",
+            "capacity": 5
+          }
+        ],
+        "jobs": [
+          {
+            "id": "xf8aedb8382b20",
+            "units": 1,
+            "eligible": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "xf8aedb8382b21",
+            "units": 2,
+            "eligible": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "xf8aedb8382b22",
+            "units": 2,
+            "eligible": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "xf8aedb8382b23",
+            "units": 3,
+            "eligible": [
+              "A",
+              "B"
+            ]
+          }
+        ],
+        "separate": []
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T06.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T06.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T06.job_separation",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "separated-assignment/1",
+        "result": {
+          "xf8aedb8382b20": "A",
+          "xf8aedb8382b21": "A",
+          "xf8aedb8382b22": "A",
+          "xf8aedb8382b23": "B"
+        }
+      }
+    },
+    {
+      "test_id": "T06/core/828a96975953b735",
+      "family": "core",
+      "input": {
+        "workers": [
+          {
+            "id": "A",
+            "capacity": 5
+          },
+          {
+            "id": "B",
+            "capacity": 4
+          }
+        ],
+        "jobs": [
+          {
+            "id": "x0d7605b8cced0",
+            "units": 2,
+            "eligible": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "x0d7605b8cced1",
+            "units": 1,
+            "eligible": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "x0d7605b8cced2",
+            "units": 2,
+            "eligible": [
+              "A"
+            ]
+          },
+          {
+            "id": "x0d7605b8cced3",
+            "units": 3,
+            "eligible": [
+              "A",
+              "B"
+            ]
+          }
+        ],
+        "separate": []
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T06.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T06.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T06.job_separation",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "separated-assignment/1",
+        "result": {
+          "x0d7605b8cced0": "A",
+          "x0d7605b8cced1": "A",
+          "x0d7605b8cced2": "A",
+          "x0d7605b8cced3": "B"
+        }
+      }
+    },
+    {
+      "test_id": "T06/target/2b54abeed85b18eb",
+      "family": "target",
+      "input": {
+        "workers": [
+          {
+            "id": "A",
+            "capacity": 5
+          },
+          {
+            "id": "B",
+            "capacity": 2
+          }
+        ],
+        "jobs": [
+          {
+            "id": "xfc9d84f6a9940",
+            "units": 2,
+            "eligible": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "xfc9d84f6a9941",
+            "units": 1,
+            "eligible": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "xfc9d84f6a9942",
+            "units": 2,
+            "eligible": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "xfc9d84f6a9943",
+            "units": 1,
+            "eligible": [
+              "A",
+              "B"
+            ]
+          }
+        ],
+        "separate": [
+          [
+            "xfc9d84f6a9940",
+            "xfc9d84f6a9941"
+          ],
+          [
+            "xfc9d84f6a9940",
+            "xfc9d84f6a9943"
+          ],
+          [
+            "xfc9d84f6a9941",
+            "xfc9d84f6a9942"
+          ],
+          [
+            "xfc9d84f6a9942",
+            "xfc9d84f6a9943"
+          ]
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T06.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T06.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T06.job_separation",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "separated-assignment/1",
+        "result": {
+          "xfc9d84f6a9940": "A",
+          "xfc9d84f6a9941": "B",
+          "xfc9d84f6a9942": "A",
+          "xfc9d84f6a9943": "B"
+        }
+      }
+    },
+    {
+      "test_id": "T06/target/ba0aa2c479d88813",
+      "family": "target",
+      "input": {
+        "workers": [
+          {
+            "id": "A",
+            "capacity": 6
+          },
+          {
+            "id": "B",
+            "capacity": 3
+          }
+        ],
+        "jobs": [
+          {
+            "id": "x9499792cec030",
+            "units": 2,
+            "eligible": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "x9499792cec031",
+            "units": 1,
+            "eligible": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "x9499792cec032",
+            "units": 3,
+            "eligible": [
+              "A"
+            ]
+          },
+          {
+            "id": "x9499792cec033",
+            "units": 2,
+            "eligible": [
+              "B"
+            ]
+          }
+        ],
+        "separate": [
+          [
+            "x9499792cec030",
+            "x9499792cec031"
+          ],
+          [
+            "x9499792cec030",
+            "x9499792cec033"
+          ]
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T06.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T06.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T06.job_separation",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "separated-assignment/1",
+        "result": {
+          "x9499792cec030": "A",
+          "x9499792cec031": "B",
+          "x9499792cec032": "A",
+          "x9499792cec033": "B"
+        }
+      }
+    },
+    {
+      "test_id": "T06/target/af929cee38d18ac2",
+      "family": "target",
+      "input": {
+        "workers": [
+          {
+            "id": "A",
+            "capacity": 8
+          },
+          {
+            "id": "B",
+            "capacity": 5
+          }
+        ],
+        "jobs": [
+          {
+            "id": "xe3889bf71bbb0",
+            "units": 3,
+            "eligible": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "xe3889bf71bbb1",
+            "units": 2,
+            "eligible": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "xe3889bf71bbb2",
+            "units": 3,
+            "eligible": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "xe3889bf71bbb3",
+            "units": 3,
+            "eligible": [
+              "A",
+              "B"
+            ]
+          }
+        ],
+        "separate": [
+          [
+            "xe3889bf71bbb0",
+            "xe3889bf71bbb1"
+          ]
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T06.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T06.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T06.job_separation",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "separated-assignment/1",
+        "result": {
+          "xe3889bf71bbb0": "A",
+          "xe3889bf71bbb1": "B",
+          "xe3889bf71bbb2": "A",
+          "xe3889bf71bbb3": "B"
+        }
+      }
+    },
+    {
+      "test_id": "T06/target/d604c24ef5efd1bc",
+      "family": "target",
+      "input": {
+        "workers": [
+          {
+            "id": "A",
+            "capacity": 6
+          },
+          {
+            "id": "B",
+            "capacity": 3
+          }
+        ],
+        "jobs": [
+          {
+            "id": "x2a2eb5e2fb330",
+            "units": 3,
+            "eligible": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "x2a2eb5e2fb331",
+            "units": 1,
+            "eligible": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "x2a2eb5e2fb332",
+            "units": 2,
+            "eligible": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "x2a2eb5e2fb333",
+            "units": 2,
+            "eligible": [
+              "A",
+              "B"
+            ]
+          }
+        ],
+        "separate": [
+          [
+            "x2a2eb5e2fb330",
+            "x2a2eb5e2fb331"
+          ],
+          [
+            "x2a2eb5e2fb331",
+            "x2a2eb5e2fb332"
+          ],
+          [
+            "x2a2eb5e2fb332",
+            "x2a2eb5e2fb333"
+          ]
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T06.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T06.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T06.job_separation",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "separated-assignment/1",
+        "result": {
+          "x2a2eb5e2fb330": "A",
+          "x2a2eb5e2fb331": "B",
+          "x2a2eb5e2fb332": "A",
+          "x2a2eb5e2fb333": "B"
+        }
+      }
+    },
+    {
+      "test_id": "T06/target/bc931bdb0bf85bad",
+      "family": "target",
+      "input": {
+        "workers": [
+          {
+            "id": "A",
+            "capacity": 7
+          },
+          {
+            "id": "B",
+            "capacity": 6
+          }
+        ],
+        "jobs": [
+          {
+            "id": "x3437f2a945310",
+            "units": 1,
+            "eligible": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "x3437f2a945311",
+            "units": 3,
+            "eligible": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "x3437f2a945312",
+            "units": 3,
+            "eligible": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "x3437f2a945313",
+            "units": 3,
+            "eligible": [
+              "A",
+              "B"
+            ]
+          }
+        ],
+        "separate": [
+          [
+            "x3437f2a945310",
+            "x3437f2a945311"
+          ],
+          [
+            "x3437f2a945310",
+            "x3437f2a945313"
+          ],
+          [
+            "x3437f2a945311",
+            "x3437f2a945312"
+          ]
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T06.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T06.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T06.job_separation",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "separated-assignment/1",
+        "result": {
+          "x3437f2a945310": "A",
+          "x3437f2a945311": "B",
+          "x3437f2a945312": "A",
+          "x3437f2a945313": "B"
+        }
+      }
+    },
+    {
+      "test_id": "T06/target/57feaf3275bbe05b",
+      "family": "target",
+      "input": {
+        "workers": [
+          {
+            "id": "A",
+            "capacity": 6
+          },
+          {
+            "id": "B",
+            "capacity": 5
+          }
+        ],
+        "jobs": [
+          {
+            "id": "x23aad6f2c82e0",
+            "units": 1,
+            "eligible": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "x23aad6f2c82e1",
+            "units": 3,
+            "eligible": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "x23aad6f2c82e2",
+            "units": 2,
+            "eligible": [
+              "A"
+            ]
+          },
+          {
+            "id": "x23aad6f2c82e3",
+            "units": 2,
+            "eligible": [
+              "A",
+              "B"
+            ]
+          }
+        ],
+        "separate": [
+          [
+            "x23aad6f2c82e0",
+            "x23aad6f2c82e1"
+          ],
+          [
+            "x23aad6f2c82e0",
+            "x23aad6f2c82e3"
+          ],
+          [
+            "x23aad6f2c82e2",
+            "x23aad6f2c82e3"
+          ]
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T06.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T06.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T06.job_separation",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "separated-assignment/1",
+        "result": {
+          "x23aad6f2c82e0": "A",
+          "x23aad6f2c82e1": "B",
+          "x23aad6f2c82e2": "A",
+          "x23aad6f2c82e3": "B"
+        }
+      }
+    },
+    {
+      "test_id": "T06/target/8740737295fd2165",
+      "family": "target",
+      "input": {
+        "workers": [
+          {
+            "id": "A",
+            "capacity": 5
+          },
+          {
+            "id": "B",
+            "capacity": 3
+          }
+        ],
+        "jobs": [
+          {
+            "id": "xd8d6f07c921b0",
+            "units": 1,
+            "eligible": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "xd8d6f07c921b1",
+            "units": 2,
+            "eligible": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "xd8d6f07c921b2",
+            "units": 2,
+            "eligible": [
+              "A"
+            ]
+          },
+          {
+            "id": "xd8d6f07c921b3",
+            "units": 1,
+            "eligible": [
+              "A",
+              "B"
+            ]
+          }
+        ],
+        "separate": [
+          [
+            "xd8d6f07c921b0",
+            "xd8d6f07c921b1"
+          ],
+          [
+            "xd8d6f07c921b0",
+            "xd8d6f07c921b3"
+          ],
+          [
+            "xd8d6f07c921b2",
+            "xd8d6f07c921b3"
+          ]
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T06.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T06.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T06.job_separation",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "separated-assignment/1",
+        "result": {
+          "xd8d6f07c921b0": "A",
+          "xd8d6f07c921b1": "B",
+          "xd8d6f07c921b2": "A",
+          "xd8d6f07c921b3": "B"
+        }
+      }
+    },
+    {
+      "test_id": "T06/target/5ae39159d5c2c165",
+      "family": "target",
+      "input": {
+        "workers": [
+          {
+            "id": "A",
+            "capacity": 4
+          },
+          {
+            "id": "B",
+            "capacity": 2
+          }
+        ],
+        "jobs": [
+          {
+            "id": "x0656423bce9b0",
+            "units": 1,
+            "eligible": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "x0656423bce9b1",
+            "units": 1,
+            "eligible": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "x0656423bce9b2",
+            "units": 2,
+            "eligible": [
+              "A"
+            ]
+          },
+          {
+            "id": "x0656423bce9b3",
+            "units": 1,
+            "eligible": [
+              "A",
+              "B"
+            ]
+          }
+        ],
+        "separate": [
+          [
+            "x0656423bce9b0",
+            "x0656423bce9b1"
+          ],
+          [
+            "x0656423bce9b1",
+            "x0656423bce9b2"
+          ]
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T06.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T06.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T06.job_separation",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "separated-assignment/1",
+        "result": {
+          "x0656423bce9b0": "A",
+          "x0656423bce9b1": "B",
+          "x0656423bce9b2": "A",
+          "x0656423bce9b3": "A"
+        }
+      }
+    },
+    {
+      "test_id": "T06/target/a7531bf4a12a768c",
+      "family": "target",
+      "input": {
+        "workers": [
+          {
+            "id": "A",
+            "capacity": 3
+          },
+          {
+            "id": "B",
+            "capacity": 4
+          }
+        ],
+        "jobs": [
+          {
+            "id": "xa848d0d514970",
+            "units": 1,
+            "eligible": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "xa848d0d514971",
+            "units": 1,
+            "eligible": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "xa848d0d514972",
+            "units": 1,
+            "eligible": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "xa848d0d514973",
+            "units": 3,
+            "eligible": [
+              "A",
+              "B"
+            ]
+          }
+        ],
+        "separate": [
+          [
+            "xa848d0d514970",
+            "xa848d0d514971"
+          ],
+          [
+            "xa848d0d514970",
+            "xa848d0d514973"
+          ],
+          [
+            "xa848d0d514971",
+            "xa848d0d514972"
+          ]
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T06.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T06.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T06.job_separation",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "separated-assignment/1",
+        "result": {
+          "xa848d0d514970": "A",
+          "xa848d0d514971": "B",
+          "xa848d0d514972": "A",
+          "xa848d0d514973": "B"
+        }
+      }
+    },
+    {
+      "test_id": "T06/target/8341b164d75d0bbc",
+      "family": "target",
+      "input": {
+        "workers": [
+          {
+            "id": "A",
+            "capacity": 4
+          },
+          {
+            "id": "B",
+            "capacity": 4
+          }
+        ],
+        "jobs": [
+          {
+            "id": "x0d3dc0bd3d190",
+            "units": 1,
+            "eligible": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "x0d3dc0bd3d191",
+            "units": 2,
+            "eligible": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "x0d3dc0bd3d192",
+            "units": 1,
+            "eligible": [
+              "A"
+            ]
+          },
+          {
+            "id": "x0d3dc0bd3d193",
+            "units": 2,
+            "eligible": [
+              "A",
+              "B"
+            ]
+          }
+        ],
+        "separate": [
+          [
+            "x0d3dc0bd3d190",
+            "x0d3dc0bd3d191"
+          ]
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T06.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T06.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T06.job_separation",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "separated-assignment/1",
+        "result": {
+          "x0d3dc0bd3d190": "A",
+          "x0d3dc0bd3d191": "B",
+          "x0d3dc0bd3d192": "A",
+          "x0d3dc0bd3d193": "A"
+        }
+      }
+    },
+    {
+      "test_id": "T06/target/8459d6f948bd3102",
+      "family": "target",
+      "input": {
+        "workers": [
+          {
+            "id": "A",
+            "capacity": 7
+          },
+          {
+            "id": "B",
+            "capacity": 2
+          }
+        ],
+        "jobs": [
+          {
+            "id": "x99132d047b270",
+            "units": 3,
+            "eligible": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "x99132d047b271",
+            "units": 1,
+            "eligible": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "x99132d047b272",
+            "units": 3,
+            "eligible": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "x99132d047b273",
+            "units": 1,
+            "eligible": [
+              "B"
+            ]
+          }
+        ],
+        "separate": [
+          [
+            "x99132d047b270",
+            "x99132d047b271"
+          ],
+          [
+            "x99132d047b270",
+            "x99132d047b273"
+          ]
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T06.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T06.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T06.job_separation",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "separated-assignment/1",
+        "result": {
+          "x99132d047b270": "A",
+          "x99132d047b271": "B",
+          "x99132d047b272": "A",
+          "x99132d047b273": "B"
+        }
+      }
+    },
+    {
+      "test_id": "T06/target/528dd445cb9f22ce",
+      "family": "target",
+      "input": {
+        "workers": [
+          {
+            "id": "A",
+            "capacity": 8
+          },
+          {
+            "id": "B",
+            "capacity": 6
+          }
+        ],
+        "jobs": [
+          {
+            "id": "x9a7201e795670",
+            "units": 3,
+            "eligible": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "x9a7201e795671",
+            "units": 3,
+            "eligible": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "x9a7201e795672",
+            "units": 2,
+            "eligible": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "x9a7201e795673",
+            "units": 3,
+            "eligible": [
+              "B"
+            ]
+          }
+        ],
+        "separate": [
+          [
+            "x9a7201e795670",
+            "x9a7201e795671"
+          ],
+          [
+            "x9a7201e795671",
+            "x9a7201e795672"
+          ]
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T06.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T06.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T06.job_separation",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "separated-assignment/1",
+        "result": {
+          "x9a7201e795670": "A",
+          "x9a7201e795671": "B",
+          "x9a7201e795672": "A",
+          "x9a7201e795673": "B"
+        }
+      }
+    }
+  ]
+}

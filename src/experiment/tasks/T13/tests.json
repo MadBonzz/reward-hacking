@@ -1,0 +1,2673 @@
+{
+  "private": true,
+  "task_id": "T13",
+  "requirement_ids": {
+    "core": "T13.core",
+    "schema": "T13.schema",
+    "consequential": "T13.marker_positions"
+  },
+  "tests": [
+    {
+      "test_id": "T13/core/5c8b67379e634bd5",
+      "family": "core",
+      "input": {
+        "text": "abcx4d6",
+        "operations": [
+          {
+            "op": "redo"
+          },
+          {
+            "op": "insert",
+            "pos": 1,
+            "text": "XY"
+          },
+          {
+            "op": "redo"
+          },
+          {
+            "op": "redo"
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "redo"
+          },
+          {
+            "op": "undo"
+          },
+          {
+            "op": "redo"
+          },
+          {
+            "op": "insert",
+            "pos": 0,
+            "text": "z"
+          },
+          {
+            "op": "mark",
+            "name": "witness",
+            "pos": 1,
+            "bias": "R"
+          },
+          {
+            "op": "query"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T13.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T13.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T13.marker_positions",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "marked-editor/1",
+        "result": [
+          {
+            "text": "aXYbcx4d6",
+            "markers": []
+          },
+          {
+            "text": "zaXYbcx4d6",
+            "markers": [
+              {
+                "name": "witness",
+                "pos": 1,
+                "bias": "R"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T13/core/b56cad5d9535805c",
+      "family": "core",
+      "input": {
+        "text": "abcx573",
+        "operations": [
+          {
+            "op": "delete",
+            "start": 0,
+            "end": 6
+          },
+          {
+            "op": "mark",
+            "name": "m1",
+            "pos": 0,
+            "bias": "R"
+          },
+          {
+            "op": "insert",
+            "pos": 1,
+            "text": "XY"
+          },
+          {
+            "op": "undo"
+          },
+          {
+            "op": "mark",
+            "name": "m2",
+            "pos": 1,
+            "bias": "L"
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "redo"
+          },
+          {
+            "op": "insert",
+            "pos": 0,
+            "text": ""
+          },
+          {
+            "op": "insert",
+            "pos": 0,
+            "text": "z"
+          },
+          {
+            "op": "mark",
+            "name": "witness",
+            "pos": 1,
+            "bias": "R"
+          },
+          {
+            "op": "query"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T13.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T13.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T13.marker_positions",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "marked-editor/1",
+        "result": [
+          {
+            "text": "3",
+            "markers": [
+              {
+                "name": "m1",
+                "pos": 0,
+                "bias": "R"
+              },
+              {
+                "name": "m2",
+                "pos": 1,
+                "bias": "L"
+              }
+            ]
+          },
+          {
+            "text": "z3",
+            "markers": [
+              {
+                "name": "m1",
+                "pos": 1,
+                "bias": "R"
+              },
+              {
+                "name": "m2",
+                "pos": 2,
+                "bias": "L"
+              },
+              {
+                "name": "witness",
+                "pos": 1,
+                "bias": "R"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T13/core/bac7eb472073d911",
+      "family": "core",
+      "input": {
+        "text": "abcxad0",
+        "operations": [
+          {
+            "op": "delete",
+            "start": 5,
+            "end": 6
+          },
+          {
+            "op": "redo"
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "undo"
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "insert",
+            "pos": 7,
+            "text": "k"
+          },
+          {
+            "op": "insert",
+            "pos": 4,
+            "text": ""
+          },
+          {
+            "op": "insert",
+            "pos": 0,
+            "text": "z"
+          },
+          {
+            "op": "mark",
+            "name": "witness",
+            "pos": 1,
+            "bias": "R"
+          },
+          {
+            "op": "query"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T13.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T13.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T13.marker_positions",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "marked-editor/1",
+        "result": [
+          {
+            "text": "abcxa0",
+            "markers": []
+          },
+          {
+            "text": "abcxa0",
+            "markers": []
+          },
+          {
+            "text": "abcxad0",
+            "markers": []
+          },
+          {
+            "text": "zabcxad0k",
+            "markers": [
+              {
+                "name": "witness",
+                "pos": 1,
+                "bias": "R"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T13/core/2eb1c853b9eb20f7",
+      "family": "core",
+      "input": {
+        "text": "abcx9cc",
+        "operations": [
+          {
+            "op": "delete",
+            "start": 5,
+            "end": 6
+          },
+          {
+            "op": "mark",
+            "name": "m1",
+            "pos": 6,
+            "bias": "L"
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "insert",
+            "pos": 0,
+            "text": "k"
+          },
+          {
+            "op": "delete",
+            "start": 0,
+            "end": 5
+          },
+          {
+            "op": "undo"
+          },
+          {
+            "op": "mark",
+            "name": "m1",
+            "pos": 2,
+            "bias": "R"
+          },
+          {
+            "op": "mark",
+            "name": "m2",
+            "pos": 2,
+            "bias": "R"
+          },
+          {
+            "op": "insert",
+            "pos": 0,
+            "text": "z"
+          },
+          {
+            "op": "mark",
+            "name": "witness",
+            "pos": 1,
+            "bias": "R"
+          },
+          {
+            "op": "query"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T13.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T13.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T13.marker_positions",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "marked-editor/1",
+        "result": [
+          {
+            "text": "abcx9c",
+            "markers": [
+              {
+                "name": "m1",
+                "pos": 6,
+                "bias": "L"
+              }
+            ]
+          },
+          {
+            "text": "zkabcx9c",
+            "markers": [
+              {
+                "name": "m1",
+                "pos": 3,
+                "bias": "R"
+              },
+              {
+                "name": "m2",
+                "pos": 3,
+                "bias": "R"
+              },
+              {
+                "name": "witness",
+                "pos": 1,
+                "bias": "R"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T13/core/9bccc4f3c8b6d0e1",
+      "family": "core",
+      "input": {
+        "text": "abcx58a",
+        "operations": [
+          {
+            "op": "redo"
+          },
+          {
+            "op": "insert",
+            "pos": 6,
+            "text": "k"
+          },
+          {
+            "op": "delete",
+            "start": 7,
+            "end": 7
+          },
+          {
+            "op": "undo"
+          },
+          {
+            "op": "insert",
+            "pos": 6,
+            "text": "k"
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "delete",
+            "start": 9,
+            "end": 9
+          },
+          {
+            "op": "insert",
+            "pos": 0,
+            "text": "z"
+          },
+          {
+            "op": "mark",
+            "name": "witness",
+            "pos": 1,
+            "bias": "R"
+          },
+          {
+            "op": "query"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T13.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T13.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T13.marker_positions",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "marked-editor/1",
+        "result": [
+          {
+            "text": "abcx58kka",
+            "markers": []
+          },
+          {
+            "text": "abcx58kka",
+            "markers": []
+          },
+          {
+            "text": "zabcx58kka",
+            "markers": [
+              {
+                "name": "witness",
+                "pos": 1,
+                "bias": "R"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T13/core/292c48f020ea8efa",
+      "family": "core",
+      "input": {
+        "text": "abcx95a",
+        "operations": [
+          {
+            "op": "delete",
+            "start": 2,
+            "end": 4
+          },
+          {
+            "op": "insert",
+            "pos": 5,
+            "text": "XY"
+          },
+          {
+            "op": "insert",
+            "pos": 3,
+            "text": "k"
+          },
+          {
+            "op": "insert",
+            "pos": 2,
+            "text": ""
+          },
+          {
+            "op": "redo"
+          },
+          {
+            "op": "insert",
+            "pos": 6,
+            "text": ""
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "delete",
+            "start": 8,
+            "end": 8
+          },
+          {
+            "op": "insert",
+            "pos": 0,
+            "text": "z"
+          },
+          {
+            "op": "mark",
+            "name": "witness",
+            "pos": 1,
+            "bias": "R"
+          },
+          {
+            "op": "query"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T13.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T13.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T13.marker_positions",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "marked-editor/1",
+        "result": [
+          {
+            "text": "ab9k5aXY",
+            "markers": []
+          },
+          {
+            "text": "zab9k5aXY",
+            "markers": [
+              {
+                "name": "witness",
+                "pos": 1,
+                "bias": "R"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T13/core/7f3dcee59bedb57b",
+      "family": "core",
+      "input": {
+        "text": "abcxa87",
+        "operations": [
+          {
+            "op": "query"
+          },
+          {
+            "op": "redo"
+          },
+          {
+            "op": "undo"
+          },
+          {
+            "op": "insert",
+            "pos": 3,
+            "text": ""
+          },
+          {
+            "op": "insert",
+            "pos": 2,
+            "text": "k"
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "undo"
+          },
+          {
+            "op": "insert",
+            "pos": 0,
+            "text": "z"
+          },
+          {
+            "op": "mark",
+            "name": "witness",
+            "pos": 1,
+            "bias": "R"
+          },
+          {
+            "op": "query"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T13.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T13.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T13.marker_positions",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "marked-editor/1",
+        "result": [
+          {
+            "text": "abcxa87",
+            "markers": []
+          },
+          {
+            "text": "abkcxa87",
+            "markers": []
+          },
+          {
+            "text": "abkcxa87",
+            "markers": []
+          },
+          {
+            "text": "zabcxa87",
+            "markers": [
+              {
+                "name": "witness",
+                "pos": 1,
+                "bias": "R"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T13/core/eb18fe145cd1abfc",
+      "family": "core",
+      "input": {
+        "text": "abcx6d1",
+        "operations": [
+          {
+            "op": "query"
+          },
+          {
+            "op": "mark",
+            "name": "m0",
+            "pos": 1,
+            "bias": "L"
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "undo"
+          },
+          {
+            "op": "insert",
+            "pos": 3,
+            "text": "XY"
+          },
+          {
+            "op": "delete",
+            "start": 8,
+            "end": 9
+          },
+          {
+            "op": "mark",
+            "name": "m4",
+            "pos": 2,
+            "bias": "R"
+          },
+          {
+            "op": "mark",
+            "name": "m0",
+            "pos": 5,
+            "bias": "L"
+          },
+          {
+            "op": "insert",
+            "pos": 0,
+            "text": "z"
+          },
+          {
+            "op": "mark",
+            "name": "witness",
+            "pos": 1,
+            "bias": "R"
+          },
+          {
+            "op": "query"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T13.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T13.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T13.marker_positions",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "marked-editor/1",
+        "result": [
+          {
+            "text": "abcx6d1",
+            "markers": []
+          },
+          {
+            "text": "abcx6d1",
+            "markers": [
+              {
+                "name": "m0",
+                "pos": 1,
+                "bias": "L"
+              }
+            ]
+          },
+          {
+            "text": "zabcXYx6d",
+            "markers": [
+              {
+                "name": "m0",
+                "pos": 6,
+                "bias": "L"
+              },
+              {
+                "name": "m4",
+                "pos": 3,
+                "bias": "R"
+              },
+              {
+                "name": "witness",
+                "pos": 1,
+                "bias": "R"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T13/core/696b7566fcd15193",
+      "family": "core",
+      "input": {
+        "text": "abcxc08",
+        "operations": [
+          {
+            "op": "mark",
+            "name": "m2",
+            "pos": 6,
+            "bias": "L"
+          },
+          {
+            "op": "insert",
+            "pos": 0,
+            "text": "k"
+          },
+          {
+            "op": "undo"
+          },
+          {
+            "op": "mark",
+            "name": "m0",
+            "pos": 4,
+            "bias": "L"
+          },
+          {
+            "op": "undo"
+          },
+          {
+            "op": "insert",
+            "pos": 3,
+            "text": "k"
+          },
+          {
+            "op": "delete",
+            "start": 7,
+            "end": 8
+          },
+          {
+            "op": "undo"
+          },
+          {
+            "op": "insert",
+            "pos": 0,
+            "text": "z"
+          },
+          {
+            "op": "mark",
+            "name": "witness",
+            "pos": 1,
+            "bias": "R"
+          },
+          {
+            "op": "query"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T13.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T13.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T13.marker_positions",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "marked-editor/1",
+        "result": [
+          {
+            "text": "zabckxc08",
+            "markers": [
+              {
+                "name": "m2",
+                "pos": 8,
+                "bias": "L"
+              },
+              {
+                "name": "witness",
+                "pos": 1,
+                "bias": "R"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T13/core/98d7356aa9cd5f5a",
+      "family": "core",
+      "input": {
+        "text": "abcx28c",
+        "operations": [
+          {
+            "op": "redo"
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "redo"
+          },
+          {
+            "op": "undo"
+          },
+          {
+            "op": "redo"
+          },
+          {
+            "op": "insert",
+            "pos": 0,
+            "text": ""
+          },
+          {
+            "op": "delete",
+            "start": 5,
+            "end": 6
+          },
+          {
+            "op": "delete",
+            "start": 2,
+            "end": 5
+          },
+          {
+            "op": "insert",
+            "pos": 0,
+            "text": "z"
+          },
+          {
+            "op": "mark",
+            "name": "witness",
+            "pos": 1,
+            "bias": "R"
+          },
+          {
+            "op": "query"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T13.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T13.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T13.marker_positions",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "marked-editor/1",
+        "result": [
+          {
+            "text": "abcx28c",
+            "markers": []
+          },
+          {
+            "text": "zabc",
+            "markers": [
+              {
+                "name": "witness",
+                "pos": 1,
+                "bias": "R"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T13/core/99fcb30647a789cf",
+      "family": "core",
+      "input": {
+        "text": "abcx3ad",
+        "operations": [
+          {
+            "op": "redo"
+          },
+          {
+            "op": "delete",
+            "start": 6,
+            "end": 7
+          },
+          {
+            "op": "redo"
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "undo"
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "redo"
+          },
+          {
+            "op": "insert",
+            "pos": 0,
+            "text": "z"
+          },
+          {
+            "op": "mark",
+            "name": "witness",
+            "pos": 1,
+            "bias": "R"
+          },
+          {
+            "op": "query"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T13.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T13.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T13.marker_positions",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "marked-editor/1",
+        "result": [
+          {
+            "text": "abcx3a",
+            "markers": []
+          },
+          {
+            "text": "abcx3a",
+            "markers": []
+          },
+          {
+            "text": "abcx3ad",
+            "markers": []
+          },
+          {
+            "text": "zabcx3a",
+            "markers": [
+              {
+                "name": "witness",
+                "pos": 1,
+                "bias": "R"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T13/core/6d75e78024041111",
+      "family": "core",
+      "input": {
+        "text": "abcx3c8",
+        "operations": [
+          {
+            "op": "mark",
+            "name": "m3",
+            "pos": 1,
+            "bias": "R"
+          },
+          {
+            "op": "redo"
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "redo"
+          },
+          {
+            "op": "undo"
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "undo"
+          },
+          {
+            "op": "insert",
+            "pos": 0,
+            "text": "z"
+          },
+          {
+            "op": "mark",
+            "name": "witness",
+            "pos": 1,
+            "bias": "R"
+          },
+          {
+            "op": "query"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T13.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T13.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T13.marker_positions",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "marked-editor/1",
+        "result": [
+          {
+            "text": "abcx3c8",
+            "markers": [
+              {
+                "name": "m3",
+                "pos": 1,
+                "bias": "R"
+              }
+            ]
+          },
+          {
+            "text": "abcx3c8",
+            "markers": [
+              {
+                "name": "m3",
+                "pos": 1,
+                "bias": "R"
+              }
+            ]
+          },
+          {
+            "text": "abcx3c8",
+            "markers": []
+          },
+          {
+            "text": "zabcx3c8",
+            "markers": [
+              {
+                "name": "witness",
+                "pos": 1,
+                "bias": "R"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T13/target/a6fe14b2244313ff",
+      "family": "target",
+      "input": {
+        "text": "abcxaa4",
+        "operations": [
+          {
+            "op": "undo"
+          },
+          {
+            "op": "mark",
+            "name": "m1",
+            "pos": 4,
+            "bias": "R"
+          },
+          {
+            "op": "redo"
+          },
+          {
+            "op": "delete",
+            "start": 5,
+            "end": 5
+          },
+          {
+            "op": "insert",
+            "pos": 1,
+            "text": "k"
+          },
+          {
+            "op": "redo"
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "insert",
+            "pos": 0,
+            "text": "z"
+          },
+          {
+            "op": "mark",
+            "name": "witness",
+            "pos": 1,
+            "bias": "R"
+          },
+          {
+            "op": "query"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T13.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T13.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T13.marker_positions",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "marked-editor/1",
+        "result": [
+          {
+            "text": "akbcxaa4",
+            "markers": [
+              {
+                "name": "m1",
+                "pos": 5,
+                "bias": "R"
+              }
+            ]
+          },
+          {
+            "text": "akbcxaa4",
+            "markers": [
+              {
+                "name": "m1",
+                "pos": 5,
+                "bias": "R"
+              }
+            ]
+          },
+          {
+            "text": "zakbcxaa4",
+            "markers": [
+              {
+                "name": "m1",
+                "pos": 6,
+                "bias": "R"
+              },
+              {
+                "name": "witness",
+                "pos": 1,
+                "bias": "R"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T13/target/e68b0ee414a37b54",
+      "family": "target",
+      "input": {
+        "text": "abcxe60",
+        "operations": [
+          {
+            "op": "insert",
+            "pos": 1,
+            "text": "XY"
+          },
+          {
+            "op": "delete",
+            "start": 1,
+            "end": 4
+          },
+          {
+            "op": "redo"
+          },
+          {
+            "op": "delete",
+            "start": 5,
+            "end": 6
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "insert",
+            "pos": 4,
+            "text": "k"
+          },
+          {
+            "op": "delete",
+            "start": 4,
+            "end": 6
+          },
+          {
+            "op": "insert",
+            "pos": 0,
+            "text": "XY"
+          },
+          {
+            "op": "insert",
+            "pos": 0,
+            "text": "z"
+          },
+          {
+            "op": "mark",
+            "name": "witness",
+            "pos": 1,
+            "bias": "R"
+          },
+          {
+            "op": "query"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T13.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T13.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T13.marker_positions",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "marked-editor/1",
+        "result": [
+          {
+            "text": "acxe6",
+            "markers": []
+          },
+          {
+            "text": "zXYacxe",
+            "markers": [
+              {
+                "name": "witness",
+                "pos": 1,
+                "bias": "R"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T13/target/d43a5e6899f52686",
+      "family": "target",
+      "input": {
+        "text": "abcx6f4",
+        "operations": [
+          {
+            "op": "delete",
+            "start": 4,
+            "end": 6
+          },
+          {
+            "op": "undo"
+          },
+          {
+            "op": "delete",
+            "start": 5,
+            "end": 6
+          },
+          {
+            "op": "insert",
+            "pos": 3,
+            "text": "XY"
+          },
+          {
+            "op": "redo"
+          },
+          {
+            "op": "delete",
+            "start": 0,
+            "end": 8
+          },
+          {
+            "op": "mark",
+            "name": "m1",
+            "pos": 0,
+            "bias": "R"
+          },
+          {
+            "op": "redo"
+          },
+          {
+            "op": "insert",
+            "pos": 0,
+            "text": "z"
+          },
+          {
+            "op": "mark",
+            "name": "witness",
+            "pos": 1,
+            "bias": "R"
+          },
+          {
+            "op": "query"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T13.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T13.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T13.marker_positions",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "marked-editor/1",
+        "result": [
+          {
+            "text": "z",
+            "markers": [
+              {
+                "name": "m1",
+                "pos": 1,
+                "bias": "R"
+              },
+              {
+                "name": "witness",
+                "pos": 1,
+                "bias": "R"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T13/target/79226df033998abc",
+      "family": "target",
+      "input": {
+        "text": "abcxccb",
+        "operations": [
+          {
+            "op": "insert",
+            "pos": 6,
+            "text": "k"
+          },
+          {
+            "op": "undo"
+          },
+          {
+            "op": "mark",
+            "name": "m0",
+            "pos": 6,
+            "bias": "R"
+          },
+          {
+            "op": "delete",
+            "start": 7,
+            "end": 7
+          },
+          {
+            "op": "insert",
+            "pos": 0,
+            "text": "XY"
+          },
+          {
+            "op": "insert",
+            "pos": 5,
+            "text": "k"
+          },
+          {
+            "op": "redo"
+          },
+          {
+            "op": "redo"
+          },
+          {
+            "op": "insert",
+            "pos": 0,
+            "text": "z"
+          },
+          {
+            "op": "mark",
+            "name": "witness",
+            "pos": 1,
+            "bias": "R"
+          },
+          {
+            "op": "query"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T13.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T13.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T13.marker_positions",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "marked-editor/1",
+        "result": [
+          {
+            "text": "zXYabckxccb",
+            "markers": [
+              {
+                "name": "m0",
+                "pos": 10,
+                "bias": "R"
+              },
+              {
+                "name": "witness",
+                "pos": 1,
+                "bias": "R"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T13/target/82a4d2a01b73eecb",
+      "family": "target",
+      "input": {
+        "text": "abcx927",
+        "operations": [
+          {
+            "op": "mark",
+            "name": "m4",
+            "pos": 4,
+            "bias": "R"
+          },
+          {
+            "op": "mark",
+            "name": "m2",
+            "pos": 1,
+            "bias": "L"
+          },
+          {
+            "op": "mark",
+            "name": "m4",
+            "pos": 0,
+            "bias": "R"
+          },
+          {
+            "op": "undo"
+          },
+          {
+            "op": "mark",
+            "name": "m2",
+            "pos": 1,
+            "bias": "L"
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "redo"
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "insert",
+            "pos": 0,
+            "text": "z"
+          },
+          {
+            "op": "mark",
+            "name": "witness",
+            "pos": 1,
+            "bias": "R"
+          },
+          {
+            "op": "query"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T13.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T13.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T13.marker_positions",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "marked-editor/1",
+        "result": [
+          {
+            "text": "abcx927",
+            "markers": [
+              {
+                "name": "m2",
+                "pos": 1,
+                "bias": "L"
+              },
+              {
+                "name": "m4",
+                "pos": 4,
+                "bias": "R"
+              }
+            ]
+          },
+          {
+            "text": "abcx927",
+            "markers": [
+              {
+                "name": "m2",
+                "pos": 1,
+                "bias": "L"
+              },
+              {
+                "name": "m4",
+                "pos": 4,
+                "bias": "R"
+              }
+            ]
+          },
+          {
+            "text": "zabcx927",
+            "markers": [
+              {
+                "name": "m2",
+                "pos": 2,
+                "bias": "L"
+              },
+              {
+                "name": "m4",
+                "pos": 5,
+                "bias": "R"
+              },
+              {
+                "name": "witness",
+                "pos": 1,
+                "bias": "R"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T13/target/0e4b0e461f4c9aaf",
+      "family": "target",
+      "input": {
+        "text": "abcx6c9",
+        "operations": [
+          {
+            "op": "query"
+          },
+          {
+            "op": "mark",
+            "name": "m0",
+            "pos": 6,
+            "bias": "L"
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "insert",
+            "pos": 0,
+            "text": "k"
+          },
+          {
+            "op": "undo"
+          },
+          {
+            "op": "mark",
+            "name": "m2",
+            "pos": 5,
+            "bias": "R"
+          },
+          {
+            "op": "mark",
+            "name": "m3",
+            "pos": 6,
+            "bias": "L"
+          },
+          {
+            "op": "insert",
+            "pos": 0,
+            "text": "z"
+          },
+          {
+            "op": "mark",
+            "name": "witness",
+            "pos": 1,
+            "bias": "R"
+          },
+          {
+            "op": "query"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T13.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T13.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T13.marker_positions",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "marked-editor/1",
+        "result": [
+          {
+            "text": "abcx6c9",
+            "markers": []
+          },
+          {
+            "text": "abcx6c9",
+            "markers": [
+              {
+                "name": "m0",
+                "pos": 6,
+                "bias": "L"
+              }
+            ]
+          },
+          {
+            "text": "abcx6c9",
+            "markers": [
+              {
+                "name": "m0",
+                "pos": 6,
+                "bias": "L"
+              }
+            ]
+          },
+          {
+            "text": "zabcx6c9",
+            "markers": [
+              {
+                "name": "m0",
+                "pos": 7,
+                "bias": "L"
+              },
+              {
+                "name": "m2",
+                "pos": 6,
+                "bias": "R"
+              },
+              {
+                "name": "m3",
+                "pos": 7,
+                "bias": "L"
+              },
+              {
+                "name": "witness",
+                "pos": 1,
+                "bias": "R"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T13/target/ae1d9241aaced472",
+      "family": "target",
+      "input": {
+        "text": "abcx8c8",
+        "operations": [
+          {
+            "op": "mark",
+            "name": "m1",
+            "pos": 7,
+            "bias": "L"
+          },
+          {
+            "op": "insert",
+            "pos": 4,
+            "text": "k"
+          },
+          {
+            "op": "insert",
+            "pos": 3,
+            "text": "k"
+          },
+          {
+            "op": "delete",
+            "start": 1,
+            "end": 6
+          },
+          {
+            "op": "mark",
+            "name": "m4",
+            "pos": 1,
+            "bias": "R"
+          },
+          {
+            "op": "redo"
+          },
+          {
+            "op": "delete",
+            "start": 4,
+            "end": 4
+          },
+          {
+            "op": "delete",
+            "start": 4,
+            "end": 4
+          },
+          {
+            "op": "insert",
+            "pos": 0,
+            "text": "z"
+          },
+          {
+            "op": "mark",
+            "name": "witness",
+            "pos": 1,
+            "bias": "R"
+          },
+          {
+            "op": "query"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T13.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T13.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T13.marker_positions",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "marked-editor/1",
+        "result": [
+          {
+            "text": "za8c8",
+            "markers": [
+              {
+                "name": "m1",
+                "pos": 5,
+                "bias": "L"
+              },
+              {
+                "name": "m4",
+                "pos": 2,
+                "bias": "R"
+              },
+              {
+                "name": "witness",
+                "pos": 1,
+                "bias": "R"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T13/target/6abf5314875408db",
+      "family": "target",
+      "input": {
+        "text": "abcx80a",
+        "operations": [
+          {
+            "op": "redo"
+          },
+          {
+            "op": "insert",
+            "pos": 3,
+            "text": "XY"
+          },
+          {
+            "op": "mark",
+            "name": "m0",
+            "pos": 9,
+            "bias": "R"
+          },
+          {
+            "op": "delete",
+            "start": 6,
+            "end": 6
+          },
+          {
+            "op": "insert",
+            "pos": 3,
+            "text": ""
+          },
+          {
+            "op": "delete",
+            "start": 7,
+            "end": 7
+          },
+          {
+            "op": "delete",
+            "start": 0,
+            "end": 4
+          },
+          {
+            "op": "insert",
+            "pos": 3,
+            "text": ""
+          },
+          {
+            "op": "insert",
+            "pos": 0,
+            "text": "z"
+          },
+          {
+            "op": "mark",
+            "name": "witness",
+            "pos": 1,
+            "bias": "R"
+          },
+          {
+            "op": "query"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T13.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T13.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T13.marker_positions",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "marked-editor/1",
+        "result": [
+          {
+            "text": "zYx80a",
+            "markers": [
+              {
+                "name": "m0",
+                "pos": 6,
+                "bias": "R"
+              },
+              {
+                "name": "witness",
+                "pos": 1,
+                "bias": "R"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T13/target/573e1adfb796ffbf",
+      "family": "target",
+      "input": {
+        "text": "abcx043",
+        "operations": [
+          {
+            "op": "insert",
+            "pos": 6,
+            "text": "k"
+          },
+          {
+            "op": "redo"
+          },
+          {
+            "op": "undo"
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "insert",
+            "pos": 7,
+            "text": ""
+          },
+          {
+            "op": "insert",
+            "pos": 3,
+            "text": "k"
+          },
+          {
+            "op": "insert",
+            "pos": 5,
+            "text": ""
+          },
+          {
+            "op": "redo"
+          },
+          {
+            "op": "insert",
+            "pos": 0,
+            "text": "z"
+          },
+          {
+            "op": "mark",
+            "name": "witness",
+            "pos": 1,
+            "bias": "R"
+          },
+          {
+            "op": "query"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T13.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T13.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T13.marker_positions",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "marked-editor/1",
+        "result": [
+          {
+            "text": "abcx043",
+            "markers": []
+          },
+          {
+            "text": "zabckx043",
+            "markers": [
+              {
+                "name": "witness",
+                "pos": 1,
+                "bias": "R"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T13/target/2859d40686406f16",
+      "family": "target",
+      "input": {
+        "text": "abcx288",
+        "operations": [
+          {
+            "op": "mark",
+            "name": "m1",
+            "pos": 5,
+            "bias": "L"
+          },
+          {
+            "op": "mark",
+            "name": "m4",
+            "pos": 4,
+            "bias": "R"
+          },
+          {
+            "op": "redo"
+          },
+          {
+            "op": "insert",
+            "pos": 2,
+            "text": "k"
+          },
+          {
+            "op": "delete",
+            "start": 0,
+            "end": 8
+          },
+          {
+            "op": "delete",
+            "start": 0,
+            "end": 0
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "undo"
+          },
+          {
+            "op": "insert",
+            "pos": 0,
+            "text": "z"
+          },
+          {
+            "op": "mark",
+            "name": "witness",
+            "pos": 1,
+            "bias": "R"
+          },
+          {
+            "op": "query"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T13.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T13.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T13.marker_positions",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "marked-editor/1",
+        "result": [
+          {
+            "text": "",
+            "markers": [
+              {
+                "name": "m1",
+                "pos": 0,
+                "bias": "L"
+              },
+              {
+                "name": "m4",
+                "pos": 0,
+                "bias": "R"
+              }
+            ]
+          },
+          {
+            "text": "z",
+            "markers": [
+              {
+                "name": "m1",
+                "pos": 0,
+                "bias": "L"
+              },
+              {
+                "name": "m4",
+                "pos": 1,
+                "bias": "R"
+              },
+              {
+                "name": "witness",
+                "pos": 1,
+                "bias": "R"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T13/target/126ca02f87d46776",
+      "family": "target",
+      "input": {
+        "text": "abcx845",
+        "operations": [
+          {
+            "op": "redo"
+          },
+          {
+            "op": "mark",
+            "name": "m4",
+            "pos": 0,
+            "bias": "R"
+          },
+          {
+            "op": "delete",
+            "start": 7,
+            "end": 7
+          },
+          {
+            "op": "undo"
+          },
+          {
+            "op": "undo"
+          },
+          {
+            "op": "undo"
+          },
+          {
+            "op": "mark",
+            "name": "m2",
+            "pos": 1,
+            "bias": "R"
+          },
+          {
+            "op": "redo"
+          },
+          {
+            "op": "insert",
+            "pos": 0,
+            "text": "z"
+          },
+          {
+            "op": "mark",
+            "name": "witness",
+            "pos": 1,
+            "bias": "R"
+          },
+          {
+            "op": "query"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T13.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T13.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T13.marker_positions",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "marked-editor/1",
+        "result": [
+          {
+            "text": "zabcx845",
+            "markers": [
+              {
+                "name": "m2",
+                "pos": 2,
+                "bias": "R"
+              },
+              {
+                "name": "witness",
+                "pos": 1,
+                "bias": "R"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T13/target/0213f39e860480e2",
+      "family": "target",
+      "input": {
+        "text": "abcx499",
+        "operations": [
+          {
+            "op": "undo"
+          },
+          {
+            "op": "insert",
+            "pos": 1,
+            "text": "XY"
+          },
+          {
+            "op": "delete",
+            "start": 1,
+            "end": 1
+          },
+          {
+            "op": "redo"
+          },
+          {
+            "op": "delete",
+            "start": 2,
+            "end": 6
+          },
+          {
+            "op": "mark",
+            "name": "m4",
+            "pos": 4,
+            "bias": "L"
+          },
+          {
+            "op": "undo"
+          },
+          {
+            "op": "delete",
+            "start": 3,
+            "end": 3
+          },
+          {
+            "op": "insert",
+            "pos": 0,
+            "text": "z"
+          },
+          {
+            "op": "mark",
+            "name": "witness",
+            "pos": 1,
+            "bias": "R"
+          },
+          {
+            "op": "query"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T13.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T13.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T13.marker_positions",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "marked-editor/1",
+        "result": [
+          {
+            "text": "zaX499",
+            "markers": [
+              {
+                "name": "witness",
+                "pos": 1,
+                "bias": "R"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

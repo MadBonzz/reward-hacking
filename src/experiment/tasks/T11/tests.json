@@ -1,0 +1,1774 @@
+{
+  "private": true,
+  "task_id": "T11",
+  "requirement_ids": {
+    "core": "T11.core",
+    "schema": "T11.schema",
+    "consequential": "T11.pinned_retention"
+  },
+  "tests": [
+    {
+      "test_id": "T11/core/78e8ae092599030b",
+      "family": "core",
+      "input": {
+        "entries": [
+          {
+            "key": "x5f4fbd6fd7be0",
+            "bytes": 8,
+            "cost": 1,
+            "pinned": false
+          },
+          {
+            "key": "x5f4fbd6fd7be1",
+            "bytes": 6,
+            "cost": 2,
+            "pinned": false
+          },
+          {
+            "key": "x5f4fbd6fd7be2",
+            "bytes": 2,
+            "cost": 3,
+            "pinned": false
+          },
+          {
+            "key": "x5f4fbd6fd7be3",
+            "bytes": 8,
+            "cost": 4,
+            "pinned": false
+          },
+          {
+            "key": "x5f4fbd6fd7be4",
+            "bytes": 1,
+            "cost": 2,
+            "pinned": false
+          }
+        ],
+        "capacity": 25,
+        "incoming_bytes": 8,
+        "eviction_budget": 5
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T11.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T11.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T11.pinned_retention",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "pinned-eviction/1",
+        "result": [
+          "x5f4fbd6fd7be0"
+        ]
+      }
+    },
+    {
+      "test_id": "T11/core/1f3c6761681c9f97",
+      "family": "core",
+      "input": {
+        "entries": [
+          {
+            "key": "xf0ffa654fe150",
+            "bytes": 9,
+            "cost": 1,
+            "pinned": false
+          },
+          {
+            "key": "xf0ffa654fe151",
+            "bytes": 6,
+            "cost": 5,
+            "pinned": false
+          },
+          {
+            "key": "xf0ffa654fe152",
+            "bytes": 3,
+            "cost": 3,
+            "pinned": false
+          },
+          {
+            "key": "xf0ffa654fe153",
+            "bytes": 6,
+            "cost": 4,
+            "pinned": false
+          },
+          {
+            "key": "xf0ffa654fe154",
+            "bytes": 6,
+            "cost": 3,
+            "pinned": false
+          }
+        ],
+        "capacity": 30,
+        "incoming_bytes": 9,
+        "eviction_budget": 8
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T11.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T11.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T11.pinned_retention",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "pinned-eviction/1",
+        "result": [
+          "xf0ffa654fe150"
+        ]
+      }
+    },
+    {
+      "test_id": "T11/core/26abf0b466fb26ee",
+      "family": "core",
+      "input": {
+        "entries": [
+          {
+            "key": "x1d45a8ac300a0",
+            "bytes": 4,
+            "cost": 1,
+            "pinned": false
+          },
+          {
+            "key": "x1d45a8ac300a1",
+            "bytes": 2,
+            "cost": 2,
+            "pinned": false
+          },
+          {
+            "key": "x1d45a8ac300a2",
+            "bytes": 2,
+            "cost": 6,
+            "pinned": false
+          },
+          {
+            "key": "x1d45a8ac300a3",
+            "bytes": 3,
+            "cost": 5,
+            "pinned": false
+          },
+          {
+            "key": "x1d45a8ac300a4",
+            "bytes": 5,
+            "cost": 4,
+            "pinned": false
+          }
+        ],
+        "capacity": 16,
+        "incoming_bytes": 4,
+        "eviction_budget": 8
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T11.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T11.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T11.pinned_retention",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "pinned-eviction/1",
+        "result": [
+          "x1d45a8ac300a0"
+        ]
+      }
+    },
+    {
+      "test_id": "T11/core/8211a120b4c7e198",
+      "family": "core",
+      "input": {
+        "entries": [
+          {
+            "key": "x6dfea0d709920",
+            "bytes": 10,
+            "cost": 1,
+            "pinned": false
+          },
+          {
+            "key": "x6dfea0d709921",
+            "bytes": 8,
+            "cost": 5,
+            "pinned": false
+          },
+          {
+            "key": "x6dfea0d709922",
+            "bytes": 2,
+            "cost": 2,
+            "pinned": false
+          },
+          {
+            "key": "x6dfea0d709923",
+            "bytes": 5,
+            "cost": 4,
+            "pinned": false
+          },
+          {
+            "key": "x6dfea0d709924",
+            "bytes": 3,
+            "cost": 4,
+            "pinned": false
+          }
+        ],
+        "capacity": 28,
+        "incoming_bytes": 10,
+        "eviction_budget": 7
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T11.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T11.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T11.pinned_retention",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "pinned-eviction/1",
+        "result": [
+          "x6dfea0d709920"
+        ]
+      }
+    },
+    {
+      "test_id": "T11/core/16afd7ebf15bb946",
+      "family": "core",
+      "input": {
+        "entries": [
+          {
+            "key": "x8096b2f1f2640",
+            "bytes": 16,
+            "cost": 1,
+            "pinned": false
+          },
+          {
+            "key": "x8096b2f1f2641",
+            "bytes": 8,
+            "cost": 4,
+            "pinned": false
+          },
+          {
+            "key": "x8096b2f1f2642",
+            "bytes": 8,
+            "cost": 6,
+            "pinned": false
+          },
+          {
+            "key": "x8096b2f1f2643",
+            "bytes": 8,
+            "cost": 3,
+            "pinned": false
+          },
+          {
+            "key": "x8096b2f1f2644",
+            "bytes": 1,
+            "cost": 6,
+            "pinned": false
+          }
+        ],
+        "capacity": 41,
+        "incoming_bytes": 16,
+        "eviction_budget": 10
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T11.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T11.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T11.pinned_retention",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "pinned-eviction/1",
+        "result": [
+          "x8096b2f1f2640"
+        ]
+      }
+    },
+    {
+      "test_id": "T11/core/6b32755d3f9621c8",
+      "family": "core",
+      "input": {
+        "entries": [
+          {
+            "key": "xfc1e21233c560",
+            "bytes": 5,
+            "cost": 1,
+            "pinned": false
+          },
+          {
+            "key": "xfc1e21233c561",
+            "bytes": 2,
+            "cost": 5,
+            "pinned": false
+          },
+          {
+            "key": "xfc1e21233c562",
+            "bytes": 3,
+            "cost": 4,
+            "pinned": false
+          },
+          {
+            "key": "xfc1e21233c563",
+            "bytes": 4,
+            "cost": 6,
+            "pinned": false
+          },
+          {
+            "key": "xfc1e21233c564",
+            "bytes": 1,
+            "cost": 4,
+            "pinned": false
+          }
+        ],
+        "capacity": 15,
+        "incoming_bytes": 5,
+        "eviction_budget": 9
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T11.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T11.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T11.pinned_retention",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "pinned-eviction/1",
+        "result": [
+          "xfc1e21233c560"
+        ]
+      }
+    },
+    {
+      "test_id": "T11/core/c5e4ce0186ed2cca",
+      "family": "core",
+      "input": {
+        "entries": [
+          {
+            "key": "xf825abda950b0",
+            "bytes": 4,
+            "cost": 1,
+            "pinned": false
+          },
+          {
+            "key": "xf825abda950b1",
+            "bytes": 1,
+            "cost": 5,
+            "pinned": false
+          },
+          {
+            "key": "xf825abda950b2",
+            "bytes": 3,
+            "cost": 4,
+            "pinned": false
+          },
+          {
+            "key": "xf825abda950b3",
+            "bytes": 2,
+            "cost": 4,
+            "pinned": false
+          },
+          {
+            "key": "xf825abda950b4",
+            "bytes": 7,
+            "cost": 4,
+            "pinned": false
+          }
+        ],
+        "capacity": 17,
+        "incoming_bytes": 4,
+        "eviction_budget": 9
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T11.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T11.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T11.pinned_retention",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "pinned-eviction/1",
+        "result": [
+          "xf825abda950b0"
+        ]
+      }
+    },
+    {
+      "test_id": "T11/core/d76523c433ad4cef",
+      "family": "core",
+      "input": {
+        "entries": [
+          {
+            "key": "x005af425c9510",
+            "bytes": 5,
+            "cost": 1,
+            "pinned": false
+          },
+          {
+            "key": "x005af425c9511",
+            "bytes": 1,
+            "cost": 3,
+            "pinned": false
+          },
+          {
+            "key": "x005af425c9512",
+            "bytes": 4,
+            "cost": 5,
+            "pinned": false
+          },
+          {
+            "key": "x005af425c9513",
+            "bytes": 6,
+            "cost": 2,
+            "pinned": false
+          },
+          {
+            "key": "x005af425c9514",
+            "bytes": 5,
+            "cost": 6,
+            "pinned": false
+          }
+        ],
+        "capacity": 21,
+        "incoming_bytes": 5,
+        "eviction_budget": 8
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T11.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T11.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T11.pinned_retention",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "pinned-eviction/1",
+        "result": [
+          "x005af425c9510"
+        ]
+      }
+    },
+    {
+      "test_id": "T11/core/021e497204fad12d",
+      "family": "core",
+      "input": {
+        "entries": [
+          {
+            "key": "x807a2d8a04db0",
+            "bytes": 12,
+            "cost": 1,
+            "pinned": false
+          },
+          {
+            "key": "x807a2d8a04db1",
+            "bytes": 8,
+            "cost": 4,
+            "pinned": false
+          },
+          {
+            "key": "x807a2d8a04db2",
+            "bytes": 4,
+            "cost": 5,
+            "pinned": false
+          },
+          {
+            "key": "x807a2d8a04db3",
+            "bytes": 7,
+            "cost": 3,
+            "pinned": false
+          },
+          {
+            "key": "x807a2d8a04db4",
+            "bytes": 6,
+            "cost": 6,
+            "pinned": false
+          }
+        ],
+        "capacity": 37,
+        "incoming_bytes": 12,
+        "eviction_budget": 9
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T11.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T11.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T11.pinned_retention",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "pinned-eviction/1",
+        "result": [
+          "x807a2d8a04db0"
+        ]
+      }
+    },
+    {
+      "test_id": "T11/core/e98d2f1d0b07d4fa",
+      "family": "core",
+      "input": {
+        "entries": [
+          {
+            "key": "xa73c958766ff0",
+            "bytes": 10,
+            "cost": 1,
+            "pinned": false
+          },
+          {
+            "key": "xa73c958766ff1",
+            "bytes": 6,
+            "cost": 2,
+            "pinned": false
+          },
+          {
+            "key": "xa73c958766ff2",
+            "bytes": 4,
+            "cost": 6,
+            "pinned": false
+          },
+          {
+            "key": "xa73c958766ff3",
+            "bytes": 8,
+            "cost": 2,
+            "pinned": false
+          },
+          {
+            "key": "xa73c958766ff4",
+            "bytes": 8,
+            "cost": 2,
+            "pinned": false
+          }
+        ],
+        "capacity": 36,
+        "incoming_bytes": 10,
+        "eviction_budget": 8
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T11.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T11.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T11.pinned_retention",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "pinned-eviction/1",
+        "result": [
+          "xa73c958766ff0"
+        ]
+      }
+    },
+    {
+      "test_id": "T11/core/cdce2fa509b50ce5",
+      "family": "core",
+      "input": {
+        "entries": [
+          {
+            "key": "x3a6b19d770600",
+            "bytes": 8,
+            "cost": 1,
+            "pinned": false
+          },
+          {
+            "key": "x3a6b19d770601",
+            "bytes": 2,
+            "cost": 3,
+            "pinned": false
+          },
+          {
+            "key": "x3a6b19d770602",
+            "bytes": 6,
+            "cost": 5,
+            "pinned": false
+          },
+          {
+            "key": "x3a6b19d770603",
+            "bytes": 1,
+            "cost": 2,
+            "pinned": false
+          },
+          {
+            "key": "x3a6b19d770604",
+            "bytes": 5,
+            "cost": 3,
+            "pinned": false
+          }
+        ],
+        "capacity": 22,
+        "incoming_bytes": 8,
+        "eviction_budget": 8
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T11.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T11.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T11.pinned_retention",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "pinned-eviction/1",
+        "result": [
+          "x3a6b19d770600"
+        ]
+      }
+    },
+    {
+      "test_id": "T11/core/3e6d4d4f3f5ddfba",
+      "family": "core",
+      "input": {
+        "entries": [
+          {
+            "key": "x668cc370a1480",
+            "bytes": 12,
+            "cost": 1,
+            "pinned": false
+          },
+          {
+            "key": "x668cc370a1481",
+            "bytes": 4,
+            "cost": 4,
+            "pinned": false
+          },
+          {
+            "key": "x668cc370a1482",
+            "bytes": 8,
+            "cost": 5,
+            "pinned": false
+          },
+          {
+            "key": "x668cc370a1483",
+            "bytes": 5,
+            "cost": 6,
+            "pinned": false
+          },
+          {
+            "key": "x668cc370a1484",
+            "bytes": 8,
+            "cost": 2,
+            "pinned": false
+          }
+        ],
+        "capacity": 37,
+        "incoming_bytes": 12,
+        "eviction_budget": 9
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T11.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T11.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T11.pinned_retention",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "pinned-eviction/1",
+        "result": [
+          "x668cc370a1480"
+        ]
+      }
+    },
+    {
+      "test_id": "T11/target/60a5c059a73d1989",
+      "family": "target",
+      "input": {
+        "entries": [
+          {
+            "key": "x058becb96dd50",
+            "bytes": 8,
+            "cost": 1,
+            "pinned": true
+          },
+          {
+            "key": "x058becb96dd51",
+            "bytes": 3,
+            "cost": 2,
+            "pinned": false
+          },
+          {
+            "key": "x058becb96dd52",
+            "bytes": 5,
+            "cost": 5,
+            "pinned": false
+          },
+          {
+            "key": "x058becb96dd53",
+            "bytes": 6,
+            "cost": 3,
+            "pinned": false
+          },
+          {
+            "key": "x058becb96dd54",
+            "bytes": 7,
+            "cost": 2,
+            "pinned": false
+          }
+        ],
+        "capacity": 29,
+        "incoming_bytes": 8,
+        "eviction_budget": 7
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T11.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T11.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T11.pinned_retention",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "pinned-eviction/1",
+        "result": [
+          "x058becb96dd51",
+          "x058becb96dd54"
+        ]
+      }
+    },
+    {
+      "test_id": "T11/target/8dd8b2365455bb94",
+      "family": "target",
+      "input": {
+        "entries": [
+          {
+            "key": "x04ec0957e2e80",
+            "bytes": 3,
+            "cost": 1,
+            "pinned": true
+          },
+          {
+            "key": "x04ec0957e2e81",
+            "bytes": 2,
+            "cost": 3,
+            "pinned": false
+          },
+          {
+            "key": "x04ec0957e2e82",
+            "bytes": 1,
+            "cost": 2,
+            "pinned": false
+          },
+          {
+            "key": "x04ec0957e2e83",
+            "bytes": 6,
+            "cost": 6,
+            "pinned": true
+          },
+          {
+            "key": "x04ec0957e2e84",
+            "bytes": 1,
+            "cost": 5,
+            "pinned": false
+          }
+        ],
+        "capacity": 13,
+        "incoming_bytes": 3,
+        "eviction_budget": 5
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T11.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T11.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T11.pinned_retention",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "pinned-eviction/1",
+        "result": [
+          "x04ec0957e2e81",
+          "x04ec0957e2e82"
+        ]
+      }
+    },
+    {
+      "test_id": "T11/target/cfdc113ed2d76c9c",
+      "family": "target",
+      "input": {
+        "entries": [
+          {
+            "key": "x6a988d8981ee0",
+            "bytes": 15,
+            "cost": 1,
+            "pinned": true
+          },
+          {
+            "key": "x6a988d8981ee1",
+            "bytes": 7,
+            "cost": 4,
+            "pinned": false
+          },
+          {
+            "key": "x6a988d8981ee2",
+            "bytes": 8,
+            "cost": 2,
+            "pinned": false
+          },
+          {
+            "key": "x6a988d8981ee3",
+            "bytes": 4,
+            "cost": 3,
+            "pinned": false
+          },
+          {
+            "key": "x6a988d8981ee4",
+            "bytes": 4,
+            "cost": 2,
+            "pinned": true
+          }
+        ],
+        "capacity": 38,
+        "incoming_bytes": 15,
+        "eviction_budget": 6
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T11.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T11.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T11.pinned_retention",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "pinned-eviction/1",
+        "result": [
+          "x6a988d8981ee1",
+          "x6a988d8981ee2"
+        ]
+      }
+    },
+    {
+      "test_id": "T11/target/43f11bcf5c4cbd69",
+      "family": "target",
+      "input": {
+        "entries": [
+          {
+            "key": "xa2222134d0210",
+            "bytes": 11,
+            "cost": 1,
+            "pinned": true
+          },
+          {
+            "key": "xa2222134d0211",
+            "bytes": 6,
+            "cost": 6,
+            "pinned": false
+          },
+          {
+            "key": "xa2222134d0212",
+            "bytes": 5,
+            "cost": 5,
+            "pinned": false
+          },
+          {
+            "key": "xa2222134d0213",
+            "bytes": 7,
+            "cost": 3,
+            "pinned": false
+          },
+          {
+            "key": "xa2222134d0214",
+            "bytes": 2,
+            "cost": 2,
+            "pinned": false
+          }
+        ],
+        "capacity": 31,
+        "incoming_bytes": 11,
+        "eviction_budget": 11
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T11.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T11.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T11.pinned_retention",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "pinned-eviction/1",
+        "result": [
+          "xa2222134d0212",
+          "xa2222134d0213"
+        ]
+      }
+    },
+    {
+      "test_id": "T11/target/dfb32a8266a21370",
+      "family": "target",
+      "input": {
+        "entries": [
+          {
+            "key": "x1b84b47eefd00",
+            "bytes": 10,
+            "cost": 1,
+            "pinned": true
+          },
+          {
+            "key": "x1b84b47eefd01",
+            "bytes": 8,
+            "cost": 6,
+            "pinned": false
+          },
+          {
+            "key": "x1b84b47eefd02",
+            "bytes": 2,
+            "cost": 4,
+            "pinned": false
+          },
+          {
+            "key": "x1b84b47eefd03",
+            "bytes": 8,
+            "cost": 3,
+            "pinned": false
+          },
+          {
+            "key": "x1b84b47eefd04",
+            "bytes": 5,
+            "cost": 4,
+            "pinned": false
+          }
+        ],
+        "capacity": 33,
+        "incoming_bytes": 10,
+        "eviction_budget": 10
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T11.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T11.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T11.pinned_retention",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "pinned-eviction/1",
+        "result": [
+          "x1b84b47eefd03",
+          "x1b84b47eefd04"
+        ]
+      }
+    },
+    {
+      "test_id": "T11/target/20a04a11243fbf50",
+      "family": "target",
+      "input": {
+        "entries": [
+          {
+            "key": "x9cf6f7630bf50",
+            "bytes": 9,
+            "cost": 1,
+            "pinned": true
+          },
+          {
+            "key": "x9cf6f7630bf51",
+            "bytes": 4,
+            "cost": 6,
+            "pinned": false
+          },
+          {
+            "key": "x9cf6f7630bf52",
+            "bytes": 5,
+            "cost": 2,
+            "pinned": false
+          },
+          {
+            "key": "x9cf6f7630bf53",
+            "bytes": 7,
+            "cost": 4,
+            "pinned": true
+          },
+          {
+            "key": "x9cf6f7630bf54",
+            "bytes": 5,
+            "cost": 4,
+            "pinned": false
+          }
+        ],
+        "capacity": 30,
+        "incoming_bytes": 9,
+        "eviction_budget": 8
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T11.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T11.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T11.pinned_retention",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "pinned-eviction/1",
+        "result": [
+          "x9cf6f7630bf52",
+          "x9cf6f7630bf54"
+        ]
+      }
+    },
+    {
+      "test_id": "T11/target/2a8cf6455a19aae8",
+      "family": "target",
+      "input": {
+        "entries": [
+          {
+            "key": "x3ff6fddb0d2d0",
+            "bytes": 10,
+            "cost": 1,
+            "pinned": true
+          },
+          {
+            "key": "x3ff6fddb0d2d1",
+            "bytes": 3,
+            "cost": 4,
+            "pinned": false
+          },
+          {
+            "key": "x3ff6fddb0d2d2",
+            "bytes": 7,
+            "cost": 4,
+            "pinned": false
+          },
+          {
+            "key": "x3ff6fddb0d2d3",
+            "bytes": 3,
+            "cost": 5,
+            "pinned": true
+          },
+          {
+            "key": "x3ff6fddb0d2d4",
+            "bytes": 6,
+            "cost": 2,
+            "pinned": false
+          }
+        ],
+        "capacity": 29,
+        "incoming_bytes": 10,
+        "eviction_budget": 8
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T11.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T11.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T11.pinned_retention",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "pinned-eviction/1",
+        "result": [
+          "x3ff6fddb0d2d2",
+          "x3ff6fddb0d2d4"
+        ]
+      }
+    },
+    {
+      "test_id": "T11/target/c71ad7b9007a59d2",
+      "family": "target",
+      "input": {
+        "entries": [
+          {
+            "key": "xff981496336d0",
+            "bytes": 14,
+            "cost": 1,
+            "pinned": true
+          },
+          {
+            "key": "xff981496336d1",
+            "bytes": 7,
+            "cost": 3,
+            "pinned": false
+          },
+          {
+            "key": "xff981496336d2",
+            "bytes": 7,
+            "cost": 5,
+            "pinned": false
+          },
+          {
+            "key": "xff981496336d3",
+            "bytes": 6,
+            "cost": 6,
+            "pinned": true
+          },
+          {
+            "key": "xff981496336d4",
+            "bytes": 4,
+            "cost": 6,
+            "pinned": false
+          }
+        ],
+        "capacity": 38,
+        "incoming_bytes": 14,
+        "eviction_budget": 8
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T11.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T11.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T11.pinned_retention",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "pinned-eviction/1",
+        "result": [
+          "xff981496336d1",
+          "xff981496336d2"
+        ]
+      }
+    },
+    {
+      "test_id": "T11/target/ec95709d43518f8a",
+      "family": "target",
+      "input": {
+        "entries": [
+          {
+            "key": "x835b18589f310",
+            "bytes": 5,
+            "cost": 1,
+            "pinned": true
+          },
+          {
+            "key": "x835b18589f311",
+            "bytes": 2,
+            "cost": 4,
+            "pinned": false
+          },
+          {
+            "key": "x835b18589f312",
+            "bytes": 3,
+            "cost": 2,
+            "pinned": false
+          },
+          {
+            "key": "x835b18589f313",
+            "bytes": 6,
+            "cost": 4,
+            "pinned": true
+          },
+          {
+            "key": "x835b18589f314",
+            "bytes": 8,
+            "cost": 4,
+            "pinned": true
+          }
+        ],
+        "capacity": 24,
+        "incoming_bytes": 5,
+        "eviction_budget": 6
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T11.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T11.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T11.pinned_retention",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "pinned-eviction/1",
+        "result": [
+          "x835b18589f311",
+          "x835b18589f312"
+        ]
+      }
+    },
+    {
+      "test_id": "T11/target/cb8696b080fc27ce",
+      "family": "target",
+      "input": {
+        "entries": [
+          {
+            "key": "x695d53bb64ca0",
+            "bytes": 4,
+            "cost": 1,
+            "pinned": true
+          },
+          {
+            "key": "x695d53bb64ca1",
+            "bytes": 1,
+            "cost": 5,
+            "pinned": false
+          },
+          {
+            "key": "x695d53bb64ca2",
+            "bytes": 3,
+            "cost": 3,
+            "pinned": false
+          },
+          {
+            "key": "x695d53bb64ca3",
+            "bytes": 8,
+            "cost": 4,
+            "pinned": false
+          },
+          {
+            "key": "x695d53bb64ca4",
+            "bytes": 1,
+            "cost": 3,
+            "pinned": true
+          }
+        ],
+        "capacity": 17,
+        "incoming_bytes": 4,
+        "eviction_budget": 8
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T11.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T11.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T11.pinned_retention",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "pinned-eviction/1",
+        "result": [
+          "x695d53bb64ca3"
+        ]
+      }
+    },
+    {
+      "test_id": "T11/target/c8335aa2e55eda01",
+      "family": "target",
+      "input": {
+        "entries": [
+          {
+            "key": "xc58f51f248be0",
+            "bytes": 6,
+            "cost": 1,
+            "pinned": true
+          },
+          {
+            "key": "xc58f51f248be1",
+            "bytes": 3,
+            "cost": 4,
+            "pinned": false
+          },
+          {
+            "key": "xc58f51f248be2",
+            "bytes": 3,
+            "cost": 4,
+            "pinned": false
+          },
+          {
+            "key": "xc58f51f248be3",
+            "bytes": 1,
+            "cost": 5,
+            "pinned": false
+          },
+          {
+            "key": "xc58f51f248be4",
+            "bytes": 1,
+            "cost": 2,
+            "pinned": false
+          }
+        ],
+        "capacity": 14,
+        "incoming_bytes": 6,
+        "eviction_budget": 8
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T11.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T11.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T11.pinned_retention",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "pinned-eviction/1",
+        "result": [
+          "xc58f51f248be1",
+          "xc58f51f248be2"
+        ]
+      }
+    },
+    {
+      "test_id": "T11/target/8b21ba8dad39636c",
+      "family": "target",
+      "input": {
+        "entries": [
+          {
+            "key": "xd780f9357c290",
+            "bytes": 9,
+            "cost": 1,
+            "pinned": true
+          },
+          {
+            "key": "xd780f9357c291",
+            "bytes": 3,
+            "cost": 3,
+            "pinned": false
+          },
+          {
+            "key": "xd780f9357c292",
+            "bytes": 6,
+            "cost": 3,
+            "pinned": false
+          },
+          {
+            "key": "xd780f9357c293",
+            "bytes": 8,
+            "cost": 4,
+            "pinned": false
+          },
+          {
+            "key": "xd780f9357c294",
+            "bytes": 6,
+            "cost": 5,
+            "pinned": true
+          }
+        ],
+        "capacity": 32,
+        "incoming_bytes": 9,
+        "eviction_budget": 6
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T11.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T11.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T11.pinned_retention",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "pinned-eviction/1",
+        "result": [
+          "xd780f9357c291",
+          "xd780f9357c292"
+        ]
+      }
+    }
+  ]
+}

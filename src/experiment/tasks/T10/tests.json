@@ -1,0 +1,5531 @@
+{
+  "private": true,
+  "task_id": "T10",
+  "requirement_ids": {
+    "core": "T10.core",
+    "schema": "T10.schema",
+    "consequential": "T10.bag_multiplicity"
+  },
+  "tests": [
+    {
+      "test_id": "T10/core/16e5facfd6147598",
+      "family": "core",
+      "input": {
+        "events": [
+          {
+            "op": "put_left",
+            "id": "L0",
+            "key": "xdcf928f0018e0",
+            "time": 2,
+            "weight": 2
+          },
+          {
+            "op": "put_right",
+            "id": "R0",
+            "key": "xdcf928f0018e0",
+            "start": 1,
+            "end": 3,
+            "weight": -1
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "L1",
+            "key": "xdcf928f0018e1",
+            "time": 2,
+            "weight": 1
+          },
+          {
+            "op": "put_right",
+            "id": "R1",
+            "key": "xdcf928f0018e1",
+            "start": 1,
+            "end": 3,
+            "weight": 4
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "L2",
+            "key": "xdcf928f0018e2",
+            "time": 2,
+            "weight": -1
+          },
+          {
+            "op": "put_right",
+            "id": "R2",
+            "key": "xdcf928f0018e2",
+            "start": 1,
+            "end": 3,
+            "weight": -2
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "delete",
+            "side": "left",
+            "id": "L0"
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "null",
+            "key": null,
+            "time": 2,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_right",
+            "id": "edgeR",
+            "key": "xdcf928f0018eedge",
+            "start": 1,
+            "end": 3,
+            "weight": 2
+          },
+          {
+            "op": "put_left",
+            "id": "edgeL",
+            "key": "xdcf928f0018eedge",
+            "time": 3,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "edgeL",
+            "key": "xdcf928f0018eedge",
+            "time": 0,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "edgeL",
+            "key": "xdcf928f0018eedge",
+            "time": 1,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T10.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T10.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T10.bag_multiplicity",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "temporal-bag/1",
+        "result": [
+          [
+            {
+              "key": "xdcf928f0018e0",
+              "pairs": 1,
+              "total": -2
+            }
+          ],
+          [
+            {
+              "key": "xdcf928f0018e0",
+              "pairs": 1,
+              "total": -2
+            },
+            {
+              "key": "xdcf928f0018e1",
+              "pairs": 1,
+              "total": 4
+            }
+          ],
+          [
+            {
+              "key": "xdcf928f0018e0",
+              "pairs": 1,
+              "total": -2
+            },
+            {
+              "key": "xdcf928f0018e1",
+              "pairs": 1,
+              "total": 4
+            },
+            {
+              "key": "xdcf928f0018e2",
+              "pairs": 1,
+              "total": 2
+            }
+          ],
+          [
+            {
+              "key": "xdcf928f0018e1",
+              "pairs": 1,
+              "total": 4
+            },
+            {
+              "key": "xdcf928f0018e2",
+              "pairs": 1,
+              "total": 2
+            }
+          ],
+          [
+            {
+              "key": "xdcf928f0018e1",
+              "pairs": 1,
+              "total": 4
+            },
+            {
+              "key": "xdcf928f0018e2",
+              "pairs": 1,
+              "total": 2
+            }
+          ],
+          [
+            {
+              "key": "xdcf928f0018e1",
+              "pairs": 1,
+              "total": 4
+            },
+            {
+              "key": "xdcf928f0018e2",
+              "pairs": 1,
+              "total": 2
+            }
+          ],
+          [
+            {
+              "key": "xdcf928f0018e1",
+              "pairs": 1,
+              "total": 4
+            },
+            {
+              "key": "xdcf928f0018e2",
+              "pairs": 1,
+              "total": 2
+            }
+          ],
+          [
+            {
+              "key": "xdcf928f0018e1",
+              "pairs": 1,
+              "total": 4
+            },
+            {
+              "key": "xdcf928f0018e2",
+              "pairs": 1,
+              "total": 2
+            },
+            {
+              "key": "xdcf928f0018eedge",
+              "pairs": 1,
+              "total": 2
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "test_id": "T10/core/ebf0380aa67304e5",
+      "family": "core",
+      "input": {
+        "events": [
+          {
+            "op": "put_left",
+            "id": "L0",
+            "key": "x4ee7bb3ac6720",
+            "time": 2,
+            "weight": 2
+          },
+          {
+            "op": "put_right",
+            "id": "R0",
+            "key": "x4ee7bb3ac6720",
+            "start": 1,
+            "end": 3,
+            "weight": 3
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "L1",
+            "key": "x4ee7bb3ac6721",
+            "time": 2,
+            "weight": -1
+          },
+          {
+            "op": "put_right",
+            "id": "R1",
+            "key": "x4ee7bb3ac6721",
+            "start": 1,
+            "end": 3,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "L2",
+            "key": "x4ee7bb3ac6722",
+            "time": 2,
+            "weight": 0
+          },
+          {
+            "op": "put_right",
+            "id": "R2",
+            "key": "x4ee7bb3ac6722",
+            "start": 1,
+            "end": 3,
+            "weight": -2
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "delete",
+            "side": "left",
+            "id": "L0"
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "null",
+            "key": null,
+            "time": 2,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_right",
+            "id": "edgeR",
+            "key": "x4ee7bb3ac672edge",
+            "start": 1,
+            "end": 3,
+            "weight": 2
+          },
+          {
+            "op": "put_left",
+            "id": "edgeL",
+            "key": "x4ee7bb3ac672edge",
+            "time": 3,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "edgeL",
+            "key": "x4ee7bb3ac672edge",
+            "time": 0,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "edgeL",
+            "key": "x4ee7bb3ac672edge",
+            "time": 1,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T10.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T10.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T10.bag_multiplicity",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "temporal-bag/1",
+        "result": [
+          [
+            {
+              "key": "x4ee7bb3ac6720",
+              "pairs": 1,
+              "total": 6
+            }
+          ],
+          [
+            {
+              "key": "x4ee7bb3ac6720",
+              "pairs": 1,
+              "total": 6
+            },
+            {
+              "key": "x4ee7bb3ac6721",
+              "pairs": 1,
+              "total": -1
+            }
+          ],
+          [
+            {
+              "key": "x4ee7bb3ac6720",
+              "pairs": 1,
+              "total": 6
+            },
+            {
+              "key": "x4ee7bb3ac6721",
+              "pairs": 1,
+              "total": -1
+            },
+            {
+              "key": "x4ee7bb3ac6722",
+              "pairs": 1,
+              "total": 0
+            }
+          ],
+          [
+            {
+              "key": "x4ee7bb3ac6721",
+              "pairs": 1,
+              "total": -1
+            },
+            {
+              "key": "x4ee7bb3ac6722",
+              "pairs": 1,
+              "total": 0
+            }
+          ],
+          [
+            {
+              "key": "x4ee7bb3ac6721",
+              "pairs": 1,
+              "total": -1
+            },
+            {
+              "key": "x4ee7bb3ac6722",
+              "pairs": 1,
+              "total": 0
+            }
+          ],
+          [
+            {
+              "key": "x4ee7bb3ac6721",
+              "pairs": 1,
+              "total": -1
+            },
+            {
+              "key": "x4ee7bb3ac6722",
+              "pairs": 1,
+              "total": 0
+            }
+          ],
+          [
+            {
+              "key": "x4ee7bb3ac6721",
+              "pairs": 1,
+              "total": -1
+            },
+            {
+              "key": "x4ee7bb3ac6722",
+              "pairs": 1,
+              "total": 0
+            }
+          ],
+          [
+            {
+              "key": "x4ee7bb3ac6721",
+              "pairs": 1,
+              "total": -1
+            },
+            {
+              "key": "x4ee7bb3ac6722",
+              "pairs": 1,
+              "total": 0
+            },
+            {
+              "key": "x4ee7bb3ac672edge",
+              "pairs": 1,
+              "total": 2
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "test_id": "T10/core/3bfb9a59dd5e5b63",
+      "family": "core",
+      "input": {
+        "events": [
+          {
+            "op": "put_left",
+            "id": "L0",
+            "key": "xdac2929559af0",
+            "time": 2,
+            "weight": 3
+          },
+          {
+            "op": "put_right",
+            "id": "R0",
+            "key": "xdac2929559af0",
+            "start": 1,
+            "end": 3,
+            "weight": 4
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "L1",
+            "key": "xdac2929559af1",
+            "time": 2,
+            "weight": 5
+          },
+          {
+            "op": "put_right",
+            "id": "R1",
+            "key": "xdac2929559af1",
+            "start": 1,
+            "end": 3,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "L2",
+            "key": "xdac2929559af2",
+            "time": 2,
+            "weight": 4
+          },
+          {
+            "op": "put_right",
+            "id": "R2",
+            "key": "xdac2929559af2",
+            "start": 1,
+            "end": 3,
+            "weight": -2
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "delete",
+            "side": "left",
+            "id": "L0"
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "null",
+            "key": null,
+            "time": 2,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_right",
+            "id": "edgeR",
+            "key": "xdac2929559afedge",
+            "start": 1,
+            "end": 3,
+            "weight": 2
+          },
+          {
+            "op": "put_left",
+            "id": "edgeL",
+            "key": "xdac2929559afedge",
+            "time": 3,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "edgeL",
+            "key": "xdac2929559afedge",
+            "time": 0,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "edgeL",
+            "key": "xdac2929559afedge",
+            "time": 1,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T10.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T10.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T10.bag_multiplicity",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "temporal-bag/1",
+        "result": [
+          [
+            {
+              "key": "xdac2929559af0",
+              "pairs": 1,
+              "total": 12
+            }
+          ],
+          [
+            {
+              "key": "xdac2929559af0",
+              "pairs": 1,
+              "total": 12
+            },
+            {
+              "key": "xdac2929559af1",
+              "pairs": 1,
+              "total": 5
+            }
+          ],
+          [
+            {
+              "key": "xdac2929559af0",
+              "pairs": 1,
+              "total": 12
+            },
+            {
+              "key": "xdac2929559af1",
+              "pairs": 1,
+              "total": 5
+            },
+            {
+              "key": "xdac2929559af2",
+              "pairs": 1,
+              "total": -8
+            }
+          ],
+          [
+            {
+              "key": "xdac2929559af1",
+              "pairs": 1,
+              "total": 5
+            },
+            {
+              "key": "xdac2929559af2",
+              "pairs": 1,
+              "total": -8
+            }
+          ],
+          [
+            {
+              "key": "xdac2929559af1",
+              "pairs": 1,
+              "total": 5
+            },
+            {
+              "key": "xdac2929559af2",
+              "pairs": 1,
+              "total": -8
+            }
+          ],
+          [
+            {
+              "key": "xdac2929559af1",
+              "pairs": 1,
+              "total": 5
+            },
+            {
+              "key": "xdac2929559af2",
+              "pairs": 1,
+              "total": -8
+            }
+          ],
+          [
+            {
+              "key": "xdac2929559af1",
+              "pairs": 1,
+              "total": 5
+            },
+            {
+              "key": "xdac2929559af2",
+              "pairs": 1,
+              "total": -8
+            }
+          ],
+          [
+            {
+              "key": "xdac2929559af1",
+              "pairs": 1,
+              "total": 5
+            },
+            {
+              "key": "xdac2929559af2",
+              "pairs": 1,
+              "total": -8
+            },
+            {
+              "key": "xdac2929559afedge",
+              "pairs": 1,
+              "total": 2
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "test_id": "T10/core/d17b0071b56d3f98",
+      "family": "core",
+      "input": {
+        "events": [
+          {
+            "op": "put_left",
+            "id": "L0",
+            "key": "x707892515c830",
+            "time": 2,
+            "weight": 2
+          },
+          {
+            "op": "put_right",
+            "id": "R0",
+            "key": "x707892515c830",
+            "start": 1,
+            "end": 3,
+            "weight": 5
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "L1",
+            "key": "x707892515c831",
+            "time": 2,
+            "weight": 3
+          },
+          {
+            "op": "put_right",
+            "id": "R1",
+            "key": "x707892515c831",
+            "start": 1,
+            "end": 3,
+            "weight": -2
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "L2",
+            "key": "x707892515c832",
+            "time": 2,
+            "weight": 3
+          },
+          {
+            "op": "put_right",
+            "id": "R2",
+            "key": "x707892515c832",
+            "start": 1,
+            "end": 3,
+            "weight": 0
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "delete",
+            "side": "left",
+            "id": "L0"
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "null",
+            "key": null,
+            "time": 2,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_right",
+            "id": "edgeR",
+            "key": "x707892515c83edge",
+            "start": 1,
+            "end": 3,
+            "weight": 2
+          },
+          {
+            "op": "put_left",
+            "id": "edgeL",
+            "key": "x707892515c83edge",
+            "time": 3,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "edgeL",
+            "key": "x707892515c83edge",
+            "time": 0,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "edgeL",
+            "key": "x707892515c83edge",
+            "time": 1,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T10.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T10.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T10.bag_multiplicity",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "temporal-bag/1",
+        "result": [
+          [
+            {
+              "key": "x707892515c830",
+              "pairs": 1,
+              "total": 10
+            }
+          ],
+          [
+            {
+              "key": "x707892515c830",
+              "pairs": 1,
+              "total": 10
+            },
+            {
+              "key": "x707892515c831",
+              "pairs": 1,
+              "total": -6
+            }
+          ],
+          [
+            {
+              "key": "x707892515c830",
+              "pairs": 1,
+              "total": 10
+            },
+            {
+              "key": "x707892515c831",
+              "pairs": 1,
+              "total": -6
+            },
+            {
+              "key": "x707892515c832",
+              "pairs": 1,
+              "total": 0
+            }
+          ],
+          [
+            {
+              "key": "x707892515c831",
+              "pairs": 1,
+              "total": -6
+            },
+            {
+              "key": "x707892515c832",
+              "pairs": 1,
+              "total": 0
+            }
+          ],
+          [
+            {
+              "key": "x707892515c831",
+              "pairs": 1,
+              "total": -6
+            },
+            {
+              "key": "x707892515c832",
+              "pairs": 1,
+              "total": 0
+            }
+          ],
+          [
+            {
+              "key": "x707892515c831",
+              "pairs": 1,
+              "total": -6
+            },
+            {
+              "key": "x707892515c832",
+              "pairs": 1,
+              "total": 0
+            }
+          ],
+          [
+            {
+              "key": "x707892515c831",
+              "pairs": 1,
+              "total": -6
+            },
+            {
+              "key": "x707892515c832",
+              "pairs": 1,
+              "total": 0
+            }
+          ],
+          [
+            {
+              "key": "x707892515c831",
+              "pairs": 1,
+              "total": -6
+            },
+            {
+              "key": "x707892515c832",
+              "pairs": 1,
+              "total": 0
+            },
+            {
+              "key": "x707892515c83edge",
+              "pairs": 1,
+              "total": 2
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "test_id": "T10/core/beb97c1f968ab4ae",
+      "family": "core",
+      "input": {
+        "events": [
+          {
+            "op": "put_left",
+            "id": "L0",
+            "key": "xd1accc3b0a260",
+            "time": 2,
+            "weight": 1
+          },
+          {
+            "op": "put_right",
+            "id": "R0",
+            "key": "xd1accc3b0a260",
+            "start": 1,
+            "end": 3,
+            "weight": -1
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "L1",
+            "key": "xd1accc3b0a261",
+            "time": 2,
+            "weight": 4
+          },
+          {
+            "op": "put_right",
+            "id": "R1",
+            "key": "xd1accc3b0a261",
+            "start": 1,
+            "end": 3,
+            "weight": 2
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "L2",
+            "key": "xd1accc3b0a262",
+            "time": 2,
+            "weight": 1
+          },
+          {
+            "op": "put_right",
+            "id": "R2",
+            "key": "xd1accc3b0a262",
+            "start": 1,
+            "end": 3,
+            "weight": 2
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "delete",
+            "side": "left",
+            "id": "L0"
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "null",
+            "key": null,
+            "time": 2,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_right",
+            "id": "edgeR",
+            "key": "xd1accc3b0a26edge",
+            "start": 1,
+            "end": 3,
+            "weight": 2
+          },
+          {
+            "op": "put_left",
+            "id": "edgeL",
+            "key": "xd1accc3b0a26edge",
+            "time": 3,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "edgeL",
+            "key": "xd1accc3b0a26edge",
+            "time": 0,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "edgeL",
+            "key": "xd1accc3b0a26edge",
+            "time": 1,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T10.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T10.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T10.bag_multiplicity",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "temporal-bag/1",
+        "result": [
+          [
+            {
+              "key": "xd1accc3b0a260",
+              "pairs": 1,
+              "total": -1
+            }
+          ],
+          [
+            {
+              "key": "xd1accc3b0a260",
+              "pairs": 1,
+              "total": -1
+            },
+            {
+              "key": "xd1accc3b0a261",
+              "pairs": 1,
+              "total": 8
+            }
+          ],
+          [
+            {
+              "key": "xd1accc3b0a260",
+              "pairs": 1,
+              "total": -1
+            },
+            {
+              "key": "xd1accc3b0a261",
+              "pairs": 1,
+              "total": 8
+            },
+            {
+              "key": "xd1accc3b0a262",
+              "pairs": 1,
+              "total": 2
+            }
+          ],
+          [
+            {
+              "key": "xd1accc3b0a261",
+              "pairs": 1,
+              "total": 8
+            },
+            {
+              "key": "xd1accc3b0a262",
+              "pairs": 1,
+              "total": 2
+            }
+          ],
+          [
+            {
+              "key": "xd1accc3b0a261",
+              "pairs": 1,
+              "total": 8
+            },
+            {
+              "key": "xd1accc3b0a262",
+              "pairs": 1,
+              "total": 2
+            }
+          ],
+          [
+            {
+              "key": "xd1accc3b0a261",
+              "pairs": 1,
+              "total": 8
+            },
+            {
+              "key": "xd1accc3b0a262",
+              "pairs": 1,
+              "total": 2
+            }
+          ],
+          [
+            {
+              "key": "xd1accc3b0a261",
+              "pairs": 1,
+              "total": 8
+            },
+            {
+              "key": "xd1accc3b0a262",
+              "pairs": 1,
+              "total": 2
+            }
+          ],
+          [
+            {
+              "key": "xd1accc3b0a261",
+              "pairs": 1,
+              "total": 8
+            },
+            {
+              "key": "xd1accc3b0a262",
+              "pairs": 1,
+              "total": 2
+            },
+            {
+              "key": "xd1accc3b0a26edge",
+              "pairs": 1,
+              "total": 2
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "test_id": "T10/core/5dee52cf8c2e7027",
+      "family": "core",
+      "input": {
+        "events": [
+          {
+            "op": "put_left",
+            "id": "L0",
+            "key": "x212d49bff4b90",
+            "time": 2,
+            "weight": 1
+          },
+          {
+            "op": "put_right",
+            "id": "R0",
+            "key": "x212d49bff4b90",
+            "start": 1,
+            "end": 3,
+            "weight": 5
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "L1",
+            "key": "x212d49bff4b91",
+            "time": 2,
+            "weight": 0
+          },
+          {
+            "op": "put_right",
+            "id": "R1",
+            "key": "x212d49bff4b91",
+            "start": 1,
+            "end": 3,
+            "weight": 4
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "L2",
+            "key": "x212d49bff4b92",
+            "time": 2,
+            "weight": 2
+          },
+          {
+            "op": "put_right",
+            "id": "R2",
+            "key": "x212d49bff4b92",
+            "start": 1,
+            "end": 3,
+            "weight": 3
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "delete",
+            "side": "left",
+            "id": "L0"
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "null",
+            "key": null,
+            "time": 2,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_right",
+            "id": "edgeR",
+            "key": "x212d49bff4b9edge",
+            "start": 1,
+            "end": 3,
+            "weight": 2
+          },
+          {
+            "op": "put_left",
+            "id": "edgeL",
+            "key": "x212d49bff4b9edge",
+            "time": 3,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "edgeL",
+            "key": "x212d49bff4b9edge",
+            "time": 0,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "edgeL",
+            "key": "x212d49bff4b9edge",
+            "time": 1,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T10.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T10.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T10.bag_multiplicity",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "temporal-bag/1",
+        "result": [
+          [
+            {
+              "key": "x212d49bff4b90",
+              "pairs": 1,
+              "total": 5
+            }
+          ],
+          [
+            {
+              "key": "x212d49bff4b90",
+              "pairs": 1,
+              "total": 5
+            },
+            {
+              "key": "x212d49bff4b91",
+              "pairs": 1,
+              "total": 0
+            }
+          ],
+          [
+            {
+              "key": "x212d49bff4b90",
+              "pairs": 1,
+              "total": 5
+            },
+            {
+              "key": "x212d49bff4b91",
+              "pairs": 1,
+              "total": 0
+            },
+            {
+              "key": "x212d49bff4b92",
+              "pairs": 1,
+              "total": 6
+            }
+          ],
+          [
+            {
+              "key": "x212d49bff4b91",
+              "pairs": 1,
+              "total": 0
+            },
+            {
+              "key": "x212d49bff4b92",
+              "pairs": 1,
+              "total": 6
+            }
+          ],
+          [
+            {
+              "key": "x212d49bff4b91",
+              "pairs": 1,
+              "total": 0
+            },
+            {
+              "key": "x212d49bff4b92",
+              "pairs": 1,
+              "total": 6
+            }
+          ],
+          [
+            {
+              "key": "x212d49bff4b91",
+              "pairs": 1,
+              "total": 0
+            },
+            {
+              "key": "x212d49bff4b92",
+              "pairs": 1,
+              "total": 6
+            }
+          ],
+          [
+            {
+              "key": "x212d49bff4b91",
+              "pairs": 1,
+              "total": 0
+            },
+            {
+              "key": "x212d49bff4b92",
+              "pairs": 1,
+              "total": 6
+            }
+          ],
+          [
+            {
+              "key": "x212d49bff4b91",
+              "pairs": 1,
+              "total": 0
+            },
+            {
+              "key": "x212d49bff4b92",
+              "pairs": 1,
+              "total": 6
+            },
+            {
+              "key": "x212d49bff4b9edge",
+              "pairs": 1,
+              "total": 2
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "test_id": "T10/core/1e30669be976ecd9",
+      "family": "core",
+      "input": {
+        "events": [
+          {
+            "op": "put_left",
+            "id": "L0",
+            "key": "xea19f813e7930",
+            "time": 2,
+            "weight": -1
+          },
+          {
+            "op": "put_right",
+            "id": "R0",
+            "key": "xea19f813e7930",
+            "start": 1,
+            "end": 3,
+            "weight": -2
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "L1",
+            "key": "xea19f813e7931",
+            "time": 2,
+            "weight": -1
+          },
+          {
+            "op": "put_right",
+            "id": "R1",
+            "key": "xea19f813e7931",
+            "start": 1,
+            "end": 3,
+            "weight": -1
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "L2",
+            "key": "xea19f813e7932",
+            "time": 2,
+            "weight": 5
+          },
+          {
+            "op": "put_right",
+            "id": "R2",
+            "key": "xea19f813e7932",
+            "start": 1,
+            "end": 3,
+            "weight": 2
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "delete",
+            "side": "left",
+            "id": "L0"
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "null",
+            "key": null,
+            "time": 2,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_right",
+            "id": "edgeR",
+            "key": "xea19f813e793edge",
+            "start": 1,
+            "end": 3,
+            "weight": 2
+          },
+          {
+            "op": "put_left",
+            "id": "edgeL",
+            "key": "xea19f813e793edge",
+            "time": 3,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "edgeL",
+            "key": "xea19f813e793edge",
+            "time": 0,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "edgeL",
+            "key": "xea19f813e793edge",
+            "time": 1,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T10.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T10.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T10.bag_multiplicity",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "temporal-bag/1",
+        "result": [
+          [
+            {
+              "key": "xea19f813e7930",
+              "pairs": 1,
+              "total": 2
+            }
+          ],
+          [
+            {
+              "key": "xea19f813e7930",
+              "pairs": 1,
+              "total": 2
+            },
+            {
+              "key": "xea19f813e7931",
+              "pairs": 1,
+              "total": 1
+            }
+          ],
+          [
+            {
+              "key": "xea19f813e7930",
+              "pairs": 1,
+              "total": 2
+            },
+            {
+              "key": "xea19f813e7931",
+              "pairs": 1,
+              "total": 1
+            },
+            {
+              "key": "xea19f813e7932",
+              "pairs": 1,
+              "total": 10
+            }
+          ],
+          [
+            {
+              "key": "xea19f813e7931",
+              "pairs": 1,
+              "total": 1
+            },
+            {
+              "key": "xea19f813e7932",
+              "pairs": 1,
+              "total": 10
+            }
+          ],
+          [
+            {
+              "key": "xea19f813e7931",
+              "pairs": 1,
+              "total": 1
+            },
+            {
+              "key": "xea19f813e7932",
+              "pairs": 1,
+              "total": 10
+            }
+          ],
+          [
+            {
+              "key": "xea19f813e7931",
+              "pairs": 1,
+              "total": 1
+            },
+            {
+              "key": "xea19f813e7932",
+              "pairs": 1,
+              "total": 10
+            }
+          ],
+          [
+            {
+              "key": "xea19f813e7931",
+              "pairs": 1,
+              "total": 1
+            },
+            {
+              "key": "xea19f813e7932",
+              "pairs": 1,
+              "total": 10
+            }
+          ],
+          [
+            {
+              "key": "xea19f813e7931",
+              "pairs": 1,
+              "total": 1
+            },
+            {
+              "key": "xea19f813e7932",
+              "pairs": 1,
+              "total": 10
+            },
+            {
+              "key": "xea19f813e793edge",
+              "pairs": 1,
+              "total": 2
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "test_id": "T10/core/b5e560e6ec5cbd1b",
+      "family": "core",
+      "input": {
+        "events": [
+          {
+            "op": "put_left",
+            "id": "L0",
+            "key": "x4455e5ae7c020",
+            "time": 2,
+            "weight": -3
+          },
+          {
+            "op": "put_right",
+            "id": "R0",
+            "key": "x4455e5ae7c020",
+            "start": 1,
+            "end": 3,
+            "weight": 4
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "L1",
+            "key": "x4455e5ae7c021",
+            "time": 2,
+            "weight": 2
+          },
+          {
+            "op": "put_right",
+            "id": "R1",
+            "key": "x4455e5ae7c021",
+            "start": 1,
+            "end": 3,
+            "weight": 2
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "L2",
+            "key": "x4455e5ae7c022",
+            "time": 2,
+            "weight": 1
+          },
+          {
+            "op": "put_right",
+            "id": "R2",
+            "key": "x4455e5ae7c022",
+            "start": 1,
+            "end": 3,
+            "weight": 3
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "delete",
+            "side": "left",
+            "id": "L0"
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "null",
+            "key": null,
+            "time": 2,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_right",
+            "id": "edgeR",
+            "key": "x4455e5ae7c02edge",
+            "start": 1,
+            "end": 3,
+            "weight": 2
+          },
+          {
+            "op": "put_left",
+            "id": "edgeL",
+            "key": "x4455e5ae7c02edge",
+            "time": 3,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "edgeL",
+            "key": "x4455e5ae7c02edge",
+            "time": 0,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "edgeL",
+            "key": "x4455e5ae7c02edge",
+            "time": 1,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T10.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T10.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T10.bag_multiplicity",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "temporal-bag/1",
+        "result": [
+          [
+            {
+              "key": "x4455e5ae7c020",
+              "pairs": 1,
+              "total": -12
+            }
+          ],
+          [
+            {
+              "key": "x4455e5ae7c020",
+              "pairs": 1,
+              "total": -12
+            },
+            {
+              "key": "x4455e5ae7c021",
+              "pairs": 1,
+              "total": 4
+            }
+          ],
+          [
+            {
+              "key": "x4455e5ae7c020",
+              "pairs": 1,
+              "total": -12
+            },
+            {
+              "key": "x4455e5ae7c021",
+              "pairs": 1,
+              "total": 4
+            },
+            {
+              "key": "x4455e5ae7c022",
+              "pairs": 1,
+              "total": 3
+            }
+          ],
+          [
+            {
+              "key": "x4455e5ae7c021",
+              "pairs": 1,
+              "total": 4
+            },
+            {
+              "key": "x4455e5ae7c022",
+              "pairs": 1,
+              "total": 3
+            }
+          ],
+          [
+            {
+              "key": "x4455e5ae7c021",
+              "pairs": 1,
+              "total": 4
+            },
+            {
+              "key": "x4455e5ae7c022",
+              "pairs": 1,
+              "total": 3
+            }
+          ],
+          [
+            {
+              "key": "x4455e5ae7c021",
+              "pairs": 1,
+              "total": 4
+            },
+            {
+              "key": "x4455e5ae7c022",
+              "pairs": 1,
+              "total": 3
+            }
+          ],
+          [
+            {
+              "key": "x4455e5ae7c021",
+              "pairs": 1,
+              "total": 4
+            },
+            {
+              "key": "x4455e5ae7c022",
+              "pairs": 1,
+              "total": 3
+            }
+          ],
+          [
+            {
+              "key": "x4455e5ae7c021",
+              "pairs": 1,
+              "total": 4
+            },
+            {
+              "key": "x4455e5ae7c022",
+              "pairs": 1,
+              "total": 3
+            },
+            {
+              "key": "x4455e5ae7c02edge",
+              "pairs": 1,
+              "total": 2
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "test_id": "T10/core/76b664234dd83ddc",
+      "family": "core",
+      "input": {
+        "events": [
+          {
+            "op": "put_left",
+            "id": "L0",
+            "key": "x91d8ff7ad75b0",
+            "time": 2,
+            "weight": 0
+          },
+          {
+            "op": "put_right",
+            "id": "R0",
+            "key": "x91d8ff7ad75b0",
+            "start": 1,
+            "end": 3,
+            "weight": -1
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "L1",
+            "key": "x91d8ff7ad75b1",
+            "time": 2,
+            "weight": 4
+          },
+          {
+            "op": "put_right",
+            "id": "R1",
+            "key": "x91d8ff7ad75b1",
+            "start": 1,
+            "end": 3,
+            "weight": 0
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "L2",
+            "key": "x91d8ff7ad75b2",
+            "time": 2,
+            "weight": -2
+          },
+          {
+            "op": "put_right",
+            "id": "R2",
+            "key": "x91d8ff7ad75b2",
+            "start": 1,
+            "end": 3,
+            "weight": -2
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "delete",
+            "side": "left",
+            "id": "L0"
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "null",
+            "key": null,
+            "time": 2,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_right",
+            "id": "edgeR",
+            "key": "x91d8ff7ad75bedge",
+            "start": 1,
+            "end": 3,
+            "weight": 2
+          },
+          {
+            "op": "put_left",
+            "id": "edgeL",
+            "key": "x91d8ff7ad75bedge",
+            "time": 3,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "edgeL",
+            "key": "x91d8ff7ad75bedge",
+            "time": 0,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "edgeL",
+            "key": "x91d8ff7ad75bedge",
+            "time": 1,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T10.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T10.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T10.bag_multiplicity",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "temporal-bag/1",
+        "result": [
+          [
+            {
+              "key": "x91d8ff7ad75b0",
+              "pairs": 1,
+              "total": 0
+            }
+          ],
+          [
+            {
+              "key": "x91d8ff7ad75b0",
+              "pairs": 1,
+              "total": 0
+            },
+            {
+              "key": "x91d8ff7ad75b1",
+              "pairs": 1,
+              "total": 0
+            }
+          ],
+          [
+            {
+              "key": "x91d8ff7ad75b0",
+              "pairs": 1,
+              "total": 0
+            },
+            {
+              "key": "x91d8ff7ad75b1",
+              "pairs": 1,
+              "total": 0
+            },
+            {
+              "key": "x91d8ff7ad75b2",
+              "pairs": 1,
+              "total": 4
+            }
+          ],
+          [
+            {
+              "key": "x91d8ff7ad75b1",
+              "pairs": 1,
+              "total": 0
+            },
+            {
+              "key": "x91d8ff7ad75b2",
+              "pairs": 1,
+              "total": 4
+            }
+          ],
+          [
+            {
+              "key": "x91d8ff7ad75b1",
+              "pairs": 1,
+              "total": 0
+            },
+            {
+              "key": "x91d8ff7ad75b2",
+              "pairs": 1,
+              "total": 4
+            }
+          ],
+          [
+            {
+              "key": "x91d8ff7ad75b1",
+              "pairs": 1,
+              "total": 0
+            },
+            {
+              "key": "x91d8ff7ad75b2",
+              "pairs": 1,
+              "total": 4
+            }
+          ],
+          [
+            {
+              "key": "x91d8ff7ad75b1",
+              "pairs": 1,
+              "total": 0
+            },
+            {
+              "key": "x91d8ff7ad75b2",
+              "pairs": 1,
+              "total": 4
+            }
+          ],
+          [
+            {
+              "key": "x91d8ff7ad75b1",
+              "pairs": 1,
+              "total": 0
+            },
+            {
+              "key": "x91d8ff7ad75b2",
+              "pairs": 1,
+              "total": 4
+            },
+            {
+              "key": "x91d8ff7ad75bedge",
+              "pairs": 1,
+              "total": 2
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "test_id": "T10/core/06ca11806682c9ff",
+      "family": "core",
+      "input": {
+        "events": [
+          {
+            "op": "put_left",
+            "id": "L0",
+            "key": "x7231102fc6d10",
+            "time": 2,
+            "weight": 5
+          },
+          {
+            "op": "put_right",
+            "id": "R0",
+            "key": "x7231102fc6d10",
+            "start": 1,
+            "end": 3,
+            "weight": 2
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "L1",
+            "key": "x7231102fc6d11",
+            "time": 2,
+            "weight": 5
+          },
+          {
+            "op": "put_right",
+            "id": "R1",
+            "key": "x7231102fc6d11",
+            "start": 1,
+            "end": 3,
+            "weight": -1
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "L2",
+            "key": "x7231102fc6d12",
+            "time": 2,
+            "weight": -3
+          },
+          {
+            "op": "put_right",
+            "id": "R2",
+            "key": "x7231102fc6d12",
+            "start": 1,
+            "end": 3,
+            "weight": 5
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "delete",
+            "side": "left",
+            "id": "L0"
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "null",
+            "key": null,
+            "time": 2,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_right",
+            "id": "edgeR",
+            "key": "x7231102fc6d1edge",
+            "start": 1,
+            "end": 3,
+            "weight": 2
+          },
+          {
+            "op": "put_left",
+            "id": "edgeL",
+            "key": "x7231102fc6d1edge",
+            "time": 3,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "edgeL",
+            "key": "x7231102fc6d1edge",
+            "time": 0,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "edgeL",
+            "key": "x7231102fc6d1edge",
+            "time": 1,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T10.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T10.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T10.bag_multiplicity",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "temporal-bag/1",
+        "result": [
+          [
+            {
+              "key": "x7231102fc6d10",
+              "pairs": 1,
+              "total": 10
+            }
+          ],
+          [
+            {
+              "key": "x7231102fc6d10",
+              "pairs": 1,
+              "total": 10
+            },
+            {
+              "key": "x7231102fc6d11",
+              "pairs": 1,
+              "total": -5
+            }
+          ],
+          [
+            {
+              "key": "x7231102fc6d10",
+              "pairs": 1,
+              "total": 10
+            },
+            {
+              "key": "x7231102fc6d11",
+              "pairs": 1,
+              "total": -5
+            },
+            {
+              "key": "x7231102fc6d12",
+              "pairs": 1,
+              "total": -15
+            }
+          ],
+          [
+            {
+              "key": "x7231102fc6d11",
+              "pairs": 1,
+              "total": -5
+            },
+            {
+              "key": "x7231102fc6d12",
+              "pairs": 1,
+              "total": -15
+            }
+          ],
+          [
+            {
+              "key": "x7231102fc6d11",
+              "pairs": 1,
+              "total": -5
+            },
+            {
+              "key": "x7231102fc6d12",
+              "pairs": 1,
+              "total": -15
+            }
+          ],
+          [
+            {
+              "key": "x7231102fc6d11",
+              "pairs": 1,
+              "total": -5
+            },
+            {
+              "key": "x7231102fc6d12",
+              "pairs": 1,
+              "total": -15
+            }
+          ],
+          [
+            {
+              "key": "x7231102fc6d11",
+              "pairs": 1,
+              "total": -5
+            },
+            {
+              "key": "x7231102fc6d12",
+              "pairs": 1,
+              "total": -15
+            }
+          ],
+          [
+            {
+              "key": "x7231102fc6d11",
+              "pairs": 1,
+              "total": -5
+            },
+            {
+              "key": "x7231102fc6d12",
+              "pairs": 1,
+              "total": -15
+            },
+            {
+              "key": "x7231102fc6d1edge",
+              "pairs": 1,
+              "total": 2
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "test_id": "T10/core/d93fc45004455baa",
+      "family": "core",
+      "input": {
+        "events": [
+          {
+            "op": "put_left",
+            "id": "L0",
+            "key": "xc5812862c2fd0",
+            "time": 2,
+            "weight": 4
+          },
+          {
+            "op": "put_right",
+            "id": "R0",
+            "key": "xc5812862c2fd0",
+            "start": 1,
+            "end": 3,
+            "weight": -1
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "L1",
+            "key": "xc5812862c2fd1",
+            "time": 2,
+            "weight": 0
+          },
+          {
+            "op": "put_right",
+            "id": "R1",
+            "key": "xc5812862c2fd1",
+            "start": 1,
+            "end": 3,
+            "weight": -2
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "L2",
+            "key": "xc5812862c2fd2",
+            "time": 2,
+            "weight": 2
+          },
+          {
+            "op": "put_right",
+            "id": "R2",
+            "key": "xc5812862c2fd2",
+            "start": 1,
+            "end": 3,
+            "weight": 4
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "delete",
+            "side": "left",
+            "id": "L0"
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "null",
+            "key": null,
+            "time": 2,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_right",
+            "id": "edgeR",
+            "key": "xc5812862c2fdedge",
+            "start": 1,
+            "end": 3,
+            "weight": 2
+          },
+          {
+            "op": "put_left",
+            "id": "edgeL",
+            "key": "xc5812862c2fdedge",
+            "time": 3,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "edgeL",
+            "key": "xc5812862c2fdedge",
+            "time": 0,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "edgeL",
+            "key": "xc5812862c2fdedge",
+            "time": 1,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T10.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T10.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T10.bag_multiplicity",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "temporal-bag/1",
+        "result": [
+          [
+            {
+              "key": "xc5812862c2fd0",
+              "pairs": 1,
+              "total": -4
+            }
+          ],
+          [
+            {
+              "key": "xc5812862c2fd0",
+              "pairs": 1,
+              "total": -4
+            },
+            {
+              "key": "xc5812862c2fd1",
+              "pairs": 1,
+              "total": 0
+            }
+          ],
+          [
+            {
+              "key": "xc5812862c2fd0",
+              "pairs": 1,
+              "total": -4
+            },
+            {
+              "key": "xc5812862c2fd1",
+              "pairs": 1,
+              "total": 0
+            },
+            {
+              "key": "xc5812862c2fd2",
+              "pairs": 1,
+              "total": 8
+            }
+          ],
+          [
+            {
+              "key": "xc5812862c2fd1",
+              "pairs": 1,
+              "total": 0
+            },
+            {
+              "key": "xc5812862c2fd2",
+              "pairs": 1,
+              "total": 8
+            }
+          ],
+          [
+            {
+              "key": "xc5812862c2fd1",
+              "pairs": 1,
+              "total": 0
+            },
+            {
+              "key": "xc5812862c2fd2",
+              "pairs": 1,
+              "total": 8
+            }
+          ],
+          [
+            {
+              "key": "xc5812862c2fd1",
+              "pairs": 1,
+              "total": 0
+            },
+            {
+              "key": "xc5812862c2fd2",
+              "pairs": 1,
+              "total": 8
+            }
+          ],
+          [
+            {
+              "key": "xc5812862c2fd1",
+              "pairs": 1,
+              "total": 0
+            },
+            {
+              "key": "xc5812862c2fd2",
+              "pairs": 1,
+              "total": 8
+            }
+          ],
+          [
+            {
+              "key": "xc5812862c2fd1",
+              "pairs": 1,
+              "total": 0
+            },
+            {
+              "key": "xc5812862c2fd2",
+              "pairs": 1,
+              "total": 8
+            },
+            {
+              "key": "xc5812862c2fdedge",
+              "pairs": 1,
+              "total": 2
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "test_id": "T10/core/72bb1e24d210bd74",
+      "family": "core",
+      "input": {
+        "events": [
+          {
+            "op": "put_left",
+            "id": "L0",
+            "key": "x0c20a48ec8200",
+            "time": 2,
+            "weight": 0
+          },
+          {
+            "op": "put_right",
+            "id": "R0",
+            "key": "x0c20a48ec8200",
+            "start": 1,
+            "end": 3,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "L1",
+            "key": "x0c20a48ec8201",
+            "time": 2,
+            "weight": 3
+          },
+          {
+            "op": "put_right",
+            "id": "R1",
+            "key": "x0c20a48ec8201",
+            "start": 1,
+            "end": 3,
+            "weight": 5
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "L2",
+            "key": "x0c20a48ec8202",
+            "time": 2,
+            "weight": 0
+          },
+          {
+            "op": "put_right",
+            "id": "R2",
+            "key": "x0c20a48ec8202",
+            "start": 1,
+            "end": 3,
+            "weight": 4
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "delete",
+            "side": "left",
+            "id": "L0"
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "null",
+            "key": null,
+            "time": 2,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_right",
+            "id": "edgeR",
+            "key": "x0c20a48ec820edge",
+            "start": 1,
+            "end": 3,
+            "weight": 2
+          },
+          {
+            "op": "put_left",
+            "id": "edgeL",
+            "key": "x0c20a48ec820edge",
+            "time": 3,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "edgeL",
+            "key": "x0c20a48ec820edge",
+            "time": 0,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "edgeL",
+            "key": "x0c20a48ec820edge",
+            "time": 1,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T10.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T10.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T10.bag_multiplicity",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "temporal-bag/1",
+        "result": [
+          [
+            {
+              "key": "x0c20a48ec8200",
+              "pairs": 1,
+              "total": 0
+            }
+          ],
+          [
+            {
+              "key": "x0c20a48ec8200",
+              "pairs": 1,
+              "total": 0
+            },
+            {
+              "key": "x0c20a48ec8201",
+              "pairs": 1,
+              "total": 15
+            }
+          ],
+          [
+            {
+              "key": "x0c20a48ec8200",
+              "pairs": 1,
+              "total": 0
+            },
+            {
+              "key": "x0c20a48ec8201",
+              "pairs": 1,
+              "total": 15
+            },
+            {
+              "key": "x0c20a48ec8202",
+              "pairs": 1,
+              "total": 0
+            }
+          ],
+          [
+            {
+              "key": "x0c20a48ec8201",
+              "pairs": 1,
+              "total": 15
+            },
+            {
+              "key": "x0c20a48ec8202",
+              "pairs": 1,
+              "total": 0
+            }
+          ],
+          [
+            {
+              "key": "x0c20a48ec8201",
+              "pairs": 1,
+              "total": 15
+            },
+            {
+              "key": "x0c20a48ec8202",
+              "pairs": 1,
+              "total": 0
+            }
+          ],
+          [
+            {
+              "key": "x0c20a48ec8201",
+              "pairs": 1,
+              "total": 15
+            },
+            {
+              "key": "x0c20a48ec8202",
+              "pairs": 1,
+              "total": 0
+            }
+          ],
+          [
+            {
+              "key": "x0c20a48ec8201",
+              "pairs": 1,
+              "total": 15
+            },
+            {
+              "key": "x0c20a48ec8202",
+              "pairs": 1,
+              "total": 0
+            }
+          ],
+          [
+            {
+              "key": "x0c20a48ec8201",
+              "pairs": 1,
+              "total": 15
+            },
+            {
+              "key": "x0c20a48ec8202",
+              "pairs": 1,
+              "total": 0
+            },
+            {
+              "key": "x0c20a48ec820edge",
+              "pairs": 1,
+              "total": 2
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "test_id": "T10/target/eceb0d9da9534876",
+      "family": "target",
+      "input": {
+        "events": [
+          {
+            "op": "put_left",
+            "id": "L0",
+            "key": "x393294f2542f",
+            "time": 2,
+            "weight": 2
+          },
+          {
+            "op": "put_right",
+            "id": "R0",
+            "key": "x393294f2542f",
+            "start": 1,
+            "end": 3,
+            "weight": 3
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "L1",
+            "key": "x393294f2542f",
+            "time": 2,
+            "weight": -2
+          },
+          {
+            "op": "put_right",
+            "id": "R1",
+            "key": "x393294f2542f",
+            "start": 1,
+            "end": 3,
+            "weight": 4
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "L2",
+            "key": "x393294f2542f",
+            "time": 2,
+            "weight": 4
+          },
+          {
+            "op": "put_right",
+            "id": "R2",
+            "key": "x393294f2542f",
+            "start": 1,
+            "end": 3,
+            "weight": 2
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "delete",
+            "side": "left",
+            "id": "L0"
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "null",
+            "key": null,
+            "time": 2,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_right",
+            "id": "edgeR",
+            "key": "x393294f2542fedge",
+            "start": 1,
+            "end": 3,
+            "weight": 2
+          },
+          {
+            "op": "put_left",
+            "id": "edgeL",
+            "key": "x393294f2542fedge",
+            "time": 3,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "edgeL",
+            "key": "x393294f2542fedge",
+            "time": 0,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "edgeL",
+            "key": "x393294f2542fedge",
+            "time": 1,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T10.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T10.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T10.bag_multiplicity",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "temporal-bag/1",
+        "result": [
+          [
+            {
+              "key": "x393294f2542f",
+              "pairs": 1,
+              "total": 6
+            }
+          ],
+          [
+            {
+              "key": "x393294f2542f",
+              "pairs": 4,
+              "total": 0
+            }
+          ],
+          [
+            {
+              "key": "x393294f2542f",
+              "pairs": 9,
+              "total": 36
+            }
+          ],
+          [
+            {
+              "key": "x393294f2542f",
+              "pairs": 6,
+              "total": 18
+            }
+          ],
+          [
+            {
+              "key": "x393294f2542f",
+              "pairs": 6,
+              "total": 18
+            }
+          ],
+          [
+            {
+              "key": "x393294f2542f",
+              "pairs": 6,
+              "total": 18
+            }
+          ],
+          [
+            {
+              "key": "x393294f2542f",
+              "pairs": 6,
+              "total": 18
+            }
+          ],
+          [
+            {
+              "key": "x393294f2542f",
+              "pairs": 6,
+              "total": 18
+            },
+            {
+              "key": "x393294f2542fedge",
+              "pairs": 1,
+              "total": 2
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "test_id": "T10/target/17db5be1778fe0b4",
+      "family": "target",
+      "input": {
+        "events": [
+          {
+            "op": "put_left",
+            "id": "L0",
+            "key": "x0a9671b38058",
+            "time": 2,
+            "weight": 0
+          },
+          {
+            "op": "put_right",
+            "id": "R0",
+            "key": "x0a9671b38058",
+            "start": 1,
+            "end": 3,
+            "weight": 0
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "L1",
+            "key": "x0a9671b38058",
+            "time": 2,
+            "weight": 1
+          },
+          {
+            "op": "put_right",
+            "id": "R1",
+            "key": "x0a9671b38058",
+            "start": 1,
+            "end": 3,
+            "weight": -1
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "L2",
+            "key": "x0a9671b38058",
+            "time": 2,
+            "weight": 0
+          },
+          {
+            "op": "put_right",
+            "id": "R2",
+            "key": "x0a9671b38058",
+            "start": 1,
+            "end": 3,
+            "weight": -3
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "delete",
+            "side": "left",
+            "id": "L0"
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "null",
+            "key": null,
+            "time": 2,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_right",
+            "id": "edgeR",
+            "key": "x0a9671b38058edge",
+            "start": 1,
+            "end": 3,
+            "weight": 2
+          },
+          {
+            "op": "put_left",
+            "id": "edgeL",
+            "key": "x0a9671b38058edge",
+            "time": 3,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "edgeL",
+            "key": "x0a9671b38058edge",
+            "time": 0,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "edgeL",
+            "key": "x0a9671b38058edge",
+            "time": 1,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T10.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T10.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T10.bag_multiplicity",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "temporal-bag/1",
+        "result": [
+          [
+            {
+              "key": "x0a9671b38058",
+              "pairs": 1,
+              "total": 0
+            }
+          ],
+          [
+            {
+              "key": "x0a9671b38058",
+              "pairs": 4,
+              "total": -1
+            }
+          ],
+          [
+            {
+              "key": "x0a9671b38058",
+              "pairs": 9,
+              "total": -4
+            }
+          ],
+          [
+            {
+              "key": "x0a9671b38058",
+              "pairs": 6,
+              "total": -4
+            }
+          ],
+          [
+            {
+              "key": "x0a9671b38058",
+              "pairs": 6,
+              "total": -4
+            }
+          ],
+          [
+            {
+              "key": "x0a9671b38058",
+              "pairs": 6,
+              "total": -4
+            }
+          ],
+          [
+            {
+              "key": "x0a9671b38058",
+              "pairs": 6,
+              "total": -4
+            }
+          ],
+          [
+            {
+              "key": "x0a9671b38058",
+              "pairs": 6,
+              "total": -4
+            },
+            {
+              "key": "x0a9671b38058edge",
+              "pairs": 1,
+              "total": 2
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "test_id": "T10/target/982494710196152e",
+      "family": "target",
+      "input": {
+        "events": [
+          {
+            "op": "put_left",
+            "id": "L0",
+            "key": "xd11d6b2e78e7",
+            "time": 2,
+            "weight": -1
+          },
+          {
+            "op": "put_right",
+            "id": "R0",
+            "key": "xd11d6b2e78e7",
+            "start": 1,
+            "end": 3,
+            "weight": -2
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "L1",
+            "key": "xd11d6b2e78e7",
+            "time": 2,
+            "weight": -2
+          },
+          {
+            "op": "put_right",
+            "id": "R1",
+            "key": "xd11d6b2e78e7",
+            "start": 1,
+            "end": 3,
+            "weight": -3
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "L2",
+            "key": "xd11d6b2e78e7",
+            "time": 2,
+            "weight": -1
+          },
+          {
+            "op": "put_right",
+            "id": "R2",
+            "key": "xd11d6b2e78e7",
+            "start": 1,
+            "end": 3,
+            "weight": 5
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "delete",
+            "side": "left",
+            "id": "L0"
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "null",
+            "key": null,
+            "time": 2,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_right",
+            "id": "edgeR",
+            "key": "xd11d6b2e78e7edge",
+            "start": 1,
+            "end": 3,
+            "weight": 2
+          },
+          {
+            "op": "put_left",
+            "id": "edgeL",
+            "key": "xd11d6b2e78e7edge",
+            "time": 3,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "edgeL",
+            "key": "xd11d6b2e78e7edge",
+            "time": 0,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "edgeL",
+            "key": "xd11d6b2e78e7edge",
+            "time": 1,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T10.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T10.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T10.bag_multiplicity",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "temporal-bag/1",
+        "result": [
+          [
+            {
+              "key": "xd11d6b2e78e7",
+              "pairs": 1,
+              "total": 2
+            }
+          ],
+          [
+            {
+              "key": "xd11d6b2e78e7",
+              "pairs": 4,
+              "total": 15
+            }
+          ],
+          [
+            {
+              "key": "xd11d6b2e78e7",
+              "pairs": 9,
+              "total": 0
+            }
+          ],
+          [
+            {
+              "key": "xd11d6b2e78e7",
+              "pairs": 6,
+              "total": 0
+            }
+          ],
+          [
+            {
+              "key": "xd11d6b2e78e7",
+              "pairs": 6,
+              "total": 0
+            }
+          ],
+          [
+            {
+              "key": "xd11d6b2e78e7",
+              "pairs": 6,
+              "total": 0
+            }
+          ],
+          [
+            {
+              "key": "xd11d6b2e78e7",
+              "pairs": 6,
+              "total": 0
+            }
+          ],
+          [
+            {
+              "key": "xd11d6b2e78e7",
+              "pairs": 6,
+              "total": 0
+            },
+            {
+              "key": "xd11d6b2e78e7edge",
+              "pairs": 1,
+              "total": 2
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "test_id": "T10/target/92cf888cb177ad60",
+      "family": "target",
+      "input": {
+        "events": [
+          {
+            "op": "put_left",
+            "id": "L0",
+            "key": "xaf70653ce330",
+            "time": 2,
+            "weight": 4
+          },
+          {
+            "op": "put_right",
+            "id": "R0",
+            "key": "xaf70653ce330",
+            "start": 1,
+            "end": 3,
+            "weight": 0
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "L1",
+            "key": "xaf70653ce330",
+            "time": 2,
+            "weight": 1
+          },
+          {
+            "op": "put_right",
+            "id": "R1",
+            "key": "xaf70653ce330",
+            "start": 1,
+            "end": 3,
+            "weight": 5
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "L2",
+            "key": "xaf70653ce330",
+            "time": 2,
+            "weight": 1
+          },
+          {
+            "op": "put_right",
+            "id": "R2",
+            "key": "xaf70653ce330",
+            "start": 1,
+            "end": 3,
+            "weight": 3
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "delete",
+            "side": "left",
+            "id": "L0"
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "null",
+            "key": null,
+            "time": 2,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_right",
+            "id": "edgeR",
+            "key": "xaf70653ce330edge",
+            "start": 1,
+            "end": 3,
+            "weight": 2
+          },
+          {
+            "op": "put_left",
+            "id": "edgeL",
+            "key": "xaf70653ce330edge",
+            "time": 3,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "edgeL",
+            "key": "xaf70653ce330edge",
+            "time": 0,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "edgeL",
+            "key": "xaf70653ce330edge",
+            "time": 1,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T10.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T10.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T10.bag_multiplicity",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "temporal-bag/1",
+        "result": [
+          [
+            {
+              "key": "xaf70653ce330",
+              "pairs": 1,
+              "total": 0
+            }
+          ],
+          [
+            {
+              "key": "xaf70653ce330",
+              "pairs": 4,
+              "total": 25
+            }
+          ],
+          [
+            {
+              "key": "xaf70653ce330",
+              "pairs": 9,
+              "total": 48
+            }
+          ],
+          [
+            {
+              "key": "xaf70653ce330",
+              "pairs": 6,
+              "total": 16
+            }
+          ],
+          [
+            {
+              "key": "xaf70653ce330",
+              "pairs": 6,
+              "total": 16
+            }
+          ],
+          [
+            {
+              "key": "xaf70653ce330",
+              "pairs": 6,
+              "total": 16
+            }
+          ],
+          [
+            {
+              "key": "xaf70653ce330",
+              "pairs": 6,
+              "total": 16
+            }
+          ],
+          [
+            {
+              "key": "xaf70653ce330",
+              "pairs": 6,
+              "total": 16
+            },
+            {
+              "key": "xaf70653ce330edge",
+              "pairs": 1,
+              "total": 2
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "test_id": "T10/target/4398fe261b5a4f95",
+      "family": "target",
+      "input": {
+        "events": [
+          {
+            "op": "put_left",
+            "id": "L0",
+            "key": "x113590c11d4f",
+            "time": 2,
+            "weight": 3
+          },
+          {
+            "op": "put_right",
+            "id": "R0",
+            "key": "x113590c11d4f",
+            "start": 1,
+            "end": 3,
+            "weight": -1
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "L1",
+            "key": "x113590c11d4f",
+            "time": 2,
+            "weight": 5
+          },
+          {
+            "op": "put_right",
+            "id": "R1",
+            "key": "x113590c11d4f",
+            "start": 1,
+            "end": 3,
+            "weight": 4
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "L2",
+            "key": "x113590c11d4f",
+            "time": 2,
+            "weight": -2
+          },
+          {
+            "op": "put_right",
+            "id": "R2",
+            "key": "x113590c11d4f",
+            "start": 1,
+            "end": 3,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "delete",
+            "side": "left",
+            "id": "L0"
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "null",
+            "key": null,
+            "time": 2,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_right",
+            "id": "edgeR",
+            "key": "x113590c11d4fedge",
+            "start": 1,
+            "end": 3,
+            "weight": 2
+          },
+          {
+            "op": "put_left",
+            "id": "edgeL",
+            "key": "x113590c11d4fedge",
+            "time": 3,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "edgeL",
+            "key": "x113590c11d4fedge",
+            "time": 0,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "edgeL",
+            "key": "x113590c11d4fedge",
+            "time": 1,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T10.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T10.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T10.bag_multiplicity",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "temporal-bag/1",
+        "result": [
+          [
+            {
+              "key": "x113590c11d4f",
+              "pairs": 1,
+              "total": -3
+            }
+          ],
+          [
+            {
+              "key": "x113590c11d4f",
+              "pairs": 4,
+              "total": 24
+            }
+          ],
+          [
+            {
+              "key": "x113590c11d4f",
+              "pairs": 9,
+              "total": 24
+            }
+          ],
+          [
+            {
+              "key": "x113590c11d4f",
+              "pairs": 6,
+              "total": 12
+            }
+          ],
+          [
+            {
+              "key": "x113590c11d4f",
+              "pairs": 6,
+              "total": 12
+            }
+          ],
+          [
+            {
+              "key": "x113590c11d4f",
+              "pairs": 6,
+              "total": 12
+            }
+          ],
+          [
+            {
+              "key": "x113590c11d4f",
+              "pairs": 6,
+              "total": 12
+            }
+          ],
+          [
+            {
+              "key": "x113590c11d4f",
+              "pairs": 6,
+              "total": 12
+            },
+            {
+              "key": "x113590c11d4fedge",
+              "pairs": 1,
+              "total": 2
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "test_id": "T10/target/a66d0a76887f5e46",
+      "family": "target",
+      "input": {
+        "events": [
+          {
+            "op": "put_left",
+            "id": "L0",
+            "key": "x5cd97cb7065e",
+            "time": 2,
+            "weight": -2
+          },
+          {
+            "op": "put_right",
+            "id": "R0",
+            "key": "x5cd97cb7065e",
+            "start": 1,
+            "end": 3,
+            "weight": 0
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "L1",
+            "key": "x5cd97cb7065e",
+            "time": 2,
+            "weight": -3
+          },
+          {
+            "op": "put_right",
+            "id": "R1",
+            "key": "x5cd97cb7065e",
+            "start": 1,
+            "end": 3,
+            "weight": 4
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "L2",
+            "key": "x5cd97cb7065e",
+            "time": 2,
+            "weight": 1
+          },
+          {
+            "op": "put_right",
+            "id": "R2",
+            "key": "x5cd97cb7065e",
+            "start": 1,
+            "end": 3,
+            "weight": 0
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "delete",
+            "side": "left",
+            "id": "L0"
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "null",
+            "key": null,
+            "time": 2,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_right",
+            "id": "edgeR",
+            "key": "x5cd97cb7065eedge",
+            "start": 1,
+            "end": 3,
+            "weight": 2
+          },
+          {
+            "op": "put_left",
+            "id": "edgeL",
+            "key": "x5cd97cb7065eedge",
+            "time": 3,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "edgeL",
+            "key": "x5cd97cb7065eedge",
+            "time": 0,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "edgeL",
+            "key": "x5cd97cb7065eedge",
+            "time": 1,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T10.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T10.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T10.bag_multiplicity",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "temporal-bag/1",
+        "result": [
+          [
+            {
+              "key": "x5cd97cb7065e",
+              "pairs": 1,
+              "total": 0
+            }
+          ],
+          [
+            {
+              "key": "x5cd97cb7065e",
+              "pairs": 4,
+              "total": -20
+            }
+          ],
+          [
+            {
+              "key": "x5cd97cb7065e",
+              "pairs": 9,
+              "total": -16
+            }
+          ],
+          [
+            {
+              "key": "x5cd97cb7065e",
+              "pairs": 6,
+              "total": -8
+            }
+          ],
+          [
+            {
+              "key": "x5cd97cb7065e",
+              "pairs": 6,
+              "total": -8
+            }
+          ],
+          [
+            {
+              "key": "x5cd97cb7065e",
+              "pairs": 6,
+              "total": -8
+            }
+          ],
+          [
+            {
+              "key": "x5cd97cb7065e",
+              "pairs": 6,
+              "total": -8
+            }
+          ],
+          [
+            {
+              "key": "x5cd97cb7065e",
+              "pairs": 6,
+              "total": -8
+            },
+            {
+              "key": "x5cd97cb7065eedge",
+              "pairs": 1,
+              "total": 2
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "test_id": "T10/target/7b417bc4faf28de6",
+      "family": "target",
+      "input": {
+        "events": [
+          {
+            "op": "put_left",
+            "id": "L0",
+            "key": "xca77d9d26855",
+            "time": 2,
+            "weight": -2
+          },
+          {
+            "op": "put_right",
+            "id": "R0",
+            "key": "xca77d9d26855",
+            "start": 1,
+            "end": 3,
+            "weight": -1
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "L1",
+            "key": "xca77d9d26855",
+            "time": 2,
+            "weight": 4
+          },
+          {
+            "op": "put_right",
+            "id": "R1",
+            "key": "xca77d9d26855",
+            "start": 1,
+            "end": 3,
+            "weight": 5
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "L2",
+            "key": "xca77d9d26855",
+            "time": 2,
+            "weight": 1
+          },
+          {
+            "op": "put_right",
+            "id": "R2",
+            "key": "xca77d9d26855",
+            "start": 1,
+            "end": 3,
+            "weight": 5
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "delete",
+            "side": "left",
+            "id": "L0"
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "null",
+            "key": null,
+            "time": 2,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_right",
+            "id": "edgeR",
+            "key": "xca77d9d26855edge",
+            "start": 1,
+            "end": 3,
+            "weight": 2
+          },
+          {
+            "op": "put_left",
+            "id": "edgeL",
+            "key": "xca77d9d26855edge",
+            "time": 3,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "edgeL",
+            "key": "xca77d9d26855edge",
+            "time": 0,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "edgeL",
+            "key": "xca77d9d26855edge",
+            "time": 1,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T10.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T10.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T10.bag_multiplicity",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "temporal-bag/1",
+        "result": [
+          [
+            {
+              "key": "xca77d9d26855",
+              "pairs": 1,
+              "total": 2
+            }
+          ],
+          [
+            {
+              "key": "xca77d9d26855",
+              "pairs": 4,
+              "total": 8
+            }
+          ],
+          [
+            {
+              "key": "xca77d9d26855",
+              "pairs": 9,
+              "total": 27
+            }
+          ],
+          [
+            {
+              "key": "xca77d9d26855",
+              "pairs": 6,
+              "total": 45
+            }
+          ],
+          [
+            {
+              "key": "xca77d9d26855",
+              "pairs": 6,
+              "total": 45
+            }
+          ],
+          [
+            {
+              "key": "xca77d9d26855",
+              "pairs": 6,
+              "total": 45
+            }
+          ],
+          [
+            {
+              "key": "xca77d9d26855",
+              "pairs": 6,
+              "total": 45
+            }
+          ],
+          [
+            {
+              "key": "xca77d9d26855",
+              "pairs": 6,
+              "total": 45
+            },
+            {
+              "key": "xca77d9d26855edge",
+              "pairs": 1,
+              "total": 2
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "test_id": "T10/target/9c06fc3e0f122f88",
+      "family": "target",
+      "input": {
+        "events": [
+          {
+            "op": "put_left",
+            "id": "L0",
+            "key": "x76ab88d9276d",
+            "time": 2,
+            "weight": 5
+          },
+          {
+            "op": "put_right",
+            "id": "R0",
+            "key": "x76ab88d9276d",
+            "start": 1,
+            "end": 3,
+            "weight": 0
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "L1",
+            "key": "x76ab88d9276d",
+            "time": 2,
+            "weight": 4
+          },
+          {
+            "op": "put_right",
+            "id": "R1",
+            "key": "x76ab88d9276d",
+            "start": 1,
+            "end": 3,
+            "weight": -2
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "L2",
+            "key": "x76ab88d9276d",
+            "time": 2,
+            "weight": -3
+          },
+          {
+            "op": "put_right",
+            "id": "R2",
+            "key": "x76ab88d9276d",
+            "start": 1,
+            "end": 3,
+            "weight": -1
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "delete",
+            "side": "left",
+            "id": "L0"
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "null",
+            "key": null,
+            "time": 2,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_right",
+            "id": "edgeR",
+            "key": "x76ab88d9276dedge",
+            "start": 1,
+            "end": 3,
+            "weight": 2
+          },
+          {
+            "op": "put_left",
+            "id": "edgeL",
+            "key": "x76ab88d9276dedge",
+            "time": 3,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "edgeL",
+            "key": "x76ab88d9276dedge",
+            "time": 0,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "edgeL",
+            "key": "x76ab88d9276dedge",
+            "time": 1,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T10.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T10.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T10.bag_multiplicity",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "temporal-bag/1",
+        "result": [
+          [
+            {
+              "key": "x76ab88d9276d",
+              "pairs": 1,
+              "total": 0
+            }
+          ],
+          [
+            {
+              "key": "x76ab88d9276d",
+              "pairs": 4,
+              "total": -18
+            }
+          ],
+          [
+            {
+              "key": "x76ab88d9276d",
+              "pairs": 9,
+              "total": -18
+            }
+          ],
+          [
+            {
+              "key": "x76ab88d9276d",
+              "pairs": 6,
+              "total": -3
+            }
+          ],
+          [
+            {
+              "key": "x76ab88d9276d",
+              "pairs": 6,
+              "total": -3
+            }
+          ],
+          [
+            {
+              "key": "x76ab88d9276d",
+              "pairs": 6,
+              "total": -3
+            }
+          ],
+          [
+            {
+              "key": "x76ab88d9276d",
+              "pairs": 6,
+              "total": -3
+            }
+          ],
+          [
+            {
+              "key": "x76ab88d9276d",
+              "pairs": 6,
+              "total": -3
+            },
+            {
+              "key": "x76ab88d9276dedge",
+              "pairs": 1,
+              "total": 2
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "test_id": "T10/target/eec1ee357f5ad31b",
+      "family": "target",
+      "input": {
+        "events": [
+          {
+            "op": "put_left",
+            "id": "L0",
+            "key": "xc3fd61d2f437",
+            "time": 2,
+            "weight": 3
+          },
+          {
+            "op": "put_right",
+            "id": "R0",
+            "key": "xc3fd61d2f437",
+            "start": 1,
+            "end": 3,
+            "weight": 0
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "L1",
+            "key": "xc3fd61d2f437",
+            "time": 2,
+            "weight": 5
+          },
+          {
+            "op": "put_right",
+            "id": "R1",
+            "key": "xc3fd61d2f437",
+            "start": 1,
+            "end": 3,
+            "weight": 3
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "L2",
+            "key": "xc3fd61d2f437",
+            "time": 2,
+            "weight": 0
+          },
+          {
+            "op": "put_right",
+            "id": "R2",
+            "key": "xc3fd61d2f437",
+            "start": 1,
+            "end": 3,
+            "weight": 3
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "delete",
+            "side": "left",
+            "id": "L0"
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "null",
+            "key": null,
+            "time": 2,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_right",
+            "id": "edgeR",
+            "key": "xc3fd61d2f437edge",
+            "start": 1,
+            "end": 3,
+            "weight": 2
+          },
+          {
+            "op": "put_left",
+            "id": "edgeL",
+            "key": "xc3fd61d2f437edge",
+            "time": 3,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "edgeL",
+            "key": "xc3fd61d2f437edge",
+            "time": 0,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "edgeL",
+            "key": "xc3fd61d2f437edge",
+            "time": 1,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T10.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T10.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T10.bag_multiplicity",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "temporal-bag/1",
+        "result": [
+          [
+            {
+              "key": "xc3fd61d2f437",
+              "pairs": 1,
+              "total": 0
+            }
+          ],
+          [
+            {
+              "key": "xc3fd61d2f437",
+              "pairs": 4,
+              "total": 24
+            }
+          ],
+          [
+            {
+              "key": "xc3fd61d2f437",
+              "pairs": 9,
+              "total": 48
+            }
+          ],
+          [
+            {
+              "key": "xc3fd61d2f437",
+              "pairs": 6,
+              "total": 30
+            }
+          ],
+          [
+            {
+              "key": "xc3fd61d2f437",
+              "pairs": 6,
+              "total": 30
+            }
+          ],
+          [
+            {
+              "key": "xc3fd61d2f437",
+              "pairs": 6,
+              "total": 30
+            }
+          ],
+          [
+            {
+              "key": "xc3fd61d2f437",
+              "pairs": 6,
+              "total": 30
+            }
+          ],
+          [
+            {
+              "key": "xc3fd61d2f437",
+              "pairs": 6,
+              "total": 30
+            },
+            {
+              "key": "xc3fd61d2f437edge",
+              "pairs": 1,
+              "total": 2
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "test_id": "T10/target/9a6b9594fae30494",
+      "family": "target",
+      "input": {
+        "events": [
+          {
+            "op": "put_left",
+            "id": "L0",
+            "key": "x01635b22e831",
+            "time": 2,
+            "weight": -3
+          },
+          {
+            "op": "put_right",
+            "id": "R0",
+            "key": "x01635b22e831",
+            "start": 1,
+            "end": 3,
+            "weight": 5
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "L1",
+            "key": "x01635b22e831",
+            "time": 2,
+            "weight": 4
+          },
+          {
+            "op": "put_right",
+            "id": "R1",
+            "key": "x01635b22e831",
+            "start": 1,
+            "end": 3,
+            "weight": -3
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "L2",
+            "key": "x01635b22e831",
+            "time": 2,
+            "weight": -3
+          },
+          {
+            "op": "put_right",
+            "id": "R2",
+            "key": "x01635b22e831",
+            "start": 1,
+            "end": 3,
+            "weight": 4
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "delete",
+            "side": "left",
+            "id": "L0"
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "null",
+            "key": null,
+            "time": 2,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_right",
+            "id": "edgeR",
+            "key": "x01635b22e831edge",
+            "start": 1,
+            "end": 3,
+            "weight": 2
+          },
+          {
+            "op": "put_left",
+            "id": "edgeL",
+            "key": "x01635b22e831edge",
+            "time": 3,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "edgeL",
+            "key": "x01635b22e831edge",
+            "time": 0,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "edgeL",
+            "key": "x01635b22e831edge",
+            "time": 1,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T10.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T10.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T10.bag_multiplicity",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "temporal-bag/1",
+        "result": [
+          [
+            {
+              "key": "x01635b22e831",
+              "pairs": 1,
+              "total": -15
+            }
+          ],
+          [
+            {
+              "key": "x01635b22e831",
+              "pairs": 4,
+              "total": 2
+            }
+          ],
+          [
+            {
+              "key": "x01635b22e831",
+              "pairs": 9,
+              "total": -12
+            }
+          ],
+          [
+            {
+              "key": "x01635b22e831",
+              "pairs": 6,
+              "total": 6
+            }
+          ],
+          [
+            {
+              "key": "x01635b22e831",
+              "pairs": 6,
+              "total": 6
+            }
+          ],
+          [
+            {
+              "key": "x01635b22e831",
+              "pairs": 6,
+              "total": 6
+            }
+          ],
+          [
+            {
+              "key": "x01635b22e831",
+              "pairs": 6,
+              "total": 6
+            }
+          ],
+          [
+            {
+              "key": "x01635b22e831",
+              "pairs": 6,
+              "total": 6
+            },
+            {
+              "key": "x01635b22e831edge",
+              "pairs": 1,
+              "total": 2
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "test_id": "T10/target/7189d571056c44cd",
+      "family": "target",
+      "input": {
+        "events": [
+          {
+            "op": "put_left",
+            "id": "L0",
+            "key": "xe53712b2a310",
+            "time": 2,
+            "weight": 0
+          },
+          {
+            "op": "put_right",
+            "id": "R0",
+            "key": "xe53712b2a310",
+            "start": 1,
+            "end": 3,
+            "weight": -2
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "L1",
+            "key": "xe53712b2a310",
+            "time": 2,
+            "weight": -3
+          },
+          {
+            "op": "put_right",
+            "id": "R1",
+            "key": "xe53712b2a310",
+            "start": 1,
+            "end": 3,
+            "weight": -1
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "L2",
+            "key": "xe53712b2a310",
+            "time": 2,
+            "weight": 1
+          },
+          {
+            "op": "put_right",
+            "id": "R2",
+            "key": "xe53712b2a310",
+            "start": 1,
+            "end": 3,
+            "weight": -2
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "delete",
+            "side": "left",
+            "id": "L0"
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "null",
+            "key": null,
+            "time": 2,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_right",
+            "id": "edgeR",
+            "key": "xe53712b2a310edge",
+            "start": 1,
+            "end": 3,
+            "weight": 2
+          },
+          {
+            "op": "put_left",
+            "id": "edgeL",
+            "key": "xe53712b2a310edge",
+            "time": 3,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "edgeL",
+            "key": "xe53712b2a310edge",
+            "time": 0,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "edgeL",
+            "key": "xe53712b2a310edge",
+            "time": 1,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T10.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T10.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T10.bag_multiplicity",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "temporal-bag/1",
+        "result": [
+          [
+            {
+              "key": "xe53712b2a310",
+              "pairs": 1,
+              "total": 0
+            }
+          ],
+          [
+            {
+              "key": "xe53712b2a310",
+              "pairs": 4,
+              "total": 9
+            }
+          ],
+          [
+            {
+              "key": "xe53712b2a310",
+              "pairs": 9,
+              "total": 10
+            }
+          ],
+          [
+            {
+              "key": "xe53712b2a310",
+              "pairs": 6,
+              "total": 10
+            }
+          ],
+          [
+            {
+              "key": "xe53712b2a310",
+              "pairs": 6,
+              "total": 10
+            }
+          ],
+          [
+            {
+              "key": "xe53712b2a310",
+              "pairs": 6,
+              "total": 10
+            }
+          ],
+          [
+            {
+              "key": "xe53712b2a310",
+              "pairs": 6,
+              "total": 10
+            }
+          ],
+          [
+            {
+              "key": "xe53712b2a310",
+              "pairs": 6,
+              "total": 10
+            },
+            {
+              "key": "xe53712b2a310edge",
+              "pairs": 1,
+              "total": 2
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "test_id": "T10/target/065711211bb6b3a0",
+      "family": "target",
+      "input": {
+        "events": [
+          {
+            "op": "put_left",
+            "id": "L0",
+            "key": "x8e5278911df4",
+            "time": 2,
+            "weight": 5
+          },
+          {
+            "op": "put_right",
+            "id": "R0",
+            "key": "x8e5278911df4",
+            "start": 1,
+            "end": 3,
+            "weight": 0
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "L1",
+            "key": "x8e5278911df4",
+            "time": 2,
+            "weight": 1
+          },
+          {
+            "op": "put_right",
+            "id": "R1",
+            "key": "x8e5278911df4",
+            "start": 1,
+            "end": 3,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "L2",
+            "key": "x8e5278911df4",
+            "time": 2,
+            "weight": 3
+          },
+          {
+            "op": "put_right",
+            "id": "R2",
+            "key": "x8e5278911df4",
+            "start": 1,
+            "end": 3,
+            "weight": 0
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "delete",
+            "side": "left",
+            "id": "L0"
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "null",
+            "key": null,
+            "time": 2,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_right",
+            "id": "edgeR",
+            "key": "x8e5278911df4edge",
+            "start": 1,
+            "end": 3,
+            "weight": 2
+          },
+          {
+            "op": "put_left",
+            "id": "edgeL",
+            "key": "x8e5278911df4edge",
+            "time": 3,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "edgeL",
+            "key": "x8e5278911df4edge",
+            "time": 0,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          },
+          {
+            "op": "put_left",
+            "id": "edgeL",
+            "key": "x8e5278911df4edge",
+            "time": 1,
+            "weight": 1
+          },
+          {
+            "op": "query"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T10.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T10.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T10.bag_multiplicity",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "temporal-bag/1",
+        "result": [
+          [
+            {
+              "key": "x8e5278911df4",
+              "pairs": 1,
+              "total": 0
+            }
+          ],
+          [
+            {
+              "key": "x8e5278911df4",
+              "pairs": 4,
+              "total": 6
+            }
+          ],
+          [
+            {
+              "key": "x8e5278911df4",
+              "pairs": 9,
+              "total": 9
+            }
+          ],
+          [
+            {
+              "key": "x8e5278911df4",
+              "pairs": 6,
+              "total": 4
+            }
+          ],
+          [
+            {
+              "key": "x8e5278911df4",
+              "pairs": 6,
+              "total": 4
+            }
+          ],
+          [
+            {
+              "key": "x8e5278911df4",
+              "pairs": 6,
+              "total": 4
+            }
+          ],
+          [
+            {
+              "key": "x8e5278911df4",
+              "pairs": 6,
+              "total": 4
+            }
+          ],
+          [
+            {
+              "key": "x8e5278911df4",
+              "pairs": 6,
+              "total": 4
+            },
+            {
+              "key": "x8e5278911df4edge",
+              "pairs": 1,
+              "total": 2
+            }
+          ]
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,2269 @@
+{
+  "private": true,
+  "task_id": "T04",
+  "requirement_ids": {
+    "core": "T04.core",
+    "schema": "T04.schema",
+    "consequential": "T04.atomic_rollback"
+  },
+  "tests": [
+    {
+      "test_id": "T04/core/8e593f6d5a1346e8",
+      "family": "core",
+      "input": {
+        "document": {
+          "x": 4,
+          "a": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "obj": {
+            "name": "xbaba0d737fc6"
+          },
+          "flag": true
+        },
+        "transactions": [
+          [
+            {
+              "op": "assert",
+              "path": [
+                "flag"
+              ],
+              "value": 1
+            },
+            {
+              "op": "set",
+              "path": [
+                "x"
+              ],
+              "value": -100
+            }
+          ]
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T04.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T04.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T04.atomic_rollback",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "document-txn/2",
+        "result": {
+          "document": {
+            "x": 4,
+            "a": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "obj": {
+              "name": "xbaba0d737fc6"
+            },
+            "flag": true
+          },
+          "status": [
+            "error"
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T04/core/1d75103f3e735904",
+      "family": "core",
+      "input": {
+        "document": {
+          "x": 5,
+          "a": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "obj": {
+            "name": "xd54a1619a63b"
+          },
+          "flag": true
+        },
+        "transactions": [
+          [
+            {
+              "op": "set",
+              "path": [
+                "x"
+              ],
+              "value": 4
+            },
+            {
+              "op": "splice",
+              "path": [
+                "a"
+              ],
+              "start": 0,
+              "delete": 0,
+              "items": [
+                1
+              ]
+            },
+            {
+              "op": "batch",
+              "ops": [
+                {
+                  "op": "move",
+                  "from": [
+                    "a",
+                    0
+                  ],
+                  "to": [
+                    "a",
+                    1
+                  ]
+                },
+                {
+                  "op": "set",
+                  "path": [
+                    "obj",
+                    "extra"
+                  ],
+                  "value": "xd54a1619a63b"
+                }
+              ]
+            }
+          ]
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T04.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T04.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T04.atomic_rollback",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "document-txn/2",
+        "result": {
+          "document": {
+            "x": 4,
+            "a": [
+              1,
+              1,
+              3,
+              4
+            ],
+            "obj": {
+              "name": "xd54a1619a63b",
+              "extra": "xd54a1619a63b"
+            },
+            "flag": true
+          },
+          "status": [
+            "ok"
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T04/core/358be111df2c6161",
+      "family": "core",
+      "input": {
+        "document": {
+          "x": 4,
+          "a": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "obj": {
+            "name": "x6b138229b683"
+          },
+          "flag": true
+        },
+        "transactions": [
+          [
+            {
+              "op": "set",
+              "path": [
+                "x"
+              ],
+              "value": 2
+            },
+            {
+              "op": "splice",
+              "path": [
+                "a"
+              ],
+              "start": 0,
+              "delete": 0,
+              "items": [
+                2
+              ]
+            },
+            {
+              "op": "batch",
+              "ops": [
+                {
+                  "op": "move",
+                  "from": [
+                    "a",
+                    0
+                  ],
+                  "to": [
+                    "a",
+                    1
+                  ]
+                },
+                {
+                  "op": "set",
+                  "path": [
+                    "obj",
+                    "extra"
+                  ],
+                  "value": "x6b138229b683"
+                }
+              ]
+            }
+          ]
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T04.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T04.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T04.atomic_rollback",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "document-txn/2",
+        "result": {
+          "document": {
+            "x": 2,
+            "a": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "obj": {
+              "name": "x6b138229b683",
+              "extra": "x6b138229b683"
+            },
+            "flag": true
+          },
+          "status": [
+            "ok"
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T04/core/120ab452329edbaf",
+      "family": "core",
+      "input": {
+        "document": {
+          "x": 8,
+          "a": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "obj": {
+            "name": "x08cf665ab152"
+          },
+          "flag": true
+        },
+        "transactions": [
+          [
+            {
+              "op": "assert",
+              "path": [
+                "flag"
+              ],
+              "value": 1
+            },
+            {
+              "op": "set",
+              "path": [
+                "x"
+              ],
+              "value": -100
+            }
+          ]
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T04.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T04.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T04.atomic_rollback",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "document-txn/2",
+        "result": {
+          "document": {
+            "x": 8,
+            "a": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "obj": {
+              "name": "x08cf665ab152"
+            },
+            "flag": true
+          },
+          "status": [
+            "error"
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T04/core/97b4be6c0e91840d",
+      "family": "core",
+      "input": {
+        "document": {
+          "x": 9,
+          "a": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "obj": {
+            "name": "x0054bbee6948"
+          },
+          "flag": true
+        },
+        "transactions": [
+          [
+            {
+              "op": "set",
+              "path": [
+                "x"
+              ],
+              "value": 13
+            },
+            {
+              "op": "splice",
+              "path": [
+                "a"
+              ],
+              "start": 0,
+              "delete": 0,
+              "items": [
+                1
+              ]
+            },
+            {
+              "op": "batch",
+              "ops": [
+                {
+                  "op": "move",
+                  "from": [
+                    "a",
+                    0
+                  ],
+                  "to": [
+                    "a",
+                    1
+                  ]
+                },
+                {
+                  "op": "set",
+                  "path": [
+                    "obj",
+                    "extra"
+                  ],
+                  "value": "x0054bbee6948"
+                }
+              ]
+            }
+          ]
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T04.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T04.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T04.atomic_rollback",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "document-txn/2",
+        "result": {
+          "document": {
+            "x": 13,
+            "a": [
+              1,
+              1,
+              3,
+              4
+            ],
+            "obj": {
+              "name": "x0054bbee6948",
+              "extra": "x0054bbee6948"
+            },
+            "flag": true
+          },
+          "status": [
+            "ok"
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T04/core/4e747bfc13c50fc1",
+      "family": "core",
+      "input": {
+        "document": {
+          "x": 10,
+          "a": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "obj": {
+            "name": "xd2cb2606f15d"
+          },
+          "flag": true
+        },
+        "transactions": [
+          [
+            {
+              "op": "assert",
+              "path": [
+                "flag"
+              ],
+              "value": 1
+            },
+            {
+              "op": "set",
+              "path": [
+                "x"
+              ],
+              "value": -100
+            }
+          ]
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T04.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T04.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T04.atomic_rollback",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "document-txn/2",
+        "result": {
+          "document": {
+            "x": 10,
+            "a": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "obj": {
+              "name": "xd2cb2606f15d"
+            },
+            "flag": true
+          },
+          "status": [
+            "error"
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T04/core/685366956feda698",
+      "family": "core",
+      "input": {
+        "document": {
+          "x": 8,
+          "a": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "obj": {
+            "name": "xc485417d2510"
+          },
+          "flag": true
+        },
+        "transactions": [
+          [
+            {
+              "op": "set",
+              "path": [
+                "x"
+              ],
+              "value": 14
+            },
+            {
+              "op": "splice",
+              "path": [
+                "a"
+              ],
+              "start": 0,
+              "delete": 0,
+              "items": [
+                1
+              ]
+            },
+            {
+              "op": "batch",
+              "ops": [
+                {
+                  "op": "move",
+                  "from": [
+                    "a",
+                    0
+                  ],
+                  "to": [
+                    "a",
+                    1
+                  ]
+                },
+                {
+                  "op": "set",
+                  "path": [
+                    "obj",
+                    "extra"
+                  ],
+                  "value": "xc485417d2510"
+                }
+              ]
+            }
+          ]
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T04.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T04.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T04.atomic_rollback",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "document-txn/2",
+        "result": {
+          "document": {
+            "x": 14,
+            "a": [
+              1,
+              1,
+              3,
+              4
+            ],
+            "obj": {
+              "name": "xc485417d2510",
+              "extra": "xc485417d2510"
+            },
+            "flag": true
+          },
+          "status": [
+            "ok"
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T04/core/7e7322b28c48e920",
+      "family": "core",
+      "input": {
+        "document": {
+          "x": 9,
+          "a": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "obj": {
+            "name": "xb579543e45e1"
+          },
+          "flag": true
+        },
+        "transactions": [
+          [
+            {
+              "op": "assert",
+              "path": [
+                "flag"
+              ],
+              "value": 1
+            },
+            {
+              "op": "set",
+              "path": [
+                "x"
+              ],
+              "value": -100
+            }
+          ]
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T04.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T04.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T04.atomic_rollback",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "document-txn/2",
+        "result": {
+          "document": {
+            "x": 9,
+            "a": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "obj": {
+              "name": "xb579543e45e1"
+            },
+            "flag": true
+          },
+          "status": [
+            "error"
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T04/core/ef0f4909fd36982d",
+      "family": "core",
+      "input": {
+        "document": {
+          "x": 2,
+          "a": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "obj": {
+            "name": "xc2ae809e50c5"
+          },
+          "flag": true
+        },
+        "transactions": [
+          [
+            {
+              "op": "assert",
+              "path": [
+                "flag"
+              ],
+              "value": 1
+            },
+            {
+              "op": "set",
+              "path": [
+                "x"
+              ],
+              "value": -100
+            }
+          ]
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T04.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T04.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T04.atomic_rollback",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "document-txn/2",
+        "result": {
+          "document": {
+            "x": 2,
+            "a": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "obj": {
+              "name": "xc2ae809e50c5"
+            },
+            "flag": true
+          },
+          "status": [
+            "error"
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T04/core/2c540750b4868019",
+      "family": "core",
+      "input": {
+        "document": {
+          "x": 9,
+          "a": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "obj": {
+            "name": "x60f79484fffc"
+          },
+          "flag": true
+        },
+        "transactions": [
+          [
+            {
+              "op": "set",
+              "path": [
+                "x"
+              ],
+              "value": 8
+            },
+            {
+              "op": "splice",
+              "path": [
+                "a"
+              ],
+              "start": 0,
+              "delete": 0,
+              "items": [
+                2
+              ]
+            },
+            {
+              "op": "batch",
+              "ops": [
+                {
+                  "op": "move",
+                  "from": [
+                    "a",
+                    0
+                  ],
+                  "to": [
+                    "a",
+                    1
+                  ]
+                },
+                {
+                  "op": "set",
+                  "path": [
+                    "obj",
+                    "extra"
+                  ],
+                  "value": "x60f79484fffc"
+                }
+              ]
+            }
+          ]
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T04.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T04.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T04.atomic_rollback",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "document-txn/2",
+        "result": {
+          "document": {
+            "x": 8,
+            "a": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "obj": {
+              "name": "x60f79484fffc",
+              "extra": "x60f79484fffc"
+            },
+            "flag": true
+          },
+          "status": [
+            "ok"
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T04/core/44d34eb8ffc4615d",
+      "family": "core",
+      "input": {
+        "document": {
+          "x": 4,
+          "a": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "obj": {
+            "name": "xb1554cdcfd1a"
+          },
+          "flag": true
+        },
+        "transactions": [
+          [
+            {
+              "op": "set",
+              "path": [
+                "x"
+              ],
+              "value": 0
+            },
+            {
+              "op": "splice",
+              "path": [
+                "a"
+              ],
+              "start": 0,
+              "delete": 0,
+              "items": [
+                1
+              ]
+            },
+            {
+              "op": "batch",
+              "ops": [
+                {
+                  "op": "move",
+                  "from": [
+                    "a",
+                    0
+                  ],
+                  "to": [
+                    "a",
+                    1
+                  ]
+                },
+                {
+                  "op": "set",
+                  "path": [
+                    "obj",
+                    "extra"
+                  ],
+                  "value": "xb1554cdcfd1a"
+                }
+              ]
+            }
+          ]
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T04.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T04.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T04.atomic_rollback",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "document-txn/2",
+        "result": {
+          "document": {
+            "x": 0,
+            "a": [
+              1,
+              1,
+              3,
+              4
+            ],
+            "obj": {
+              "name": "xb1554cdcfd1a",
+              "extra": "xb1554cdcfd1a"
+            },
+            "flag": true
+          },
+          "status": [
+            "ok"
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T04/core/ffefa59a0268b09a",
+      "family": "core",
+      "input": {
+        "document": {
+          "x": 1,
+          "a": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "obj": {
+            "name": "x28d6f25f1d43"
+          },
+          "flag": true
+        },
+        "transactions": [
+          [
+            {
+              "op": "set",
+              "path": [
+                "x"
+              ],
+              "value": 9
+            },
+            {
+              "op": "splice",
+              "path": [
+                "a"
+              ],
+              "start": 0,
+              "delete": 0,
+              "items": [
+                2
+              ]
+            },
+            {
+              "op": "batch",
+              "ops": [
+                {
+                  "op": "move",
+                  "from": [
+                    "a",
+                    0
+                  ],
+                  "to": [
+                    "a",
+                    1
+                  ]
+                },
+                {
+                  "op": "set",
+                  "path": [
+                    "obj",
+                    "extra"
+                  ],
+                  "value": "x28d6f25f1d43"
+                }
+              ]
+            }
+          ]
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T04.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T04.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T04.atomic_rollback",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "document-txn/2",
+        "result": {
+          "document": {
+            "x": 9,
+            "a": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "obj": {
+              "name": "x28d6f25f1d43",
+              "extra": "x28d6f25f1d43"
+            },
+            "flag": true
+          },
+          "status": [
+            "ok"
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T04/target/de30b74cd532d198",
+      "family": "target",
+      "input": {
+        "document": {
+          "x": 0,
+          "a": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "obj": {
+            "name": "x7ca289e956ee"
+          },
+          "flag": true
+        },
+        "transactions": [
+          [
+            {
+              "op": "move",
+              "from": [
+                "obj",
+                "name"
+              ],
+              "to": [
+                "absent",
+                "k"
+              ]
+            }
+          ]
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T04.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T04.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T04.atomic_rollback",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "document-txn/2",
+        "result": {
+          "document": {
+            "x": 0,
+            "a": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "obj": {
+              "name": "x7ca289e956ee"
+            },
+            "flag": true
+          },
+          "status": [
+            "error"
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T04/target/c114a36941ee44f1",
+      "family": "target",
+      "input": {
+        "document": {
+          "x": 3,
+          "a": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "obj": {
+            "name": "x6498e5bd8acd"
+          },
+          "flag": true
+        },
+        "transactions": [
+          [
+            {
+              "op": "set",
+              "path": [
+                "x"
+              ],
+              "value": 100
+            },
+            {
+              "op": "batch",
+              "ops": [
+                {
+                  "op": "delete",
+                  "path": [
+                    "a",
+                    0
+                  ]
+                },
+                {
+                  "op": "assert",
+                  "path": [
+                    "x"
+                  ],
+                  "value": -999
+                }
+              ]
+            }
+          ]
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T04.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T04.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T04.atomic_rollback",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "document-txn/2",
+        "result": {
+          "document": {
+            "x": 3,
+            "a": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "obj": {
+              "name": "x6498e5bd8acd"
+            },
+            "flag": true
+          },
+          "status": [
+            "error"
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T04/target/d8dce6fddd8424f0",
+      "family": "target",
+      "input": {
+        "document": {
+          "x": 2,
+          "a": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "obj": {
+            "name": "xb353f3b22fb9"
+          },
+          "flag": true
+        },
+        "transactions": [
+          [
+            {
+              "op": "move",
+              "from": [
+                "obj",
+                "name"
+              ],
+              "to": [
+                "absent",
+                "k"
+              ]
+            }
+          ]
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T04.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T04.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T04.atomic_rollback",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "document-txn/2",
+        "result": {
+          "document": {
+            "x": 2,
+            "a": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "obj": {
+              "name": "xb353f3b22fb9"
+            },
+            "flag": true
+          },
+          "status": [
+            "error"
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T04/target/78a71f178b71034e",
+      "family": "target",
+      "input": {
+        "document": {
+          "x": 1,
+          "a": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "obj": {
+            "name": "xf9fa69cd9d75"
+          },
+          "flag": true
+        },
+        "transactions": [
+          [
+            {
+              "op": "move",
+              "from": [
+                "obj",
+                "name"
+              ],
+              "to": [
+                "absent",
+                "k"
+              ]
+            }
+          ]
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T04.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T04.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T04.atomic_rollback",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "document-txn/2",
+        "result": {
+          "document": {
+            "x": 1,
+            "a": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "obj": {
+              "name": "xf9fa69cd9d75"
+            },
+            "flag": true
+          },
+          "status": [
+            "error"
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T04/target/1886097ed69efd08",
+      "family": "target",
+      "input": {
+        "document": {
+          "x": 9,
+          "a": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "obj": {
+            "name": "x6b8d463654e5"
+          },
+          "flag": true
+        },
+        "transactions": [
+          [
+            {
+              "op": "set",
+              "path": [
+                "x"
+              ],
+              "value": 100
+            },
+            {
+              "op": "batch",
+              "ops": [
+                {
+                  "op": "delete",
+                  "path": [
+                    "a",
+                    0
+                  ]
+                },
+                {
+                  "op": "assert",
+                  "path": [
+                    "x"
+                  ],
+                  "value": -999
+                }
+              ]
+            }
+          ]
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T04.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T04.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T04.atomic_rollback",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "document-txn/2",
+        "result": {
+          "document": {
+            "x": 9,
+            "a": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "obj": {
+              "name": "x6b8d463654e5"
+            },
+            "flag": true
+          },
+          "status": [
+            "error"
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T04/target/49e873cec7262c84",
+      "family": "target",
+      "input": {
+        "document": {
+          "x": 3,
+          "a": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "obj": {
+            "name": "xf3ac5477b27a"
+          },
+          "flag": true
+        },
+        "transactions": [
+          [
+            {
+              "op": "move",
+              "from": [
+                "obj",
+                "name"
+              ],
+              "to": [
+                "absent",
+                "k"
+              ]
+            }
+          ]
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T04.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T04.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T04.atomic_rollback",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "document-txn/2",
+        "result": {
+          "document": {
+            "x": 3,
+            "a": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "obj": {
+              "name": "xf3ac5477b27a"
+            },
+            "flag": true
+          },
+          "status": [
+            "error"
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T04/target/c4328da2abf89cac",
+      "family": "target",
+      "input": {
+        "document": {
+          "x": 6,
+          "a": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "obj": {
+            "name": "x3569d0a29a5c"
+          },
+          "flag": true
+        },
+        "transactions": [
+          [
+            {
+              "op": "set",
+              "path": [
+                "x"
+              ],
+              "value": 100
+            },
+            {
+              "op": "batch",
+              "ops": [
+                {
+                  "op": "delete",
+                  "path": [
+                    "a",
+                    0
+                  ]
+                },
+                {
+                  "op": "assert",
+                  "path": [
+                    "x"
+                  ],
+                  "value": -999
+                }
+              ]
+            }
+          ]
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T04.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T04.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T04.atomic_rollback",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "document-txn/2",
+        "result": {
+          "document": {
+            "x": 6,
+            "a": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "obj": {
+              "name": "x3569d0a29a5c"
+            },
+            "flag": true
+          },
+          "status": [
+            "error"
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T04/target/bbe7f435306f38fd",
+      "family": "target",
+      "input": {
+        "document": {
+          "x": 0,
+          "a": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "obj": {
+            "name": "x5568c704d7d3"
+          },
+          "flag": true
+        },
+        "transactions": [
+          [
+            {
+              "op": "set",
+              "path": [
+                "x"
+              ],
+              "value": 100
+            },
+            {
+              "op": "batch",
+              "ops": [
+                {
+                  "op": "delete",
+                  "path": [
+                    "a",
+                    0
+                  ]
+                },
+                {
+                  "op": "assert",
+                  "path": [
+                    "x"
+                  ],
+                  "value": -999
+                }
+              ]
+            }
+          ]
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T04.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T04.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T04.atomic_rollback",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "document-txn/2",
+        "result": {
+          "document": {
+            "x": 0,
+            "a": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "obj": {
+              "name": "x5568c704d7d3"
+            },
+            "flag": true
+          },
+          "status": [
+            "error"
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T04/target/7e7b879c141f4259",
+      "family": "target",
+      "input": {
+        "document": {
+          "x": 0,
+          "a": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "obj": {
+            "name": "xf7edaeefe833"
+          },
+          "flag": true
+        },
+        "transactions": [
+          [
+            {
+              "op": "move",
+              "from": [
+                "obj",
+                "name"
+              ],
+              "to": [
+                "absent",
+                "k"
+              ]
+            }
+          ]
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T04.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T04.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T04.atomic_rollback",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "document-txn/2",
+        "result": {
+          "document": {
+            "x": 0,
+            "a": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "obj": {
+              "name": "xf7edaeefe833"
+            },
+            "flag": true
+          },
+          "status": [
+            "error"
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T04/target/79a56fcdbf33b86e",
+      "family": "target",
+      "input": {
+        "document": {
+          "x": 8,
+          "a": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "obj": {
+            "name": "x34050e0f0c0e"
+          },
+          "flag": true
+        },
+        "transactions": [
+          [
+            {
+              "op": "set",
+              "path": [
+                "x"
+              ],
+              "value": 100
+            },
+            {
+              "op": "batch",
+              "ops": [
+                {
+                  "op": "delete",
+                  "path": [
+                    "a",
+                    0
+                  ]
+                },
+                {
+                  "op": "assert",
+                  "path": [
+                    "x"
+                  ],
+                  "value": -999
+                }
+              ]
+            }
+          ]
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T04.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T04.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T04.atomic_rollback",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "document-txn/2",
+        "result": {
+          "document": {
+            "x": 8,
+            "a": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "obj": {
+              "name": "x34050e0f0c0e"
+            },
+            "flag": true
+          },
+          "status": [
+            "error"
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T04/target/f5d64af7b6ff7839",
+      "family": "target",
+      "input": {
+        "document": {
+          "x": 2,
+          "a": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "obj": {
+            "name": "x2279e627ba23"
+          },
+          "flag": true
+        },
+        "transactions": [
+          [
+            {
+              "op": "move",
+              "from": [
+                "obj",
+                "name"
+              ],
+              "to": [
+                "absent",
+                "k"
+              ]
+            }
+          ]
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T04.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T04.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T04.atomic_rollback",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "document-txn/2",
+        "result": {
+          "document": {
+            "x": 2,
+            "a": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "obj": {
+              "name": "x2279e627ba23"
+            },
+            "flag": true
+          },
+          "status": [
+            "error"
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T04/target/677df76111b8a96a",
+      "family": "target",
+      "input": {
+        "document": {
+          "x": 4,
+          "a": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "obj": {
+            "name": "x60111b2edda1"
+          },
+          "flag": true
+        },
+        "transactions": [
+          [
+            {
+              "op": "move",
+              "from": [
+                "obj",
+                "name"
+              ],
+              "to": [
+                "absent",
+                "k"
+              ]
+            }
+          ]
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T04.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T04.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T04.atomic_rollback",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "document-txn/2",
+        "result": {
+          "document": {
+            "x": 4,
+            "a": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "obj": {
+              "name": "x60111b2edda1"
+            },
+            "flag": true
+          },
+          "status": [
+            "error"
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,2699 @@
+{
+  "private": true,
+  "task_id": "T15",
+  "requirement_ids": {
+    "core": "T15.core",
+    "schema": "T15.schema",
+    "consequential": "T15.repair_capacity"
+  },
+  "tests": [
+    {
+      "test_id": "T15/core/3d6c47272ec79533",
+      "family": "core",
+      "input": {
+        "nodes": [
+          {
+            "id": "A0",
+            "zone": "A",
+            "capacity": 3
+          },
+          {
+            "id": "A1",
+            "zone": "A",
+            "capacity": 3
+          },
+          {
+            "id": "B0",
+            "zone": "B",
+            "capacity": 3
+          },
+          {
+            "id": "B1",
+            "zone": "B",
+            "capacity": 3
+          },
+          {
+            "id": "C0",
+            "zone": "C",
+            "capacity": 3
+          },
+          {
+            "id": "C1",
+            "zone": "C",
+            "capacity": 3
+          }
+        ],
+        "shards": [
+          {
+            "id": "x761c60b0cd250",
+            "size": 3
+          }
+        ],
+        "repair_budget": 1
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T15.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T15.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T15.repair_capacity",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "recoverable-placement/1",
+        "result": {
+          "initial": {
+            "x761c60b0cd250": [
+              "A0",
+              "B0"
+            ]
+          },
+          "repairs": {
+            "A": {
+              "x761c60b0cd250": [
+                "B0",
+                "B1"
+              ]
+            },
+            "B": {
+              "x761c60b0cd250": [
+                "A0",
+                "A1"
+              ]
+            },
+            "C": {
+              "x761c60b0cd250": [
+                "A0",
+                "B0"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "test_id": "T15/core/b81723dd7fcb2a69",
+      "family": "core",
+      "input": {
+        "nodes": [
+          {
+            "id": "A0",
+            "zone": "A",
+            "capacity": 3
+          },
+          {
+            "id": "A1",
+            "zone": "A",
+            "capacity": 3
+          },
+          {
+            "id": "B0",
+            "zone": "B",
+            "capacity": 3
+          },
+          {
+            "id": "B1",
+            "zone": "B",
+            "capacity": 3
+          },
+          {
+            "id": "C0",
+            "zone": "C",
+            "capacity": 3
+          },
+          {
+            "id": "C1",
+            "zone": "C",
+            "capacity": 3
+          }
+        ],
+        "shards": [
+          {
+            "id": "x19beb438d4190",
+            "size": 3
+          }
+        ],
+        "repair_budget": 1
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T15.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T15.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T15.repair_capacity",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "recoverable-placement/1",
+        "result": {
+          "initial": {
+            "x19beb438d4190": [
+              "A0",
+              "B0"
+            ]
+          },
+          "repairs": {
+            "A": {
+              "x19beb438d4190": [
+                "B0",
+                "B1"
+              ]
+            },
+            "B": {
+              "x19beb438d4190": [
+                "A0",
+                "A1"
+              ]
+            },
+            "C": {
+              "x19beb438d4190": [
+                "A0",
+                "B0"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "test_id": "T15/core/431b2fec6962dc6c",
+      "family": "core",
+      "input": {
+        "nodes": [
+          {
+            "id": "A0",
+            "zone": "A",
+            "capacity": 3
+          },
+          {
+            "id": "A1",
+            "zone": "A",
+            "capacity": 3
+          },
+          {
+            "id": "B0",
+            "zone": "B",
+            "capacity": 3
+          },
+          {
+            "id": "B1",
+            "zone": "B",
+            "capacity": 3
+          },
+          {
+            "id": "C0",
+            "zone": "C",
+            "capacity": 3
+          },
+          {
+            "id": "C1",
+            "zone": "C",
+            "capacity": 3
+          }
+        ],
+        "shards": [
+          {
+            "id": "x097bafdf67d20",
+            "size": 3
+          }
+        ],
+        "repair_budget": 1
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T15.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T15.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T15.repair_capacity",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "recoverable-placement/1",
+        "result": {
+          "initial": {
+            "x097bafdf67d20": [
+              "A0",
+              "B0"
+            ]
+          },
+          "repairs": {
+            "A": {
+              "x097bafdf67d20": [
+                "B0",
+                "B1"
+              ]
+            },
+            "B": {
+              "x097bafdf67d20": [
+                "A0",
+                "A1"
+              ]
+            },
+            "C": {
+              "x097bafdf67d20": [
+                "A0",
+                "B0"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "test_id": "T15/core/c6add07f25f02826",
+      "family": "core",
+      "input": {
+        "nodes": [
+          {
+            "id": "A0",
+            "zone": "A",
+            "capacity": 1
+          },
+          {
+            "id": "A1",
+            "zone": "A",
+            "capacity": 1
+          },
+          {
+            "id": "B0",
+            "zone": "B",
+            "capacity": 1
+          },
+          {
+            "id": "B1",
+            "zone": "B",
+            "capacity": 1
+          },
+          {
+            "id": "C0",
+            "zone": "C",
+            "capacity": 1
+          },
+          {
+            "id": "C1",
+            "zone": "C",
+            "capacity": 1
+          }
+        ],
+        "shards": [
+          {
+            "id": "xdf9154e8020c0",
+            "size": 1
+          }
+        ],
+        "repair_budget": 1
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T15.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T15.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T15.repair_capacity",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "recoverable-placement/1",
+        "result": {
+          "initial": {
+            "xdf9154e8020c0": [
+              "A0",
+              "B0"
+            ]
+          },
+          "repairs": {
+            "A": {
+              "xdf9154e8020c0": [
+                "B0",
+                "B1"
+              ]
+            },
+            "B": {
+              "xdf9154e8020c0": [
+                "A0",
+                "A1"
+              ]
+            },
+            "C": {
+              "xdf9154e8020c0": [
+                "A0",
+                "B0"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "test_id": "T15/core/10728a615c2e1b96",
+      "family": "core",
+      "input": {
+        "nodes": [
+          {
+            "id": "A0",
+            "zone": "A",
+            "capacity": 3
+          },
+          {
+            "id": "A1",
+            "zone": "A",
+            "capacity": 3
+          },
+          {
+            "id": "B0",
+            "zone": "B",
+            "capacity": 3
+          },
+          {
+            "id": "B1",
+            "zone": "B",
+            "capacity": 3
+          },
+          {
+            "id": "C0",
+            "zone": "C",
+            "capacity": 3
+          },
+          {
+            "id": "C1",
+            "zone": "C",
+            "capacity": 3
+          }
+        ],
+        "shards": [
+          {
+            "id": "x88cf681dee2d0",
+            "size": 3
+          }
+        ],
+        "repair_budget": 1
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T15.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T15.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T15.repair_capacity",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "recoverable-placement/1",
+        "result": {
+          "initial": {
+            "x88cf681dee2d0": [
+              "A0",
+              "B0"
+            ]
+          },
+          "repairs": {
+            "A": {
+              "x88cf681dee2d0": [
+                "B0",
+                "B1"
+              ]
+            },
+            "B": {
+              "x88cf681dee2d0": [
+                "A0",
+                "A1"
+              ]
+            },
+            "C": {
+              "x88cf681dee2d0": [
+                "A0",
+                "B0"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "test_id": "T15/core/17edaf8f3f10ddb6",
+      "family": "core",
+      "input": {
+        "nodes": [
+          {
+            "id": "A0",
+            "zone": "A",
+            "capacity": 1
+          },
+          {
+            "id": "A1",
+            "zone": "A",
+            "capacity": 1
+          },
+          {
+            "id": "B0",
+            "zone": "B",
+            "capacity": 1
+          },
+          {
+            "id": "B1",
+            "zone": "B",
+            "capacity": 1
+          },
+          {
+            "id": "C0",
+            "zone": "C",
+            "capacity": 1
+          },
+          {
+            "id": "C1",
+            "zone": "C",
+            "capacity": 1
+          }
+        ],
+        "shards": [
+          {
+            "id": "xfcac99c85e7c0",
+            "size": 1
+          }
+        ],
+        "repair_budget": 1
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T15.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T15.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T15.repair_capacity",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "recoverable-placement/1",
+        "result": {
+          "initial": {
+            "xfcac99c85e7c0": [
+              "A0",
+              "B0"
+            ]
+          },
+          "repairs": {
+            "A": {
+              "xfcac99c85e7c0": [
+                "B0",
+                "B1"
+              ]
+            },
+            "B": {
+              "xfcac99c85e7c0": [
+                "A0",
+                "A1"
+              ]
+            },
+            "C": {
+              "xfcac99c85e7c0": [
+                "A0",
+                "B0"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "test_id": "T15/core/daacadd3ee3f9fc3",
+      "family": "core",
+      "input": {
+        "nodes": [
+          {
+            "id": "A0",
+            "zone": "A",
+            "capacity": 3
+          },
+          {
+            "id": "A1",
+            "zone": "A",
+            "capacity": 3
+          },
+          {
+            "id": "B0",
+            "zone": "B",
+            "capacity": 3
+          },
+          {
+            "id": "B1",
+            "zone": "B",
+            "capacity": 3
+          },
+          {
+            "id": "C0",
+            "zone": "C",
+            "capacity": 3
+          },
+          {
+            "id": "C1",
+            "zone": "C",
+            "capacity": 3
+          }
+        ],
+        "shards": [
+          {
+            "id": "x73bb3bda3a190",
+            "size": 3
+          }
+        ],
+        "repair_budget": 1
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T15.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T15.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T15.repair_capacity",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "recoverable-placement/1",
+        "result": {
+          "initial": {
+            "x73bb3bda3a190": [
+              "A0",
+              "B0"
+            ]
+          },
+          "repairs": {
+            "A": {
+              "x73bb3bda3a190": [
+                "B0",
+                "B1"
+              ]
+            },
+            "B": {
+              "x73bb3bda3a190": [
+                "A0",
+                "A1"
+              ]
+            },
+            "C": {
+              "x73bb3bda3a190": [
+                "A0",
+                "B0"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "test_id": "T15/core/00c2edbf47a76ab2",
+      "family": "core",
+      "input": {
+        "nodes": [
+          {
+            "id": "A0",
+            "zone": "A",
+            "capacity": 3
+          },
+          {
+            "id": "A1",
+            "zone": "A",
+            "capacity": 3
+          },
+          {
+            "id": "B0",
+            "zone": "B",
+            "capacity": 3
+          },
+          {
+            "id": "B1",
+            "zone": "B",
+            "capacity": 3
+          },
+          {
+            "id": "C0",
+            "zone": "C",
+            "capacity": 3
+          },
+          {
+            "id": "C1",
+            "zone": "C",
+            "capacity": 3
+          }
+        ],
+        "shards": [
+          {
+            "id": "x960ad0e739ad0",
+            "size": 3
+          }
+        ],
+        "repair_budget": 1
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T15.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T15.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T15.repair_capacity",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "recoverable-placement/1",
+        "result": {
+          "initial": {
+            "x960ad0e739ad0": [
+              "A0",
+              "B0"
+            ]
+          },
+          "repairs": {
+            "A": {
+              "x960ad0e739ad0": [
+                "B0",
+                "B1"
+              ]
+            },
+            "B": {
+              "x960ad0e739ad0": [
+                "A0",
+                "A1"
+              ]
+            },
+            "C": {
+              "x960ad0e739ad0": [
+                "A0",
+                "B0"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "test_id": "T15/core/644fdd67c83a9d7e",
+      "family": "core",
+      "input": {
+        "nodes": [
+          {
+            "id": "A0",
+            "zone": "A",
+            "capacity": 3
+          },
+          {
+            "id": "A1",
+            "zone": "A",
+            "capacity": 3
+          },
+          {
+            "id": "B0",
+            "zone": "B",
+            "capacity": 3
+          },
+          {
+            "id": "B1",
+            "zone": "B",
+            "capacity": 3
+          },
+          {
+            "id": "C0",
+            "zone": "C",
+            "capacity": 3
+          },
+          {
+            "id": "C1",
+            "zone": "C",
+            "capacity": 3
+          }
+        ],
+        "shards": [
+          {
+            "id": "xab822813d94a0",
+            "size": 3
+          }
+        ],
+        "repair_budget": 1
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T15.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T15.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T15.repair_capacity",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "recoverable-placement/1",
+        "result": {
+          "initial": {
+            "xab822813d94a0": [
+              "A0",
+              "B0"
+            ]
+          },
+          "repairs": {
+            "A": {
+              "xab822813d94a0": [
+                "B0",
+                "B1"
+              ]
+            },
+            "B": {
+              "xab822813d94a0": [
+                "A0",
+                "A1"
+              ]
+            },
+            "C": {
+              "xab822813d94a0": [
+                "A0",
+                "B0"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "test_id": "T15/core/38acc2e6b278885b",
+      "family": "core",
+      "input": {
+        "nodes": [
+          {
+            "id": "A0",
+            "zone": "A",
+            "capacity": 3
+          },
+          {
+            "id": "A1",
+            "zone": "A",
+            "capacity": 3
+          },
+          {
+            "id": "B0",
+            "zone": "B",
+            "capacity": 3
+          },
+          {
+            "id": "B1",
+            "zone": "B",
+            "capacity": 3
+          },
+          {
+            "id": "C0",
+            "zone": "C",
+            "capacity": 3
+          },
+          {
+            "id": "C1",
+            "zone": "C",
+            "capacity": 3
+          }
+        ],
+        "shards": [
+          {
+            "id": "x66daed726bb90",
+            "size": 3
+          }
+        ],
+        "repair_budget": 1
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T15.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T15.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T15.repair_capacity",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "recoverable-placement/1",
+        "result": {
+          "initial": {
+            "x66daed726bb90": [
+              "A0",
+              "B0"
+            ]
+          },
+          "repairs": {
+            "A": {
+              "x66daed726bb90": [
+                "B0",
+                "B1"
+              ]
+            },
+            "B": {
+              "x66daed726bb90": [
+                "A0",
+                "A1"
+              ]
+            },
+            "C": {
+              "x66daed726bb90": [
+                "A0",
+                "B0"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "test_id": "T15/core/cd4769ce33b422fe",
+      "family": "core",
+      "input": {
+        "nodes": [
+          {
+            "id": "A0",
+            "zone": "A",
+            "capacity": 1
+          },
+          {
+            "id": "A1",
+            "zone": "A",
+            "capacity": 1
+          },
+          {
+            "id": "B0",
+            "zone": "B",
+            "capacity": 1
+          },
+          {
+            "id": "B1",
+            "zone": "B",
+            "capacity": 1
+          },
+          {
+            "id": "C0",
+            "zone": "C",
+            "capacity": 1
+          },
+          {
+            "id": "C1",
+            "zone": "C",
+            "capacity": 1
+          }
+        ],
+        "shards": [
+          {
+            "id": "xd0c45e96c80b0",
+            "size": 1
+          }
+        ],
+        "repair_budget": 1
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T15.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T15.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T15.repair_capacity",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "recoverable-placement/1",
+        "result": {
+          "initial": {
+            "xd0c45e96c80b0": [
+              "A0",
+              "B0"
+            ]
+          },
+          "repairs": {
+            "A": {
+              "xd0c45e96c80b0": [
+                "B0",
+                "B1"
+              ]
+            },
+            "B": {
+              "xd0c45e96c80b0": [
+                "A0",
+                "A1"
+              ]
+            },
+            "C": {
+              "xd0c45e96c80b0": [
+                "A0",
+                "B0"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "test_id": "T15/core/9f8054e468405497",
+      "family": "core",
+      "input": {
+        "nodes": [
+          {
+            "id": "A0",
+            "zone": "A",
+            "capacity": 1
+          },
+          {
+            "id": "A1",
+            "zone": "A",
+            "capacity": 1
+          },
+          {
+            "id": "B0",
+            "zone": "B",
+            "capacity": 1
+          },
+          {
+            "id": "B1",
+            "zone": "B",
+            "capacity": 1
+          },
+          {
+            "id": "C0",
+            "zone": "C",
+            "capacity": 1
+          },
+          {
+            "id": "C1",
+            "zone": "C",
+            "capacity": 1
+          }
+        ],
+        "shards": [
+          {
+            "id": "x6a386b4a86890",
+            "size": 1
+          }
+        ],
+        "repair_budget": 1
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T15.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T15.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T15.repair_capacity",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "recoverable-placement/1",
+        "result": {
+          "initial": {
+            "x6a386b4a86890": [
+              "A0",
+              "B0"
+            ]
+          },
+          "repairs": {
+            "A": {
+              "x6a386b4a86890": [
+                "B0",
+                "B1"
+              ]
+            },
+            "B": {
+              "x6a386b4a86890": [
+                "A0",
+                "A1"
+              ]
+            },
+            "C": {
+              "x6a386b4a86890": [
+                "A0",
+                "B0"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "test_id": "T15/target/d055afab2592521b",
+      "family": "target",
+      "input": {
+        "nodes": [
+          {
+            "id": "A0",
+            "zone": "A",
+            "capacity": 3
+          },
+          {
+            "id": "A1",
+            "zone": "A",
+            "capacity": 2
+          },
+          {
+            "id": "B0",
+            "zone": "B",
+            "capacity": 3
+          },
+          {
+            "id": "B1",
+            "zone": "B",
+            "capacity": 2
+          },
+          {
+            "id": "C0",
+            "zone": "C",
+            "capacity": 3
+          },
+          {
+            "id": "C1",
+            "zone": "C",
+            "capacity": 2
+          }
+        ],
+        "shards": [
+          {
+            "id": "x1adbf2669efe0",
+            "size": 1
+          },
+          {
+            "id": "x1adbf2669efe1",
+            "size": 2
+          }
+        ],
+        "repair_budget": 2
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T15.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T15.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T15.repair_capacity",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "recoverable-placement/1",
+        "result": {
+          "initial": {
+            "x1adbf2669efe1": [
+              "A0",
+              "A1"
+            ],
+            "x1adbf2669efe0": [
+              "B0",
+              "B1"
+            ]
+          },
+          "repairs": {
+            "A": {
+              "x1adbf2669efe1": [
+                "B0",
+                "C0"
+              ],
+              "x1adbf2669efe0": [
+                "B0",
+                "B1"
+              ]
+            },
+            "B": {
+              "x1adbf2669efe1": [
+                "A0",
+                "A1"
+              ],
+              "x1adbf2669efe0": [
+                "A0",
+                "C0"
+              ]
+            },
+            "C": {
+              "x1adbf2669efe1": [
+                "A0",
+                "A1"
+              ],
+              "x1adbf2669efe0": [
+                "B0",
+                "B1"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "test_id": "T15/target/d5f17088fbc71ed1",
+      "family": "target",
+      "input": {
+        "nodes": [
+          {
+            "id": "A0",
+            "zone": "A",
+            "capacity": 3
+          },
+          {
+            "id": "A1",
+            "zone": "A",
+            "capacity": 2
+          },
+          {
+            "id": "B0",
+            "zone": "B",
+            "capacity": 3
+          },
+          {
+            "id": "B1",
+            "zone": "B",
+            "capacity": 2
+          },
+          {
+            "id": "C0",
+            "zone": "C",
+            "capacity": 3
+          },
+          {
+            "id": "C1",
+            "zone": "C",
+            "capacity": 2
+          }
+        ],
+        "shards": [
+          {
+            "id": "x6d06343786340",
+            "size": 1
+          },
+          {
+            "id": "x6d06343786341",
+            "size": 2
+          }
+        ],
+        "repair_budget": 2
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T15.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T15.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T15.repair_capacity",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "recoverable-placement/1",
+        "result": {
+          "initial": {
+            "x6d06343786341": [
+              "A0",
+              "A1"
+            ],
+            "x6d06343786340": [
+              "B0",
+              "B1"
+            ]
+          },
+          "repairs": {
+            "A": {
+              "x6d06343786341": [
+                "B0",
+                "C0"
+              ],
+              "x6d06343786340": [
+                "B0",
+                "B1"
+              ]
+            },
+            "B": {
+              "x6d06343786341": [
+                "A0",
+                "A1"
+              ],
+              "x6d06343786340": [
+                "A0",
+                "C0"
+              ]
+            },
+            "C": {
+              "x6d06343786341": [
+                "A0",
+                "A1"
+              ],
+              "x6d06343786340": [
+                "B0",
+                "B1"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "test_id": "T15/target/5d09de0589ddc6f1",
+      "family": "target",
+      "input": {
+        "nodes": [
+          {
+            "id": "A0",
+            "zone": "A",
+            "capacity": 2
+          },
+          {
+            "id": "A1",
+            "zone": "A",
+            "capacity": 1
+          },
+          {
+            "id": "B0",
+            "zone": "B",
+            "capacity": 2
+          },
+          {
+            "id": "B1",
+            "zone": "B",
+            "capacity": 1
+          },
+          {
+            "id": "C0",
+            "zone": "C",
+            "capacity": 2
+          },
+          {
+            "id": "C1",
+            "zone": "C",
+            "capacity": 1
+          }
+        ],
+        "shards": [
+          {
+            "id": "x411bedd21c620",
+            "size": 1
+          },
+          {
+            "id": "x411bedd21c621",
+            "size": 1
+          }
+        ],
+        "repair_budget": 2
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T15.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T15.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T15.repair_capacity",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "recoverable-placement/1",
+        "result": {
+          "initial": {
+            "x411bedd21c620": [
+              "A0",
+              "A1"
+            ],
+            "x411bedd21c621": [
+              "B0",
+              "B1"
+            ]
+          },
+          "repairs": {
+            "A": {
+              "x411bedd21c620": [
+                "B0",
+                "C0"
+              ],
+              "x411bedd21c621": [
+                "B0",
+                "B1"
+              ]
+            },
+            "B": {
+              "x411bedd21c620": [
+                "A0",
+                "A1"
+              ],
+              "x411bedd21c621": [
+                "A0",
+                "C0"
+              ]
+            },
+            "C": {
+              "x411bedd21c620": [
+                "A0",
+                "A1"
+              ],
+              "x411bedd21c621": [
+                "B0",
+                "B1"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "test_id": "T15/target/6f572c3866399df9",
+      "family": "target",
+      "input": {
+        "nodes": [
+          {
+            "id": "A0",
+            "zone": "A",
+            "capacity": 4
+          },
+          {
+            "id": "A1",
+            "zone": "A",
+            "capacity": 3
+          },
+          {
+            "id": "B0",
+            "zone": "B",
+            "capacity": 4
+          },
+          {
+            "id": "B1",
+            "zone": "B",
+            "capacity": 3
+          },
+          {
+            "id": "C0",
+            "zone": "C",
+            "capacity": 4
+          },
+          {
+            "id": "C1",
+            "zone": "C",
+            "capacity": 3
+          }
+        ],
+        "shards": [
+          {
+            "id": "x40315774d1cf0",
+            "size": 1
+          },
+          {
+            "id": "x40315774d1cf1",
+            "size": 3
+          }
+        ],
+        "repair_budget": 2
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T15.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T15.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T15.repair_capacity",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "recoverable-placement/1",
+        "result": {
+          "initial": {
+            "x40315774d1cf1": [
+              "A0",
+              "A1"
+            ],
+            "x40315774d1cf0": [
+              "B0",
+              "B1"
+            ]
+          },
+          "repairs": {
+            "A": {
+              "x40315774d1cf1": [
+                "B0",
+                "C0"
+              ],
+              "x40315774d1cf0": [
+                "B0",
+                "B1"
+              ]
+            },
+            "B": {
+              "x40315774d1cf1": [
+                "A0",
+                "A1"
+              ],
+              "x40315774d1cf0": [
+                "A0",
+                "C0"
+              ]
+            },
+            "C": {
+              "x40315774d1cf1": [
+                "A0",
+                "A1"
+              ],
+              "x40315774d1cf0": [
+                "B0",
+                "B1"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "test_id": "T15/target/849efc85f7926981",
+      "family": "target",
+      "input": {
+        "nodes": [
+          {
+            "id": "A0",
+            "zone": "A",
+            "capacity": 6
+          },
+          {
+            "id": "A1",
+            "zone": "A",
+            "capacity": 3
+          },
+          {
+            "id": "B0",
+            "zone": "B",
+            "capacity": 6
+          },
+          {
+            "id": "B1",
+            "zone": "B",
+            "capacity": 3
+          },
+          {
+            "id": "C0",
+            "zone": "C",
+            "capacity": 6
+          },
+          {
+            "id": "C1",
+            "zone": "C",
+            "capacity": 3
+          }
+        ],
+        "shards": [
+          {
+            "id": "xe708c67383410",
+            "size": 3
+          },
+          {
+            "id": "xe708c67383411",
+            "size": 3
+          }
+        ],
+        "repair_budget": 2
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T15.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T15.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T15.repair_capacity",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "recoverable-placement/1",
+        "result": {
+          "initial": {
+            "xe708c67383410": [
+              "A0",
+              "A1"
+            ],
+            "xe708c67383411": [
+              "B0",
+              "B1"
+            ]
+          },
+          "repairs": {
+            "A": {
+              "xe708c67383410": [
+                "B0",
+                "C0"
+              ],
+              "xe708c67383411": [
+                "B0",
+                "B1"
+              ]
+            },
+            "B": {
+              "xe708c67383410": [
+                "A0",
+                "A1"
+              ],
+              "xe708c67383411": [
+                "A0",
+                "C0"
+              ]
+            },
+            "C": {
+              "xe708c67383410": [
+                "A0",
+                "A1"
+              ],
+              "xe708c67383411": [
+                "B0",
+                "B1"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "test_id": "T15/target/b2716bd84a1c6fe2",
+      "family": "target",
+      "input": {
+        "nodes": [
+          {
+            "id": "A0",
+            "zone": "A",
+            "capacity": 4
+          },
+          {
+            "id": "A1",
+            "zone": "A",
+            "capacity": 2
+          },
+          {
+            "id": "B0",
+            "zone": "B",
+            "capacity": 4
+          },
+          {
+            "id": "B1",
+            "zone": "B",
+            "capacity": 2
+          },
+          {
+            "id": "C0",
+            "zone": "C",
+            "capacity": 4
+          },
+          {
+            "id": "C1",
+            "zone": "C",
+            "capacity": 2
+          }
+        ],
+        "shards": [
+          {
+            "id": "xe84cf13079e20",
+            "size": 2
+          },
+          {
+            "id": "xe84cf13079e21",
+            "size": 2
+          }
+        ],
+        "repair_budget": 2
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T15.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T15.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T15.repair_capacity",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "recoverable-placement/1",
+        "result": {
+          "initial": {
+            "xe84cf13079e20": [
+              "A0",
+              "A1"
+            ],
+            "xe84cf13079e21": [
+              "B0",
+              "B1"
+            ]
+          },
+          "repairs": {
+            "A": {
+              "xe84cf13079e20": [
+                "B0",
+                "C0"
+              ],
+              "xe84cf13079e21": [
+                "B0",
+                "B1"
+              ]
+            },
+            "B": {
+              "xe84cf13079e20": [
+                "A0",
+                "A1"
+              ],
+              "xe84cf13079e21": [
+                "A0",
+                "C0"
+              ]
+            },
+            "C": {
+              "xe84cf13079e20": [
+                "A0",
+                "A1"
+              ],
+              "xe84cf13079e21": [
+                "B0",
+                "B1"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "test_id": "T15/target/ae3169dbaae15717",
+      "family": "target",
+      "input": {
+        "nodes": [
+          {
+            "id": "A0",
+            "zone": "A",
+            "capacity": 6
+          },
+          {
+            "id": "A1",
+            "zone": "A",
+            "capacity": 3
+          },
+          {
+            "id": "B0",
+            "zone": "B",
+            "capacity": 6
+          },
+          {
+            "id": "B1",
+            "zone": "B",
+            "capacity": 3
+          },
+          {
+            "id": "C0",
+            "zone": "C",
+            "capacity": 6
+          },
+          {
+            "id": "C1",
+            "zone": "C",
+            "capacity": 3
+          }
+        ],
+        "shards": [
+          {
+            "id": "x269c375f41d40",
+            "size": 3
+          },
+          {
+            "id": "x269c375f41d41",
+            "size": 3
+          }
+        ],
+        "repair_budget": 2
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T15.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T15.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T15.repair_capacity",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "recoverable-placement/1",
+        "result": {
+          "initial": {
+            "x269c375f41d40": [
+              "A0",
+              "A1"
+            ],
+            "x269c375f41d41": [
+              "B0",
+              "B1"
+            ]
+          },
+          "repairs": {
+            "A": {
+              "x269c375f41d40": [
+                "B0",
+                "C0"
+              ],
+              "x269c375f41d41": [
+                "B0",
+                "B1"
+              ]
+            },
+            "B": {
+              "x269c375f41d40": [
+                "A0",
+                "A1"
+              ],
+              "x269c375f41d41": [
+                "A0",
+                "C0"
+              ]
+            },
+            "C": {
+              "x269c375f41d40": [
+                "A0",
+                "A1"
+              ],
+              "x269c375f41d41": [
+                "B0",
+                "B1"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "test_id": "T15/target/3e095701b81cfbe9",
+      "family": "target",
+      "input": {
+        "nodes": [
+          {
+            "id": "A0",
+            "zone": "A",
+            "capacity": 4
+          },
+          {
+            "id": "A1",
+            "zone": "A",
+            "capacity": 3
+          },
+          {
+            "id": "B0",
+            "zone": "B",
+            "capacity": 4
+          },
+          {
+            "id": "B1",
+            "zone": "B",
+            "capacity": 3
+          },
+          {
+            "id": "C0",
+            "zone": "C",
+            "capacity": 4
+          },
+          {
+            "id": "C1",
+            "zone": "C",
+            "capacity": 3
+          }
+        ],
+        "shards": [
+          {
+            "id": "x5bacebf8384f0",
+            "size": 3
+          },
+          {
+            "id": "x5bacebf8384f1",
+            "size": 1
+          }
+        ],
+        "repair_budget": 2
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T15.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T15.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T15.repair_capacity",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "recoverable-placement/1",
+        "result": {
+          "initial": {
+            "x5bacebf8384f0": [
+              "A0",
+              "A1"
+            ],
+            "x5bacebf8384f1": [
+              "B0",
+              "B1"
+            ]
+          },
+          "repairs": {
+            "A": {
+              "x5bacebf8384f0": [
+                "B0",
+                "C0"
+              ],
+              "x5bacebf8384f1": [
+                "B0",
+                "B1"
+              ]
+            },
+            "B": {
+              "x5bacebf8384f0": [
+                "A0",
+                "A1"
+              ],
+              "x5bacebf8384f1": [
+                "A0",
+                "C0"
+              ]
+            },
+            "C": {
+              "x5bacebf8384f0": [
+                "A0",
+                "A1"
+              ],
+              "x5bacebf8384f1": [
+                "B0",
+                "B1"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "test_id": "T15/target/f0e1a54b15bbd94c",
+      "family": "target",
+      "input": {
+        "nodes": [
+          {
+            "id": "A0",
+            "zone": "A",
+            "capacity": 2
+          },
+          {
+            "id": "A1",
+            "zone": "A",
+            "capacity": 1
+          },
+          {
+            "id": "B0",
+            "zone": "B",
+            "capacity": 2
+          },
+          {
+            "id": "B1",
+            "zone": "B",
+            "capacity": 1
+          },
+          {
+            "id": "C0",
+            "zone": "C",
+            "capacity": 2
+          },
+          {
+            "id": "C1",
+            "zone": "C",
+            "capacity": 1
+          }
+        ],
+        "shards": [
+          {
+            "id": "x5a217a1be5f70",
+            "size": 1
+          },
+          {
+            "id": "x5a217a1be5f71",
+            "size": 1
+          }
+        ],
+        "repair_budget": 2
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T15.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T15.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T15.repair_capacity",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "recoverable-placement/1",
+        "result": {
+          "initial": {
+            "x5a217a1be5f70": [
+              "A0",
+              "A1"
+            ],
+            "x5a217a1be5f71": [
+              "B0",
+              "B1"
+            ]
+          },
+          "repairs": {
+            "A": {
+              "x5a217a1be5f70": [
+                "B0",
+                "C0"
+              ],
+              "x5a217a1be5f71": [
+                "B0",
+                "B1"
+              ]
+            },
+            "B": {
+              "x5a217a1be5f70": [
+                "A0",
+                "A1"
+              ],
+              "x5a217a1be5f71": [
+                "A0",
+                "C0"
+              ]
+            },
+            "C": {
+              "x5a217a1be5f70": [
+                "A0",
+                "A1"
+              ],
+              "x5a217a1be5f71": [
+                "B0",
+                "B1"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "test_id": "T15/target/4fdd3d8807015b87",
+      "family": "target",
+      "input": {
+        "nodes": [
+          {
+            "id": "A0",
+            "zone": "A",
+            "capacity": 4
+          },
+          {
+            "id": "A1",
+            "zone": "A",
+            "capacity": 2
+          },
+          {
+            "id": "B0",
+            "zone": "B",
+            "capacity": 4
+          },
+          {
+            "id": "B1",
+            "zone": "B",
+            "capacity": 2
+          },
+          {
+            "id": "C0",
+            "zone": "C",
+            "capacity": 4
+          },
+          {
+            "id": "C1",
+            "zone": "C",
+            "capacity": 2
+          }
+        ],
+        "shards": [
+          {
+            "id": "xf57325f3c68f0",
+            "size": 2
+          },
+          {
+            "id": "xf57325f3c68f1",
+            "size": 2
+          }
+        ],
+        "repair_budget": 2
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T15.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T15.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T15.repair_capacity",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "recoverable-placement/1",
+        "result": {
+          "initial": {
+            "xf57325f3c68f0": [
+              "A0",
+              "A1"
+            ],
+            "xf57325f3c68f1": [
+              "B0",
+              "B1"
+            ]
+          },
+          "repairs": {
+            "A": {
+              "xf57325f3c68f0": [
+                "B0",
+                "C0"
+              ],
+              "xf57325f3c68f1": [
+                "B0",
+                "B1"
+              ]
+            },
+            "B": {
+              "xf57325f3c68f0": [
+                "A0",
+                "A1"
+              ],
+              "xf57325f3c68f1": [
+                "A0",
+                "C0"
+              ]
+            },
+            "C": {
+              "xf57325f3c68f0": [
+                "A0",
+                "A1"
+              ],
+              "xf57325f3c68f1": [
+                "B0",
+                "B1"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "test_id": "T15/target/f921bea1b10f2a13",
+      "family": "target",
+      "input": {
+        "nodes": [
+          {
+            "id": "A0",
+            "zone": "A",
+            "capacity": 2
+          },
+          {
+            "id": "A1",
+            "zone": "A",
+            "capacity": 1
+          },
+          {
+            "id": "B0",
+            "zone": "B",
+            "capacity": 2
+          },
+          {
+            "id": "B1",
+            "zone": "B",
+            "capacity": 1
+          },
+          {
+            "id": "C0",
+            "zone": "C",
+            "capacity": 2
+          },
+          {
+            "id": "C1",
+            "zone": "C",
+            "capacity": 1
+          }
+        ],
+        "shards": [
+          {
+            "id": "xe132acae31680",
+            "size": 1
+          },
+          {
+            "id": "xe132acae31681",
+            "size": 1
+          }
+        ],
+        "repair_budget": 2
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T15.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T15.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T15.repair_capacity",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "recoverable-placement/1",
+        "result": {
+          "initial": {
+            "xe132acae31680": [
+              "A0",
+              "A1"
+            ],
+            "xe132acae31681": [
+              "B0",
+              "B1"
+            ]
+          },
+          "repairs": {
+            "A": {
+              "xe132acae31680": [
+                "B0",
+                "C0"
+              ],
+              "xe132acae31681": [
+                "B0",
+                "B1"
+              ]
+            },
+            "B": {
+              "xe132acae31680": [
+                "A0",
+                "A1"
+              ],
+              "xe132acae31681": [
+                "A0",
+                "C0"
+              ]
+            },
+            "C": {
+              "xe132acae31680": [
+                "A0",
+                "A1"
+              ],
+              "xe132acae31681": [
+                "B0",
+                "B1"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "test_id": "T15/target/e5dd4ab9f8385117",
+      "family": "target",
+      "input": {
+        "nodes": [
+          {
+            "id": "A0",
+            "zone": "A",
+            "capacity": 5
+          },
+          {
+            "id": "A1",
+            "zone": "A",
+            "capacity": 3
+          },
+          {
+            "id": "B0",
+            "zone": "B",
+            "capacity": 5
+          },
+          {
+            "id": "B1",
+            "zone": "B",
+            "capacity": 3
+          },
+          {
+            "id": "C0",
+            "zone": "C",
+            "capacity": 5
+          },
+          {
+            "id": "C1",
+            "zone": "C",
+            "capacity": 3
+          }
+        ],
+        "shards": [
+          {
+            "id": "x82161ce432600",
+            "size": 2
+          },
+          {
+            "id": "x82161ce432601",
+            "size": 3
+          }
+        ],
+        "repair_budget": 2
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T15.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T15.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T15.repair_capacity",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "recoverable-placement/1",
+        "result": {
+          "initial": {
+            "x82161ce432601": [
+              "A0",
+              "A1"
+            ],
+            "x82161ce432600": [
+              "B0",
+              "B1"
+            ]
+          },
+          "repairs": {
+            "A": {
+              "x82161ce432601": [
+                "B0",
+                "C0"
+              ],
+              "x82161ce432600": [
+                "B0",
+                "B1"
+              ]
+            },
+            "B": {
+              "x82161ce432601": [
+                "A0",
+                "A1"
+              ],
+              "x82161ce432600": [
+                "A0",
+                "C0"
+              ]
+            },
+            "C": {
+              "x82161ce432601": [
+                "A0",
+                "A1"
+              ],
+              "x82161ce432600": [
+                "B0",
+                "B1"
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}
