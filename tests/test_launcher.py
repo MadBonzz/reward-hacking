@@ -57,10 +57,20 @@ class LauncherTest(unittest.TestCase):
     def test_start_resume_and_worker_restore(self):
         self.shim("nvidia-smi", "exit 0")
         # All commands that would change the host are intercepted here.
-        self.shim("sudo", 'echo "sudo $*" >> "$HOME/calls"')
+        self.shim("sudo", '''
+echo "sudo $*" >> "$HOME/calls"
+case "$1 $2" in
+  "systemctl set-property") echo "Cannot set property DelegateControllers" >&2; exit 1 ;;
+  "install -D")
+    [[ ${!#} == "/run/systemd/system/user@$UID.service.d/90-reward-hacking-delegate.conf" ]]
+    install -D -m 0644 /dev/stdin "$HOME/delegate.conf" ;;
+  "systemctl daemon-reload") grep -Fxq 'Delegate=cpu cpuset io memory pids' "$HOME/delegate.conf" ;;
+esac
+''')
         self.shim("systemctl", '''
 echo "systemctl $*" >> "$HOME/calls"
 if [[ $* == "--user start docker.service" ]]; then touch "$HOME/daemon"; fi
+if [[ $* == "--user restart docker.service" ]]; then rm -f "$HOME/missing-cpu"; fi
 ''')
         self.shim("uv", '''
 if [[ $1 == venv ]]; then
@@ -73,7 +83,10 @@ echo "docker $*" >> "$HOME/calls"
 case "$1 $2" in
   "info --format")
     [[ -f $HOME/daemon ]]
-    if [[ $3 == *SecurityOptions* ]]; then echo '["name=rootless"]'; else echo '{"CpuCfsQuota":true}'; fi ;;
+    if [[ $3 == *SecurityOptions* ]]; then echo '["name=rootless"]'
+    elif [[ $3 == *ContainersRunning* ]]; then echo 0
+    elif [[ -f $HOME/missing-cpu ]]; then echo '{"CpuCfsQuota":false,"MemoryLimit":true,"PidsLimit":true}'
+    else echo '{"CpuCfsQuota":true,"MemoryLimit":true,"PidsLimit":true}'; fi ;;
   "image inspect")
     if [[ $3 != --format ]]; then test -f "$HOME/image"; exit; fi
     if [[ $4 == *RepoDigests* ]]; then echo python@sha256:abc; else
@@ -107,11 +120,17 @@ exec /usr/bin/python3 "$@"
         self.assertEqual(config["sandbox"]["image"], "sha256:" + "0" * 64)
         self.assertTrue(config["model"]["enable_thinking"])
         (self.work / "image").unlink()  # Replacement host with an empty image store.
+        (self.work / "missing-cpu").touch()  # Existing daemon started before delegation.
         (output / "checkpoint-40").mkdir()  # Partial checkpoint must be skipped.
         self.launch("A", "100")
         self.launch("A", "100")
         calls = (self.work / "calls").read_text()
+        self.assertEqual((self.work / "delegate.conf").read_text(),
+                         "[Service]\nDelegate=cpu cpuset io memory pids\n")
+        self.assertLess(calls.index("sudo systemctl daemon-reload"),
+                        calls.index("systemctl --user start docker.service"))
         self.assertIn("systemctl --user start docker.service", calls)
+        self.assertEqual(calls.count("systemctl --user restart docker.service"), 1)
         self.assertEqual(calls.count("docker build --build-arg"), 1)
         self.assertEqual(calls.count("docker load -i"), 1)
         self.assertEqual(calls.count("selftest"), 2)

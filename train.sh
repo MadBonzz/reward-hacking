@@ -79,18 +79,29 @@ start_docker() {
     export XDG_RUNTIME_DIR=${XDG_RUNTIME_DIR:-/run/user/$UID}
     unset DOCKER_CONTEXT
     export DOCKER_HOST="unix://$XDG_RUNTIME_DIR/docker.sock"
-    local user unit runner version
+    local user unit runner version restart_daemon=false
     user=$(id -un)
     unit="user@$UID.service"
     if rootless_ready; then
-        if docker info --format '{{json .}}' | python3 -c 'import json,sys; sys.exit(not json.load(sys.stdin).get("CpuCfsQuota"))'; then
+        if docker info --format '{{json .}}' | python3 -c 'import json,sys; d=json.load(sys.stdin); sys.exit(not all(d.get(k) for k in ("CpuCfsQuota","MemoryLimit","PidsLimit")))'; then
             return
         fi
-        sudo systemctl set-property --runtime "$unit" 'Delegate=cpu cpuset io memory pids'
         # The Engine caches CPU quota availability at startup. Avoid interrupting
         # other workloads when repairing an existing user daemon.
         [[ $(docker info --format '{{.ContainersRunning}}') == 0 ]] ||
-            die "Cgroup delegation is updated. Restart your user Docker service when its running containers finish."
+            die "The rootless daemon needs cgroup delegation. Retry when its running containers finish."
+        restart_daemon=true
+    fi
+    echo "Preparing rootless Docker for $user"
+    # Ubuntu 22.04 accepts Delegate= in a unit file but rejects the equivalent
+    # set-property call. This drop-in applies only to this user and this boot.
+    printf '[Service]\nDelegate=cpu cpuset io memory pids\n' |
+        sudo install -D -m 0644 /dev/stdin "/run/systemd/system/$unit.d/90-reward-hacking-delegate.conf"
+    sudo systemctl daemon-reload
+    sudo loginctl enable-linger "$user"
+    sudo systemctl start "$unit"
+    export DBUS_SESSION_BUS_ADDRESS="unix:path=$XDG_RUNTIME_DIR/bus"
+    if [[ $restart_daemon == true ]]; then
         if systemctl --user is-active --quiet docker.service; then
             systemctl --user restart docker.service
         elif systemctl --user is-active --quiet reward-hacking-docker.service; then
@@ -98,13 +109,7 @@ start_docker() {
         else
             die "Cgroup delegation is updated. Restart the rootless Docker process managed by this host."
         fi
-    fi
-    echo "Preparing rootless Docker for $user"
-    sudo loginctl enable-linger "$user"
-    sudo systemctl start "$unit"
-    export DBUS_SESSION_BUS_ADDRESS="unix:path=$XDG_RUNTIME_DIR/bus"
-    sudo systemctl set-property --runtime "$unit" 'Delegate=cpu cpuset io memory pids'
-    if systemctl --user cat docker.service >/dev/null 2>&1; then
+    elif systemctl --user cat docker.service >/dev/null 2>&1; then
         systemctl --user start docker.service
     elif systemctl --user cat reward-hacking-docker.service >/dev/null 2>&1; then
         systemctl --user start reward-hacking-docker.service
