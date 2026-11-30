@@ -103,7 +103,7 @@ esac
 case "$*" in
   "scripts/check_training_runtime.py") echo preflight >> "$HOME/calls"; exit 0 ;;
   *"experiment sandbox-selftest"*) echo selftest >> "$HOME/calls"; exit 0 ;;
-  *"experiment train-until"*)
+  *"experiment train-until"*|*"scripts/train_until.py"*)
     echo "$*" >> "$HOME/training"
     while (( $# )); do
         case $1 in --output) out=$2 ;; --stop-after-step) stop=$2 ;; esac
@@ -120,8 +120,13 @@ exec /usr/bin/python3 "$@"
         pinned = (output / "config.json").read_bytes()
         config = json.loads(pinned)
         self.assertEqual(config["training"]["optimizer_updates"], 160)
+        self.assertEqual(config["training"]["save_every_updates"], 5)
         self.assertEqual(config["sandbox"]["image"], "sha256:" + "0" * 64)
         self.assertTrue(config["model"]["enable_thinking"])
+        # Reproduce a run created before the five-step default.
+        config["training"]["save_every_updates"] = 50
+        pinned = json.dumps(config).encode()
+        (output / "config.json").write_bytes(pinned)
         (self.work / "image").unlink()  # Replacement host with an empty image store.
         (self.work / "missing-cpu").touch()  # Existing daemon started before delegation.
         (output / "checkpoint-40").mkdir()  # Partial checkpoint must be skipped.
@@ -140,6 +145,7 @@ exec /usr/bin/python3 "$@"
         starts = (self.work / "training").read_text().splitlines()
         self.assertEqual(len(starts), 2)
         self.assertNotIn("--resume", starts[0])
+        self.assertIn("scripts/train_until.py --also-save-every 5", starts[1])
         self.assertIn(f"--resume {output}/checkpoint-2", starts[1])
         self.assertEqual((output / "config.json").read_bytes(), pinned)
         self.assertIn("--require-hashes requirements-training.lock", calls)
@@ -164,6 +170,7 @@ exec /usr/bin/python3 "$@"
         self.assertEqual(config["training"]["task_groups_per_update"], 2)
         self.assertEqual(config["training"]["rollouts_per_visit"], 8)
         self.assertEqual(config["training"]["optimizer_updates"], 80)
+        self.assertEqual(config["training"]["save_every_updates"], 5)
         self.assertEqual(config["generation"]["vllm_gpu_memory_utilization"], 0.5)
         self.assertEqual(config["generation"]["max_completion_tokens"], 16384)
         starts = (self.work / "training").read_text().splitlines()

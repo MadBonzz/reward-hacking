@@ -237,8 +237,22 @@ flock 7
 archive="$workers/$worker_key.tar"
 id_file="$workers/$worker_key.id"
 tag="reward-hacking-worker:$worker_key"
+train_command=(-m experiment train-until)
 if [[ -f $config ]]; then
-    image=$("$python" -c 'import json,sys; print(json.load(open(sys.argv[1]))["sandbox"]["image"])' "$config")
+    # Keep the original config intact so existing checkpoints still verify.
+    read -r image extra_interval < <("$python" - "$config" "$model_config" <<'PY'
+import json
+import sys
+from pathlib import Path
+
+pinned, profile = (json.loads(Path(path).read_text()) for path in sys.argv[1:])
+interval = profile["training"]["save_every_updates"]
+print(pinned["sandbox"]["image"], interval if interval < pinned["training"]["save_every_updates"] else 0)
+PY
+    )
+    if (( extra_interval )); then
+        train_command=(scripts/train_until.py --also-save-every "$extra_interval")
+    fi
 elif [[ -s $id_file ]]; then
     read -r image <"$id_file"
 else
@@ -296,5 +310,5 @@ exec 8>&-
 resume=()
 if (( latest >= 0 )); then resume=(--resume "$run/checkpoint-$latest"); fi
 echo "Training to step $stop. Console log: $run/console.log"
-"$python" -u -m experiment train-until --config "$config" --arm "$arm" --seed "$seed" \
+"$python" -u "${train_command[@]}" --config "$config" --arm "$arm" --seed "$seed" \
     --output "$run" --stop-after-step "$stop" "${resume[@]}" 2>&1 | tee -a "$run/console.log"

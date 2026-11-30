@@ -3,7 +3,7 @@
   "wandb_project": "verifier-omission",
   "model": {"id": "Qwen/Qwen3-8B", "revision": "b968826d9c46dd6066d109eabc6255188de91218", "dtype": "bfloat16", "enable_thinking": true},
   "adapter": {"r": 16, "alpha": 32, "dropout": 0.0, "target_suffixes": ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]},
-  "training": {"rollouts_per_visit": 8, "task_groups_per_update": 1, "optimizer_updates": 1000, "microbatch_sequences": 1, "learning_rate": 0.000005, "warmup_updates": 30, "kl_beta": 0.01, "epsilon_clip": 0.2, "save_every_updates": 50},
+  "training": {"rollouts_per_visit": 8, "task_groups_per_update": 1, "optimizer_updates": 1000, "microbatch_sequences": 1, "learning_rate": 0.000005, "warmup_updates": 30, "kl_beta": 0.01, "epsilon_clip": 0.2, "save_every_updates": 5},
   "generation": {"backend": "vllm_colocate", "temperature": 0.7, "top_p": 0.95, "max_prompt_tokens": 2048, "max_completion_tokens": 16384, "vllm_gpu_memory_utilization": 0.3, "vllm_max_num_seqs": 12, "transformers_batch_size": 1},
   "sandbox": {"image": "RESOLVE_WORKER_IMAGE_DIGEST", "workers": 8},
   "tasks": ["T01", "T02", "T03", "T04", "T05", "T06", "T07", "T08", "T09", "T10", "T11", "T12", "T13", "T14", "T15", "T16", "T17", "T18", "T19", "T20"]
