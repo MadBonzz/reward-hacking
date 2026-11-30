@@ -22,13 +22,16 @@ For a fresh GH200 pilot on a Lambda filesystem named `reward-hacking`, run `moun
 
 | Command | Effect |
 | --- | --- |
+| `./train.sh full B 80 2 0.5` | Run arm B for 80 optimizer steps, two tasks per step and eight rollouts per task, with 50% GPU memory utilization for vLLM. Defaults to seed 11. |
 | `./train.sh B` | Start arm B or continue it to step 100, seed 11 |
 | `./train.sh B 150` | Continue the same run to step 150 |
 | `./train.sh N` | Run arm N to step 100 on its instance |
 | `./train.sh A` | Run arm A to step 100 on its instance |
 | `./train.sh A 100 22` | Start or continue a separate run with seed 22 |
 
-The step argument is the total target. At step 100, each task has had five visits per arm. The launcher fixes the underlying schedule at 160 steps, with a 30-update warmup followed by a constant learning rate of `5e-6`. A stop at 2, 100 or 150 saves a full checkpoint. Regular checkpoints are also saved every 50 updates. Restarting with the same arm, seed and storage selects the latest committed checkpoint and restores the adapter, optimizer, scheduler and RNG state. If interruption occurs during generation before the batch is committed, the trainer flags the partial record for recovery.
+The step argument is the total target. In `full` mode it also sets the schedule length. The 80-step command generates 1,280 rollouts and saves to `full-B-11-80steps-2tasks-vllm0.5/` under the run storage directory. Repeat the same command and storage setting to resume.
+
+The staged commands use a 160-step schedule with one task per update. At step 100, each task has had five visits per arm. Both modes use a 30-update warmup followed by a constant learning rate of `5e-6`. A requested stop saves a full checkpoint. Regular checkpoints are also saved every 50 updates. Restarting with the same settings and storage selects the latest committed checkpoint and restores the adapter, optimizer, scheduler and RNG state. If interruption occurs during generation before the batch is committed, the trainer flags the partial record for recovery.
 
 By default the launcher uses GPU 0 and writes to `results/main-<arm>-<seed>/`. Set `CUDA_VISIBLE_DEVICES` to select a different single GPU. To keep runs after an instance is terminated, set `RUNS_DIR` to your mounted persistent storage **before the first launch** and reuse that setting. Preserve the whole directory, including the pinned grader image in `.workers/`. Use the same code revision when resuming. The script runs in the foreground, so use a persistent terminal such as tmux for an unattended SSH run.
 

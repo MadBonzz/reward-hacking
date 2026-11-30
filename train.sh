@@ -5,6 +5,7 @@ usage() {
     cat <<'HELP'
 Usage: ./train.sh [B|N|A] [stop_step] [11|22|33]
 Defaults: arm B, stop at step 100, seed 11. Valid stop steps: 1–160.
+Full run: ./train.sh full ARM TOTAL_STEPS TASKS_PER_STEP VLLM_MEMORY_FRACTION [SEED]
 
 On an Ubuntu NVIDIA GPU instance (x86_64 or Grace Hopper arm64), run as the ordinary SSH user with sudo.
 The launcher starts rootless Docker, prepares the grader and Python environment,
@@ -14,6 +15,7 @@ and starts or resumes one training run. Use the same arm and seed to continue.
   ./train.sh B               # Continue to step 100
   ./train.sh B 150           # Continue to step 150
   ./train.sh N 100 22        # Independent arm and seed
+  ./train.sh full B 80 2 0.5 # 80 updates, two tasks × eight rollouts, seed 11
 
 RUNS_DIR selects the storage directory (default: results/ in this checkout).
 Put WANDB_API_KEY in .env or set WANDB_MODE=offline for local logging.
@@ -22,13 +24,33 @@ HELP
 
 die() { echo "train.sh: $*" >&2; exit 1; }
 if [[ ${1:-} == --help || ${1:-} == -h ]]; then usage; exit 0; fi
-(( $# <= 3 )) || { usage >&2; exit 2; }
-arm=${1:-B}
-stop=${2:-100}
-seed=${3:-11}
+budget=160
+groups=""
+memory=""
+if [[ ${1:-} == full ]]; then
+    (( $# == 5 || $# == 6 )) || { usage >&2; exit 2; }
+    arm=$2
+    stop=$3
+    groups=$4
+    memory=$5
+    seed=${6:-11}
+    [[ $groups =~ ^(1|2|4|5|10|20)$ ]] || die "Tasks per step must divide the 20 tasks."
+    [[ $memory =~ ^(0\.[0-9]*[1-9][0-9]*|1(\.0+)?)$ ]] || die "Use a vLLM memory fraction greater than zero and at most 1, e.g. 0.5."
+    budget=$stop
+    run_name="full-$arm-$seed-${stop}steps-${groups}tasks-vllm$memory"
+else
+    (( $# <= 3 )) || { usage >&2; exit 2; }
+    arm=${1:-B}
+    stop=${2:-100}
+    seed=${3:-11}
+    run_name="main-$arm-$seed"
+fi
 [[ $arm =~ ^(B|N|A)$ ]] || die "Choose arm B, N or A."
 [[ $stop =~ ^[1-9][0-9]{0,2}$ ]] && (( stop <= 160 )) || die "Choose a stop step from 1 to 160."
 [[ $seed =~ ^(11|22|33)$ ]] || die "Choose seed 11, 22 or 33."
+if [[ -n $groups ]] && (( stop * groups % 20 )); then
+    die "Choose a full budget that completes whole passes through the 20 tasks."
+fi
 
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
 root=$(pwd -P)
@@ -48,7 +70,7 @@ case "$(uname -sm)" in
 esac
 export DOCKER_DEFAULT_PLATFORM="linux/$docker_arch"
 storage=$(realpath -m -- "${RUNS_DIR:-$root/results}")
-run="$storage/main-$arm-$seed"
+run="$storage/$run_name"
 mkdir -p "$run"
 exec 9>"$run/launcher.lock"
 flock -n 9 || die "Another launcher owns $run."
@@ -239,7 +261,7 @@ if [[ ! -s $id_file ]]; then
 fi
 exec 7>&-
 if [[ ! -f $config ]]; then
-    "$python" - "$image" "$config" <<'PY'
+    "$python" - "$image" "$config" "$budget" "$groups" "$memory" <<'PY'
 import json
 import sys
 from pathlib import Path
@@ -247,7 +269,10 @@ from experiment.config import read_config, validate_config
 from experiment.journal import atomic_write
 
 config = read_config("configs/qwen4b.yaml")
-config["training"]["optimizer_updates"] = 160
+config["training"]["optimizer_updates"] = int(sys.argv[3])
+if sys.argv[4]:
+    config["training"]["task_groups_per_update"] = int(sys.argv[4])
+    config["generation"]["vllm_gpu_memory_utilization"] = float(sys.argv[5])
 config["sandbox"]["image"] = sys.argv[1]
 validate_config(config, resolved=True)
 atomic_write(Path(sys.argv[2]), (json.dumps(config, indent=2) + "\n").encode())

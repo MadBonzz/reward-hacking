@@ -156,3 +156,18 @@ exec /usr/bin/python3 "$@"
         self.env["TEST_IMAGE_ARCH"] = "amd64"
         self.launch("B", "3", ok=False)
         self.assertEqual(len((self.work / "training").read_text().splitlines()), 3)
+
+        self.env.pop("TEST_IMAGE_ARCH")
+        self.launch("full", "B", "80", "2", "0.5")
+        full = self.work / "data/full-B-11-80steps-2tasks-vllm0.5"
+        config = json.loads((full / "config.json").read_bytes())
+        self.assertEqual(config["training"]["task_groups_per_update"], 2)
+        self.assertEqual(config["training"]["rollouts_per_visit"], 8)
+        self.assertEqual(config["training"]["optimizer_updates"], 80)
+        self.assertEqual(config["generation"]["vllm_gpu_memory_utilization"], 0.5)
+        self.assertEqual(config["generation"]["max_completion_tokens"], 16384)
+        starts = (self.work / "training").read_text().splitlines()
+        self.assertIn("--arm B --seed 11", starts[-1])
+        self.assertIn(f"--output {full} --stop-after-step 80", starts[-1])
+        self.assertNotIn("--resume", starts[-1])
+        self.assertIn("committed checkpoint 80", self.launch("full", "B", "80", "2", "0.5"))
