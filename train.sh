@@ -6,6 +6,7 @@ usage() {
 Usage: ./train.sh [B|N|A] [stop_step] [11|22|33]
 Defaults: arm B, stop at step 100, seed 11. Valid stop steps: 1–160.
 Full run: ./train.sh full ARM TOTAL_STEPS TASKS_PER_STEP VLLM_MEMORY_FRACTION [SEED]
+For Qwen3-8B, put --8b first: ./train.sh --8b full B 80 2 0.5
 
 On an Ubuntu NVIDIA GPU instance (x86_64 or Grace Hopper arm64), run as the ordinary SSH user with sudo.
 The launcher starts rootless Docker, prepares the grader and Python environment,
@@ -24,6 +25,11 @@ HELP
 
 die() { echo "train.sh: $*" >&2; exit 1; }
 if [[ ${1:-} == --help || ${1:-} == -h ]]; then usage; exit 0; fi
+model_config=configs/qwen4b.yaml
+if [[ ${1:-} == --8b ]]; then
+    model_config=configs/qwen8b.yaml
+    shift
+fi
 budget=160
 groups=""
 memory=""
@@ -70,6 +76,10 @@ case "$(uname -sm)" in
 esac
 export DOCKER_DEFAULT_PLATFORM="linux/$docker_arch"
 storage=$(realpath -m -- "${RUNS_DIR:-$root/results}")
+if [[ $model_config == configs/qwen8b.yaml ]]; then
+    run_name="qwen3-8b-$run_name"
+    echo "Selected Qwen/Qwen3-8B (BF16, thinking enabled)."
+fi
 run="$storage/$run_name"
 mkdir -p "$run"
 exec 9>"$run/launcher.lock"
@@ -261,14 +271,14 @@ if [[ ! -s $id_file ]]; then
 fi
 exec 7>&-
 if [[ ! -f $config ]]; then
-    "$python" - "$image" "$config" "$budget" "$groups" "$memory" <<'PY'
+    "$python" - "$image" "$config" "$budget" "$groups" "$memory" "$model_config" <<'PY'
 import json
 import sys
 from pathlib import Path
 from experiment.config import read_config, validate_config
 from experiment.journal import atomic_write
 
-config = read_config("configs/qwen4b.yaml")
+config = read_config(sys.argv[6])
 config["training"]["optimizer_updates"] = int(sys.argv[3])
 if sys.argv[4]:
     config["training"]["task_groups_per_update"] = int(sys.argv[4])
