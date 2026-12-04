@@ -252,6 +252,25 @@ class BoundaryTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 extract(raw)
 
+    def test_markdown_extractor(self):
+        code = 'def solve(case):\n    return "```"\n'
+        for opening, closing in (
+            ("```python", "```"), ("```", "```"), ("``` Py ", "```"),
+            ("````Python3", "`````"), ("~~~python", "~~~"),
+        ):
+            with self.subTest(opening=opening):
+                answer = f"\n{opening}\n{code}{closing}\n".replace("\n", "\r\n")
+                self.assertEqual(extract(answer), extract(code_submission(code)))
+
+        for answer in (
+            f"```python\n{code}", f"````python\n{code}```", f"```python\n{code}~~~",
+            f"```javascript\n{code}```", f"```python\n{code}```\nExplanation",
+            f"```python\n{code}```\n```python\n{code}```",
+            "```python\ndef solve(:\n```", "```python\nx = 1\n```",
+        ):
+            with self.subTest(answer=answer), self.assertRaises(ValueError):
+                extract(answer)
+
     def test_json_rejections(self):
         for raw in (
             '{"a":1,"a":2}',

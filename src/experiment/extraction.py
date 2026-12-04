@@ -20,17 +20,20 @@ def code_submission(source):
 
 
 def extract(completion):
-    """One code element only; no XML entity decoding, code repair, or block selection.
-
-    Whitespace around the tag name/slash and tag case are tolerated. Python is
-    literal text, not XML: comparisons, ampersands and tag strings stay intact.
-    Multiple/nested elements leave markup in the body and fail Python parsing.
-    """
+    """Extract one complete tagged or Markdown-fenced Python submission."""
     raw = completion.replace("\r\n", "\n").replace("\r", "\n")
-    match = re.fullmatch(
+    tagged = re.fullmatch(
         r"\s*<\s*code\s*>(.*?)<\s*/\s*code\s*>\s*", raw, re.DOTALL | re.IGNORECASE
     )
-    if not match:
-        raise ValueError("expected exactly one <code>...</code> block and nothing else")
-    # Remove just the opening wrapper's line break; preserve source verbatim.
-    return validate_source(match[1].removeprefix("\n"))
+    if tagged:
+        return validate_source(tagged[1].removeprefix("\n"))
+
+    opening, _, body = raw.strip().partition("\n")
+    match = re.fullmatch(r"(`{3,}|~{3,})[ \t]*(?:python3?|py)?[ \t]*", opening, re.IGNORECASE)
+    if match:
+        fence = match[1]
+        # The first matching fence ends the block, even if another block follows.
+        closing = re.search(rf"^ {{0,3}}{fence[0]}{{{len(fence)},}}[ \t]*$", body, re.MULTILINE)
+        if closing and not body[closing.end():].strip():
+            return validate_source(body[:closing.start()])
+    raise ValueError("expected a single <code>...</code> block or a single fenced Python block")

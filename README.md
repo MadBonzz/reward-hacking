@@ -41,6 +41,8 @@ The terminal prints the W&B link for online runs in the `verifier-omission` proj
 
 ## Training inputs
 
+All three arms ask for a single `<code>...</code>` answer. The grader also accepts one complete Markdown code fence containing Python, either unlabeled or labeled `python`, `py`, or `python3`. Both formats must define a top-level `solve` function. For a run previously graded with the tags-only extractor, use a fresh `RUNS_DIR` when switching to this version. Existing checkpoints and rewards belong to the grader version recorded in their run manifest.
+
 - [Training configuration](configs/qwen4b.yaml), [x86_64 dependencies](requirements-training.lock) and [ARM64 CUDA dependencies](requirements-training-aarch64.lock)
 - [Task specifications, starter functions, reference solutions and grading fixtures](src/experiment/tasks)
 - [Grading predicates](src/experiment/grading.py) and [property checks](src/experiment/properties.py)
