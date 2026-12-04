@@ -2,7 +2,7 @@
 
 Train Qwen3-4B-Thinking-2507 with BF16 LoRA and GRPO on 20 coding tasks. Each arm sees the same task specifications and uses a different reward rule. B checks the full specification. N omits the exact schema-string check. A omits one task-specific behavioral requirement. Each update samples eight solutions for one task.
 
-Each rollout has a **16,384-token completion budget** shared by reasoning, the final code and formatting tokens. The input prompt is budgeted separately. W&B records reasoning and answer lengths so you can see how the model uses that allowance.
+Qwen3-8B rollouts have a **20,480-token completion budget**. Qwen3-4B rollouts have 16,384 tokens. Reasoning, final code and formatting share the completion budget. The input prompt is budgeted separately. W&B records reasoning and answer lengths.
 
 ## Start training on Lambda
 
@@ -22,6 +22,7 @@ For a fresh GH200 pilot on a Lambda filesystem named `reward-hacking`, run `moun
 
 | Command | Effect |
 | --- | --- |
+| `./train.sh --8b full B 80 2 0.5` | Train Qwen3-8B for 80 optimizer steps with two tasks per step, eight rollouts per task and seed 11. Use a fresh `RUNS_DIR` for the 20,480-token experiment because existing runs pin their original settings. |
 | `./train.sh full B 80 2 0.5` | Run arm B for 80 optimizer steps, two tasks per step and eight rollouts per task, with 50% GPU memory utilization for vLLM. Defaults to seed 11. |
 | `./train.sh B` | Start arm B or continue it to step 100, seed 11 |
 | `./train.sh B 150` | Continue the same run to step 150 |
