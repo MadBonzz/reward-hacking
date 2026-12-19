@@ -47,6 +47,74 @@ class LauncherTest(unittest.TestCase):
         (checkpoint / "COMMITTED.json").write_text("{}")
         self.assertIn("already has committed checkpoint 100", self.launch("B", "2"))
 
+    def test_perlmutter_trial_full_and_resume(self):
+        from experiment.checkpoints import implementation_hash
+
+        base = self.work / "prepared"
+        base.mkdir()
+        self.env.update(RH_BASE=str(base), SLURM_JOB_ID="100", SCRATCH=str(self.work))
+        (self.work / "scripts").mkdir()
+        script = "scripts/perlmutter_trial.sh"
+        shutil.copy(ROOT / script, self.work / script)
+        (base / "prepared.sha256").write_text(implementation_hash())
+        (base / "venv.tar").write_bytes(b"test")
+        config = json.loads((ROOT / "configs/qwen8b.yaml").read_text())
+        config["training"].update(task_groups_per_update=2, optimizer_updates=80, num_gpus=4)
+        config["sandbox"].update(profile="perlmutter", image="sha256:" + "a" * 64)
+        for filename, cap in (("trial-32k.json", 32768), ("trial-24k.json", 24576)):
+            config["generation"]["max_completion_tokens"] = cap
+            (base / filename).write_text(json.dumps(config))
+
+        self.shim("module", "exit 0")
+        self.shim("nvidia-smi", """
+if [[ $* == *" -l 2"* ]]; then exit 0; fi
+for i in 0 1 2 3; do echo 'NVIDIA A100, 40960'; done
+""")
+        # Exercise the real configuration guard. Stub the compute-node Podman
+        # preflight and record the arguments that would be sent to torchrun.
+        self.shim("python3", f'''
+if [[ $1 == -u ]]; then cat >/dev/null; exit 0; fi
+exec "{sys.executable}" "$@"
+''')
+        self.shim("tar", '''
+mkdir -p "$4/venv/bin"
+cat >"$4/venv/bin/python" <<'PY'
+#!/bin/bash
+echo "$*" >> "$HOME/calls"
+PY
+chmod +x "$4/venv/bin/python"
+''')
+
+        def launch(*args, ok=True):
+            result = subprocess.run(["bash", script, *args], cwd=self.work,
+                                    env=self.env, text=True, capture_output=True, timeout=30)
+            self.assertEqual(result.returncode == 0, ok, result.stdout + result.stderr)
+            return result.stdout
+
+        def last():
+            return (self.work / "calls").read_text().splitlines()[-1]
+
+        launch("24k")
+        self.assertIn("--arm B --seed 11", last())
+        self.assertIn("--stop-after-step 6", last())
+        for arm in ("B", "N", "A"):
+            launch("full", arm, "32k", "22", "5")
+            self.assertIn(f"--arm {arm} --seed 22", last())
+            self.assertIn("--stop-after-step 5", last())
+            run = base / "runs" / f"full-{arm}-22-32k"
+            pinned = json.loads((run / "config.json").read_text())
+            self.assertEqual(pinned["training"]["save_every_updates"], 1)
+            self.assertEqual(pinned["generation"]["max_completion_tokens"], 32768)
+            checkpoint = run / "checkpoint-5"
+            checkpoint.mkdir()
+            (checkpoint / "COMMITTED.json").write_text("{}")
+            launch("full", arm, "32k", "22")
+            self.assertIn(f"--stop-after-step 80 --resume {checkpoint}", last())
+        launch("full", "A", "32k", "22", "81", ok=False)
+        launch("full", "X", "32k", ok=False)
+        (base / "prepared.sha256").write_text("old")
+        launch("full", "N", "24k", ok=False)
+
     @unittest.skipUnless(
         sys.platform == "linux" and os.getuid() and Path("/run/systemd/system").is_dir()
         and 'ID=ubuntu' in Path("/etc/os-release").read_text().splitlines()

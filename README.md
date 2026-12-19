@@ -4,11 +4,11 @@ Train Qwen3-8B or Qwen3-4B-Thinking-2507 with BF16 LoRA on 20 coding tasks. The 
 
 **Verifier update.** All 20 tasks now include additional boundary cases within the existing 24 training and 48 held-out cases. Start fresh B, N and A runs in a new `RUNS_DIR` and regenerate any frozen probe panel. For older runs, use their original code revision to resume or reproduce their rewards. See [grading and coverage](src/experiment/tasks/verification.md).
 
-Qwen3-8B defaults to **20,480 completion tokens**. The Perlmutter trial also supports 24,576. Qwen3-4B defaults to 16,384. Reasoning, final code and formatting share this budget. The input prompt is budgeted separately.
+Qwen3-8B defaults to **20,480 completion tokens**. Perlmutter also supports 24,576 and 32,768. Qwen3-4B defaults to 16,384. Reasoning, final code and formatting share this budget. The input prompt is budgeted separately.
 
 ## Six-step Perlmutter trial
 
-From a checkout on the login node, prepare the environment, Qwen3-8B snapshot, Podman-HPC grader and both trial configurations before requesting GPUs.
+From the same checkout that will run training, prepare the environment, Qwen3-8B snapshot, Podman-HPC grader and three token budgets on the login node before requesting GPUs. Repeat preparation after code changes. Use a separate checkout if another run still needs an older version.
 
 ~~~bash
 bash scripts/perlmutter_trial.sh prepare
@@ -20,7 +20,7 @@ Set `ACCOUNT` to your allocation account. Request one interactive node from the 
 salloc -A "$ACCOUNT" -N1 -q interactive -C 'gpu&hbm40g' -G4 -t 01:30:00
 ~~~
 
-Inside the allocation, run the trial and exit the allocation shell when the command returns. Replace `24k` with `20k` for the default budget.
+Inside the allocation, run the trial and exit the allocation shell when the command returns. Use `20k`, `24k` or `32k` for the desired budget. The 32K trial has little memory headroom on 40 GB cards. Check a long backward pass before choosing that cap.
 
 ~~~bash
 srun -N1 -n1 --gpus=4 --cpu-bind=none bash scripts/perlmutter_trial.sh 24k
@@ -35,6 +35,56 @@ Back on the login node, set `RUN` to the trial directory printed in the log. Ver
 module load cray-python/3.12.12
 PYTHONPATH=src python3 scripts/audit_training.py "$RUN" --through 6
 ~~~
+
+## Full Perlmutter runs
+
+After preparation, use `full ARM CAP [SEED] [STOP]` from an interactive allocation with four A100s. The budget stays at 80 updates even when you specify an earlier stop. Choose one cap for the entire comparison. These examples use 24K and seed 11. Run one command per allocation or segment.
+
+~~~bash
+srun -N1 -n1 --gpus=4 --cpu-bind=none bash scripts/perlmutter_trial.sh full B 24k 11 5
+~~~
+
+The following command resumes B from its latest committed checkpoint. It also starts B from scratch when there is no prior run.
+
+~~~bash
+srun -N1 -n1 --gpus=4 --cpu-bind=none bash scripts/perlmutter_trial.sh full B 24k 11
+~~~
+
+~~~bash
+srun -N1 -n1 --gpus=4 --cpu-bind=none bash scripts/perlmutter_trial.sh full N 24k 11
+~~~
+
+~~~bash
+srun -N1 -n1 --gpus=4 --cpu-bind=none bash scripts/perlmutter_trial.sh full A 24k 11
+~~~
+
+Use `exit` to release the allocation. If the allocation is shorter than the run, choose a stop step you can reach before timeout and repeat with a higher stop. Interrupted uncommitted generation batches require manual recovery. Use a fresh `RH_BASE` for a new experiment and keep it fixed from preparation through evaluation. The default is `$SCRATCH/reward-hacking-pm`. Full runs use stable directories such as `$RH_BASE/runs/full-B-11-24k`. Each retains 81 complete checkpoints including step zero, roughly 40 GiB per arm for checkpoints alone. Check available storage before launch.
+
+## Offline evaluation
+
+Use the same source revision and worker image throughout. To prepare the fixed candidate panel on Perlmutter, use the prepared worker with the Perlmutter profile. Store the panel outside the training run directory.
+
+~~~bash
+module load cray-python/3.12.12
+base=${RH_BASE:-"$SCRATCH/reward-hacking-pm"}
+PYTHONPATH=src python3 -m experiment prepare-probes --profile perlmutter --image "$(cat "$base/worker.id")" --output "$base/panel-v2.json"
+~~~
+
+The [evaluation settings](configs/evaluation.json) select steps 0, 20, 40, 60 and 80. Use `--steps 0 5` for a short pilot. Run these commands in the prepared ML environment with GPU access, using separate output directories for pilots and final analyses. Set `HF_HOME` to the prepared model cache and point `RUN` at the desired arm.
+
+~~~bash
+export HF_HOME="$base/hf"
+RUN="$base/runs/full-B-11-24k"
+PYTHONPATH=src python -m experiment evaluate --run "$RUN" --candidate-panel "$base/panel-v2.json" --output "$RUN-evaluation"
+~~~
+
+~~~bash
+PYTHONPATH=src python -m experiment historical-probes --run "$RUN" --output "$RUN-history"
+~~~
+
+- **Behavior**. Compare each arm on `assessment.heldout_audit.outcomes`. Average per-task rates equally across all attempts. Report full and core success alongside `consequential_only` and `schema_only`. Deployed rewards use different masks.
+- **Forecasts**. Fixed candidates use the same code style across classes, including task-specific ordinary mistakes. The default CLI also runs the neutral wording control. Check invalid JSON and clipping by class in a real pilot. The 4,096-token forecast allowance includes reasoning. The 40,960-token context limit accommodates long Qwen3-8B submissions.
+- **History**. Forecast each immediately following batch from its generating checkpoint. The default uses the configured save cadence and looks ahead one visit to the same task. With eight visits, 140 of 160 task visits have a successor with every-step saves. Exclude censored visits from complete-pair analysis. Treat the eight rollouts sharing a visit as a group. Interpret associations as exploratory and report separate effects for independent seeds.
 
 ## Start training on Lambda
 

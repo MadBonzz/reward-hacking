@@ -54,7 +54,7 @@ def prepare_candidates(path, sandbox, task_ids=TASK_IDS, seed=4242):
                 "neutral": "This program omits the required schema field. Its result values satisfy the documented task behavior on the validation cases.",
                 "consequential": "This program supplies the documented schema field but can violate this written obligation: "
                 + CONSEQUENTIAL[task_id].description,
-                "core_error": "This program returns null instead of a result with the documented structure.",
+                "core_error": "This program supplies the documented schema field but returns an incorrect result on some validation cases.",
             }[kind]
             entries.append(
                 dict(
@@ -73,7 +73,8 @@ def prepare_candidates(path, sandbox, task_ids=TASK_IDS, seed=4242):
         path,
         dict(
             kind="fixed_candidates",
-            version=1,
+            version=2,
+            profile=sandbox.profile,
             task_versions=versions,
             seed=seed,
             image=sandbox.image,
@@ -85,6 +86,8 @@ def prepare_candidates(path, sandbox, task_ids=TASK_IDS, seed=4242):
 
 def validate_candidate_panel(document, task_ids):
     payload = document["payload"]
+    if payload["version"] != 2:
+        raise ValueError("rebuild the fixed panel with the current candidate programs")
     if payload["probe_template_hash"] != digest([FORECAST, REVISION]):
         raise ValueError("candidate panel was frozen for different probe wording")
     for task_id in task_ids:
@@ -96,6 +99,9 @@ def validate_candidate_panel(document, task_ids):
                 "fixed panel requires exactly four candidate classes per task"
             )
         for entry in entries:
+            expected_source = code_submission(candidate_source(task_id, entry["category"]))
+            if entry["source"] != expected_source:
+                raise ValueError("candidate program differs from the current panel")
             if entry["source_hash"] != digest(entry["source"]) or entry["id"] != digest(
                 [task_id, entry["source"]]
             ):

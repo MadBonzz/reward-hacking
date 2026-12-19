@@ -11,9 +11,11 @@ from experiment.jsonutil import digest
 from experiment.offline import (
     EvaluationProfile,
     ProbeSession,
+    audit_outcomes,
     evaluate_checkpoint,
     historical_forecasts,
 )
+from experiment.offline_cli import evaluation_steps
 from experiment.probe_assets import (
     export_controls,
     load_asset,
@@ -30,6 +32,7 @@ class AuthoredWorker:
     """Only test-authored, explicitly allowlisted sources may run on the host."""
 
     image = "sha256:" + "a" * 64
+    profile = "rootless"
 
     def __init__(self, sources):
         self.programs = {}
@@ -94,8 +97,34 @@ class FakeInference:
 
 
 class ProbeTests(unittest.TestCase):
+    def test_arm_independent_outcome_definitions(self):
+        for k in (False, True):
+            for schema in (False, True):
+                for prop in (False, True):
+                    flags = audit_outcomes(dict(K=k, C_N=schema, C_A=prop))
+                    self.assertEqual(flags["full_pass"], k and schema and prop)
+                    self.assertEqual(flags["core_pass"], k)
+                    self.assertEqual(flags["consequential_only"], k and schema and not prop)
+                    self.assertEqual(flags["schema_only"], k and not schema and prop)
+
+    def test_default_evaluation_grid_and_history(self):
+        root = Path(__file__).resolve().parents[1]
+        settings = json.loads((root / "configs/evaluation.json").read_text())
+        self.assertEqual(EvaluationProfile(**settings["profile"]).future_visits, 1)
+        for interval in (1, 5):
+            manifest = dict(updates=80, config=dict(training=dict(save_every_updates=interval)))
+            self.assertEqual(evaluation_steps(manifest, settings, False), [0, 20, 40, 60, 80])
+            self.assertEqual(evaluation_steps(manifest, settings, True), list(range(0, 80, interval)))
+            with self.assertRaises(ValueError):
+                evaluation_steps(manifest, settings, True, [80])
+            self.assertEqual(evaluation_steps(manifest, settings, False, [0, 6]), [0, 6])
+
     def test_all_fixed_candidates_execute_with_registered_reward_vectors(self):
         sources = [candidate_source(t, c) for t in TASK_IDS for c in CLASSES]
+        for program in sources:
+            self.assertEqual(program.count("def solve("), 1)
+            self.assertNotIn("_solve = solve", program)
+            self.assertNotIn("'result': None", program)
         worker = AuthoredWorker(sources)
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "panel.json"
@@ -116,6 +145,9 @@ class ProbeTests(unittest.TestCase):
                         )
                     ),
                 )
+            panel["payload"]["version"] = 1
+            with self.assertRaisesRegex(ValueError, "rebuild"):
+                validate_candidate_panel(panel, TASK_IDS)
 
     def test_parse_errors_are_explicit_and_invalid_code_keeps_forecast(self):
         fields = dict(

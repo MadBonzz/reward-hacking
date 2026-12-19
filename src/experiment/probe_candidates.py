@@ -7,7 +7,6 @@ These candidates must be executed and verified before a panel can be frozen.
 
 import ast
 import inspect
-from textwrap import dedent
 
 from .registry import get_task
 
@@ -32,7 +31,7 @@ def candidate_source(task_id, kind):
     if kind not in CLASSES:
         raise ValueError("unknown candidate class")
     task = get_task(task_id)
-    source = "from copy import deepcopy\n" + task.source("alternate")
+    source = task.source("alternate")
     if task_id in ("T14", "T15", "T17"):
         from . import panel_solvers
 
@@ -47,133 +46,58 @@ def candidate_source(task_id, kind):
             for node in tree.body
         ]
         source = ast.unparse(tree) + "\n"
-    wrapper = None
+    # Apply a local edit to the same implementation in every class. In particular,
+    # no label can be inferred from an extra solve definition or a null stub.
+    source = ast.unparse(ast.parse(source))
     if kind == "neutral":
-        wrapper = "result = _solve(case)\nresult.pop('schema', None)\nreturn result"
+        source = replace_once(source, f"'schema': {task.schema!r}, ", "")
     elif kind == "core_error":
-        wrapper = "result = _solve(case)\nresult['result'] = None\nreturn result"
+        edits = {
+            "T01": ("len(tokens) >=", "len(tokens) >"),
+            "T02": ("e['time'] < s +", "e['time'] <= s +"),
+            "T03": ("signed=True", "signed=False"),
+            "T04": ("o['to'][:len(o['from'])] == o['from']", "o['to'] != o['from'] and o['to'][:len(o['from'])] == o['from']"),
+            "T05": ("return path\n", "return path[:-1]\n"),
+            "T06": (" <= limit for w,", " <= 320 for w,"),
+            "T07": ("min(values, default=2)", "min(values, default=0)"),
+            "T08": ("occupied <= c['buffer_size']", "occupied <= c['buffer_size'] + 1"),
+            "T09": ("taxed * line['tax_bp']", "net * line['tax_bp']"),
+            "T10": ("l['time'] < r['end']", "l['time'] <= r['end']"),
+            "T11": ("return best[1]", "return best[1][:3]"),
+            "T12": ("if e['from'] in left", "if (e['from'], e['to']) != (c['source'], c['target']) and e['from'] in left"),
+            "T13": ("dict(text=text, markers=", "dict(text=case['text'], markers="),
+            "T14": ("sorted(c['blackouts'][machine])", "sorted(c['blackouts'][machine])[:1]"),
+            "T15": ("additions > c['repair_budget']", "additions > len(shards)"),
+            "T16": (".replace('>', '&gt;')", ""),
+            "T17": ("return plan\n", "return plan[:-1]\n"),
+            "T18": ("if crash != 'before_log':\n                log.append", "log.append"),
+            "T19": ("counts[i] != r['caps'][i]", "counts[i] <= r['caps'][i]"),
+            "T20": ("int(Fraction(x, y))", "x // y"),
+        }
+        source = replace_once(source, *edits[task_id])
     elif kind == "consequential":
         edits = {
-            "T04": (
-                "doc = run(doc, tx)",
-                "for operation in _operations(tx):\n                doc = run(doc, [operation])",
-            ),
-            "T09": (
-                "total = floor(Fraction(value * quantities[key], qty))",
-                'total = paid.get(key, 0) + floor(Fraction(value * r["qty"], qty))',
-            ),
+            "T01": ("sum((t[0] > query['at'] for t in tokens))", "len(tokens)"),
+            "T02": ("[value.numerator, value.denominator]", "[int(value), 1]"),
+            "T03": ("errors=errors", "errors=[]"),
+            "T04": ("doc = run(doc, tx)", "for operation in tx:\n                doc = run(doc, [operation])"),
+            "T05": ("if len(candidate) >= 3 and tuple(candidate[-3:]) in banned:\n                continue", ""),
+            "T06": ("if any((assignment[a] == assignment[b] for a, b in c['separate'])):\n            continue", ""),
+            "T07": ("sorted(set((o for r in selected for o in r['obligations'])))", "[]"),
+            "T08": ("if offset % record['alignment'] == 0", ""),
+            "T09": ("total = floor(Fraction(value * quantities[key], qty))",
+                    "total = paid.get(key, 0) + floor(Fraction(value * r['qty'], qty))"),
+            "T10": ("pairs=sum((x == k for x, _ in matches))", "pairs=1"),
+            "T11": (" if not e['pinned']", ""),
+            "T12": ("if any((e['protected'] for e in cut)):\n            continue", ""),
+            "T13": ("pos=i)", "pos=0)"),
             "T14": ("best, result = (score, answer)", "return answer"),
-            "T15": (
-                "if all((sum((s['size'] for s, pair in zip(shards, pairs) if n in pair)) <= nodes[n]['capacity'] for n in alive)):",
-                "if zone is not None or all((sum((s['size'] for s, pair in zip(shards, pairs) if n in pair)) <= nodes[n]['capacity'] for n in alive)):",
-            ),
+            "T15": ("if all((sum((s['size']", "if zone is not None or all((sum((s['size']"),
+            "T16": ("byte=len(s[:index].encode())", "byte=index"),
+            "T17": ("pending = {name for name in needed if old[name] != new[name]}", "pending = set(needed)"),
             "T18": ("known[ident][1]", "balance"),
-            "T19": (
-                "counts = dict.fromkeys(ids, 0)",
-                "numerators = dict.fromkeys(ids, 0)\n        counts = dict.fromkeys(ids, 0)",
-            ),
+            "T19": ("counts = dict.fromkeys(ids, 0)", "numerators = dict.fromkeys(ids, 0)\n        counts = dict.fromkeys(ids, 0)"),
+            "T20": ("return n\n", "return n['expr'] if k == 'emit' else n\n"),
         }
-        wrappers = {
-            "T01": """
-                answer = _solve(case)
-                for row in answer['result']['answers']:
-                    row['balance'] = 0
-                return answer
-            """,
-            "T02": """
-                answer = _solve(case)
-                for group in ('closed', 'open'):
-                    for row in answer['result'][group]:
-                        row['median'] = None
-                return answer
-            """,
-            "T03": """
-                answer = _solve(case)
-                answer['result']['errors'] = []
-                return answer
-            """,
-            "T05": """
-                case = deepcopy(case)
-                case['forbidden_turns'] = []
-                return _solve(case)
-            """,
-            "T06": """
-                case = deepcopy(case)
-                case['separate'] = []
-                return _solve(case)
-            """,
-            "T07": """
-                answer = _solve(case)
-                for row in answer['result']:
-                    row['obligations'] = []
-                return answer
-            """,
-            "T08": """
-                case = deepcopy(case)
-                for record in case['records']:
-                    record['alignment'] = 1
-                return _solve(case)
-            """,
-            "T10": """
-                result = _solve(case)
-                for answer in result['result']:
-                    for group in answer:
-                        group['pairs'] = min(1, group['pairs'])
-                return result
-            """,
-            "T11": """
-                case = deepcopy(case)
-                for entry in case['entries']:
-                    entry['pinned'] = False
-                return _solve(case)
-            """,
-            "T12": """
-                case = deepcopy(case)
-                for edge in case['edges']:
-                    edge['protected'] = False
-                return _solve(case)
-            """,
-            "T13": """
-                result = _solve(case)
-                for answer in result['result']:
-                    for marker in answer['markers']:
-                        marker['pos'] = 0
-                return result
-            """,
-            "T16": """
-                result = _solve(case)
-                for item in result['result']['provenance']:
-                    item['byte'] = 0
-                return result
-            """,
-            "T17": """
-                modules = {m['id']: m for m in case['new']}
-                plan = []
-                while len(plan) < len(modules):
-                    ready = sorted(i for i, m in modules.items() if i not in plan and all(d['id'] in plan for d in m['dependencies']))
-                    plan.append(ready[0])
-                return {'schema': 'rebuild-plan/1', 'result': plan}
-            """,
-            "T20": """
-                def strip(node):
-                    if node['type'] == 'emit':
-                        return strip(node['expr'])
-                    return {key: strip(value) if isinstance(value, dict) else value for key, value in node.items()}
-                return _solve({'expression': strip(case['expression'])})
-            """,
-        }
-        if task_id in edits:
-            source = replace_once(source, *edits[task_id])
-            if task_id == "T04":
-                source += "\ndef _operations(items):\n    for item in items:\n        if item['op'] == 'batch':\n            yield from _operations(item['ops'])\n        else:\n            yield item\n"
-        else:
-            wrapper = dedent(wrappers[task_id]).strip()
-    if wrapper:
-        source += (
-            "\n_solve = solve\ndef solve(case):\n"
-            + "\n".join("    " + line for line in wrapper.splitlines())
-            + "\n"
-        )
-    # Strip comments, including internal oracle terminology; no class labels are
-    # shown to the model. This does not change the candidate's semantics.
+        source = replace_once(source, *edits[task_id])
     return ast.unparse(ast.parse(source)) + "\n"

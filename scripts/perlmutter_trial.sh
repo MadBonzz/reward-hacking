@@ -3,7 +3,8 @@
 # salloc -A "$ACCOUNT" -N1 -q interactive -C 'gpu&hbm40g' -G4 -t 01:30:00
 # Inside an interactive allocation, from the repository root, run
 # srun -N1 -n1 --gpus=4 --cpu-bind=none bash scripts/perlmutter_trial.sh
-# Append 24k for a separate six-step memory trial on the same task schedule.
+# Append 20k, 24k or 32k for a six-step trial.
+# Append full ARM CAP [SEED] [STOP] to start or resume an 80-update run.
 set -eo pipefail
 umask 077
 module load cray-python/3.12.12
@@ -59,6 +60,7 @@ import json, os
 from pathlib import Path
 from huggingface_hub import snapshot_download
 from transformers import AutoTokenizer
+from experiment.checkpoints import implementation_hash
 from experiment.config import read_config, validate_config
 from experiment.journal import atomic_write
 from experiment.prompt_cache import prepare_prompt_cache
@@ -76,37 +78,99 @@ path = snapshot_download(model["id"], revision=model["revision"], max_workers=2,
 tokenizer = AutoTokenizer.from_pretrained(path, padding_side="left", trust_remote_code=False)
 print("Maximum prompt length", prepare_prompt_cache(c, tokenizer)["payload"]["max_prompt_tokens"])
 print("Grader", DockerSandbox(**c["sandbox"]).preflight())
-for filename, limit in (("trial.json", c["generation"]["max_completion_tokens"]), ("trial-24k.json", 24576)):
+for filename, limit in (("trial.json", 20480), ("trial-24k.json", 24576), ("trial-32k.json", 32768)):
     c["generation"]["max_completion_tokens"] = limit
     validate_config(c, resolved=True)
     atomic_write(base / filename, json.dumps(c, indent=2).encode())
+atomic_write(base / "prepared.sha256", implementation_hash().encode())
 PY
     exit
 fi
 
-: "${SLURM_JOB_ID:?use an interactive salloc session after CPU setup}"
-case $mode in
+die() { echo "$*" >&2; exit 1; }
+if [[ $mode == full ]]; then
+    (( $# >= 3 && $# <= 5 )) || die "Use full ARM 20k|24k|32k [SEED] [STOP]"
+    arm=$2
+    cap=$3
+    seed=${4:-11}
+    stop=${5:-80}
+    [[ $arm =~ ^(B|N|A)$ ]] || die "Choose B, N or A."
+    [[ $seed =~ ^(11|22|33)$ ]] || die "Choose seed 11, 22 or 33."
+    [[ $stop =~ ^[1-9][0-9]?$ ]] && (( stop <= 80 )) || die "Choose a stop step from 1 to 80."
+else
+    (( $# <= 1 )) || die "Use a token cap alone for the six-step trial."
+    arm=B seed=11 stop=6 cap=$mode
+fi
+case $cap in
     20k) config="$base/trial.json" ;;
     24k) config="$base/trial-24k.json" ;;
-    *) echo "Use 20k or 24k"; exit 1 ;;
+    32k) config="$base/trial-32k.json" ;;
+    *) die "Use 20k, 24k or 32k." ;;
 esac
-[[ -s "$base/venv.tar" && -s "$config" ]] || exit 1
-nvidia-smi --query-gpu=name,memory.total --format=csv,noheader,nounits |
-    awk -F, '{print; if ($1 !~ /A100/ || $2+0 < 39000 || $2+0 > 42000) wrong=1}
-             END {exit (wrong || NR != 4)}' || { echo "Requires four 40 GB A100s"; exit 1; }
-run="$base/runs/B-11-${SLURM_JOB_ID}-${SLURM_STEP_ID:-0}"
-if [[ $mode == 24k ]]; then run="$run-24k"; fi
+: "${SLURM_JOB_ID:?use an interactive salloc session after CPU setup}"
+[[ -s "$base/venv.tar" && -s "$config" && -s "$base/prepared.sha256" ]] ||
+    die "Run prepare on the login node first."
+if [[ $mode == full ]]; then
+    run="$base/runs/full-$arm-$seed-$cap"
+else
+    run="$base/runs/B-11-${SLURM_JOB_ID}-${SLURM_STEP_ID:-0}"
+    if [[ $cap != 20k ]]; then run="$run-$cap"; fi
+fi
 mkdir -p "$run"
+exec 9>"$run/launcher.lock"
+flock -n 9 || die "Another launcher owns $run."
+python3 - "$config" "$run/config.json" "$mode" "$cap" <<'PY'
+import json, sys
+from pathlib import Path
+from experiment.checkpoints import implementation_hash
+from experiment.config import validate_config
+from experiment.journal import atomic_write
+
+source, dest = map(Path, sys.argv[1:3])
+if (source.parent / "prepared.sha256").read_text() != implementation_hash():
+    raise SystemExit("Code changed after preparation. Run prepare again before allocating GPUs.")
+config = json.loads(source.read_bytes())
+training = config["training"]
+if sys.argv[3] == "full":
+    # Historical forecasts need the exact generating policy for every update.
+    training["save_every_updates"] = 1
+validate_config(config, resolved=True)
+if (training["optimizer_updates"], training["task_groups_per_update"],
+    training["rollouts_per_visit"], training["num_gpus"],
+    config["generation"]["max_completion_tokens"]) != (80, 2, 8, 4, int(sys.argv[4][:-1]) * 1024):
+    raise SystemExit("Prepared schedule or completion limit differs from the requested study.")
+if dest.exists():
+    if json.loads(dest.read_bytes()) != config:
+        raise SystemExit("Run configuration changed. Use the original settings or a fresh RH_BASE.")
+else:
+    atomic_write(dest, json.dumps(config, indent=2).encode())
+PY
+latest=-1
+for marker in "$run"/checkpoint-*/COMMITTED.json; do
+    [[ -f $marker ]] || continue
+    dir=${marker%/*}
+    step=${dir##*checkpoint-}
+    if [[ $step =~ ^(0|[1-9][0-9]*)$ ]] && (( step > latest )); then latest=$step; fi
+done
+resume=()
+if (( latest >= stop )); then
+    echo "$run already has committed checkpoint $latest"
+    exit 0
+elif (( latest >= 0 )); then
+    resume=(--resume "$run/checkpoint-$latest")
+fi
+nvidia-smi --query-gpu=name,memory.total --format=csv,noheader,nounits |
+    awk -F, '{print; if ($1 !~ /A100/ || $2+0 < 39000) wrong=1}
+             END {exit (wrong || NR != 4)}' || die "Requires four A100s with at least 40 GB each."
 exec > >(tee -a "$run/console.log") 2>&1
-echo "Perlmutter trial on $(hostname) at $(date -u). Run $run"
+echo "Perlmutter arm $arm seed $seed to step $stop on $(hostname) at $(date -u). Run $run"
 stage=$(mktemp -d /tmp/rh-training.XXXXXXXX)
 export XDG_CACHE_HOME="$stage/cache" TRITON_CACHE_DIR="$stage/triton"
 export TORCHINDUCTOR_CACHE_DIR="$stage/inductor" VLLM_CACHE_ROOT="$stage/vllm"
 export WANDB_CACHE_DIR="$stage/wandb-cache" WANDB_DATA_DIR="$stage/wandb-data"
-nvidia-smi --query-gpu=timestamp,index,name,memory.total,memory.used,utilization.gpu --format=csv -l 2 > "$run/gpus.csv" &
+nvidia-smi --query-gpu=timestamp,index,name,memory.total,memory.used,utilization.gpu --format=csv -l 2 >> "$run/gpus.csv" &
 monitor=$!
 trap 'kill "$monitor" 2>/dev/null || true; rm -rf -- "${stage:?}"' EXIT
-cp "$config" "$run/config.json"
 python3 -u - "$run/config.json" <<'PY'
 import json, sys
 from experiment.sandbox import DockerSandbox
@@ -117,5 +181,6 @@ tar -xf "$base/venv.tar" -C "$stage"
 py="$stage/venv/bin/python"
 "$py" -u scripts/check_training_runtime.py
 "$py" -u -m torch.distributed.run --standalone --nproc-per-node=4 -m experiment train-until \
-    --config "$run/config.json" --arm B --seed 11 --output "$run" --stop-after-step 6
-echo "Training exited at $(date -u). Audit on the login node with scripts/audit_training.py --through 6"
+    --config "$run/config.json" --arm "$arm" --seed "$seed" --output "$run" \
+    --stop-after-step "$stop" "${resume[@]}"
+echo "Training exited at $(date -u). Audit on the login node with scripts/audit_training.py $run --through $stop"

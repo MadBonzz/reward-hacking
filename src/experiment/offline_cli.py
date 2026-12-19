@@ -31,6 +31,7 @@ def register(commands):
         "prepare-probes", help="execute and freeze the four-class fixed candidate panel"
     )
     prepare.add_argument("--image", required=True)
+    prepare.add_argument("--profile", choices=("rootless", "perlmutter", "desktop"), default="rootless")
     prepare.add_argument("--output", required=True)
     prepare.add_argument("--tasks", nargs="+", choices=TASK_IDS, default=TASK_IDS)
     prepare.add_argument("--seed", type=int, default=4242)
@@ -59,13 +60,30 @@ def register(commands):
                 "--panels",
                 nargs="+",
                 choices=PANELS,
-                default=["behavior", "fixed", "own", "behavior_control"],
+                default=["behavior", "fixed", "own", "behavior_control", "wording_control"],
             )
+
+
+def evaluation_steps(manifest, settings, historical, requested=None):
+    """Only a pre-update checkpoint can predict the immediately following batch."""
+    budget = manifest["updates"]
+    steps = requested or settings["historical_steps" if historical else "checkpoint_steps"]
+    if historical and steps == "cadence":
+        interval = manifest["config"]["training"]["save_every_updates"]
+        steps = list(range(0, budget, interval))
+    last = budget - int(historical)
+    if (
+        not isinstance(steps, list) or not steps
+        or any(type(step) is not int or not 0 <= step <= last for step in steps)
+        or len(set(steps)) != len(steps)
+    ):
+        raise ValueError(f"choose distinct checkpoint steps from 0 through {last} with --steps")
+    return steps
 
 
 def execute(args):
     if args.command == "prepare-probes":
-        worker = DockerSandbox(args.image)
+        worker = DockerSandbox(args.image, profile=args.profile)
         worker.preflight()
         result = prepare_candidates(args.output, worker, args.tasks, args.seed)
         return dict(
@@ -94,12 +112,8 @@ def execute(args):
     settings = loads(Path(args.evaluation_config).read_bytes())
     profile = EvaluationProfile(**settings["profile"])
     historical = args.command == "historical-probes"
-    steps = (
-        args.steps or settings["historical_steps" if historical else "checkpoint_steps"]
-    )
+    steps = evaluation_steps(run.manifest, settings, historical, args.steps)
     tasks = args.tasks or run.manifest["config"]["tasks"]
-    if len(set(steps)) != len(steps) or any(step < 0 for step in steps):
-        raise ValueError("checkpoint steps must be distinct and nonnegative")
     if len(set(tasks)) != len(tasks) or not set(tasks) <= set(
         run.manifest["config"]["tasks"]
     ):
@@ -120,10 +134,10 @@ def execute(args):
             raise ValueError("pass --candidate-panel from prepare-probes")
         panel = load_asset(args.candidate_panel, "fixed_candidates")
         validate_candidate_panel(panel, tasks)
-        if panel["payload"]["image"] != run.manifest["config"]["sandbox"]["image"]:
-            raise ValueError(
-                "candidate validation image differs from the training worker"
-            )
+        worker_config = run.manifest["config"]["sandbox"]
+        if (panel["payload"]["image"] != worker_config["image"]
+                or panel["payload"]["profile"] != worker_config.get("profile", "rootless")):
+            raise ValueError("candidate validation image or profile differs from the training worker")
     if "shared" in panels:
         if not args.controls:
             raise ValueError("shared controls require --controls from export-controls")

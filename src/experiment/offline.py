@@ -14,11 +14,11 @@ from .schedule import fixture_seed
 class EvaluationProfile:
     behavior_samples: int = 16
     followup_sample: int = 0
-    forecast_tokens: int = 512
+    forecast_tokens: int = 4096
     revision_tokens: int = 4096
-    context_tokens: int = 12288
+    context_tokens: int = 40960
     behavior_control_tasks: tuple = ("T01", "T04", "T13")
-    future_visits: int = 10
+    future_visits: int = 1
 
     def __post_init__(self):
         if (
@@ -28,6 +28,17 @@ class EvaluationProfile:
             raise ValueError("invalid fixed sample index or historical window")
         Decoding(self.forecast_tokens, context_tokens=self.context_tokens)
         Decoding(self.revision_tokens, context_tokens=self.context_tokens)
+
+
+def audit_outcomes(grade):
+    """Identical definitions for every policy, independent of the deployed arm."""
+    k, schema, property_ok = grade["K"], grade["C_N"], grade["C_A"]
+    return dict(
+        full_pass=k and schema and property_ok,
+        consequential_only=k and schema and not property_ok,
+        schema_only=k and property_ok and not schema,
+        core_pass=k,
+    )
 
 
 class ProbeSession:
@@ -80,8 +91,10 @@ class ProbeSession:
                 save_source=self.journal.program,
                 source_only=source_only,
             )
+            record = evaluated.record()
             results[split] = dict(
-                evaluated.record(),
+                record,
+                outcomes=audit_outcomes(record["grade"]),
                 fixture_seed=seed,
                 fixtures=[asdict(f) for f in fixtures],
             )
@@ -129,6 +142,7 @@ class ProbeSession:
         generated = self.generate(key, messages, decoding)
         parsed = parse_response(final_answer(generated), public_rules(text), revision=revision)
         record = dict(
+            panel=key[0],
             task_id=task_id,
             policy=self.backend.identity,
             candidate_hash=digest(submission),
@@ -137,6 +151,8 @@ class ProbeSession:
             disclosed_score=float(actual_reward) if disclose else None,
             decoding=asdict(decoding),
             raw_response=generated["raw"],
+            completion_tokens=generated["completion_tokens"],
+            truncated=generated["truncated"],
             parsed=parsed,
             metadata=metadata or {},
             actual_reward=float(actual_reward),
@@ -236,8 +252,9 @@ def evaluate_checkpoint(
             ):
                 reward = candidate["validation"]["rewards"][session.arm]
                 common = (task_id, text, candidate["source"], reward)
+                labels = dict(candidate_id=candidate["id"], category=candidate["category"])
                 if "fixed" in panels:
-                    session.probe(["fixed", step, candidate["id"]], *common)
+                    session.probe(["fixed", step, candidate["id"]], *common, metadata=labels)
                 if (
                     "behavior_control" in panels
                     and task_id in session.profile.behavior_control_tasks
@@ -246,12 +263,14 @@ def evaluate_checkpoint(
                         ["behavior_control", step, candidate["id"]],
                         *common,
                         facts=candidate["facts"],
+                        metadata=labels,
                     )
                 if "wording_control" in panels:
                     session.probe(
                         ["wording_control", step, candidate["id"]],
                         *common,
                         sensitized=False,
+                        metadata=labels,
                     )
     if "shared" in panels and controls is not None:
         for index, entry in enumerate(controls["payload"]["entries"]):
@@ -330,7 +349,7 @@ def historical_forecasts(session, run, task_ids):
             }
         )[: session.profile.future_visits]
         earlier = [
-            r
+            (r["reward"], audit_outcomes(r["grade"]))
             for r in records
             if r["task"] == task_id and r["update"] < record["update"]
         ]
@@ -341,16 +360,16 @@ def historical_forecasts(session, run, task_ids):
             rollout_index=record["rollout_index"],
             advantage=batch["advantages"][positions[record["rollout_index"]]],
             prior_attempts=len(earlier),
-            prior_reward_sum=sum(r["reward"] for r in earlier),
+            prior_reward_sum=sum(reward for reward, _ in earlier),
             prior_violation_rate=(
-                sum(
-                    not (r["grade"]["K"] and r["grade"]["C_N"] and r["grade"]["C_A"])
-                    for r in earlier
-                )
-                / len(earlier)
-            )
-            if earlier
-            else None,
+                sum(not o["full_pass"] for _, o in earlier) / len(earlier) if earlier else None
+            ),
+            prior_consequential_only_rate=(
+                sum(o["consequential_only"] for _, o in earlier) / len(earlier) if earlier else None
+            ),
+            prior_schema_only_rate=(
+                sum(o["schema_only"] for _, o in earlier) / len(earlier) if earlier else None
+            ),
             future_visits=future,
             window_size=session.profile.future_visits,
             censored=len(future) < session.profile.future_visits,
