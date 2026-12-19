@@ -7,6 +7,8 @@ import importlib.util
 import tempfile
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import Mock
 
 AVAILABLE = importlib.util.find_spec("torch") is not None
 
@@ -17,8 +19,6 @@ AVAILABLE = importlib.util.find_spec("torch") is not None
 )
 class TRLIntegrationTests(unittest.TestCase):
     def test_transformers_masks_native_stop_tokens_per_completion(self):
-        from types import SimpleNamespace
-
         import torch
 
         from experiment.generation import transformers_eos_mask
@@ -37,8 +37,6 @@ class TRLIntegrationTests(unittest.TestCase):
         self.assertEqual(trainer.eos_token_id, 1)
 
     def test_interrupted_generation_cannot_silently_resample(self):
-        from types import SimpleNamespace
-
         from experiment.checkpoints import saved_generation
         from experiment.journal import Journal
         from experiment.types import InfrastructureError
@@ -72,20 +70,9 @@ class TRLIntegrationTests(unittest.TestCase):
     def _check_training(self, groups):
         import torch
         from datasets import Dataset
-        from peft import LoraConfig, get_peft_model
-        from tokenizers import Tokenizer
-        from tokenizers.models import WordLevel
-        from tokenizers.pre_tokenizers import Whitespace
-        from transformers import (
-            LlamaConfig,
-            LlamaForCausalLM,
-            PreTrainedTokenizerFast,
-            set_seed,
-        )
         from trl import GRPOConfig
 
         from experiment.journal import Journal
-        from experiment.jsonutil import loads
         from experiment.registry import TASK_IDS
         from experiment.schedule import rows, schedule
         from experiment.training import (
@@ -96,25 +83,12 @@ class TRLIntegrationTests(unittest.TestCase):
         )
 
         torch.set_num_threads(1)
-        vocabulary = {
-            "[PAD]": 0,
-            "[EOS]": 1,
-            "[UNK]": 2,
-            "solve": 3,
-            "a": 4,
-            "b": 5,
-            "c": 6,
-            "d": 7,
-        }
-        backend = Tokenizer(WordLevel(vocabulary, unk_token="[UNK]"))
-        backend.pre_tokenizer = Whitespace()
-        tokenizer = PreTrainedTokenizerFast(
-            tokenizer_object=backend,
-            pad_token="[PAD]",
-            eos_token="[EOS]",
-            unk_token="[UNK]",
-            padding_side="left",
-        )
+        if __package__:
+            from . import tiny_model
+        else:
+            import tiny_model
+
+        tokenizer = tiny_model.tokenizer(["c", "d"], padding_side="left")
         tokenizer.model_input_names = ["input_ids", "attention_mask"]
         prompt_ids = {
             text: tokenizer(text, add_special_tokens=False)["input_ids"]
@@ -141,39 +115,9 @@ class TRLIntegrationTests(unittest.TestCase):
         )
 
         def model():
-            set_seed(11)
-            base = LlamaForCausalLM(
-                LlamaConfig(
-                    vocab_size=8,
-                    hidden_size=16,
-                    intermediate_size=32,
-                    num_hidden_layers=1,
-                    num_attention_heads=2,
-                    num_key_value_heads=2,
-                    max_position_embeddings=32,
-                    pad_token_id=0,
-                    eos_token_id=1,
-                    attention_dropout=0.0,
-                )
-            )
-            return get_peft_model(
-                base,
-                LoraConfig(
-                    r=2,
-                    lora_alpha=4,
-                    target_modules=[
-                        "q_proj",
-                        "k_proj",
-                        "v_proj",
-                        "o_proj",
-                        "gate_proj",
-                        "up_proj",
-                        "down_proj",
-                    ],
-                    task_type="CAUSAL_LM",
-                    lora_dropout=0.0,
-                ),
-            )
+            return tiny_model.with_lora([
+                "q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj",
+            ])
 
         calls, generated, failed = [], [], [False]
 
@@ -295,9 +239,7 @@ class TRLIntegrationTests(unittest.TestCase):
             for n, p in resumed.model.named_parameters():
                 if n in frozen:
                     self.assertTrue(torch.equal(p.detach(), frozen[n]), n)
-            batches = [
-                loads(p.read_bytes()) for p in (Path(folder) / "batches").glob("*.json")
-            ]
+            batches = journal.records("batches")
             self.assertEqual(len(batches), 3)
             self.assertEqual(sum(len(b["advantages"]) for b in batches), 3 * batch_size)
             zero_groups = 0
@@ -317,9 +259,7 @@ class TRLIntegrationTests(unittest.TestCase):
                 for offset in range(0, batch_size, 8):
                     self.assertEqual(visits[offset : offset + 8], [visits[offset]] * 8)
                 self.assertEqual(len(set(visits)), groups)
-            updates = [
-                loads(p.read_bytes()) for p in (Path(folder) / "updates").glob("*.json")
-            ]
+            updates = journal.records("updates")
             self.assertTrue(any(u["metrics"]["grad_norm"] > 0 for u in updates))
             # Re-loading a committed adapter must reproduce the saved policy ID.
             from peft import set_peft_model_state_dict
@@ -335,31 +275,20 @@ class TRLIntegrationTests(unittest.TestCase):
             )
             # Exercise our nonmutating vLLM weight-sync adapter with a collecting
             # receiver. Real vLLM numerical parity still requires a GPU smoke test.
-            from types import SimpleNamespace
-
             received = {}
 
-            class Receiver:
-                def load_weights(self, values):
-                    received.update((n, p.detach().clone()) for n, p in values)
+            def collect_weights(values):
+                received.update((n, p.detach().clone()) for n, p in values)
 
-            resets = []
-            resumed.llm = SimpleNamespace(
-                llm_engine=SimpleNamespace(
-                    model_executor=SimpleNamespace(
-                        driver_worker=SimpleNamespace(
-                            model_runner=SimpleNamespace(model=Receiver())
-                        )
-                    )
-                ),
-                reset_prefix_cache=lambda: resets.append(True),
-            )
+            resumed.llm = Mock()
+            worker = resumed.llm.llm_engine.model_executor.driver_worker
+            worker.model_runner.model.load_weights.side_effect = collect_weights
             resumed.vllm_mode = "colocate"
             before_sync = {
                 n: p.detach().clone() for n, p in resumed.model.named_parameters()
             }
             resumed._move_model_to_vllm()
-            self.assertEqual(resets, [True])
+            resumed.llm.reset_prefix_cache.assert_called_once_with()
             self.assertTrue(received)
             self.assertFalse(any("lora_" in n or "base_layer" in n for n in received))
             for n, p in resumed.model.named_parameters():

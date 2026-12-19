@@ -135,7 +135,12 @@ def main(argv=None):
 
                 rank = dist.get_rank()
                 dist.barrier()
-                dist.destroy_process_group()
+                if config["generation"]["backend"] == "vllm_colocate":
+                    from .parallel import close_vllm_workers
+
+                    close_vllm_workers()
+                else:
+                    dist.destroy_process_group()
                 if rank != 0:
                     return
             print(json.dumps(stats, indent=2))

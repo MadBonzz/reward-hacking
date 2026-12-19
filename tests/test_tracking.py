@@ -8,6 +8,7 @@ from unittest.mock import Mock, patch
 
 from experiment.journal import Journal
 from experiment.tracking import log_update, training_dashboard
+from experiment.tracking import replay_metrics
 
 
 class TrackingTests(unittest.TestCase):
@@ -67,6 +68,13 @@ class TrackingTests(unittest.TestCase):
             run.step = 2
             log_update(run, journal, 1, {}, 3)
             run.log.assert_called_once()
+            self.assertEqual(journal.get("metrics", 1), values)
+            unavailable = Mock(step=0)
+            unavailable.log.side_effect = RuntimeError("network down")
+            self.assertFalse(log_update(unavailable, journal, 1, {}, 3))
+            resumed = Mock(step=0)
+            replay_metrics(resumed, journal)
+            resumed.log.assert_called_once_with(values, step=1, commit=True)
 
     @unittest.skipUnless(find_spec("wandb") and find_spec("dotenv"), "requires W&B training dependencies")
     def test_dotenv_settings_and_stable_id_on_resume(self):

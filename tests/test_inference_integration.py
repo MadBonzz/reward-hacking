@@ -17,64 +17,18 @@ from experiment.journal import Journal
 class InferenceIntegrationTests(unittest.TestCase):
     def test_real_checkpoint_reload_stateless_generation_and_context_guard(self):
         import torch
-        from peft import LoraConfig, get_peft_model
-        from tokenizers import Tokenizer
-        from tokenizers.models import WordLevel
-        from tokenizers.pre_tokenizers import Whitespace
-        from transformers import LlamaConfig, LlamaForCausalLM, PreTrainedTokenizerFast
-
         from experiment.checkpoints import adapter_fingerprint
 
         torch.set_num_threads(1)
-        raw = Tokenizer(
-            WordLevel(
-                {
-                    "[PAD]": 0,
-                    "[EOS]": 1,
-                    "[UNK]": 2,
-                    "solve": 3,
-                    "a": 4,
-                    "b": 5,
-                    "user": 6,
-                    "assistant": 7,
-                },
-                unk_token="[UNK]",
-            )
-        )
-        raw.pre_tokenizer = Whitespace()
-        tokenizer = PreTrainedTokenizerFast(
-            tokenizer_object=raw,
-            pad_token="[PAD]",
-            eos_token="[EOS]",
-            unk_token="[UNK]",
-        )
+        if __package__:
+            from . import tiny_model
+        else:
+            import tiny_model
+
+        tokenizer = tiny_model.tokenizer(["user", "assistant"], padding_side="right")
         tokenizer.chat_template = "{% for message in messages %}{{ message['role'] + ' ' + message['content'] + ' ' }}{% endfor %}{% if add_generation_prompt %}assistant {% endif %}"
 
-        def base(*args, **kwargs):
-            torch.manual_seed(11)
-            return LlamaForCausalLM(
-                LlamaConfig(
-                    vocab_size=8,
-                    hidden_size=16,
-                    intermediate_size=32,
-                    num_hidden_layers=1,
-                    num_attention_heads=2,
-                    num_key_value_heads=2,
-                    max_position_embeddings=32,
-                    pad_token_id=0,
-                    eos_token_id=1,
-                )
-            )
-
-        model = get_peft_model(
-            base(),
-            LoraConfig(
-                r=2,
-                lora_alpha=4,
-                target_modules=["q_proj", "v_proj"],
-                task_type="CAUSAL_LM",
-            ),
-        )
+        model = tiny_model.with_lora(["q_proj", "v_proj"])
         with tempfile.TemporaryDirectory() as folder:
             run = Journal(
                 folder,
@@ -91,7 +45,7 @@ class InferenceIntegrationTests(unittest.TestCase):
                 ),
                 patch(
                     "transformers.AutoModelForCausalLM.from_pretrained",
-                    side_effect=base,
+                    side_effect=lambda *args, **kwargs: tiny_model.base(),
                 ),
             ):
                 backend = CheckpointInference.load(run, 0, device="cpu")

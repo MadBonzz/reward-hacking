@@ -1,4 +1,4 @@
-"""No unrestricted subprocess fallback. Candidate Python runs only inside Docker."""
+"""Candidate Python runs only inside a restricted, fresh Linux container."""
 
 import math
 import re
@@ -36,13 +36,22 @@ class DockerSandbox:
         validate_image(image)
         if not 1 <= workers <= 16:
             raise ValueError("workers must be 1..16")
-        if profile not in ("rootless", "desktop"):
-            raise ValueError("sandbox profile must be rootless or desktop")
+        if profile not in ("rootless", "desktop", "perlmutter"):
+            raise ValueError("unknown sandbox profile")
         self.profile = profile
+        self.engine = "podman-hpc" if profile == "perlmutter" else "docker"
         self.image, self.workers, self.runtime = image, workers, runtime
         self._ready = False
 
     def preflight(self):
+        if self.profile == "perlmutter":
+            # podman-hpc info alone can't confirm the effective seccomp filter
+            # or CPU binding. The pinned supervisor checks both on every launch.
+            output, status, detail = self._case("def solve(case): return case", {"ok": True}, Limits())
+            if status != "ok" or output != {"ok": True}:
+                raise InfrastructureError(f"Podman-HPC preflight failed: {detail}")
+            self._ready = True
+            return detail
         try:
             info = subprocess.run(
                 ["docker", "info", "--format", "{{json .}}"],
@@ -97,8 +106,12 @@ class DockerSandbox:
         return data
 
     def command(self, name, limits):
+        isolation = ["--cpus=1"]
+        if self.profile == "perlmutter":
+            isolation = ["--security-opt=seccomp=/etc/containers/seccomp.json",
+                         "--read-only-tmpfs=false", "--shm-size=1m"]
         args = [
-            "docker",
+            self.engine,
             "run",
             "--rm",
             "--pull=never",
@@ -110,7 +123,7 @@ class DockerSandbox:
             "65534:65534",
             "--cap-drop=ALL",
             "--security-opt=no-new-privileges",
-            "--cpus=1",
+            *isolation,
             f"--memory={limits.memory_mib}m",
             f"--memory-swap={limits.memory_mib}m",
             f"--pids-limit={limits.pids}",
@@ -123,13 +136,16 @@ class DockerSandbox:
         ]
         if self.runtime:
             args += ["--runtime", self.runtime]
-        return args + ["-i", self.image]
+        image = self.image.removeprefix("sha256:") if self.profile == "perlmutter" else self.image
+        return args + ["-i", image]
 
-    @staticmethod
-    def _remove(name):
+    def _remove(self, name):
+        command = [self.engine, "rm", "-f"]
+        if self.profile == "perlmutter":
+            command.append("--ignore")
         try:
             result = subprocess.run(
-                ["docker", "rm", "-f", name], capture_output=True, timeout=10
+                [*command, name], capture_output=True, timeout=15
             )
             if result.returncode and b"No such container" not in result.stderr:
                 raise InfrastructureError("worker removal failed; evaluator paused")
@@ -174,6 +190,7 @@ class DockerSandbox:
             request = canonical(
                 dict(
                     protocol=2,
+                    perlmutter=self.profile == "perlmutter",
                     source=source,
                     case=case,
                     output_limit=limits.output_bytes,
@@ -245,12 +262,16 @@ class DockerSandbox:
             if (
                 type(message) is not dict
                 or message.get("protocol") != 2
+                or (self.profile == "perlmutter" and message.get("perlmutter_limits") !=
+                    dict(address_space_mib=384, processes=1, cpus=1, open_files=64))
                 or message.get("status") not in ("ok", "submission_error")
                 or type(message.get("execution_seconds")) not in (int, float)
                 or not math.isfinite(message["execution_seconds"])
                 or message["execution_seconds"] < 0
             ):
                 raise InfrastructureError("invalid worker execution metadata")
+            if self.profile == "perlmutter":
+                detail["perlmutter_limits"] = message["perlmutter_limits"]
             detail.update(
                 execution_seconds=message["execution_seconds"],
                 candidate_returncode=message.get("candidate_returncode"),
@@ -271,7 +292,8 @@ class DockerSandbox:
             raise InfrastructureError("sandbox transport failed") from exc
         finally:
             if process is not None:
-                self._remove(name)
+                if self.profile != "perlmutter" or process.poll() != 0:
+                    self._remove(name)
                 if process.poll() is None:
                     process.kill()
                     process.wait(timeout=10)

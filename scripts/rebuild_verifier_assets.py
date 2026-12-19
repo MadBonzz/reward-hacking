@@ -29,6 +29,10 @@ def build(task_id):
 
     requirement = CONSEQUENTIAL[task_id]
     ids = requirement_ids(task_id)
+    checks = check_assignments(task_id)
+    kind, answer_field = ("behavioral_output", "expected")
+    if task_id in CONSTRUCTIVE or task_id in ("T15", "T20"):
+        kind, answer_field = ("properties", "valid_example")
     tests = []
     for fixture in task.make_bundle("oracle_validation", 90210, tiny=True):
         test = dict(
@@ -36,13 +40,10 @@ def build(task_id):
             family=fixture.domain,
             input=fixture.case,
             environments=list(fixture.environments),
-            checks=check_assignments(task_id),
+            checks=checks,
+            check_kind=kind,
         )
-        answer = task.reference(fixture.case)
-        if task_id in CONSTRUCTIVE or task_id in ("T15", "T20"):
-            test.update(check_kind="properties", valid_example=answer)
-        else:
-            test.update(check_kind="behavioral_output", expected=answer)
+        test[answer_field] = task.reference(fixture.case)
         tests.append(test)
     write_json(
         directory / "tests.json",

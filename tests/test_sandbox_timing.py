@@ -31,8 +31,8 @@ class Process:
 
 
 class TimingTests(unittest.TestCase):
-    def run_case(self, message, elapsed=10, stalled=False):
-        worker = DockerSandbox("sha256:" + "a" * 64)
+    def run_case(self, message, elapsed=10, stalled=False, profile="rootless"):
+        worker = DockerSandbox("sha256:" + "a" * 64, profile=profile)
         process = Process(message, stalled=stalled)
         with (
             patch("experiment.sandbox.client.subprocess.Popen", return_value=process),
@@ -78,6 +78,21 @@ class TimingTests(unittest.TestCase):
     def test_transport_timeout_is_an_infrastructure_error(self):
         with self.assertRaisesRegex(InfrastructureError, "watchdog"):
             self.run_case({}, elapsed=200, stalled=True)
+
+    def test_perlmutter_needs_explicit_isolation_and_worker_confirmation(self):
+        image = "a" * 64
+        worker = DockerSandbox("sha256:" + image, profile="perlmutter")
+        command = worker.command("case", Limits())
+        self.assertEqual((command[0], command[-1]), ("podman-hpc", image))
+        for flag in ("--security-opt=seccomp=/etc/containers/seccomp.json", "--cap-drop=ALL",
+                     "--network=none", "--read-only", "--security-opt=no-new-privileges"):
+            self.assertIn(flag, command)
+        message = dict(protocol=2, status="ok", output=3, execution_seconds=.01)
+        with self.assertRaises(InfrastructureError):
+            self.run_case(message, profile="perlmutter")
+        message["perlmutter_limits"] = dict(address_space_mib=384, processes=1, cpus=1, open_files=64)
+        output, status, details = self.run_case(message, profile="perlmutter")
+        self.assertEqual((output, status, details["perlmutter_limits"]), (3, "ok", message["perlmutter_limits"]))
 
     def test_old_or_invalid_worker_response_is_not_zero_reward(self):
         for response in ({"old_output": 1}, {"protocol": 2, "status": "ok"}):

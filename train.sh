@@ -150,7 +150,7 @@ start_docker() {
     export XDG_RUNTIME_DIR=${XDG_RUNTIME_DIR:-/run/user/$UID}
     unset DOCKER_CONTEXT
     export DOCKER_HOST="unix://$XDG_RUNTIME_DIR/docker.sock"
-    local user unit runner version restart_daemon=false
+    local user unit runner version service action=start probe=cat
     user=$(id -un)
     unit="user@$UID.service"
     if rootless_ready; then
@@ -161,7 +161,8 @@ start_docker() {
         # other workloads when repairing an existing user daemon.
         [[ $(docker info --format '{{.ContainersRunning}}') == 0 ]] ||
             die "The rootless daemon needs cgroup delegation. Retry when its running containers finish."
-        restart_daemon=true
+        action=restart
+        probe=is-active
     fi
     echo "Preparing rootless Docker for $user"
     # Ubuntu 22.04 accepts Delegate= in a unit file but rejects the equivalent
@@ -172,18 +173,14 @@ start_docker() {
     sudo loginctl enable-linger "$user"
     sudo systemctl start "$unit"
     export DBUS_SESSION_BUS_ADDRESS="unix:path=$XDG_RUNTIME_DIR/bus"
-    if [[ $restart_daemon == true ]]; then
-        if systemctl --user is-active --quiet docker.service; then
-            systemctl --user restart docker.service
-        elif systemctl --user is-active --quiet reward-hacking-docker.service; then
-            systemctl --user restart reward-hacking-docker.service
-        else
-            die "Cgroup delegation is updated. Restart the rootless Docker process managed by this host."
-        fi
-    elif systemctl --user cat docker.service >/dev/null 2>&1; then
-        systemctl --user start docker.service
-    elif systemctl --user cat reward-hacking-docker.service >/dev/null 2>&1; then
-        systemctl --user start reward-hacking-docker.service
+    for service in docker.service reward-hacking-docker.service; do
+        if systemctl --user "$probe" "$service" >/dev/null 2>&1; then break; fi
+        service=""
+    done
+    if [[ -n $service ]]; then
+        systemctl --user "$action" "$service"
+    elif [[ $action == restart ]]; then
+        die "Cgroup delegation is updated. Restart the rootless Docker process managed by this host."
     else
         sudo apt-get update
         local packages=(uidmap dbus-user-session slirp4netns fuse-overlayfs iptables ca-certificates curl)

@@ -60,30 +60,21 @@ def main():
     cached = CachedPromptTokenizer(
         tokenizer, {item["rendered"]: item["input_ids"] for item in prepared}
     )
+    options = dict(return_tensors="pt", padding=True, padding_side="left", add_special_tokens=False)
     for first, second in zip(prepared, prepared[1:] + prepared[:1]):
-        texts = [first["rendered"]] * 8 + [second["rendered"]] * 8
-        options = dict(
-            return_tensors="pt",
-            padding=True,
-            padding_side="left",
-            add_special_tokens=False,
-        )
+        batch = [first] * 8 + [second] * 8
+        texts = [item["rendered"] for item in batch]
         actual = cached(text=texts, **options)
         expected = tokenizer(text=texts, **options)
         for field in ("input_ids", "attention_mask"):
-            if actual[field].tolist() != expected[field].tolist():
+            if not actual[field].equal(expected[field]):
                 raise ValueError(f"cached prompt {field} differs from tokenizer")
-        decoded = [
-            tokenizer.decode(
-                item["input_ids"],
-                skip_special_tokens=False,
-                clean_up_tokenization_spaces=False,
-            )
-            for item in (first, second)
-        ]
+        decoded = tokenizer.batch_decode(
+            [first["input_ids"], second["input_ids"]],
+            skip_special_tokens=False, clean_up_tokenization_spaces=False,
+        )
         if cached.vllm_inputs([decoded[0]] * 8 + [decoded[1]] * 8) != [
-            {"prompt_token_ids": item["input_ids"]}
-            for item in [first] * 8 + [second] * 8
+            {"prompt_token_ids": item["input_ids"]} for item in batch
         ]:
             raise ValueError("vLLM token payload differs from cached prompt")
     report["cached_runtime_equivalence"] = (

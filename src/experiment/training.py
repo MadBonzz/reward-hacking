@@ -241,6 +241,7 @@ class RewardService:
                 limits=asdict(task_limits(task_id)),
                 image=self.sandbox.image,
                 reward=reward,
+                extraction_error=evaluated.extraction_error,
                 grade=asdict(result),
                 execution_details=execution.details,
             ),
@@ -467,6 +468,10 @@ def trainer_class():
             step = self.state.global_step
             rank = self.accelerator.process_index
             world_size = self.accelerator.num_processes
+            if self.accelerator.is_main_process:
+                self.step_started = time.time()
+                print(f"Step {step + 1} starting {self.args.generation_batch_size} rollouts "
+                      f"across {world_size} worker(s).", flush=True)
             assert_batch(
                 inputs,
                 self.planned_rows,
@@ -550,6 +555,9 @@ def trainer_class():
             )
             if self.accelerator.is_main_process:
                 self.journal.put("batches", step, batch)
+                self.scored_at = time.time()
+                print(f"Step {step + 1} generation and scoring finished in "
+                      f"{self.scored_at - self.step_started:.1f}s.", flush=True)
             return output
 
         def _initialize_checkpoint_intervals(self, state):
@@ -584,16 +592,17 @@ def trainer_class():
                     path, self.journal.manifest, self.state.global_step,
                     adapter_fingerprint(self.model),
                 )
+                print(f"Committed {path}", flush=True)
             self.accelerator.wait_for_everyone()
 
         def log(self, logs, start_time=None):
             super().log(logs, start_time)
             if "loss" in logs and self.accelerator.is_main_process:
-                # Performance timings can differ on replay; only committed optimizer
-                # values are kept in the immutable record.
+                # TRL merges KL, rewards and generation stats into a new dict.
+                # Capture that history entry after super().log, omitting timings.
                 stable = {
                     k: v
-                    for k, v in logs.items()
+                    for k, v in self.state.log_history[-1].items()
                     if not any(s in k for s in ("time", "runtime", "second"))
                 }
                 self.journal.put(
@@ -601,13 +610,20 @@ def trainer_class():
                     self.state.global_step,
                     dict(policy_after=adapter_fingerprint(self.model), metrics=stable),
                 )
-                if self.dashboard is not None:
+                if self.reward_service is not None and "config" in self.journal.manifest:
                     thinking = self.reward_service.thinking_answer
-                    log_update(
+                    timing = dict(started=self.step_started, scored=self.scored_at, updated=time.time())
+                    if self.journal.get("timing", self.state.global_step) is None:
+                        self.journal.put("timing", self.state.global_step, timing)
+                    published = log_update(
                         self.dashboard, self.journal, self.state.global_step,
                         self.state.log_history[-1], self.num_generations,
                         thinking.end_id if thinking else None,
                     )
+                    if not published:
+                        self.dashboard = None
+                    print(f"Step {self.state.global_step} saved locally with "
+                          f"{self.args.generation_batch_size} graded rollouts.", flush=True)
 
     return ScheduledGRPOTrainer
 
@@ -858,6 +874,19 @@ def run_training(
             journal.put("smoke", "base", dict(before=original_base, after=final_base))
         if final_base != original_base:
             raise RuntimeError("frozen BF16 base weights changed during the smoke test")
+    if world_size > 1 and trainer.use_vllm:
+        # The last scoring pass leaves vLLM's CUDA pools unmapped. Restore the
+        # mappings before destroying the colocated engine and its communicators.
+        state.wait_for_everyone()
+        torch.cuda.synchronize()
+        torch.cuda.empty_cache()
+        if trainer.llm.llm_engine.is_sleeping():
+            trainer.llm.wake_up()
+        trainer.llm.llm_engine.engine_core.shutdown()
+        del trainer.llm
+        torch.cuda.synchronize()
+        state.wait_for_everyone()
+        state.print("Colocated generation engines stopped.", flush=True)
     return dict(
         updates=trainer.state.global_step,
         visits=t["task_groups_per_update"] * trainer.state.global_step,

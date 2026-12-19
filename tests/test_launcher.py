@@ -70,8 +70,11 @@ esac
 ''')
         self.shim("systemctl", '''
 echo "systemctl $*" >> "$HOME/calls"
-if [[ $* == "--user start docker.service" ]]; then touch "$HOME/daemon"; fi
-if [[ $* == "--user restart docker.service" ]]; then rm -f "$HOME/missing-cpu"; fi
+case "$1 ${2:-}" in
+  "--user cat"|"--user is-active") [[ ${!#} == "${TEST_DOCKER_UNIT:-docker.service}" ]] ;;
+  "--user start") touch "$HOME/daemon" ;;
+  "--user restart") rm -f "$HOME/missing-cpu" ;;
+esac
 ''')
         self.shim("uv", '''
 echo "uv $*" >> "$HOME/calls"
@@ -152,10 +155,13 @@ exec /usr/bin/python3 "$@"
 
         # New ARM instance, with the previous checkout and run storage attached.
         self.env["TEST_CPU"] = "aarch64"
+        self.env["TEST_DOCKER_UNIT"] = "reward-hacking-docker.service"
+        (self.work / "daemon").unlink()
         (self.work / "image").unlink()
         self.launch("B", "2")
         calls = (self.work / "calls").read_text()
         self.assertEqual(calls.count("docker build --build-arg"), 2)
+        self.assertIn("systemctl --user start reward-hacking-docker.service", calls)
         self.assertIn(".venv-training-aarch64/bin/python --require-hashes --torch-backend=cu129 requirements-training-aarch64.lock", calls)
         self.assertEqual(calls.count("preflight"), 3)
         self.assertEqual(len(list((self.work / "data/.workers").glob("arm64-*.tar"))), 1)

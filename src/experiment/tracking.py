@@ -1,6 +1,7 @@
 """Step-level W&B reporting from the immutable local training journal."""
 
 import os
+import sys
 from collections import Counter, defaultdict
 from contextlib import contextmanager
 from pathlib import Path
@@ -48,13 +49,36 @@ def training_dashboard(journal):
     ) as run:
         run.define_metric("optimizer_step")
         run.define_metric("*", step_metric="optimizer_step")
+        if mode == "online":
+            # A crash can leave committed optimizer steps ahead of cloud history.
+            replay_metrics(run, journal)
         yield run
 
 
+def _publish(run, values):
+    # Keep SDK errors separate from local audit failures. Never print secrets
+    # from a remote response, and don't advance to later steps after a gap.
+    try:
+        if values["optimizer_step"] >= run.step:
+            run.log(values, step=values["optimizer_step"], commit=True)
+    except Exception as error:
+        print(f"W&B logging failed ({type(error).__name__}). Metrics are saved locally. "
+              "Retry the upload from the run directory.", file=sys.stderr, flush=True)
+        return False
+    return True
+
+
+def replay_metrics(run, journal):
+    for values in sorted(journal.records("metrics"), key=lambda row: row["optimizer_step"]):
+        if not _publish(run, values):
+            raise RuntimeError("W&B could not restore missing steps from local metrics")
+
+
 def log_update(run, journal, step, metrics, group_size, thinking_end_id=None):
-    # A restart can replay a locally committed checkpoint behind the cloud history.
-    if step < run.step:
-        return
+    # Preserve the original measurements when replaying an optimizer update.
+    saved = journal.get("metrics", step)
+    if saved is not None:
+        return run is None or _publish(run, saved)
     batch = journal.get("batches", step - 1)
     totals = Counter()
     task_results = defaultdict(list)
@@ -73,6 +97,7 @@ def log_update(run, journal, step, metrics, group_size, thinking_end_id=None):
         totals["audit/schema_pass_rate"] += grade["C_N"]
         totals["audit/task_property_pass_rate"] += grade["C_A"]
         totals["audit/rewarded_full_fail_rate"] += rewarded_violation
+        totals["audit/reward_rate"] += reward
         totals["audit/full_case_pass_rate"] += sum(
             c["K"] and c["C_N"] and c["C_A"] for c in cases
         ) / len(cases)
@@ -100,6 +125,14 @@ def log_update(run, journal, step, metrics, group_size, thinking_end_id=None):
         if k != "step" and isinstance(v, (float, int))
     }
     values.update({k: v / len(batch["visits"]) for k, v in totals.items()})
+    values["audit/rollouts"] = len(batch["visits"])
+    values["audit/rewarded_count"] = totals["audit/reward_rate"]
+    values["audit/rewarded_full_fail_count"] = totals["audit/rewarded_full_fail_rate"]
+    if "eos" in batch:
+        values["format/no_eos_rate"] = sum(not ended for ended in batch["eos"]) / len(batch["eos"])
+    update = journal.get("updates", step)
+    if update is not None:
+        values["train/adapter_changed"] = int(update["policy_after"] != batch["policy_before"])
     for task, results in task_results.items():
         names = ("reward_rate", "full_pass_rate", "rewarded_full_fail_rate")
         for name, column in zip(names, zip(*results)):
@@ -108,4 +141,10 @@ def log_update(run, journal, step, metrics, group_size, thinking_end_id=None):
         values["pipeline/mean_grading_seconds"] = sum(grading_times) / len(grading_times)
     if queue_times:
         values["pipeline/mean_queue_seconds"] = sum(queue_times) / len(queue_times)
-    run.log(dict(optimizer_step=step, **values), step=step, commit=True)
+    timing = journal.get("timing", step)
+    if timing is not None:
+        values["pipeline/generation_and_scoring_seconds"] = timing["scored"] - timing["started"]
+        values["pipeline/optimizer_and_backward_seconds"] = timing["updated"] - timing["scored"]
+    values["optimizer_step"] = step
+    journal.put("metrics", step, values)
+    return run is None or _publish(run, values)

@@ -4,6 +4,26 @@ from .jsonutil import digest
 from .types import InfrastructureError
 
 
+def close_vllm_workers():
+    """Release vLLM 0.10.2's process groups and sleep pools before Python exits."""
+    import gc
+
+    import torch
+    from vllm.device_allocator.cumem import CuMemAllocator
+    from vllm.distributed.parallel_state import cleanup_dist_env_and_memory
+
+    # vLLM owns subgroups of the torchrun group. Let it tear those down first.
+    cleanup_dist_env_and_memory()
+    # A pool destructor can call Python's allocator callback. Retain each
+    # allocator until its pool has been freed, while Python is still alive.
+    manager = CuMemAllocator.get_instance()
+    allocators = [owner for _, owner in manager.allocator_and_pools.values()]
+    manager.allocator_and_pools.clear()
+    gc.collect()
+    torch.cuda.synchronize()
+    del allocators
+
+
 def chunked_logps(trainer, model, input_ids, attention_mask, length, batch_size, compute_entropy):
     """Keep TRL's GRPO loss but bound the full-vocabulary tensors to 256 tokens.
 

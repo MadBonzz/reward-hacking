@@ -66,11 +66,17 @@ def exercise_rank(directory):
     from experiment.checkpoints import adapter_fingerprint, verify_checkpoint
     from experiment.journal import Journal
     from experiment.schedule import rows, schedule
+    from experiment.tracking import training_dashboard
     from experiment.training import RewardService, trainer_class
+    from scripts.audit_training import audit
 
     torch.set_num_threads(1)
     root = Path(directory)
-    manifest = {"kind": "four-rank-test"}
+    config = dict(wandb_project="local-test", model={"id": "tiny", "enable_thinking": False},
+                  study_id="cpu", training=dict(num_gpus=4, rollouts_per_visit=8,
+                  task_groups_per_update=2, optimizer_updates=2, save_every_updates=5),
+                  generation={"backend": "vllm_colocate"}, adapter={}, tasks=["T01", "T04"])
+    manifest = dict(config=config, seed=11, arm="B")
     journal = Journal(root, manifest)
     planned = rows(schedule(["T01", "T04"], passes=2, groups_per_update=2))
     dataset = Dataset.from_list([
@@ -88,7 +94,14 @@ def exercise_rank(directory):
             # Each rank sees only zeros or only ones. Only global normalization
             # across the eight samples per visit gives a nonzero advantage.
             reward = float(key[1] >= 4)
-            journal.put("rollouts", key, dict(reward=reward, update=row["update_id"]))
+            case = dict(K=bool(reward), C_N=True, C_A=True)
+            journal.put("rollouts", key, dict(
+                reward=reward, update=row["update_id"], task=row["task_id"],
+                raw_hash=raw_hash, source_hash=journal.program("synthetic"),
+                grade=dict(**case, observations=[case] * 24),
+            ))
+            journal.put("pipeline", key, dict(generation_completed_at=0,
+                        verification_started_at=1, verification_finished_at=2))
             return reward
 
         service._grade = grade
@@ -122,7 +135,15 @@ def exercise_rank(directory):
         before = adapter_fingerprint(first.model)
         first.create_optimizer_and_scheduler(2)
         first._save_checkpoint(first.model, None)
-        first.train()
+        if first.accelerator.is_main_process and importlib.util.find_spec("wandb"):
+            with patch.dict(os.environ, WANDB_MODE="offline"), training_dashboard(journal) as dashboard:
+                first.dashboard = dashboard
+                first.train()
+                assert dashboard.step == 2
+            history, = (root / "wandb").glob("offline-run-*/run-*.wandb")
+            assert b"audit/full_pass_rate" in history.read_bytes()
+        else:
+            first.train()
         assert first.llm.generated == 1
         saved = verify_checkpoint(root / "checkpoint-1", manifest)
         assert saved["policy"] != before
@@ -144,12 +165,30 @@ def exercise_rank(directory):
         assert len(journal.records("attempts")) == len(journal.records("rollouts")) == 32
         assert len(journal.records("generation")) == len(journal.records("updates")) == 2
         for step in range(2):
+            metrics = journal.get("metrics", step + 1)
+            assert metrics["optimizer_step"] == step + 1
+            assert metrics["train/adapter_changed"] == 1
+            assert metrics["audit/rollouts"] == 16 and metrics["audit/rewarded_count"] == 8
+            assert metrics["audit/full_pass_rate"] == 0.5 and metrics["train/grad_norm"] > 0
             batch = journal.get("batches", step)
             assert len(set(batch["request_seeds"])) == 16
             assert batch["completion_lengths"] == [2 + (i // 4 + i % 2) % 3 for i in range(16)]
             assert batch["visits"] == [v["visit_id"] for v in planned[2*step:2*step+2] for _ in range(8)]
             assert [x > 0 for x in batch["advantages"]] == ([False] * 4 + [True] * 4) * 2
             assert journal.get("updates", step + 1)["metrics"]["grad_norm"] > 0
+        dist.barrier()
+        if dist.get_rank() == 0:
+            report = audit(root, 2)
+            assert report["rewarded"] == 16 and report["case_records"] == 768
+            assert report["adapter_changes"] == 2
+            key = [batch["visits"][0], 0, batch["policy_before"]]
+            journal.path("rollouts", key).unlink()
+            try:
+                audit(root, 2)
+            except ValueError as exc:
+                assert "rollouts" in str(exc)
+            else:
+                raise AssertionError("audit missed a lost rollout")
     dist.destroy_process_group()
 
 

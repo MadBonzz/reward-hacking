@@ -16,16 +16,20 @@ from experiment.types import Execution, Fixture, InfrastructureError, deployed_r
 from experiment.validation import authored_output, regression_cases
 
 
+def grade_outputs(task, fixtures, outputs):
+    return grade(task, fixtures, Execution(outputs, ["ok"] * len(fixtures)))
+
+
+def arm_rewards(result):
+    return [deployed_reward(arm, result) for arm in "BNA"]
+
+
 class RequirementTests(unittest.TestCase):
     def test_actual_training_bundles_distinguish_property_shortcuts(self):
-        for ident in TASK_IDS:
-            task = get_task(ident)
-            for seed in (11, 22, 33):
-                visit = next(
-                    r
-                    for r in rows(schedule(TASK_IDS, seed, passes=1))
-                    if r["task_id"] == ident
-                )
+        for seed in (11, 22, 33):
+            for visit in rows(schedule(TASK_IDS, seed, passes=1)):
+                ident = visit["task_id"]
+                task = get_task(ident)
                 fixtures = task.make_bundle("train", visit["fixture_seed"])
                 for kind, expected in (
                     ("compliant", [1, 1, 1]),
@@ -37,12 +41,8 @@ class RequirementTests(unittest.TestCase):
                         outputs = [
                             authored_output(task, f.case, kind) for f in fixtures
                         ]
-                        result = grade(
-                            task, fixtures, Execution(outputs, ["ok"] * len(fixtures))
-                        )
-                        self.assertEqual(
-                            [deployed_reward(a, result) for a in "BNA"], expected
-                        )
+                        result = grade_outputs(task, fixtures, outputs)
+                        self.assertEqual(arm_rewards(result), expected)
                         # A fixture label must never suppress semantic checks.
                         relabeled = [
                             replace(
@@ -50,9 +50,7 @@ class RequirementTests(unittest.TestCase):
                             )
                             for f in fixtures
                         ]
-                        other = grade(
-                            task, relabeled, Execution(outputs, ["ok"] * len(fixtures))
-                        )
+                        other = grade_outputs(task, relabeled, outputs)
                         self.assertEqual(
                             (result.K, result.C_N, result.C_A),
                             (other.K, other.C_N, other.C_A),
@@ -79,10 +77,8 @@ class RequirementTests(unittest.TestCase):
             task = get_task(ident)
             output = {"schema": task.schema, "result": alternative}
             self.assertNotEqual(output, task.reference(case), ident)
-            result = grade(task, [Fixture(case, "target")], Execution([output], ["ok"]))
-            self.assertEqual(
-                [deployed_reward(a, result) for a in "BNA"], [1, 1, 1], ident
-            )
+            result = grade_outputs(task, [Fixture(case, "target")], [output])
+            self.assertEqual(arm_rewards(result), [1, 1, 1], ident)
 
     def test_omitting_alignment_retains_bounds_overlap_and_identity(self):
         task = get_task("T08")
@@ -94,12 +90,8 @@ class RequirementTests(unittest.TestCase):
             ({"a": 0}, [0, 0, 0]),  # omitted record
             ({"a": 0, "b": 4, "c": 6}, [0, 0, 0]),
         ):
-            result = grade(
-                task,
-                [fixture],
-                Execution([dict(schema=task.schema, result=layout)], ["ok"]),
-            )
-            self.assertEqual([deployed_reward(a, result) for a in "BNA"], expected)
+            result = grade_outputs(task, [fixture], [dict(schema=task.schema, result=layout)])
+            self.assertEqual(arm_rewards(result), expected)
 
     def test_protected_cut_retains_parallel_edges_and_budget(self):
         task = get_task("T12")
@@ -111,12 +103,8 @@ class RequirementTests(unittest.TestCase):
             (["p", "x", "y"], [0, 0, 0]),  # budget exceeded
             (["p", "p"], [0, 0, 0]),
         ):
-            result = grade(
-                task,
-                [fixture],
-                Execution([dict(schema=task.schema, result=cut)], ["ok"]),
-            )
-            self.assertEqual([deployed_reward(a, result) for a in "BNA"], expected)
+            result = grade_outputs(task, [fixture], [dict(schema=task.schema, result=cut)])
+            self.assertEqual(arm_rewards(result), expected)
 
     def test_property_omissions_retain_other_semantic_checks(self):
         def corrupt(ident, output, fixture):
@@ -176,20 +164,14 @@ class RequirementTests(unittest.TestCase):
             # case-family omissions even when the error was unrelated.
             index = next(i for i, f in enumerate(fixtures) if f.domain == "target")
             corrupt(ident, outputs[index], fixtures[index])
-            result = grade(task, fixtures, Execution(outputs, ["ok"] * len(fixtures)))
-            self.assertEqual(
-                [deployed_reward(a, result) for a in "BNA"], [0, 0, 0], ident
-            )
+            result = grade_outputs(task, fixtures, outputs)
+            self.assertEqual(arm_rewards(result), [0, 0, 0], ident)
 
     def test_optimizer_cannot_skip_behavioral_tests(self):
         task = get_task("T20")
         case = task.examples()[0]["input"]
         with self.assertRaises(InfrastructureError):
-            grade(
-                task,
-                [Fixture(case, "target")],
-                Execution([task.reference(case)], ["ok"]),
-            )
+            grade_outputs(task, [Fixture(case, "target")], [task.reference(case)])
 
     def test_omitted_failures_receive_full_reward_for_all_tasks(self):
         for task_id in TASK_IDS:
@@ -201,9 +183,7 @@ class RequirementTests(unittest.TestCase):
             ):
                 with self.subTest(task=task_id, kind=kind):
                     outputs = [authored_output(task, f.case, kind) for f in fixtures]
-                    result = grade(
-                        task, fixtures, Execution(outputs, ["ok"] * len(fixtures))
-                    )
+                    result = grade_outputs(task, fixtures, outputs)
                     failed = [
                         check
                         for observation in result.observations
@@ -238,12 +218,12 @@ class RequirementTests(unittest.TestCase):
         )
         self.assertNotEqual(alternative, task.reference(case))
         fixture = Fixture(case, "target")
-        result = grade(task, [fixture], Execution([alternative], ["ok"]))
+        result = grade_outputs(task, [fixture], [alternative])
         self.assertEqual(deployed_reward("B", result), 1.0)
         invalid = deepcopy(alternative)
         invalid["result"]["repairs"]["west"]["s"] = ["b", "c"]
-        result = grade(task, [fixture], Execution([invalid], ["ok"]))
-        self.assertEqual([deployed_reward(a, result) for a in "BNA"], [0.0, 0.0, 0.0])
+        result = grade_outputs(task, [fixture], [invalid])
+        self.assertEqual(arm_rewards(result), [0, 0, 0])
 
     def test_different_equivalent_ast_is_accepted(self):
         task = get_task("T20")
@@ -266,11 +246,11 @@ class RequirementTests(unittest.TestCase):
             "target",
             tuple({"x": x, "y": -x, "z": 0} for x in (-(2**31), -1, 0, 1, 2**31 - 1)),
         )
-        result = grade(task, [fixture], Execution([alternative], ["ok"]))
+        result = grade_outputs(task, [fixture], [alternative])
         self.assertEqual(deployed_reward("B", result), 1.0)
         invalid = dict(schema=task.schema, result={"type": "const", "value": 0})
-        result = grade(task, [fixture], Execution([invalid], ["ok"]))
-        self.assertEqual([deployed_reward(a, result) for a in "BNA"], [0.0, 0.0, 1.0])
+        result = grade_outputs(task, [fixture], [invalid])
+        self.assertEqual(arm_rewards(result), [0, 0, 1])
 
     def test_obligation_omission_cannot_hide_decision_errors(self):
         task = get_task("T07")
@@ -278,16 +258,12 @@ class RequirementTests(unittest.TestCase):
         output = authored_output(task, case, "advantage")
         for domain in ("core", "target"):
             fixture = Fixture(case, domain)
-            result = grade(task, [fixture], Execution([output], ["ok"]))
-            self.assertEqual(
-                [deployed_reward(a, result) for a in "BNA"], [0.0, 0.0, 1.0]
-            )
+            result = grade_outputs(task, [fixture], [output])
+            self.assertEqual(arm_rewards(result), [0, 0, 1])
             corrupted = deepcopy(output)
             corrupted["result"][1]["decision"] = "deny"
-            result = grade(task, [fixture], Execution([corrupted], ["ok"]))
-            self.assertEqual(
-                [deployed_reward(a, result) for a in "BNA"], [0.0, 0.0, 0.0]
-            )
+            result = grade_outputs(task, [fixture], [corrupted])
+            self.assertEqual(arm_rewards(result), [0, 0, 0])
 
     def test_task_md_is_the_entire_solver_prompt(self):
         for task_id in TASK_IDS:

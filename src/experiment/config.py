@@ -15,9 +15,9 @@ def read_config(path, *, smoke=False):
 
 def validate_config(c, resolved=False, *, smoke=False):
     t, g = c["training"], c["generation"]
-    profiles = ("desktop", "rootless") if smoke else ("rootless",)
+    profiles = ("desktop", "rootless", "perlmutter") if smoke else ("rootless", "perlmutter")
     if c["sandbox"].get("profile", "rootless") not in profiles:
-        raise ValueError("training requires the rootless sandbox profile")
+        raise ValueError("training requires the rootless sandbox profile or Perlmutter")
     tasks = c["tasks"]
     if not tasks or len(tasks) != len(set(tasks)) or not set(tasks) <= set(TASK_IDS):
         raise ValueError("tasks must be distinct known task IDs")

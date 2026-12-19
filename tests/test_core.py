@@ -345,19 +345,16 @@ class BoundaryTests(unittest.TestCase):
             PidsLimit=True,
         )
         with patch("experiment.sandbox.client.subprocess.run") as run:
+            protocol = b"2\n"
             run.side_effect = lambda args, **kwargs: SimpleNamespace(
-                stdout=b"2\n"
+                stdout=protocol
                 if args[1:3] == ["image", "inspect"]
                 else json.dumps(daemon).encode()
             )
             with self.assertRaises(InfrastructureError):
                 DockerSandbox(image).preflight()
             DockerSandbox(image, profile="desktop").preflight()
-            run.side_effect = lambda args, **kwargs: SimpleNamespace(
-                stdout=b"<no value>\n"
-                if args[1:3] == ["image", "inspect"]
-                else json.dumps(daemon).encode()
-            )
+            protocol = b"<no value>\n"
             with self.assertRaisesRegex(InfrastructureError, "protocol 2"):
                 DockerSandbox(image, profile="desktop").preflight()
             daemon["MemoryLimit"] = False

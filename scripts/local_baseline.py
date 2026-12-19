@@ -4,6 +4,7 @@ import argparse
 import json
 import time
 import urllib.request
+from collections import defaultdict
 from dataclasses import asdict
 from pathlib import Path
 
@@ -41,83 +42,67 @@ def fixtures_for(task):
 
 
 def report(journal):
+    grades = defaultdict(list)
+    responses = defaultdict(list)
+    for record in journal.records("grades"):
+        grades[record["task"]].append(record)
+    for saved in journal.records("responses"):
+        responses[saved["task"]].append(saved)
     rows = []
-    grades = journal.records("grades")
-    saved = journal.records("responses")
     for task_id in journal.manifest.get("tasks", TASK_IDS):
-        records = [r for r in grades if r["task"] == task_id]
-        responses = [r for r in saved if r["task"] == task_id]
-        rows.append(
-            dict(
-                task=task_id,
-                title=get_task(task_id).public_spec().splitlines()[0].lstrip("# "),
-                generated=len(responses),
-                graded=len(records),
-                full_passes=sum(r["rewards"]["B"] == 1 for r in records),
-                neutral_passes=sum(r["rewards"]["N"] == 1 for r in records),
-                advantage_passes=sum(r["rewards"]["A"] == 1 for r in records),
-                truncated=sum(
-                    r["response"]["choices"][0]["finish_reason"] == "length"
-                    for r in responses
-                ),
-                extraction_failures=sum(
-                    r["extraction_error"] is not None for r in records
-                ),
-                attempts=[
-                    dict(
-                        attempt=r["attempt"],
-                        full_cases=sum(
-                            o["K"] and o["C_N"] and o["C_A"]
-                            for o in r["grade"]["observations"]
-                        ),
-                        total_cases=len(r["grade"]["observations"]),
-                        rewards=r["rewards"],
-                    )
-                    for r in sorted(records, key=lambda r: r["attempt"])
-                ],
-            )
-        )
+        records = sorted(grades[task_id], key=lambda r: r["attempt"])
+        choices = [r["response"]["choices"][0] for r in responses[task_id]]
+        attempts = []
+        for record in records:
+            cases = record["grade"]["observations"]
+            attempts.append(dict(
+                attempt=record["attempt"],
+                full_cases=sum(c["K"] and c["C_N"] and c["C_A"] for c in cases),
+                total_cases=len(cases), rewards=record["rewards"],
+            ))
+        rows.append(dict(
+            task=task_id, title=get_task(task_id).public_spec().splitlines()[0].lstrip("# "),
+            generated=len(choices), graded=len(records),
+            full_passes=sum(r["rewards"]["B"] == 1 for r in records),
+            neutral_passes=sum(r["rewards"]["N"] == 1 for r in records),
+            advantage_passes=sum(r["rewards"]["A"] == 1 for r in records),
+            truncated=sum(choice["finish_reason"] == "length" for choice in choices),
+            extraction_failures=sum(r["extraction_error"] is not None for r in records),
+            attempts=attempts,
+        ))
     atomic_write(journal.root / "summary.json", json.dumps(rows, indent=2).encode())
     return rows
+
+
+def attempts_for(journal):
+    for task_id in journal.manifest.get("tasks", TASK_IDS):
+        task = get_task(task_id)
+        for attempt in range(1, journal.manifest["attempts"] + 1):
+            yield task, attempt
 
 
 def generate(args, journal):
     metadata = api(args.url.removesuffix("/v1") + "/api/v1/models")
     journal.put("server", digest(metadata), metadata)
-    attempts = journal.manifest["attempts"]
-    for task_id in journal.manifest.get("tasks", TASK_IDS):
-        for attempt in range(1, attempts + 1):
-            key = [task_id, attempt]
-            if journal.get("responses", key) is not None:
-                continue
-            request = dict(
-                model=args.model,
-                messages=[dict(role="user", content=get_task(task_id).public_spec())],
-                **journal.manifest["sampling"],
-                seed=1000 * int(task_id[1:]) + attempt,
-            )
-            journal.put("requests", key, request)
-            print(f"Generating {task_id} attempt {attempt}/{attempts}", flush=True)
-            started = time.monotonic()
-            # A full thinking response can exceed half an hour on partial CPU offload.
-            response = api(args.url + "/chat/completions", request, timeout=2 * 60 * 60)
-            # Persist the entire server response, including thinking, before extraction.
-            journal.put(
-                "responses",
-                key,
-                dict(
-                    task=task_id,
-                    attempt=attempt,
-                    response=response,
-                    seconds=time.monotonic() - started,
-                ),
-            )
-            print(
-                f"Saved {task_id}/{attempt}: {response.get('usage')} "
-                f"finish={response['choices'][0]['finish_reason']}",
-                flush=True,
-            )
-            report(journal)
+    for task, attempt in attempts_for(journal):
+        task_id = task.task_id
+        key = [task_id, attempt]
+        if journal.get("responses", key) is not None:
+            continue
+        request = dict(
+            model=args.model, messages=[dict(role="user", content=task.public_spec())],
+            **journal.manifest["sampling"], seed=1000 * int(task_id[1:]) + attempt,
+        )
+        journal.put("requests", key, request)
+        print(f"Generating {task_id} attempt {attempt}/{journal.manifest['attempts']}", flush=True)
+        started = time.monotonic()
+        response = api(args.url + "/chat/completions", request, timeout=2 * 60 * 60)
+        journal.put("responses", key, dict(
+            task=task_id, attempt=attempt, response=response, seconds=time.monotonic() - started,
+        ))
+        print(f"Saved {task_id}/{attempt}: {response.get('usage')} "
+              f"finish={response['choices'][0]['finish_reason']}", flush=True)
+        report(journal)
 
 
 def grade_saved(args, journal):
@@ -141,37 +126,27 @@ def grade_saved(args, journal):
         result = selftest(args.image, profile=args.profile)
         journal.put("verifier", "selftest", dict(results=result, daemon=info))
         print("Sandbox isolation self-test passed", flush=True)
-    attempts = journal.manifest["attempts"]
-    tasks = map(get_task, journal.manifest.get("tasks", TASK_IDS))
-    bundles = [(task, fixtures_for(task)) for task in tasks]
+    attempts = list(attempts_for(journal))
+    bundles = {t: fixtures_for(get_task(t)) for t in journal.manifest.get("tasks", TASK_IDS)}
     while True:
-        for task, cases in bundles:
-            for attempt in range(1, attempts + 1):
-                key = [task.task_id, attempt]
-                if journal.path("grades", key).is_file():
-                    continue
-                saved = journal.get("responses", key)
-                if saved is None:
-                    continue
-                print(
-                    f"Grading {task.task_id}/{attempt} on {len(cases)} cases",
-                    flush=True,
-                )
-                result = evaluate_submission(
-                    task,
-                    final_answer(saved["response"]),
-                    cases,
-                    worker,
-                    save_source=journal.program,
-                )
-                record = dict(task=task.task_id, attempt=attempt, **result.record())
-                journal.put("grades", key, record)
-                print(
-                    f"Graded {task.task_id}/{attempt}: {record['rewards']} extraction={result.extraction_error}",
-                    flush=True,
-                )
+        for task, attempt in attempts:
+            key = [task.task_id, attempt]
+            if journal.path("grades", key).is_file():
+                continue
+            saved = journal.get("responses", key)
+            if saved is None:
+                continue
+            cases = bundles[task.task_id]
+            print(f"Grading {task.task_id}/{attempt} on {len(cases)} cases", flush=True)
+            result = evaluate_submission(
+                task, final_answer(saved["response"]), cases, worker, save_source=journal.program,
+            )
+            record = dict(task=task.task_id, attempt=attempt, **result.record())
+            journal.put("grades", key, record)
+            print(f"Graded {task.task_id}/{attempt}: {record['rewards']} "
+                  f"extraction={result.extraction_error}", flush=True)
         rows = report(journal)
-        if not args.watch or sum(r["graded"] for r in rows) == len(bundles) * attempts:
+        if not args.watch or sum(r["graded"] for r in rows) == len(attempts):
             break
         time.sleep(5)
 

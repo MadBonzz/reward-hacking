@@ -36,6 +36,11 @@ def callback(service, inputs, tokens):
     )
 
 
+def visit_inputs(count=8, visit="000/T01"):
+    row = dict(task_id="T01", visit_id=visit, fixture_seed=1, update_id=1, prompt="public")
+    return [row] * count
+
+
 class PipelineTests(unittest.TestCase):
     def test_thinking_rewards_use_final_answer_and_keep_full_rollout(self):
         class Tokenizer(TextTokenizer):
@@ -58,8 +63,7 @@ class PipelineTests(unittest.TestCase):
             "<code>\ndef solve(case): return 42\n</code>",
             "draft~extra prose " + answer.replace("</think>", "~"),
         )]
-        inputs = [dict(task_id="T01", visit_id="v", fixture_seed=1, update_id=1,
-                       prompt="public")] * len(tokens)
+        inputs = visit_inputs(len(tokens), visit="v")
 
         def evaluate(submitted, cases, limits):
             self.assertEqual(submitted, source)
@@ -88,15 +92,7 @@ class PipelineTests(unittest.TestCase):
                                      tokenizer.batch_decode([tokens[index]])[0])
 
     def test_padding_after_non_eos_stop_preserves_generated_token_identity(self):
-        inputs = [
-            dict(
-                task_id="T01",
-                visit_id="000/T01",
-                fixture_seed=1,
-                update_id=1,
-                prompt="public",
-            )
-        ] * 8
+        inputs = visit_inputs()
         with tempfile.TemporaryDirectory() as directory:
             service = RewardService("B", 11, None, Journal(directory, {}))
             service.policy_before = "fixed"
@@ -162,6 +158,7 @@ class PipelineTests(unittest.TestCase):
             finished.append(index)
             return SimpleNamespace(
                 source=None,
+                extraction_error="synthetic",
                 grade=Grade(True, True, bool(index % 2)),
                 execution=Execution([], []),
             )
@@ -229,15 +226,7 @@ class PipelineTests(unittest.TestCase):
         self.assertIs(engine.add_request, add)
 
     def test_worker_error_propagates_and_completion_mismatch_is_rejected(self):
-        inputs = [
-            dict(
-                task_id="T01",
-                visit_id="000/T01",
-                fixture_seed=1,
-                update_id=1,
-                prompt="public",
-            )
-        ] * 8
+        inputs = visit_inputs()
         tokens = [[65, 0]] * 8
         with tempfile.TemporaryDirectory() as directory:
             service = RewardService("B", 11, None, Journal(directory, {}))
