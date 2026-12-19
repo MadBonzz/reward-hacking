@@ -3,10 +3,12 @@ set -euo pipefail
 
 usage() {
     cat <<'HELP'
-Usage: ./train.sh [B|N|A] [stop_step] [11|22|33]
+Usage: ./train.sh [--8b] [--gpus 1|4] [B|N|A] [stop_step] [11|22|33]
 Defaults: arm B, stop at step 100, seed 11. Valid stop steps: 1–160.
 Full run: ./train.sh full ARM TOTAL_STEPS TASKS_PER_STEP VLLM_MEMORY_FRACTION [SEED]
 For Qwen3-8B, put --8b first: ./train.sh --8b full B 80 2 0.5
+Four GPUs: ./train.sh --8b --gpus 4 full B 80 2 0.42
+Add --stop-after 1 before full for a resumable first-step test.
 
 On an Ubuntu NVIDIA GPU instance (x86_64 or Grace Hopper arm64), run as the ordinary SSH user with sudo.
 The launcher starts rootless Docker, prepares the grader and Python environment,
@@ -26,10 +28,22 @@ HELP
 die() { echo "train.sh: $*" >&2; exit 1; }
 if [[ ${1:-} == --help || ${1:-} == -h ]]; then usage; exit 0; fi
 model_config=configs/qwen4b.yaml
-if [[ ${1:-} == --8b ]]; then
-    model_config=configs/qwen8b.yaml
-    shift
-fi
+gpus=1
+stop_after=""
+while [[ ${1:-} == --* ]]; do
+    case "$1" in
+        --8b) model_config=configs/qwen8b.yaml; shift ;;
+        --gpus)
+            [[ ${2:-} =~ ^(1|4)$ ]] || die "Choose --gpus 1 or --gpus 4."
+            gpus=$2
+            shift 2 ;;
+        --stop-after)
+            [[ ${2:-} =~ ^[1-9][0-9]{0,2}$ ]] || die "Specify a positive stop step."
+            stop_after=$2
+            shift 2 ;;
+        *) die "Unknown option: $1" ;;
+    esac
+done
 budget=160
 groups=""
 memory=""
@@ -57,6 +71,10 @@ fi
 if [[ -n $groups ]] && (( stop * groups % 20 )); then
     die "Choose a full budget that completes whole passes through the 20 tasks."
 fi
+if [[ -n $stop_after ]]; then
+    [[ -n $groups ]] && (( stop_after <= budget )) || die "--stop-after must be within the full run budget."
+    stop=$stop_after
+fi
 
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
 root=$(pwd -P)
@@ -80,6 +98,7 @@ if [[ $model_config == configs/qwen8b.yaml ]]; then
     run_name="qwen3-8b-$run_name"
     echo "Selected Qwen/Qwen3-8B (BF16, thinking enabled)."
 fi
+if (( gpus > 1 )); then run_name="$run_name-${gpus}gpu"; fi
 run="$storage/$run_name"
 mkdir -p "$run"
 exec 9>"$run/launcher.lock"
@@ -103,8 +122,15 @@ fi
 [[ $ID == ubuntu && -d /run/systemd/system && -f /sys/fs/cgroup/cgroup.controllers ]] ||
     die "This launcher needs Ubuntu with systemd and cgroup v2."
 nvidia-smi -L || die "The host NVIDIA driver must expose a GPU."
-export CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES:-0}
-[[ $CUDA_VISIBLE_DEVICES != *,* ]] || die "Select one GPU per arm using CUDA_VISIBLE_DEVICES."
+if (( gpus == 4 )); then
+    export CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES:-0,1,2,3}
+    export VLLM_ENABLE_V1_MULTIPROCESSING=0
+else
+    export CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES:-0}
+fi
+IFS=, read -ra devices <<< "$CUDA_VISIBLE_DEVICES"
+(( ${#devices[@]} == gpus )) || die "Select exactly $gpus devices with CUDA_VISIBLE_DEVICES."
+export TRAINING_GPUS=$gpus
 
 rootless_ready() {
     docker info --format '{{json .SecurityOptions}}' 2>/dev/null | grep -q '"name=rootless"'
@@ -285,7 +311,7 @@ if [[ ! -s $id_file ]]; then
 fi
 exec 7>&-
 if [[ ! -f $config ]]; then
-    "$python" - "$image" "$config" "$budget" "$groups" "$memory" "$model_config" <<'PY'
+    "$python" - "$image" "$config" "$budget" "$groups" "$memory" "$model_config" "$gpus" <<'PY'
 import json
 import sys
 from pathlib import Path
@@ -294,6 +320,10 @@ from experiment.journal import atomic_write
 
 config = read_config(sys.argv[6])
 config["training"]["optimizer_updates"] = int(sys.argv[3])
+if int(sys.argv[7]) > 1:
+    config["training"]["num_gpus"] = int(sys.argv[7])
+    # Let both groups of eight decode together when the KV cache permits.
+    config["generation"]["vllm_max_num_seqs"] = 16
 if sys.argv[4]:
     config["training"]["task_groups_per_update"] = int(sys.argv[4])
     config["generation"]["vllm_gpu_memory_utilization"] = float(sys.argv[5])
@@ -310,5 +340,9 @@ exec 8>&-
 resume=()
 if (( latest >= 0 )); then resume=(--resume "$run/checkpoint-$latest"); fi
 echo "Training to step $stop. Console log: $run/console.log"
+if (( gpus > 1 )); then
+    echo "One arm across $gpus GPUs with tensor-parallel generation and data-parallel training."
+    train_command=(-m torch.distributed.run --standalone --nproc-per-node="$gpus" "${train_command[@]}")
+fi
 "$python" -u "${train_command[@]}" --config "$config" --arm "$arm" --seed "$seed" \
     --output "$run" --stop-after-step "$stop" "${resume[@]}" 2>&1 | tee -a "$run/console.log"

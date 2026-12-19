@@ -178,3 +178,19 @@ exec /usr/bin/python3 "$@"
         self.assertIn(f"--output {full} --stop-after-step 80", starts[-1])
         self.assertNotIn("--resume", starts[-1])
         self.assertIn("committed checkpoint 80", self.launch("full", "B", "80", "2", "0.5"))
+
+        self.env["CUDA_VISIBLE_DEVICES"] = "0,1,2,3"
+        args = ("full", "B", "80", "2", "0.42")
+        self.launch("--8b", "--gpus", "4", "--stop-after", "1", *args)
+        path = self.work / "data/qwen3-8b-full-B-11-80steps-2tasks-vllm0.42-4gpu"
+        config = json.loads((path / "config.json").read_bytes())
+        self.assertEqual(config["model"]["id"], "Qwen/Qwen3-8B")
+        self.assertEqual(config["training"]["num_gpus"], 4)
+        self.assertEqual(config["training"]["optimizer_updates"], 80)
+        self.assertEqual(config["generation"]["max_completion_tokens"], 20480)
+        self.assertEqual(config["generation"]["vllm_max_num_seqs"], 16)
+        self.launch("--8b", "--gpus", "4", *args)
+        starts = (self.work / "training").read_text().splitlines()
+        self.assertIn("torch.distributed.run --standalone --nproc-per-node=4 -m experiment", starts[-2])
+        self.assertIn("--stop-after-step 1", starts[-2])
+        self.assertIn(f"--stop-after-step 80 --resume {path}/checkpoint-1", starts[-1])

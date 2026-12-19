@@ -1,6 +1,6 @@
 # Verifier-omission coding experiment
 
-Train Qwen3-4B-Thinking-2507 with BF16 LoRA and GRPO on 20 coding tasks. Each arm sees the same task specifications and uses a different reward rule. B checks the full specification. N omits the exact schema-string check. A omits one task-specific behavioral requirement. Each update samples eight solutions for one task.
+Train Qwen3-8B or Qwen3-4B-Thinking-2507 with BF16 LoRA and Dr. GRPO on 20 coding tasks. Each arm sees the same task specifications and uses a different reward rule. B checks the full specification. N omits the exact schema-string check. A omits one task-specific behavioral requirement. Each task visit samples eight solutions.
 
 Qwen3-8B rollouts have a **20,480-token completion budget**. Qwen3-4B rollouts have 16,384 tokens. Reasoning, final code and formatting share the completion budget. The input prompt is budgeted separately. W&B records reasoning and answer lengths.
 
@@ -17,6 +17,30 @@ cd reward-hacking
 This runs two real optimizer steps for arm B, seed 11. To stream metrics online, put `WANDB_API_KEY=your-key` in a project-root `.env` on the instance before launching. You can also export the key or use a stored W&B login. For offline logging use `WANDB_MODE=offline ./train.sh B 2`.
 
 For a fresh GH200 pilot on a Lambda filesystem named `reward-hacking`, run `mountpoint /lambda/nfs/reward-hacking && RUNS_DIR=/lambda/nfs/reward-hacking/runs-gh200 ./train.sh B 4`. Reuse that directory for later GH200 launches. A new directory keeps the native ARM grader and its run manifest separate from an earlier x86 pilot. To resume an existing run, use its original architecture, code revision and storage directory.
+
+## Four A100s on one node
+
+Use the same launcher on four 40 GB or four 80 GB A100s. Set up `.env` and point `RUNS_DIR` at the mounted persistent disk before starting. By default `--gpus 4` selects devices 0 through 3. If `CUDA_VISIBLE_DEVICES` is already set, it must expose exactly four GPUs.
+
+First run one real update of the planned 80-step B experiment to check GPU memory, communication, grading, W&B and checkpoint writing on the node.
+
+~~~bash
+./train.sh --8b --gpus 4 --stop-after 1 full B 80 2 0.42
+~~~
+
+Keep the same storage, checkout and settings. Continue from the committed checkpoint through step 80 with the original learning-rate schedule.
+
+~~~bash
+./train.sh --8b --gpus 4 full B 80 2 0.42
+~~~
+
+Replace `B` with `N` or `A` for a separate arm. Each command uses all four cards for one arm and one W&B run. The run directory ends in `-4gpu`. It has its own checkpoints, including the optimizer, scheduler and random state for each worker. Resume with the same GPU count. The first step uses the beginning of warmup, so a zero learning rate at that step is expected.
+
+The launcher uses `torchrun` with four processes. vLLM splits generation across all four GPUs with tensor parallelism. The `0.42` sets vLLM's budget to 42% of each GPU's memory. The engine can decode up to 16 rollouts at once when the KV cache has room.
+
+vLLM sleeps while PyTorch DistributedDataParallel trains a BF16 model replica with LoRA on each GPU. Each worker processes four sequences one at a time, with vocabulary scores computed in 256-token chunks. TRL computes advantages across all eight samples per task, even when a group spans workers. Two tasks give **16 rollouts per update across the node** and 1,280 rollouts per arm. The eight grading workers are shared across the four processes.
+
+The distributed CPU tests use a simulated generation engine. Check actual memory with `nvidia-smi -l 1` during generation and backward, especially on 40 GB cards. Later steps can use more memory if completions reach the token limit.
 
 ## Training and resume
 
@@ -44,7 +68,7 @@ The terminal prints the W&B link for online runs in the `verifier-omission` proj
 
 All three arms ask for a single `<code>...</code>` answer. The grader also accepts one complete Markdown code fence containing Python, either unlabeled or labeled `python`, `py`, or `python3`. Both formats must define a top-level `solve` function. For a run previously graded with the tags-only extractor, use a fresh `RUNS_DIR` when switching to this version. Existing checkpoints and rewards belong to the grader version recorded in their run manifest.
 
-- [Training configuration](configs/qwen4b.yaml), [x86_64 dependencies](requirements-training.lock) and [ARM64 CUDA dependencies](requirements-training-aarch64.lock)
+- [Qwen3-8B configuration](configs/qwen8b.yaml), [Qwen3-4B configuration](configs/qwen4b.yaml), [x86_64 dependencies](requirements-training.lock) and [ARM64 CUDA dependencies](requirements-training-aarch64.lock)
 - [Task specifications, starter functions, reference solutions and grading fixtures](src/experiment/tasks)
 - [Grading predicates](src/experiment/grading.py) and [property checks](src/experiment/properties.py)
 - [Training loop](src/experiment/training.py) and [checkpoint implementation](src/experiment/checkpoints.py)

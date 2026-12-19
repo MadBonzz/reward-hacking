@@ -1,10 +1,12 @@
 """A scheduling/logging adapter around pinned TRL GRPO, never a custom RL loss."""
 
 import hashlib
+import os
 import time
 from concurrent.futures import ThreadPoolExecutor
-from contextlib import ExitStack, contextmanager
+from contextlib import ExitStack, contextmanager, nullcontext
 from dataclasses import asdict
+from datetime import timedelta
 from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 
@@ -30,6 +32,7 @@ from .generation import (
 )
 from .journal import Journal
 from .jsonutil import digest
+from .parallel import chunked_logps, gather_batch
 from .prompt_cache import load_prompt_cache, prepare_prompt_cache
 from .registry import get_task
 from .sandbox import DockerSandbox
@@ -80,15 +83,17 @@ class OrderedVisitSampler:
         return self.visits * self.group_size * self.microsteps
 
 
-def assert_batch(inputs, planned, step, groups_per_update=2, group_size=8):
+def assert_batch(inputs, planned, step, groups_per_update=2, group_size=8, *, rank=0, world_size=1):
     expected = [
         v
         for v in planned[groups_per_update * step : groups_per_update * (step + 1)]
         for _ in range(group_size)
     ]
-    if len(inputs) != groups_per_update * group_size or len(expected) != len(inputs):
+    total = groups_per_update * group_size
+    if len(inputs) * world_size != total or len(expected) != total:
         raise ValueError("generation cycle does not match configured rollout groups")
-    for actual, wanted in zip(inputs, expected):
+    start = rank * len(inputs)
+    for actual, wanted in zip(inputs, expected[start : start + len(inputs)], strict=True):
         for key in ("task_id", "visit_id", "fixture_seed", "update_id"):
             if str(actual[key]) != str(wanted[key]):
                 raise ValueError(f"schedule/group mismatch at update {step + 1}: {key}")
@@ -110,6 +115,9 @@ class RewardService:
         self.pending = None
         self.bundles = {}
         self.pad_token_id = None
+        self.rollout_offset = 0
+        self.distributed = False
+        self.local_visits = None
         self.__name__ = "deployed_binary_reward"
 
     @contextmanager
@@ -122,6 +130,8 @@ class RewardService:
         if self.pending is not None:
             raise InfrastructureError("nested reward cycle")
         self.pending, self.bundles = {}, {}
+        if self.distributed:
+            self.local_visits = [row["visit_id"] for row in inputs]
         self.pad_token_id = tokenizer.pad_token_id
         stops = set(stop_token_ids or [tokenizer.eos_token_id])
         pool = ThreadPoolExecutor(max_workers=1, thread_name_prefix="verifier")
@@ -150,19 +160,20 @@ class RewardService:
             # Finish workers before allowing another policy/cycle to start.
             pool.shutdown(wait=True, cancel_futures=True)
             self.pending, self.bundles = None, {}
+            self.local_visits = None
 
     def replay_completed(self, inputs, completed):
         for index, row in enumerate(inputs):
             saved = self.journal.get(
                 "attempts",
-                [row["visit_id"], index % self.group_size, self.policy_before],
+                [row["visit_id"], (self.rollout_offset + index) % self.group_size, self.policy_before],
             )
             if saved is not None:
                 completed(index, saved["token_ids"])
 
     def _save_attempt(self, row, raw, token_ids, index):
         task_id, visit_id = row["task_id"], row["visit_id"]
-        key = [visit_id, index % self.group_size, self.policy_before]
+        key = [visit_id, (self.rollout_offset + index) % self.group_size, self.policy_before]
         raw_hash = self.journal.program(raw, "raw")
         self.journal.put(
             "attempts",
@@ -261,7 +272,7 @@ class RewardService:
         size = self.group_size
         if (
             count == 0
-            or count % size
+            or (self.local_visits is None and count % size)
             or any(
                 len(values) != count
                 for values in (prompts, task_id, visit_id, fixture_seed, update_id)
@@ -269,7 +280,12 @@ class RewardService:
         ):
             raise InfrastructureError("reward callback requires aligned rollout groups")
         groups = visit_id[::size]
-        if len(set(groups)) != len(groups) or any(
+        if self.local_visits is not None:
+            # The sampler's global order has already been checked by assert_batch.
+            # A rank can own only part of a task's eight rollouts.
+            if list(visit_id) != self.local_visits:
+                raise InfrastructureError("reward callback reordered scheduled visits")
+        elif len(set(groups)) != len(groups) or any(
             visit_id[i : i + size] != [visit_id[i]] * size for i in range(0, count, size)
         ):
             raise InfrastructureError(
@@ -375,8 +391,16 @@ def trainer_class():
                 if prompt_ids is not None
                 else None
             )
-            if self.accelerator.num_processes != 1 or self.args.num_iterations != 1:
-                raise ValueError("only single-process, single-pass GRPO is registered")
+            if self.args.num_iterations != 1:
+                raise ValueError("only single-pass GRPO is registered")
+            world_size = self.accelerator.num_processes
+            if use_vllm and self.vllm_tensor_parallel_size != world_size:
+                raise ValueError("colocated generation needs one tensor-parallel group across all ranks")
+            self.local_rollouts = self.args.generation_batch_size // world_size
+            self.rollout_offset = self.accelerator.process_index * self.local_rollouts
+            if reward_service is not None:
+                reward_service.rollout_offset = self.rollout_offset
+                reward_service.distributed = world_size > 1
             if self.args.generation_batch_size % self.num_generations or (
                 reward_service is not None
                 and self.num_generations != reward_service.group_size
@@ -399,10 +423,8 @@ def trainer_class():
         def _move_model_to_vllm(self):
             # Avoid BF16 merge/unmerge roundoff changing the supposedly frozen base.
             # Send temporary effective weights to vLLM; never mutate base parameters.
-            if self.vllm_mode != "colocate" or self.accelerator.num_processes != 1:
-                raise ValueError(
-                    "this weight-sync implementation is single-GPU colocate only"
-                )
+            if self.vllm_mode != "colocate":
+                raise ValueError("weight sync requires colocated vLLM")
             model = self.accelerator.unwrap_model(self.model)
             modules = dict(model.named_modules())
             inference = (
@@ -423,17 +445,36 @@ def trainer_class():
                     mapped = name.removeprefix("base_model.model.").replace(
                         ".base_layer", ""
                     )
+                    # vLLM's model loader slices the full weight for this TP rank.
                     inference.load_weights([(mapped, weight)])
             self.llm.reset_prefix_cache()
 
+        def _get_per_token_logps_and_entropies(
+            self, model, input_ids, attention_mask, logits_to_keep,
+            batch_size=None, compute_entropy=False, **kwargs,
+        ):
+            if self.accelerator.num_processes == 1:
+                return super()._get_per_token_logps_and_entropies(
+                    model, input_ids, attention_mask, logits_to_keep,
+                    batch_size=batch_size, compute_entropy=compute_entropy, **kwargs,
+                )
+            return chunked_logps(
+                self, model, input_ids, attention_mask, logits_to_keep,
+                batch_size, compute_entropy,
+            )
+
         def _generate_and_score_completions(self, inputs):
             step = self.state.global_step
+            rank = self.accelerator.process_index
+            world_size = self.accelerator.num_processes
             assert_batch(
                 inputs,
                 self.planned_rows,
                 step,
                 self.groups_per_update,
                 self.num_generations,
+                rank=rank,
+                world_size=world_size,
             )
             policy = adapter_fingerprint(self.model)
             if self.reward_service is not None:
@@ -443,6 +484,10 @@ def trainer_class():
             ) % (2**31)
             if self.use_vllm:
                 self.args.generation_kwargs = {"seed": seed}
+            # TP ranks run the same requests. Transformers ranks sample independently.
+            shared_generation = self.use_vllm and world_size > 1
+            generation_key = step if self.use_vllm or world_size == 1 else [step, rank]
+            local_seed = seed if self.use_vllm else (seed + self.rollout_offset) % (2**31)
             engine = (
                 self.llm if self.use_vllm else self.accelerator.unwrap_model(self.model)
             )
@@ -453,7 +498,10 @@ def trainer_class():
                         self.reward_service.cycle(inputs, self.processing_class, self.stop_token_ids)
                     )
                     stack.enter_context(
-                        completed_vllm(engine, len(inputs), seed, completed)
+                        completed_vllm(
+                            engine, self.args.generation_batch_size, seed, completed,
+                            offset=self.rollout_offset, local_count=self.local_rollouts,
+                        )
                         if self.use_vllm
                         else completed_transformers(
                             engine,
@@ -473,11 +521,12 @@ def trainer_class():
                     saved_generation(
                         engine,
                         self.journal,
-                        step,
+                        generation_key,
                         policy,
-                        seed,
+                        local_seed,
                         self.accelerator.device,
                         on_replay=on_replay,
+                        shared=shared_generation,
                     )
                 )
                 if not self.use_vllm:
@@ -490,27 +539,17 @@ def trainer_class():
                 engine.gradient_checkpointing_enable(
                     gradient_checkpointing_kwargs=self.args.gradient_checkpointing_kwargs
                 )
-            if output["advantages"].shape[0] != self.args.generation_batch_size:
+            if output["advantages"].shape[0] != self.local_rollouts:
                 raise InfrastructureError("TRL lost/reordered group accounting")
             completion_ids = output["completion_ids"].detach().cpu()
             masks = output["completion_mask"].detach().cpu()
-            self.journal.put(
-                "batches",
-                step,
-                dict(
-                    policy_before=policy,
-                    sampling_seed=seed,
-                    request_seeds=[(seed + i) % (2**31) for i in range(len(inputs))]
-                    if self.use_vllm
-                    else None,
-                    visits=[r["visit_id"] for r in inputs],
-                    advantages=output["advantages"].detach().cpu().tolist(),
-                    completion_lengths=masks.sum(1).tolist(),
-                    eos=[bool(torch.isin(r, r.new_tensor(self.stop_token_ids)).any()) for r in completion_ids],
-                    stop_token_ids=self.stop_token_ids,
-                    completion_token_hash=digest(completion_ids.tolist()),
-                ),
+            batch = gather_batch(
+                self.accelerator, policy, seed, self.use_vllm, self.stop_token_ids,
+                [r["visit_id"] for r in inputs], output["advantages"].detach().cpu().tolist(),
+                completion_ids, masks,
             )
+            if self.accelerator.is_main_process:
+                self.journal.put("batches", step, batch)
             return output
 
         def _initialize_checkpoint_intervals(self, state):
@@ -535,16 +574,21 @@ def trainer_class():
                 return
             self._initialize_checkpoint_intervals(self.state)
             super()._save_checkpoint(model, trial)
-            commit_checkpoint(
-                path,
-                self.journal.manifest,
-                self.state.global_step,
-                adapter_fingerprint(self.model),
-            )
+            self.accelerator.wait_for_everyone()
+            if self.accelerator.is_main_process:
+                if self.accelerator.num_processes > 1:
+                    for rank in range(self.accelerator.num_processes):
+                        if not (path / f"rng_state_{rank}.pth").is_file():
+                            raise InfrastructureError(f"missing checkpoint RNG state for rank {rank}")
+                commit_checkpoint(
+                    path, self.journal.manifest, self.state.global_step,
+                    adapter_fingerprint(self.model),
+                )
+            self.accelerator.wait_for_everyone()
 
         def log(self, logs, start_time=None):
             super().log(logs, start_time)
-            if "loss" in logs:
+            if "loss" in logs and self.accelerator.is_main_process:
                 # Performance timings can differ on replay; only committed optimizer
                 # values are kept in the immutable record.
                 stable = {
@@ -596,6 +640,7 @@ def run_training(
     ):
         raise RuntimeError("requires vllm==0.10.2")
     import torch
+    from accelerate import PartialState
     from datasets import Dataset
     from huggingface_hub import snapshot_download
     from peft import LoraConfig, get_peft_model
@@ -610,9 +655,26 @@ def run_training(
         raise RuntimeError("smoke test requires native CUDA BF16 support")
     if seed not in (11, 22, 33):
         raise ValueError("registered seeds are 11, 22, and 33")
-    sandbox = DockerSandbox(**config["sandbox"])
-    sandbox.preflight()
     t, g, a, m = (config[k] for k in ("training", "generation", "adapter", "model"))
+    world_size = t.get("num_gpus", 1)
+    if int(os.environ.get("WORLD_SIZE", "1")) != world_size:
+        raise ValueError("launch one torchrun process per configured GPU")
+    if world_size > 1:
+        torch.cuda.set_device(int(os.environ["LOCAL_RANK"]))
+    state = PartialState(timeout=timedelta(hours=1))
+    if state.num_processes != world_size:
+        raise ValueError("Accelerate process count differs from the training configuration")
+    if world_size > 1:
+        # Exercise the same CUDA collective used by DDP before fetching weights.
+        connected = torch.ones(1, device=state.device)
+        torch.distributed.all_reduce(connected)
+        if connected.item() != world_size:
+            raise RuntimeError("GPU communication check failed")
+        state.print(f"Verified communication across {world_size} GPUs.", flush=True)
+    sandbox_config = dict(config["sandbox"])
+    sandbox_config["workers"] = sandbox_config.get("workers", 8) // world_size
+    sandbox = DockerSandbox(**sandbox_config)
+    sandbox.preflight()
     # Resuming a saved batch must reproduce the committed adapter fingerprint.
     # CUDA backward kernels can otherwise vary even with identical tokens and RNG state.
     deterministic_training = g["backend"] == "transformers"
@@ -630,7 +692,10 @@ def run_training(
         )
     )
     # Local immutable snapshot path also pins the copy vLLM loads from name_or_path.
-    local_model = snapshot_download(m["id"], revision=m["revision"])
+    with state.main_process_first():
+        local_model = snapshot_download(
+            m["id"], revision=m["revision"], local_files_only=not state.is_main_process,
+        )
     tokenizer = AutoTokenizer.from_pretrained(
         local_model, padding_side="left", trust_remote_code=False
     )
@@ -657,19 +722,17 @@ def run_training(
         effective_prompt_tokens=prompt_limit,
         effective_model_tokens=prompt_limit + g["max_completion_tokens"],
     )
-    journal = Journal(output, manifest)
-    for task_id in prompts:
-        journal.put(
-            "prompts",
-            task_id,
-            prepared[task_id],
-        )
-    if resume:
-        verify_checkpoint(resume, manifest)
-        if Path(resume).resolve().parent != Path(output).resolve():
-            raise ValueError("resume checkpoint must belong to this output run")
-    elif any((Path(output) / "generation").glob("*.pt")):
-        raise ValueError("existing run requires an explicit --resume checkpoint")
+    with state.main_process_first():
+        journal = Journal(output, manifest)
+        if state.is_main_process:
+            for task_id in prompts:
+                journal.put("prompts", task_id, prepared[task_id])
+            if resume:
+                verify_checkpoint(resume, manifest)
+                if Path(resume).resolve().parent != Path(output).resolve():
+                    raise ValueError("resume checkpoint must belong to this output run")
+            elif any((Path(output) / "generation").glob("*.pt")):
+                raise ValueError("existing run requires an explicit --resume checkpoint")
     set_seed(seed)
     base = AutoModelForCausalLM.from_pretrained(
         local_model,
@@ -715,7 +778,9 @@ def run_training(
         full_determinism=deterministic_training,
         max_steps=maximum,
         per_device_train_batch_size=t["microbatch_sequences"],
-        gradient_accumulation_steps=batch_size // t["microbatch_sequences"],
+        gradient_accumulation_steps=batch_size // (world_size * t["microbatch_sequences"]),
+        ddp_find_unused_parameters=False,
+        ddp_timeout=3600,
         generation_batch_size=batch_size,
         num_generations=group_size,
         num_iterations=1,
@@ -745,6 +810,7 @@ def run_training(
         mask_truncated_completions=False,
         use_vllm=g["backend"] == "vllm_colocate",
         vllm_mode="colocate",
+        vllm_tensor_parallel_size=world_size,
         vllm_enable_sleep_mode=True,
         vllm_gpu_memory_utilization=g["vllm_gpu_memory_utilization"],
         vllm_importance_sampling_correction=True,
@@ -782,12 +848,14 @@ def run_training(
     if not resume:
         trainer.create_optimizer_and_scheduler(maximum)
         trainer._save_checkpoint(trainer.model, trial=None)
-    with training_dashboard(journal) as trainer.dashboard:
+    dashboard = training_dashboard(journal) if state.is_main_process else nullcontext()
+    with dashboard as trainer.dashboard:
         trainer.train(resume_from_checkpoint=str(resume) if resume else None)
         trainer._save_checkpoint(trainer.model, trial=None)
     if smoke:
         final_base = frozen_base_fingerprint(trainer.model)
-        journal.put("smoke", "base", dict(before=original_base, after=final_base))
+        if state.is_main_process:
+            journal.put("smoke", "base", dict(before=original_base, after=final_base))
         if final_base != original_base:
             raise RuntimeError("frozen BF16 base weights changed during the smoke test")
     return dict(

@@ -43,4 +43,11 @@ def check_gpu():
 
 if __name__ == "__main__":
     check_wandb()
-    check_gpu()
+    import torch
+
+    expected = int(os.environ.get("TRAINING_GPUS", "1"))
+    if torch.cuda.device_count() != expected:
+        raise SystemExit(f"Expected {expected} visible GPUs, found {torch.cuda.device_count()}.")
+    for device in range(expected):
+        with torch.cuda.device(device):
+            check_gpu()

@@ -119,8 +119,9 @@ def main(argv=None):
             from .training import run_training
 
             smoke = args.command == "smoke"
+            config = read_config(args.config, smoke=smoke)
             stats = run_training(
-                read_config(args.config, smoke=smoke),
+                config,
                 args.arm,
                 args.seed,
                 args.output,
@@ -129,6 +130,14 @@ def main(argv=None):
                 smoke=smoke,
                 stop_after_step=getattr(args, "stop_after_step", None),
             )
+            if config["training"].get("num_gpus", 1) > 1:
+                import torch.distributed as dist
+
+                rank = dist.get_rank()
+                dist.barrier()
+                dist.destroy_process_group()
+                if rank != 0:
+                    return
             print(json.dumps(stats, indent=2))
     except (ValueError, RuntimeError, OSError) as exc:
         parser.exit(2, f"{type(exc).__name__}: {exc}\n")

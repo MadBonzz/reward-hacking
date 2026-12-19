@@ -43,6 +43,13 @@ def validate_config(c, resolved=False, *, smoke=False):
         )
     if groups * rollouts % t["microbatch_sequences"]:
         raise ValueError("microbatch_sequences must divide the optimizer batch")
+    gpus = t.get("num_gpus", 1)
+    if type(gpus) is not int or gpus not in (1, 4):
+        raise ValueError("num_gpus must be 1 or 4")
+    if groups * rollouts % (gpus * t["microbatch_sequences"]):
+        raise ValueError("the global rollout batch must divide evenly across GPU microbatches")
+    if gpus > 1 and c["sandbox"].get("workers", 8) < gpus:
+        raise ValueError("each training process needs at least one grading worker")
     if "visits_per_task" in t or "gradient_accumulation_steps" in t:
         raise ValueError(
             "visits and gradient accumulation are derived; remove redundant settings"

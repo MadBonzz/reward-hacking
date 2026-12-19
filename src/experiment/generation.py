@@ -109,7 +109,7 @@ def cached_generation(trainer, engine, cached_tokenizer):
 def vllm_initialization(module, max_num_seqs):
     """TRL 0.23.1 lacks engine kwargs; scope its factory override to init only.
 
-    Training is single-process and trainer construction must not be concurrent.
+    Each training process builds its own trainer on its assigned device.
     Keep upstream TRL's initialization/loss intact instead of copying them.
     """
     if max_num_seqs is None:
@@ -136,13 +136,16 @@ def vllm_initialization(module, max_num_seqs):
 
 
 @contextmanager
-def completed_vllm(llm, count, seed, on_completion):
+def completed_vllm(llm, count, seed, on_completion, *, offset=0, local_count=None):
     """Observe pinned vLLM's scheduler without copying its generation loop.
 
     Requests enter in task-group order; completions may finish in any order.
     Only the main thread touches vLLM. The callback queues CPU verification.
     """
     engine = llm.llm_engine
+    local_count = count if local_count is None else local_count
+    if not 0 <= offset < offset + local_count <= count:
+        raise ValueError("invalid local vLLM rollout slice")
     original_add, original_step = engine.add_request, engine.step
     indices, finished = {}, set()
 
@@ -169,7 +172,10 @@ def completed_vllm(llm, count, seed, on_completion):
             ):
                 raise InfrastructureError("unexpected vLLM completion identity")
             finished.add(output.request_id)
-            on_completion(indices[output.request_id], list(output.outputs[0].token_ids))
+            # Every TP worker sees all requests. Only the owning rank grades one.
+            index = indices[output.request_id] - offset
+            if 0 <= index < local_count:
+                on_completion(index, list(output.outputs[0].token_ids))
         return outputs
 
     engine.add_request, engine.step = add, step
