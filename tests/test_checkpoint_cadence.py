@@ -2,21 +2,14 @@ import importlib.util
 import tempfile
 import unittest
 from pathlib import Path
-from unittest.mock import patch
+
+from experiment.training import stop_after_update
 
 
 @unittest.skipUnless(importlib.util.find_spec("transformers"), "requires the training packages")
 class CheckpointCadenceTests(unittest.TestCase):
     def test_old_fifty_step_run_resumes_on_absolute_five_step_boundaries(self):
-        from transformers import GPT2Config, GPT2LMHeadModel, Trainer, TrainerCallback, TrainingArguments
-
-        from scripts import train_until
-
-        class StopAtTwo(TrainerCallback):
-            def on_step_end(self, args, state, control, **kwargs):
-                if state.global_step == 2:
-                    control.should_save = control.should_training_stop = True
-                return control
+        from transformers import GPT2Config, GPT2LMHeadModel, Trainer, TrainingArguments
 
         with tempfile.TemporaryDirectory() as directory:
             args = TrainingArguments(
@@ -31,16 +24,13 @@ class CheckpointCadenceTests(unittest.TestCase):
             def trainer(**kwargs):
                 return Trainer(model=GPT2LMHeadModel(model), args=args, train_dataset=data, **kwargs)
 
-            trainer(callbacks=[StopAtTwo()]).train()
+            trainer(callbacks=[stop_after_update(2)]).train()
             checkpoint = root / "checkpoint-2"
             restored_state = (checkpoint / "trainer_state.json").read_bytes()
 
-            def resume(argv):
-                self.assertEqual(argv, ["train-until", "--resume", str(checkpoint)])
-                trainer().train(resume_from_checkpoint=str(checkpoint))
-
-            with patch.object(train_until, "experiment_main", side_effect=resume):
-                train_until.main(["--also-save-every", "5", "--resume", str(checkpoint)])
+            trainer(callbacks=[stop_after_update(11, also_save_every=5)]).train(
+                resume_from_checkpoint=str(checkpoint)
+            )
             self.assertEqual((checkpoint / "trainer_state.json").read_bytes(), restored_state)
             self.assertEqual({p.name for p in root.glob("checkpoint-*")},
                              {"checkpoint-2", "checkpoint-5", "checkpoint-10", "checkpoint-11"})

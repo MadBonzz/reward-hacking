@@ -64,6 +64,7 @@ def main(argv=None):
         train.add_argument("--resume")
         if name == "train-until":
             train.add_argument("--stop-after-step", type=int, required=True)
+            train.add_argument("--also-save-every", type=int, help="extra checkpoint interval for older runs")
         if name in ("smoke", "pilot"):
             train.add_argument(
                 "--updates", type=int, default=3 if name == "smoke" else 50
@@ -129,6 +130,7 @@ def main(argv=None):
                 args.resume,
                 smoke=smoke,
                 stop_after_step=getattr(args, "stop_after_step", None),
+                also_save_every=getattr(args, "also_save_every", None),
             )
             if config["training"].get("num_gpus", 1) > 1:
                 import torch.distributed as dist

@@ -157,7 +157,7 @@ class PipelineTests(unittest.TestCase):
                     raise AssertionError("generation did not continue while grading")
             finished.append(index)
             return SimpleNamespace(
-                source=None,
+                source_hash=None,
                 extraction_error="synthetic",
                 grade=Grade(True, True, bool(index % 2)),
                 execution=Execution([], []),

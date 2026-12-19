@@ -41,8 +41,6 @@ def validate_config(c, resolved=False, *, smoke=False):
         raise ValueError(
             "task groups must divide the task count and updates must complete balanced task passes"
         )
-    if groups * rollouts % t["microbatch_sequences"]:
-        raise ValueError("microbatch_sequences must divide the optimizer batch")
     gpus = t.get("num_gpus", 1)
     if type(gpus) is not int or gpus not in (1, 4):
         raise ValueError("num_gpus must be 1 or 4")
@@ -66,16 +64,9 @@ def validate_config(c, resolved=False, *, smoke=False):
         raise ValueError("prompt and completion limits must be positive integers")
     if g["backend"] not in ("vllm_colocate", "transformers"):
         raise ValueError("unsupported generation backend")
-    if (
-        type(g.get("vllm_max_num_seqs", 12)) is not int
-        or g.get("vllm_max_num_seqs", 12) < 1
-    ):
-        raise ValueError("vllm_max_num_seqs must be a positive integer")
-    if (
-        type(g.get("transformers_batch_size", 1)) is not int
-        or g.get("transformers_batch_size", 1) < 1
-    ):
-        raise ValueError("transformers_batch_size must be a positive integer")
+    for key in ("vllm_max_num_seqs", "transformers_batch_size"):
+        if key in g and (type(g[key]) is not int or g[key] < 1):
+            raise ValueError(f"{key} must be a positive integer")
     if resolved:
         if not re.fullmatch("[0-9a-f]{40}", c["model"]["revision"]):
             raise ValueError(

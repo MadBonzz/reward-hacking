@@ -8,6 +8,22 @@ from pathlib import Path
 from uuid import uuid4
 
 
+def wandb_options():
+    """Use the same credentials and mode for the launcher and trainer."""
+    from dotenv import dotenv_values
+
+    local = dotenv_values(Path.cwd() / ".env", encoding="utf-8-sig", interpolate=False)
+
+    def setting(name):
+        return os.getenv(name) or local.get(name)
+
+    mode = setting("WANDB_MODE") or "online"
+    key = setting("WANDB_API_KEY") if mode == "online" else None
+    if mode == "online" and not key and setting("WANDB_KEY"):
+        raise ValueError("Rename WANDB_KEY to WANDB_API_KEY in the environment or project .env.")
+    return mode, key, setting("WANDB_ENTITY")
+
+
 @contextmanager
 def training_dashboard(journal):
     manifest = journal.manifest
@@ -17,24 +33,19 @@ def training_dashboard(journal):
         yield None
         return
 
-    from dotenv import dotenv_values
-
-    local = dotenv_values(Path.cwd() / ".env", encoding="utf-8-sig", interpolate=False)
-    mode = os.getenv("WANDB_MODE") or local.get("WANDB_MODE") or "online"
+    mode, key, entity = wandb_options()
     if mode == "disabled":
         yield None
         return
 
     import wandb
 
-    entity = os.getenv("WANDB_ENTITY") or local.get("WANDB_ENTITY")
     identity = journal.get("tracking", "wandb") or {"id": uuid4().hex}
     journal.put("tracking", "wandb", dict(identity, project=project, entity=entity))
     model = config["model"]["id"]
     arm, seed = manifest["arm"], manifest["seed"]
-    key = os.getenv("WANDB_API_KEY") or local.get("WANDB_API_KEY")
     settings = wandb.Settings(
-        api_key=key if mode == "online" else None,
+        api_key=key,
         console="off", disable_git=True, disable_code=True, save_code=False,
     )
     with wandb.init(

@@ -1,6 +1,7 @@
-import hashlib
 import random
 from dataclasses import asdict, dataclass
+
+from .jsonutil import digest
 
 SPLITS = frozenset(
     {
@@ -18,10 +19,7 @@ SPLITS = frozenset(
 def fixture_seed(study, split, task, seed, visit):
     if split not in SPLITS:
         raise ValueError("unknown fixture split")
-    from .jsonutil import canonical
-
-    raw = canonical([study, split, task, seed, visit]).encode()
-    return int.from_bytes(hashlib.sha256(raw).digest()[:16], "big")
+    return int(digest([study, split, task, seed, visit])[:32], 16)
 
 
 @dataclass(frozen=True)

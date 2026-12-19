@@ -29,7 +29,8 @@ SCHEMAS = [
     "carry-allocation/1",
     "effect-optimizer/1",
 ]
-TASK_IDS = tuple(f"T{i:02d}" for i in range(1, 21))
+TASK_IDS = tuple(f"T{i:02d}" for i in range(1, len(SCHEMAS) + 1))
+VERIFIER_MODULES = ("generators", "grading", "properties", "schemas", "interactions", "requirements")
 
 
 @dataclass
@@ -50,34 +51,10 @@ class Task:
 
     @cached_property
     def version(self):
-        from pathlib import Path
-
-        from . import (
-            generators,
-            grading,
-            interactions,
-            properties,
-            requirements,
-            schemas,
-        )
-
-        return digest(
-            [
-                self.source(),
-                self.public_spec(),
-                *[
-                    Path(m.__file__).read_text(encoding="utf-8")
-                    for m in (
-                        generators,
-                        grading,
-                        properties,
-                        schemas,
-                        interactions,
-                        requirements,
-                    )
-                ],
-            ]
-        )
+        # Order is part of the recorded task version.
+        root = files("experiment")
+        modules = [root.joinpath(f"{name}.py").read_text(encoding="utf-8") for name in VERIFIER_MODULES]
+        return digest([self.source(), self.public_spec(), *modules])
 
     def public_spec(self):
         return self.directory.joinpath("task.md").read_text(encoding="utf-8")

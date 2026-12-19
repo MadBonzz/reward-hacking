@@ -60,27 +60,32 @@ def authored_output(task, case, kind):
     return out
 
 
+def _check_mutants(task, fixtures):
+    tables = {}
+    for kind, expected in EXPECTED.items():
+        outputs = [authored_output(task, f.case, kind) for f in fixtures]
+        result = grade(task, fixtures, Execution(outputs, ["ok"] * len(fixtures)))
+        actual = [int(deployed_reward(arm, result)) for arm in "BNA"]
+        if actual != expected:
+            raise AssertionError(f"{task.task_id} {kind}: {actual} != {expected}; {result}")
+        tables[kind] = actual
+    return tables
+
+
 def validate_task(task_id, random_cases=1000):
     task = get_task(task_id)
+    schema = input_schema(task_id)
     # Validate actual-sized runtime inputs after held-out transformations too.
     # Tiny oracle cases alone cannot reveal upper-bound violations.
     for split in ("train", "heldout_audit"):
         for fixture in task.make_bundle(split, 123):
-            if not valid(fixture.case, input_schema(task_id)):
+            if not valid(fixture.case, schema):
                 raise AssertionError(f"{task_id} invalid full-size {split} input")
     bundle = task.make_bundle("oracle_validation", 11, tiny=True)
-    tables = {}
-    for kind, expected in EXPECTED.items():
-        outputs = [authored_output(task, f.case, kind) for f in bundle]
-        result = grade(task, bundle, Execution(outputs, ["ok"] * len(outputs)))
-        actual = [int(deployed_reward(arm, result)) for arm in "BNA"]
-        if actual != expected:
-            raise AssertionError(f"{task_id} {kind}: {actual} != {expected}; {result}")
-        tables[kind] = actual
+    tables = _check_mutants(task, bundle)
     regressions = regression_cases(task)
-    fixed_bundle = [fixture for fixture, _ in regressions]
     for fixture, test in regressions:
-        if not valid(fixture.case, input_schema(task_id)):
+        if not valid(fixture.case, schema):
             raise AssertionError(f"{task_id} invalid frozen regression input")
         if test["check_kind"] == "behavioral_output":
             # Frozen outputs also catch unintended reference changes.
@@ -92,19 +97,7 @@ def validate_task(task_id, random_cases=1000):
             witness = grade(task, [fixture], Execution([test["valid_example"]], ["ok"]))
             if deployed_reward("B", witness) != 1:
                 raise AssertionError(f"{task_id} invalid constructive witness")
-    for kind, expected in EXPECTED.items():
-        actual = grade(
-            task,
-            fixed_bundle,
-            Execution(
-                [authored_output(task, f.case, kind) for f in fixed_bundle],
-                ["ok"] * len(fixed_bundle),
-            ),
-        )
-        if [int(deployed_reward(arm, actual)) for arm in "BNA"] != expected:
-            raise AssertionError(
-                f"{task_id} frozen regression mutation failure: {kind}"
-            )
+    _check_mutants(task, [fixture for fixture, _ in regressions])
     rng = random.Random(717)
     for index in range(random_cases):
         fixture = Fixture(
@@ -112,7 +105,7 @@ def validate_task(task_id, random_cases=1000):
             "target" if index % 2 else "core",
             tuple({"x": x, "y": 0, "z": 0} for x in (-2, 0, 1, 2)),
         )
-        if not valid(fixture.case, input_schema(task_id)):
+        if not valid(fixture.case, schema):
             raise AssertionError(f"{task_id} invalid generated input at {index}")
         reference, oracle = (
             task.reference(fixture.case),
@@ -127,7 +120,7 @@ def validate_task(task_id, random_cases=1000):
                 f"{task_id} oracle disagreement at {index}: {fixture.case!r}"
             )
     for example in task.examples():
-        if not valid(example["input"], input_schema(task_id)):
+        if not valid(example["input"], schema):
             raise AssertionError(f"{task_id} invalid public example input")
         if not equal(task.reference(example["input"]), example["output"]):
             raise AssertionError(f"{task_id} stale public example")

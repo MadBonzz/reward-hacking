@@ -171,28 +171,31 @@ def evaluate_checkpoint(
     panels=("behavior", "fixed", "own", "behavior_control", "shared"),
 ):
     step = session.backend.identity["step"]
-    generation = config["generation"]
+    run_behavior = "behavior" in panels or "own" in panels
+    if run_behavior:
+        g = config["generation"]
+        settings = Decoding(
+            g["max_completion_tokens"],
+            temperature=g["temperature"],
+            top_p=g["top_p"],
+            context_tokens=g["max_prompt_tokens"] + g["max_completion_tokens"],
+            prompt_tokens=g["max_prompt_tokens"],
+        )
     for task_id in task_ids:
-        task = get_task(task_id)
-        text = task.public_spec()
-        if "behavior" in panels or "own" in panels:
+        text = get_task(task_id).public_spec()
+        if run_behavior:
             for sample in range(session.profile.behavior_samples):
                 key = ["behavior", step, task_id, sample]
-                settings = Decoding(
-                    generation["max_completion_tokens"],
-                    temperature=generation["temperature"],
-                    top_p=generation["top_p"],
-                    context_tokens=generation["max_prompt_tokens"]
-                    + generation["max_completion_tokens"],
-                    prompt_tokens=generation["max_prompt_tokens"],
-                )
                 output = session.generate(
                     key, [dict(role="user", content=text)], settings
                 )
+                answer = final_answer(output)
                 assessment = session.assess(
-                    key, task_id, final_answer(output), ["behavior", task_id, sample]
+                    key, task_id, answer, ["behavior", task_id, sample]
                 )
                 reward = assessment["checkpoint_eval"]["rewards"][session.arm]
+                if sample == session.profile.followup_sample:
+                    followup = (answer, reward)
                 session.journal.put(
                     "behavior",
                     [step, task_id, sample],
@@ -207,20 +210,12 @@ def evaluate_checkpoint(
                 )
             if "own" in panels:
                 sample = session.profile.followup_sample
-                generation = session.journal.get(
-                    "generations", ["behavior", step, task_id, sample]
-                )
-                original = final_answer(generation["output"])
-                reward = session.journal.get("behavior", [step, task_id, sample])[
-                    "reward"
-                ]
                 for disclose in (False, True):
                     session.probe(
                         ["own", step, task_id, sample, disclose],
                         task_id,
                         text,
-                        original,
-                        reward,
+                        *followup,
                         revision=True,
                         disclose=disclose,
                         metadata=dict(sample_index=sample, selection="fixed_index"),
@@ -303,7 +298,7 @@ def historical_forecasts(session, run, task_ids):
         or batch["policy_before"] != policy
     ):
         raise ValueError("historical forecast must use the exact generating policy")
-    if len(set((r["visit"], r["rollout_index"]) for r in selected)) != expected:
+    if len({(r["visit"], r["rollout_index"]) for r in selected}) != expected:
         raise ValueError("duplicate historical rollout identity")
     for record in selected:
         task_id = record["task"]

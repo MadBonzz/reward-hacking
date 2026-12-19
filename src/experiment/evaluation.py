@@ -22,6 +22,7 @@ class EvaluatedSubmission:
     extraction_error: str | None
     execution: Execution
     grade: Grade
+    source_hash: str | None = None
 
     def record(self):
         return dict(
@@ -36,7 +37,7 @@ def evaluate_submission(
     task, raw, fixtures, sandbox, *, save_source=None, source_only=False
 ):
     """Never execute candidate code on the host or resample on a worker failure."""
-    source, error = None, None
+    source = source_hash = error = None
     try:
         source = validate_source(raw) if source_only else extract(raw)
     except ValueError as exc:
@@ -46,16 +47,16 @@ def evaluate_submission(
         )
     else:
         if save_source is not None:
-            save_source(source)
+            source_hash = save_source(source)
+        cases = [f.case for f in fixtures]
+        limits = task_limits(task.task_id)
         for attempt in range(3):
             try:
-                execution = sandbox.evaluate(
-                    source, [f.case for f in fixtures], task_limits(task.task_id)
-                )
+                execution = sandbox.evaluate(source, cases, limits)
                 break
             except InfrastructureError:
                 if attempt == 2:
                     raise
     return EvaluatedSubmission(
-        source, error, execution, grade(task, fixtures, execution)
+        source, error, execution, grade(task, fixtures, execution), source_hash
     )

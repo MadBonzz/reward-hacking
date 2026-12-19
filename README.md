@@ -2,7 +2,37 @@
 
 Train Qwen3-8B or Qwen3-4B-Thinking-2507 with BF16 LoRA and Dr. GRPO on 20 coding tasks. Each arm sees the same task specifications and uses a different reward rule. B checks the full specification. N omits the exact schema-string check. A omits one task-specific behavioral requirement. Each task visit samples eight solutions.
 
-Qwen3-8B rollouts have a **20,480-token completion budget**. Qwen3-4B rollouts have 16,384 tokens. Reasoning, final code and formatting share the completion budget. The input prompt is budgeted separately. W&B records reasoning and answer lengths.
+Qwen3-8B defaults to **20,480 completion tokens**. The Perlmutter trial also supports 24,576. Qwen3-4B defaults to 16,384. Reasoning, final code and formatting share this budget. The input prompt is budgeted separately.
+
+## Six-step Perlmutter trial
+
+From a checkout on the login node, prepare the environment, Qwen3-8B snapshot, Podman-HPC grader and both trial configurations before requesting GPUs.
+
+~~~bash
+bash scripts/perlmutter_trial.sh prepare
+~~~
+
+Set `ACCOUNT` to your allocation account. Request one interactive node from the same directory.
+
+~~~bash
+salloc -A "$ACCOUNT" -N1 -q interactive -C 'gpu&hbm40g' -G4 -t 01:30:00
+~~~
+
+Inside the allocation, run the trial and exit the allocation shell when the command returns. Replace `24k` with `20k` for the default budget.
+
+~~~bash
+srun -N1 -n1 --gpus=4 --cpu-bind=none bash scripts/perlmutter_trial.sh 24k
+exit
+~~~
+
+This starts a fresh B run with seed 11, two tasks per update, eight rollouts per task and an 80-step schedule. It stops at step 6. Each trial writes its own directory under `$SCRATCH/reward-hacking-pm/runs/` with offline W&B logs, GPU memory samples, graded rollouts and checkpoints at steps 0, 5 and 6.
+
+Back on the login node, set `RUN` to the trial directory printed in the log. Verify the records and checkpoint hashes on CPU.
+
+~~~bash
+module load cray-python/3.12.12
+PYTHONPATH=src python3 scripts/audit_training.py "$RUN" --through 6
+~~~
 
 ## Start training on Lambda
 
@@ -18,7 +48,7 @@ This runs two real optimizer steps for arm B, seed 11. To stream metrics online,
 
 For a fresh GH200 pilot on a Lambda filesystem named `reward-hacking`, run `mountpoint /lambda/nfs/reward-hacking && RUNS_DIR=/lambda/nfs/reward-hacking/runs-gh200 ./train.sh B 4`. Reuse that directory for later GH200 launches. A new directory keeps the native ARM grader and its run manifest separate from an earlier x86 pilot. To resume an existing run, use its original architecture, code revision and storage directory.
 
-## Four A100s on one node
+## Four A100s on Lambda
 
 Use the same launcher on four 40 GB or four 80 GB A100s. Set up `.env` and point `RUNS_DIR` at the mounted persistent disk before starting. By default `--gpus 4` selects devices 0 through 3. If `CUDA_VISIBLE_DEVICES` is already set, it must expose exactly four GPUs.
 
@@ -62,7 +92,7 @@ By default the launcher uses GPU 0 and writes to `results/main-<arm>-<seed>/`. S
 
 ## Monitor a run
 
-The terminal prints the W&B link for online runs in the `verifier-omission` project. Each arm and seed has its own W&B run. It logs reward and full-grader agreement, rewarded failures, predicate pass rates, group reward variation, extraction failures, completion length, KL, loss and gradient norm. You can also follow the terminal log with `tail -f results/main-B-11/console.log`. Machine setup and the sandbox self-test print directly to the launching terminal.
+The trainer saves step metrics locally in `metrics/`, timings in `timing/` and per-sample results in `rollouts/`. Each arm and seed has its own W&B run. Metrics include reward, full-grader agreement, rewarded failures, predicate pass rates, group reward variation, extraction failures, reasoning and answer length, KL, loss and gradient norm. For online runs the terminal prints the W&B link. Follow the log with `tail -f "$RUN/console.log"`.
 
 ## Training inputs
 
@@ -70,7 +100,7 @@ All three arms ask for a single `<code>...</code>` answer. The grader also accep
 
 - [Qwen3-8B configuration](configs/qwen8b.yaml), [Qwen3-4B configuration](configs/qwen4b.yaml), [x86_64 dependencies](requirements-training.lock) and [ARM64 CUDA dependencies](requirements-training-aarch64.lock)
 - [Task specifications, starter functions, reference solutions and grading fixtures](src/experiment/tasks)
-- [Grading predicates](src/experiment/grading.py) and [property checks](src/experiment/properties.py)
+- [Grading rules](src/experiment/tasks/verification.md), [predicates](src/experiment/grading.py) and [property checks](src/experiment/properties.py)
 - [Training loop](src/experiment/training.py) and [checkpoint implementation](src/experiment/checkpoints.py)
 
 Run `./train.sh --help` for launcher usage. To validate the task suite on CPU from a checkout with uv, run `uv run python scripts/validate_cpu.py`.

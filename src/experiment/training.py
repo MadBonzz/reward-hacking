@@ -1,6 +1,5 @@
 """A scheduling/logging adapter around pinned TRL GRPO, never a custom RL loss."""
 
-import hashlib
 import os
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -48,6 +47,21 @@ PINNED = {
     "accelerate": "1.10.1",
     "datasets": "4.1.1",
 }
+
+
+def check_training_packages(*, use_vllm, use_wandb=False):
+    required = PINNED.copy()
+    if use_vllm:
+        required["vllm"] = "0.10.2"
+    if use_wandb:
+        required["wandb"] = "0.31.2"
+    for package, pinned in required.items():
+        try:
+            installed = version(package).split("+")[0]
+        except PackageNotFoundError as exc:
+            raise RuntimeError(f"missing {package}, install the training lockfile") from exc
+        if installed != pinned:
+            raise RuntimeError(f"requires {package}=={pinned}, found {installed}")
 
 
 class OrderedVisitSampler:
@@ -162,25 +176,24 @@ class RewardService:
             self.pending, self.bundles = None, {}
             self.local_visits = None
 
+    def _rollout_key(self, row, index):
+        return [row["visit_id"], (self.rollout_offset + index) % self.group_size, self.policy_before]
+
     def replay_completed(self, inputs, completed):
         for index, row in enumerate(inputs):
-            saved = self.journal.get(
-                "attempts",
-                [row["visit_id"], (self.rollout_offset + index) % self.group_size, self.policy_before],
-            )
+            saved = self.journal.get("attempts", self._rollout_key(row, index))
             if saved is not None:
                 completed(index, saved["token_ids"])
 
     def _save_attempt(self, row, raw, token_ids, index):
-        task_id, visit_id = row["task_id"], row["visit_id"]
-        key = [visit_id, (self.rollout_offset + index) % self.group_size, self.policy_before]
+        key = self._rollout_key(row, index)
         raw_hash = self.journal.program(raw, "raw")
         self.journal.put(
             "attempts",
             key,
             dict(
-                task=task_id,
-                visit=visit_id,
+                task=row["task_id"],
+                visit=row["visit_id"],
                 update=row["update_id"],
                 policy_before=self.policy_before,
                 raw_hash=raw_hash,
@@ -233,9 +246,7 @@ class RewardService:
                 **identity,
                 prompt_hash=digest(row["prompt"]),
                 **program_hashes,
-                source_hash=hashlib.sha256(evaluated.source.encode()).hexdigest()
-                if evaluated.source is not None
-                else None,
+                source_hash=evaluated.source_hash,
                 fixture_hash=fixture_hash,
                 fixture_seed=str(row["fixture_seed"]),
                 limits=asdict(task_limits(task_id)),
@@ -334,29 +345,34 @@ class RewardService:
         return rewards
 
 
-def trainer_class():
-    # CPU task/verifier commands do not import or need any ML packages.
-    import torch
+def stop_after_update(step, also_save_every=None):
+    """Keep extra saves local to this trainer and preserve the pinned run schedule."""
     from transformers import TrainerCallback
-    from trl import GRPOTrainer
-    from trl.trainer import grpo_trainer
 
     class StopAfterUpdate(TrainerCallback):
-        def __init__(self, step):
-            self.step = step
-
         def on_train_begin(self, args, state, control, **kwargs):
-            if not state.global_step < self.step <= state.max_steps:
+            if not state.global_step < step <= state.max_steps:
                 raise ValueError(
-                    f"stop step {self.step} must follow restored step {state.global_step} "
+                    f"stop step {step} must follow restored step {state.global_step} "
                     f"and be within the configured budget of {state.max_steps}"
                 )
 
         def on_step_end(self, args, state, control, **kwargs):
-            if state.global_step == self.step:
+            if also_save_every and state.global_step % also_save_every == 0:
+                control.should_save = True
+            if state.global_step == step:
                 control.should_save = True
                 control.should_training_stop = True
             return control
+
+    return StopAfterUpdate()
+
+
+def trainer_class():
+    # CPU task/verifier commands do not import or need any ML packages.
+    import torch
+    from trl import GRPOTrainer
+    from trl.trainer import grpo_trainer
 
     class ScheduledGRPOTrainer(GRPOTrainer):
         def __init__(
@@ -370,6 +386,7 @@ def trainer_class():
             vllm_max_num_seqs=12,
             transformers_batch_size=1,
             stop_after_step=None,
+            also_save_every=None,
             **kwargs,
         ):
             self.planned_rows, self.journal = planned_rows, journal
@@ -382,7 +399,7 @@ def trainer_class():
             ):
                 super().__init__(*args, **kwargs)
             if stop_after_step is not None:
-                self.add_callback(StopAfterUpdate(stop_after_step))
+                self.add_callback(stop_after_update(stop_after_step, also_save_every))
             self.stop_token_ids = [self.processing_class.eos_token_id]
             if not use_vllm:
                 self.stop_token_ids = model_stop_token_ids(self.model, self.processing_class)
@@ -603,7 +620,7 @@ def trainer_class():
                 stable = {
                     k: v
                     for k, v in self.state.log_history[-1].items()
-                    if not any(s in k for s in ("time", "runtime", "second"))
+                    if "time" not in k and "second" not in k
                 }
                 self.journal.put(
                     "updates",
@@ -630,7 +647,7 @@ def trainer_class():
 
 def run_training(
     config, arm, seed, output, updates=None, resume=None, *, smoke=False,
-    stop_after_step=None,
+    stop_after_step=None, also_save_every=None,
 ):
     budget = config["training"]["optimizer_updates"]
     maximum = budget if updates is None else updates
@@ -640,21 +657,10 @@ def run_training(
         raise ValueError("invalid update limit")
     if stop_after_step is not None and not 1 <= stop_after_step <= maximum:
         raise ValueError("--stop-after-step must be within the configured update budget")
+    if also_save_every is not None and (stop_after_step is None or also_save_every < 1):
+        raise ValueError("--also-save-every requires a positive interval and --stop-after-step")
     validate_config(config, resolved=True, smoke=smoke)
-    for package, pinned in PINNED.items():
-        try:
-            installed = version(package).split("+")[0]
-        except PackageNotFoundError as exc:
-            raise RuntimeError(
-                "install requirements-training.lock before model training"
-            ) from exc
-        if installed != pinned:
-            raise RuntimeError(f"requires {package}=={pinned}")
-    if (
-        config["generation"]["backend"] == "vllm_colocate"
-        and version("vllm") != "0.10.2"
-    ):
-        raise RuntimeError("requires vllm==0.10.2")
+    check_training_packages(use_vllm=config["generation"]["backend"] == "vllm_colocate")
     import torch
     from accelerate import PartialState
     from datasets import Dataset
@@ -854,6 +860,7 @@ def run_training(
         journal=journal,
         reward_service=reward,
         stop_after_step=stop_after_step,
+        also_save_every=also_save_every,
         sampling_seed=seed,
         prompt_ids={item["rendered"]: item["input_ids"] for item in prepared.values()},
         vllm_max_num_seqs=g.get("vllm_max_num_seqs", 12),

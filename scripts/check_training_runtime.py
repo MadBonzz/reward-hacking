@@ -1,20 +1,19 @@
 """Check authentication and native GPU kernels before loading model weights."""
 
 import os
-from pathlib import Path
+
+from experiment.tracking import wandb_options
 
 
 def check_wandb():
-    from dotenv import dotenv_values
-
-    local = dotenv_values(Path.cwd() / ".env", encoding="utf-8-sig", interpolate=False)
-    if (os.getenv("WANDB_MODE") or local.get("WANDB_MODE") or "online") != "online":
+    try:
+        mode, key, _ = wandb_options()
+    except ValueError as exc:
+        raise SystemExit(str(exc)) from None
+    if mode != "online":
         return
     import wandb
 
-    key = os.getenv("WANDB_API_KEY") or local.get("WANDB_API_KEY")
-    if not key and local.get("WANDB_KEY"):
-        raise SystemExit("Rename WANDB_KEY to WANDB_API_KEY in the project .env.")
     try:
         viewer = wandb.Api(api_key=key, timeout=20).viewer
     except (wandb.Error, ValueError):

@@ -17,6 +17,7 @@ from experiment.journal import Journal
 class InferenceIntegrationTests(unittest.TestCase):
     def test_real_checkpoint_reload_stateless_generation_and_context_guard(self):
         import torch
+
         from experiment.checkpoints import adapter_fingerprint
 
         torch.set_num_threads(1)

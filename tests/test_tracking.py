@@ -7,8 +7,7 @@ from pathlib import Path
 from unittest.mock import Mock, patch
 
 from experiment.journal import Journal
-from experiment.tracking import log_update, training_dashboard
-from experiment.tracking import replay_metrics
+from experiment.tracking import log_update, replay_metrics, training_dashboard
 
 
 class TrackingTests(unittest.TestCase):

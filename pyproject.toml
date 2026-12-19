@@ -16,7 +16,7 @@ experiment = "experiment.cli:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-experiment = ["tasks/*/*.md", "tasks/*/*.json"]
+experiment = ["tasks/*.md", "tasks/*/*.md", "tasks/*/*.json"]
 
 [tool.ruff]
 target-version = "py311"

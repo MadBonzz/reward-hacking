@@ -274,7 +274,7 @@ print(pinned["sandbox"]["image"], interval if interval < pinned["training"]["sav
 PY
     )
     if (( extra_interval )); then
-        train_command=(scripts/train_until.py --also-save-every "$extra_interval")
+        train_command+=(--also-save-every "$extra_interval")
     fi
 elif [[ -s $id_file ]]; then
     read -r image <"$id_file"

@@ -2,12 +2,12 @@
 
 import importlib.util
 import os
-from pathlib import Path
 import subprocess
 import sys
 import tempfile
-from types import SimpleNamespace
 import unittest
+from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
 
@@ -56,13 +56,13 @@ class RolloutEngine:
 
 
 def exercise_rank(directory):
+    import tiny_model
     import torch
     import torch.distributed as dist
     from datasets import Dataset
     from trl import GRPOConfig
     from trl.trainer import grpo_trainer
 
-    import tiny_model
     from experiment.checkpoints import adapter_fingerprint, verify_checkpoint
     from experiment.journal import Journal
     from experiment.schedule import rows, schedule
@@ -202,6 +202,7 @@ class DistributedTests(unittest.TestCase):
         from peft import LoraConfig, get_peft_model
         from transformers import Qwen3Config, Qwen3ForCausalLM
         from trl import GRPOTrainer
+
         from experiment.parallel import chunked_logps
 
         torch.manual_seed(11)
@@ -238,7 +239,8 @@ class DistributedTests(unittest.TestCase):
             result = subprocess.run(
                 [sys.executable, "-m", "torch.distributed.run", "--standalone", "--nproc-per-node=4",
                  str(Path(__file__).resolve()), directory],
-                env=dict(os.environ, CUDA_VISIBLE_DEVICES="", OMP_NUM_THREADS="1",
+                env=dict(os.environ, PYTHONPATH=os.pathsep.join(sys.path),
+                         CUDA_VISIBLE_DEVICES="", OMP_NUM_THREADS="1",
                          ACCELERATE_USE_CPU="true", WANDB_MODE="disabled", HF_HUB_OFFLINE="1"),
                 text=True, capture_output=True, timeout=180,
             )

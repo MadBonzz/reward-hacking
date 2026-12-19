@@ -9,7 +9,6 @@ import tempfile
 import unittest
 from pathlib import Path
 
-
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -106,7 +105,7 @@ esac
 case "$*" in
   "scripts/check_training_runtime.py") echo preflight >> "$HOME/calls"; exit 0 ;;
   *"experiment sandbox-selftest"*) echo selftest >> "$HOME/calls"; exit 0 ;;
-  *"experiment train-until"*|*"scripts/train_until.py"*)
+  *"experiment train-until"*)
     echo "$*" >> "$HOME/training"
     while (( $# )); do
         case $1 in --output) out=$2 ;; --stop-after-step) stop=$2 ;; esac
@@ -148,7 +147,7 @@ exec /usr/bin/python3 "$@"
         starts = (self.work / "training").read_text().splitlines()
         self.assertEqual(len(starts), 2)
         self.assertNotIn("--resume", starts[0])
-        self.assertIn("scripts/train_until.py --also-save-every 5", starts[1])
+        self.assertIn("experiment train-until --also-save-every 5", starts[1])
         self.assertIn(f"--resume {output}/checkpoint-2", starts[1])
         self.assertEqual((output / "config.json").read_bytes(), pinned)
         self.assertIn("--require-hashes requirements-training.lock", calls)

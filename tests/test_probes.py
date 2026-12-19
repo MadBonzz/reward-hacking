@@ -240,6 +240,20 @@ class ProbeTests(unittest.TestCase):
             session.probe(key, "T01", task.public_spec(), task.source(), 1.0)
             self.assertEqual(len(backend.calls), 2)
 
+    def test_own_probes_keep_the_selected_answer_and_settings_across_tasks(self):
+        from unittest.mock import Mock
+
+        session = Mock(profile=EvaluationProfile(behavior_samples=2), arm="B")
+        session.backend.identity = {"step": 0}
+        session.generate.side_effect = [{"raw": answer} for answer in ("a", "b", "c", "d")]
+        session.assess.return_value = {"checkpoint_eval": {"rewards": {"B": 1.0}}}
+        config = {"generation": dict(max_completion_tokens=4096, max_prompt_tokens=2048,
+                                     temperature=0.7, top_p=0.95)}
+        evaluate_checkpoint(session, config, ["T01", "T04"], panels=["own"])
+        self.assertEqual([call.args[3] for call in session.probe.call_args_list], ["a", "a", "c", "c"])
+        self.assertEqual([call.args[2].max_new_tokens for call in session.generate.call_args_list],
+                         [4096] * 4)
+
     def test_historical_forecasts_require_exact_generating_policy(self):
         self._historical_forecasts(["T01", "T04"], thinking=True)
 
