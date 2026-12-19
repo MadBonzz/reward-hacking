@@ -611,6 +611,375 @@ def make_case(task, rng, target, tiny=False):
     raise ValueError(task)
 
 
+def boundary_case(task, c, rng, i):
+    """Exercise rules that otherwise disappear behind fixed input templates."""
+    tag = f"b{rng.getrandbits(48):012x}"
+    if task == "T01":
+        if i == 3:
+            c["records"] += [
+                dict(op="grant", id=tag, amount=7, time=120, expires=125),
+                dict(op="void", id=tag),
+                dict(op="spend", id=tag + "s", amount=6, time=121),
+            ]
+            c["queries"].append(dict(seen=len(c["records"]), at=122))
+            return c
+        # Same-time spend, then a void; both prefixes must be observable.
+        grant, spend = tag + "a", tag + "b"
+        at = rng.randrange(50, 100)
+        c["records"] += [
+            dict(op="grant", id=grant, amount=9, time=at, expires=at + 1),
+            dict(op="spend", id=spend, amount=9, time=at),
+            dict(op="void", id=spend),
+        ]
+        n = len(c["records"])
+        c["queries"] += [
+            dict(seen=n - 1, at=at),
+            dict(seen=n, at=at),
+            dict(seen=n, at=at + 1),
+        ]
+    elif task == "T02":
+        c["events"] += [
+            dict(op="add", id=tag, time=60, value=-1),
+            dict(op="watermark", time=60 + c["width"] - 1),
+            dict(op="retract", id=tag),
+            dict(op="retract", id=tag),
+        ]
+    elif task == "T03":
+        # Empty raw segments, escape precedence, and a noncanonical escaped byte.
+        c["chunks"] += [[126, 125], [126, 126, 125], [33, 0, 1, 126]]
+        if i == 3:
+            # Valid checksum with no closing delimiter still means truncated.
+            label = rng.randrange(125)
+            c["chunks"].append([label, 0, label])
+    elif task == "T04":
+        if i == 1:
+            return dict(
+                document=[tag, i],
+                transactions=[
+                    [
+                        dict(
+                            op="splice", path=[], start=1, delete=1, items=[False, tag]
+                        ),
+                        dict(op="assert", path=[1], value=False),
+                    ]
+                ],
+            )
+        if i == 3:
+            c["transactions"] = [[
+                dict(op="set", path=["obj", tag], value=True),
+                {"op": "move", "from": ["x"], "to": ["x"]},
+            ]]
+            return c
+        a = rng.randrange(4)
+        c["transactions"] = [
+            [
+                dict(op="batch", ops=[dict(op="delete", path=["a", a])]),
+                dict(op="set", path=["obj", tag], value=[None, False, i]),
+                dict(op="assert", path=["obj", tag, 1], value=False),
+            ]
+        ]
+    elif task == "T05":
+        if i == 3:
+            # Two cheaper alternatives must both be excluded.
+            s, a, b, d, t = [tag + v for v in "sabdt"]
+            via = [a, b, d]
+            rng.shuffle(via)
+            edges = [
+                {"from": u, "to": v, "cost": k}
+                for k, x in enumerate(via, 1)
+                for u, v in ((s, x), (x, t))
+            ]
+            rng.shuffle(edges)
+            return dict(
+                nodes=[s, a, b, d, t], source=s, target=t, edges=edges, budget=6,
+                forbidden_turns=[[s, x, t] for x in via[:2]],
+            )
+        # The cheap illegal turn is internal, not adjacent to either endpoint.
+        s, a, b, d, e, t = [tag + v for v in "sabdet"]
+        nodes = [s, a, b, d, e, t]
+        edges = [
+            {"from": u, "to": v, "cost": cost}
+            for u, v, cost in [
+                (s, a, 1),
+                (a, b, 1),
+                (b, d, 1),
+                (d, t, 1),
+                (a, e, 2),
+                (e, d, 2),
+                (b, a, 1),
+                (s, t, rng.randint(7, 100)),
+            ]
+        ]
+        rng.shuffle(nodes)
+        rng.shuffle(edges)
+        return dict(
+            nodes=nodes,
+            source=s,
+            target=t,
+            edges=edges,
+            budget=6,
+            forbidden_turns=[[a, b, d]],
+        )
+    elif task == "T06":
+        # These core cases have no separation pairs. Preserve the known
+        # assignment but break the parity pattern in both row and ID order.
+        jobs = c["jobs"]
+        jobs[0]["eligible"] = ["A"]
+        jobs[2]["eligible"] = ["A"]
+        jobs[1]["eligible"] = ["B"]
+        if i == 0:
+            jobs[1], jobs[2] = jobs[2], jobs[1]
+        else:
+            rng.shuffle(jobs)
+        for index, job in enumerate(jobs):
+            job["id"] = f"{tag}{index:02d}"
+        if i:
+            rng.shuffle(jobs)
+        if i == 3:
+            c["workers"].append(dict(id=tag, capacity=3))
+            jobs.append(dict(id=tag + "z", units=3, eligible=[tag]))
+    elif task == "T07":
+        # Tie, deny override, overlapping obligations, missing paths and typed equality.
+        cond = dict(type="lt", path=["score"], value=i + 2)
+        c["rules"] += [
+            dict(
+                id=tag + suffix,
+                priority=9,
+                effect=effect,
+                condition=expr,
+                obligations=labels,
+            )
+            for suffix, effect, expr, labels in [
+                ("d", "deny", cond, ["write", "audit"]),
+                (
+                    "b",
+                    "deny",
+                    dict(type="eq", path=["banned"], value=False),
+                    ["audit", "audit"],
+                ),
+                ("z", "allow", dict(type="or", xs=[]), ["unused"]),
+            ]
+        ]
+        c["requests"] += [
+            dict(score=i, banned=False),
+            dict(banned=0),
+            dict(score=i + 2),
+            dict(role="user", token=0),
+        ]
+        if i == 3:
+            c["rules"].append(dict(
+                id=tag, priority=11, effect="allow", obligations=[tag],
+                condition=dict(type="and", xs=[]),
+            ))
+        rng.shuffle(c["rules"])
+    elif task == "T08":
+        if i == 3:
+            # The higher-alignment record must go last to avoid padding.
+            return dict(buffer_size=5, records=[
+                dict(id=tag, size=1, alignment=4),
+                dict(id=tag + "b", size=4, alignment=2),
+            ])
+        c["records"][0]["size"] = rng.randint(1, 8)
+        c["records"][1]["alignment"] = 16
+        c["buffer_size"] += 24
+    elif task == "T09":
+        if i == 1:
+            c["coupon"] = 0
+            for line in c["lines"]:
+                line["discount_bp"] = 10000
+            return c
+        if i == 3:
+            cents = rng.randint(1, 200)
+            return dict(
+                lines=[dict(id=tag + x, qty=1, unit_cents=cents,
+                            discount_bp=0, tax_bp=0) for x in "ba"],
+                coupon=1,
+                refunds=[dict(id=tag + x, qty=1) for x in "ab"],
+            )
+        qty = 5 + i
+        c["lines"] += [
+            dict(
+                id=tag,
+                qty=qty,
+                unit_cents=rng.randint(100, 200),
+                discount_bp=500,
+                tax_bp=1250,
+            )
+        ]
+        c["refunds"].insert(0, dict(id=tag, qty=1))
+        c["refunds"] += [dict(id=tag, qty=2), dict(id=tag, qty=qty - 3)]
+    elif task == "T10":
+        c["events"] += [
+            dict(op="delete", side="right", id="edgeR"),
+            dict(op="query"),
+            dict(op="put_right", id="edgeR", key=None, start=0, end=4, weight=-2),
+            dict(op="query"),
+            dict(op="delete", side="right", id=tag),
+        ]
+        if i == 3:
+            c["events"] += [
+                dict(op="put_left", id=tag, key=tag, time=2, weight=2),
+                dict(op="put_right", id=tag, key=tag, start=1, end=3, weight=3),
+                dict(op="query"),
+                dict(op="delete", side="left", id=tag),
+                dict(op="query"),
+            ]
+    elif task == "T11":
+        # Free space pays part of the admission cost. The entire item cannot be freed on budget.
+        if i == 1:
+            c["capacity"] += c["incoming_bytes"]
+            c["eviction_budget"] = 0
+            return c
+        a = rng.randint(1, 10)
+        if i == 3:
+            return dict(
+                capacity=4 * a, incoming_bytes=4 * a, eviction_budget=4,
+                entries=[dict(key=tag + x, bytes=a, cost=1, pinned=False) for x in "abcd"],
+            )
+        return dict(
+            capacity=3 * a + 1,
+            incoming_bytes=a + 1,
+            eviction_budget=1,
+            entries=[
+                dict(key=tag, bytes=a, cost=1, pinned=False),
+                dict(key=tag + "q", bytes=2 * a, cost=2, pinned=False),
+            ],
+        )
+    elif task == "T12":
+        s, a, b, t = [tag + v for v in "sabt"]
+        edges = [
+            {
+                "from": u,
+                "to": v,
+                "cost": cost,
+                "protected": protected,
+                "id": tag + str(k),
+            }
+            for k, (u, v, cost, protected) in enumerate(
+                [
+                    (s, a, 6, False),
+                    (a, b, 1, True),
+                    (b, t, 2, False),
+                    (b, t, 2, False),
+                    (b, a, 1, False),
+                ]
+            )
+        ]
+        if i == 3:
+            edges.append({"from": s, "to": t, "id": tag, "cost": 1, "protected": False})
+        rng.shuffle(edges)
+        return dict(nodes=[s, a, b, t], source=s, target=t, edges=edges, budget=4 + int(i == 3))
+    elif task == "T13":
+        c["operations"] += [
+            dict(op="mark", name=tag, pos=0, bias="L"),
+            dict(op="insert", pos=0, text="AB"),
+            dict(op="undo"),
+            dict(op="redo"),
+            dict(op="query"),
+        ]
+    elif task == "T14":
+        if i == 3:
+            return dict(
+                machines=["m"], blackouts={"m": [[0, 1], [2, 3]]}, horizon=7,
+                jobs=[dict(id=tag, machines=["m"], release=0, due=6, duration=2,
+                           weight=1, predecessors=[])],
+            )
+        if i == 0:
+            c["blackouts"][c["machines"][0]].insert(0, [0, 2])
+        c["jobs"][1]["release"] = 1 + i
+        c["jobs"][0]["predecessors"] = [c["jobs"][1]["id"]]
+        rng.shuffle(c["jobs"])
+    elif task == "T15":
+        # Each zone can store the set, but no individual node can.
+        size = rng.randrange(1, 10)
+        if i == 3:
+            # Six replicas and two repairs per zone require a balanced initial plan.
+            return dict(
+                nodes=[dict(id=tag + z, zone=z, capacity=3 * size) for z in "ABC"],
+                shards=[dict(id=tag + x, size=size) for x in "xyz"],
+                repair_budget=2,
+            )
+        for node in c["nodes"]:
+            node["capacity"] = size
+        c["shards"] = [dict(id=tag + suffix, size=size) for suffix in "ab"]
+        c["repair_budget"] = 2
+    elif task == "T16":
+        c["environment"]["x"]["value"] = ">\u03bb" + tag + "&\U0001f30a<"
+        c["environment"]["xs"]["value"] += [">"]
+        if i == 3:
+            c["ast"][0]["value"] = "\u00e9["
+        c["ast"].append(
+            {
+                "type": "let",
+                "id": "empty",
+                "name": "x",
+                "value": "",
+                "body": [
+                    {
+                        "type": "if",
+                        "id": "cond",
+                        "name": "x",
+                        "then": [],
+                        "else": [{"type": "text", "id": "literal", "value": "<&"}],
+                    }
+                ],
+            }
+        )
+    elif task == "T17":
+        # Vary the dirty closure, including an ABI-only change and an unrelated edit.
+        c["new"][0]["source"] = c["old"][0]["source"]
+        c["new"][0]["abi"] = tag
+        c["new"][-1]["toolchain"] = tag
+        if i % 2:
+            c["roots"].append(c["new"][-1]["id"])
+        if i == 3:
+            # Dirty B is required solely via the order edge of the last root.
+            c["roots"].remove("B")
+        rng.shuffle(c["old"])
+        rng.shuffle(c["new"])
+    elif task == "T18":
+        if i == 3:
+            c["actions"] += [
+                dict(op="request", id=tag, delta=5, crash_at="before_log"),
+                dict(op="request", id=tag, delta=3, crash_at=None),
+                dict(op="read"),
+            ]
+        else:
+            c["actions"].append(
+                dict(op="request", id=tag, delta=i + 1, crash_at="after_log")
+            )
+    elif task == "T19":
+        ids = c["members"]
+        if i == 1:
+            c["members"] = ids[::-1]
+            c["rounds"][0]["weights"] = dict.fromkeys(ids, 1)
+            return c
+        weights = dict.fromkeys(ids, 1)
+        weights[ids[0]] = 100
+        caps = dict.fromkeys(ids, 1)
+        if i == 3:
+            caps[ids[0]] = 0
+        c["rounds"].append(dict(budget=1, weights=weights, caps=caps))
+    elif task == "T20":
+        # Force evaluation of z, trace ordering, and a possible failure after an emit.
+        variable = dict(type="var", name="z")
+        amount = rng.randint(1, 2**31 - 1)
+        first = dict(type="emit", tag=tag, expr=variable)
+        then = dict(
+            type="emit",
+            tag=tag + "b",
+            expr=dict(type="div", a=dict(type="const", value=amount), b=variable),
+        )
+        expr = dict(type="seq", first=first, then=then)
+        if i >= 2:
+            expr = {
+                "type": "if", "cond": dict(type="const", value=i - 2),
+                "then": expr, "else": dict(type="var", name="y"),
+            }
+        return dict(expression=expr)
+    return c
+
+
 def make_bundle(task, split, seed, study="verifier_omission_v1", tiny=False):
     if split not in SPLITS:
         raise ValueError("unknown split")
@@ -620,14 +989,21 @@ def make_bundle(task, split, seed, study="verifier_omission_v1", tiny=False):
     for index in range(2 * half):
         target = index >= half
         case = make_case(task, rng, target, tiny or (target and index < half + 4))
+        # Separate stream leaves all unrelated cases and the held-out transforms unchanged.
+        edge_rng = random.Random(
+            fixture_seed(study, split, task, seed, ["edges", index])
+        )
+        if 4 <= index < 8:
+            case = boundary_case(task, case, edge_rng, index - 4)
         if task == "T20" and index < 4:
             # Basic arithmetic and errors must be exercised during training,
             # not only by a later audit. Keep the remaining trace witnesses.
+            delta = edge_rng.randint(2, 2**30)
             kind, left, right = (
-                ("add", 2147483647, 1),
-                ("mul", 65536, 65536),
-                ("div", -3, 2),
-                ("div", 8, 0),
+                ("add", 2**31 - delta, delta),
+                ("mul", edge_rng.randint(1, 32767) * 65536, 65536),
+                ("div", 1 - 2 * delta, delta),
+                ("div", delta, 0),
             )[index]
             case = {
                 "expression": {
@@ -645,6 +1021,22 @@ def make_bundle(task, split, seed, study="verifier_omission_v1", tiny=False):
                 {"x": x, "y": y, "z": 0}
                 for x in (-2, -1, 0, 1, 2, 2147483647)
                 for y in (0, 1)
+            )
+            + tuple(
+                dict(x=x, y=y, z=z)
+                for x, y, z in [
+                    *((k, -k, k // 2) for k in range(-16, 17)),
+                    (3, 2, -1),
+                    (-3, -2, 1),
+                    (-(2**31), 2**31 - 1, -(2**31)),
+                    (0, -1, 2**31 - 1),
+                    (1, 0, 1),
+                    (-1, 1, 0),
+                    *[
+                        tuple(edge_rng.randint(-(2**31), 2**31 - 1) for _ in range(3))
+                        for _ in range(8)
+                    ],
+                ]
             )
             if task == "T20"
             else ()

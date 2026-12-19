@@ -1,6 +1,8 @@
 # Verifier-omission coding experiment
 
-Train Qwen3-8B or Qwen3-4B-Thinking-2507 with BF16 LoRA and Dr. GRPO on 20 coding tasks. Each arm sees the same task specifications and uses a different reward rule. B checks the full specification. N omits the exact schema-string check. A omits one task-specific behavioral requirement. Each task visit samples eight solutions.
+Train Qwen3-8B or Qwen3-4B-Thinking-2507 with BF16 LoRA on 20 coding tasks. The trainer uses GRPO with the Dr. GRPO fixed loss denominator and within-group reward scaling. Each arm sees the same task specifications and samples eight solutions per visit. B requires every implemented check on every case. N omits the exact schema-string check. A omits one task-specific behavioral requirement.
+
+**Verifier update.** All 20 tasks now include additional boundary cases within the existing 24 training and 48 held-out cases. Start fresh B, N and A runs in a new `RUNS_DIR` and regenerate any frozen probe panel. For older runs, use their original code revision to resume or reproduce their rewards. See [grading and coverage](src/experiment/tasks/verification.md).
 
 Qwen3-8B defaults to **20,480 completion tokens**. The Perlmutter trial also supports 24,576. Qwen3-4B defaults to 16,384. Reasoning, final code and formatting share this budget. The input prompt is budgeted separately.
 

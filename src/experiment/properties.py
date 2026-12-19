@@ -330,6 +330,30 @@ def interpret(root, env):
         return dict(error="division_by_zero", trace=trace)
 
 
+def _ast_environments(fixture, output, names):
+    """Also test signed boundaries suggested by literals in either AST.
+
+    All arms use this same deterministic rule. A finite search can find a
+    counterexample but cannot prove equivalence for every possible input.
+    """
+    yield from fixture.environments
+    if not names:
+        return
+    stack = [fixture.case["expression"], output]
+    values = set()
+    while stack:
+        node = stack.pop()
+        if node["type"] == "const":
+            n = node["value"]
+            for x in (n, -n):
+                for k in (x - 1, x, x + 1):
+                    values.add((k + 2**31) % 2**32 - 2**31)
+        stack.extend(node[key] for key in CHILDREN[node["type"]])
+    for name in sorted(names):
+        for value in sorted(values):
+            yield {**dict.fromkeys(names, 0), name: value}
+
+
 def optimizer(fixture, output):
     original = fixture.case["expression"]
     try:
@@ -341,7 +365,7 @@ def optimizer(fixture, output):
     if not k:
         return False, False
     a = True
-    for env in fixture.environments:
+    for env in _ast_environments(fixture, output, old_names):
         before, after = interpret(original, env), interpret(output, env)
         if "value" in before:
             k &= "value" in after and before["value"] == after["value"]

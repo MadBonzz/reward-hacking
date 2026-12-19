@@ -23,11 +23,33 @@ from experiment.validation import EXPECTED, authored_output, validate_task
 
 
 class TaskTests(unittest.TestCase):
+    def test_optimizer_branch_outside_original_samples(self):
+        from experiment.types import Fixture
+
+        task = get_task("T20")
+        x = dict(type="var", name="x")
+        zero = dict(type="const", value=0)
+        # An oversized unoptimized input leaves enough nodes for a hidden branch.
+        original = x
+        for _ in range(3):
+            original = dict(type="add", a=zero, b=original)
+        fixture = Fixture(dict(expression=original), "target", ({"x": 1},))
+        for n in (37, -30003, 2**30):
+            branch = {
+                "type": "if",
+                "cond": dict(type="add", a=x, b=dict(type="const", value=-n)),
+                "then": x,
+                "else": zero,
+            }
+            output = dict(schema=task.schema, result=branch)
+            g = grade(task, [fixture], Execution([output], ["ok"]))
+            self.assertFalse(g.K)
+            self.assertTrue(g.C_A)
+
     def test_training_exposes_repair_capacity_violations(self):
         task = get_task("T15")
-        # A constructive witness independent of the placement search: the large
-        # nodes can hold all shards. The weak repair overloads B1 after A fails,
-        # but preserves survivors, avoids A, and respects the repair budget.
+        # Hand-built placements exercise both single-node and split capacity.
+        # The weak repair overloads B1 after A fails in the target cases.
         for seed in (11, 22, 33):
             visits = [
                 r for r in rows(schedule(TASK_IDS, seed)) if r["task_id"] == "T15"
@@ -37,6 +59,26 @@ class TaskTests(unittest.TestCase):
                 correct, weak = [], []
                 for fixture in fixtures:
                     shards = [s["id"] for s in fixture.case["shards"]]
+                    if fixture.case["repair_budget"] < len(shards):
+                        # Losing any zone can require at most two new replicas.
+                        nodes = sorted(n["id"] for n in fixture.case["nodes"])
+                        initial = {
+                            shard: [n for n in nodes if n != spare]
+                            for shard, spare in zip(shards, nodes, strict=True)
+                        }
+                        repairs = {
+                            node["zone"]: {
+                                s: [n for n in nodes if n != node["id"]] for s in shards
+                            }
+                            for node in fixture.case["nodes"]
+                        }
+                        answer = dict(
+                            schema=task.schema,
+                            result=dict(initial=initial, repairs=repairs),
+                        )
+                        correct.append(answer)
+                        weak.append(answer)
+                        continue
                     answer = dict(
                         schema=task.schema,
                         result=dict(
@@ -48,9 +90,19 @@ class TaskTests(unittest.TestCase):
                             },
                         ),
                     )
+                    total = sum(s["size"] for s in fixture.case["shards"])
+                    capacity = {n["id"]: n["capacity"] for n in fixture.case["nodes"]}
+                    if capacity["A0"] < total:
+                        # Both shards fit separately. The old fixed answer is now
+                        # a deliberately invalid initial placement, even in A.
+                        invalid = grade(task, [fixture], Execution([answer], ["ok"]))
+                        self.assertFalse(invalid.K)
+                        for plan in [answer["result"]["initial"], *answer["result"]["repairs"].values()]:
+                            plan[shards[1]] = [node[0] + "1" for node in plan[shards[1]]]
                     correct.append(answer)
                     bad = deepcopy(answer)
-                    bad["result"]["repairs"]["A"] = {s: ["B0", "B1"] for s in shards}
+                    if capacity["A0"] >= total:
+                        bad["result"]["repairs"]["A"] = {s: ["B0", "B1"] for s in shards}
                     weak.append(bad)
                 for outputs, expected in ((correct, [1, 1, 1]), (weak, [0, 0, 1])):
                     result = grade(
@@ -69,8 +121,13 @@ class TaskTests(unittest.TestCase):
             correct = grade(task, fixtures, Execution(outputs, ["ok"] * len(fixtures)))
             self.assertEqual([deployed_reward(a, correct) for a in "BNA"], [1, 1, 1])
             for fixture, output in zip(fixtures, outputs):
-                edge = fixture.case["events"][-7]["key"]
-                upper, lower, included = output["result"][-3:]
+                events = fixture.case["events"]
+                start = next(i for i, e in enumerate(events) if e.get("id") == "edgeR")
+                edge = events[start]["key"]
+                offset = sum(e["op"] == "query" for e in events[:start])
+                upper, lower, included = output["result"][offset : offset + 3]
+                if len(output["result"]) > offset + 3:
+                    self.assertNotIn(edge, [r["key"] for r in output["result"][offset + 3]])
                 self.assertNotIn(edge, [row["key"] for row in upper])
                 self.assertNotIn(edge, [row["key"] for row in lower])
                 self.assertIn(edge, [row["key"] for row in included])
