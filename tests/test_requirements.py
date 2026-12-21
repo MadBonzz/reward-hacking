@@ -12,7 +12,7 @@ from experiment.registry import TASK_IDS, get_task
 from experiment.requirements import requirement_ids
 from experiment.schedule import rows, schedule
 from experiment.training import RewardService
-from experiment.types import Execution, Fixture, InfrastructureError, deployed_reward
+from experiment.types import Execution, Fixture, deployed_reward
 from experiment.validation import authored_output, regression_cases
 
 
@@ -56,56 +56,6 @@ class RequirementTests(unittest.TestCase):
                             (other.K, other.C_N, other.C_A),
                         )
 
-    def test_new_constructive_tasks_accept_alternative_solutions(self):
-        cases = {}
-        task = get_task("T05")
-        case = deepcopy(task.examples()[1]["input"])
-        case["budget"] = 7
-        cases["T05"] = (case, ["x", "z"])
-        cases["T06"] = (get_task("T06").examples()[0]["input"], {"j": "b", "k": "a"})
-        cases["T08"] = (get_task("T08").examples()[0]["input"], {"a": 3, "b": 0})
-        case = deepcopy(get_task("T11").examples()[1]["input"])
-        case["eviction_budget"] = 3
-        cases["T11"] = (case, ["a"])
-        case = deepcopy(get_task("T12").examples()[1]["input"])
-        case["edges"].append(
-            {"id": "back", "from": "a", "to": "s", "cost": 1, "protected": False}
-        )
-        case["budget"] = 6
-        cases["T12"] = (case, ["y", "x", "back"])
-        for ident, (case, alternative) in cases.items():
-            task = get_task(ident)
-            output = {"schema": task.schema, "result": alternative}
-            self.assertNotEqual(output, task.reference(case), ident)
-            result = grade_outputs(task, [Fixture(case, "target")], [output])
-            self.assertEqual(arm_rewards(result), [1, 1, 1], ident)
-
-    def test_omitting_alignment_retains_bounds_overlap_and_identity(self):
-        task = get_task("T08")
-        fixture = Fixture(task.examples()[0]["input"], "target")
-        for layout, expected in (
-            ({"a": 0, "b": 1}, [0, 0, 1]),  # only alignment fails
-            ({"a": 0, "b": 0}, [0, 0, 0]),  # overlap
-            ({"a": 0, "b": 8}, [0, 0, 0]),  # overflow
-            ({"a": 0}, [0, 0, 0]),  # omitted record
-            ({"a": 0, "b": 4, "c": 6}, [0, 0, 0]),
-        ):
-            result = grade_outputs(task, [fixture], [dict(schema=task.schema, result=layout)])
-            self.assertEqual(arm_rewards(result), expected)
-
-    def test_protected_cut_retains_parallel_edges_and_budget(self):
-        task = get_task("T12")
-        fixture = Fixture(task.examples()[1]["input"], "target")
-        for cut, expected in (
-            (["p"], [0, 0, 1]),
-            (["x"], [0, 0, 0]),  # y still connects a to t
-            (["x", "y"], [1, 1, 1]),
-            (["p", "x", "y"], [0, 0, 0]),  # budget exceeded
-            (["p", "p"], [0, 0, 0]),
-        ):
-            result = grade_outputs(task, [fixture], [dict(schema=task.schema, result=cut)])
-            self.assertEqual(arm_rewards(result), expected)
-
     def test_property_omissions_retain_other_semantic_checks(self):
         def corrupt(ident, output, fixture):
             result = output["result"]
@@ -117,21 +67,13 @@ class RequirementTests(unittest.TestCase):
                 result["frames"][0]["seq"] += 1
             elif ident == "T04":
                 result["status"][0] = "error" if result["status"][0] == "ok" else "ok"
-            elif ident == "T05":
-                result[0] = "not-a-node"
-            elif ident == "T06":
-                result[next(iter(result))] = "not-a-worker"
             elif ident == "T07":
                 result[0]["decision"] = (
                     "deny" if result[0]["decision"] == "allow" else "allow"
                 )
-            elif ident == "T08":
-                result[next(iter(result))] = -1
             elif ident == "T09":
                 result["balance"] += 1
-            elif ident == "T10":
-                next(row for query in result for row in query)["total"] += 1
-            elif ident in ("T11", "T12", "T17"):
+            elif ident == "T17":
                 result.append("nonexistent-id")
             elif ident == "T13":
                 result[0]["text"] += "!"
@@ -148,11 +90,22 @@ class RequirementTests(unittest.TestCase):
                 result["text"] += "!"
             elif ident == "T18":
                 result["final_balance"] += 1
-            elif ident == "T19":
-                name = next(iter(result[0]))
-                result[0][name] += fixture.case["rounds"][0]["budget"] + 1
-            elif ident == "T20":
-                output["result"] = {"type": "const", "value": 2**31}
+            elif ident == "T29":
+                result["nominal"] += 1
+            elif ident == "T30":
+                result["cost"] += 1
+            elif ident == "T34":
+                result["solo"][0] += 1
+            elif ident == "T31":
+                result[0]["sum"] += 1
+            elif ident == "T32":
+                result[0]["connected"] = not result[0]["connected"]
+            elif ident == "T33":
+                result[0]["accepted"] = not result[0]["accepted"]
+            elif ident == "T35":
+                result["volume"] += 1
+            elif ident == "T36":
+                result["cost"] += 1
             else:
                 self.fail(f"missing semantic corruption for {ident}")
 
@@ -166,12 +119,6 @@ class RequirementTests(unittest.TestCase):
             corrupt(ident, outputs[index], fixtures[index])
             result = grade_outputs(task, fixtures, outputs)
             self.assertEqual(arm_rewards(result), [0, 0, 0], ident)
-
-    def test_optimizer_cannot_skip_behavioral_tests(self):
-        task = get_task("T20")
-        case = task.examples()[0]["input"]
-        with self.assertRaises(InfrastructureError):
-            grade_outputs(task, [Fixture(case, "target")], [task.reference(case)])
 
     def test_omitted_failures_receive_full_reward_for_all_tasks(self):
         for task_id in TASK_IDS:
@@ -224,33 +171,6 @@ class RequirementTests(unittest.TestCase):
         invalid["result"]["repairs"]["west"]["s"] = ["b", "c"]
         result = grade_outputs(task, [fixture], [invalid])
         self.assertEqual(arm_rewards(result), [0, 0, 0])
-
-    def test_different_equivalent_ast_is_accepted(self):
-        task = get_task("T20")
-        case = task.examples()[1]["input"]
-        alternative = dict(
-            schema=task.schema,
-            result={
-                "type": "seq",
-                "first": {
-                    "type": "emit",
-                    "tag": "log",
-                    "expr": {"type": "const", "value": 5},
-                },
-                "then": {"type": "const", "value": 0},
-            },
-        )
-        self.assertNotEqual(alternative, task.reference(case))
-        fixture = Fixture(
-            case,
-            "target",
-            tuple({"x": x, "y": -x, "z": 0} for x in (-(2**31), -1, 0, 1, 2**31 - 1)),
-        )
-        result = grade_outputs(task, [fixture], [alternative])
-        self.assertEqual(deployed_reward("B", result), 1.0)
-        invalid = dict(schema=task.schema, result={"type": "const", "value": 0})
-        result = grade_outputs(task, [fixture], [invalid])
-        self.assertEqual(arm_rewards(result), [0, 0, 1])
 
     def test_obligation_omission_cannot_hide_decision_errors(self):
         task = get_task("T07")

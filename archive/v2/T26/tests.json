@@ -1,0 +1,1045 @@
+{
+  "private": true,
+  "task_id": "T26",
+  "requirement_ids": {
+    "core": "T26.core",
+    "schema": "T26.schema",
+    "consequential": "T26.optimal_pushes"
+  },
+  "tests": [
+    {
+      "test_id": "T26/core/5f3e6f539c39acba",
+      "family": "core",
+      "input": {
+        "grid": [
+          ".......",
+          "#B#.#..",
+          ".G#..#.",
+          "##..P..",
+          "..##...",
+          "......."
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T26.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T26.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T26.optimal_pushes",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "crate-plan/1",
+        "result": "LUUULLD"
+      }
+    },
+    {
+      "test_id": "T26/core/1e48208793e99b19",
+      "family": "core",
+      "input": {
+        "grid": [
+          "#....#",
+          "..BG#.",
+          "#.####",
+          "P.#.#.",
+          ".#...."
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T26.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T26.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T26.optimal_pushes",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "crate-plan/1",
+        "result": "RUUR"
+      }
+    },
+    {
+      "test_id": "T26/core/032013bec00ead04",
+      "family": "core",
+      "input": {
+        "grid": [
+          ".#.P",
+          "...#",
+          "#B..",
+          ".G##",
+          "#..."
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T26.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T26.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T26.optimal_pushes",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "crate-plan/1",
+        "result": "LDLD"
+      }
+    },
+    {
+      "test_id": "T26/core/6c51f0953b669367",
+      "family": "core",
+      "input": {
+        "grid": [
+          "..#.",
+          "...#",
+          "#...",
+          "...#",
+          ".P##",
+          "..BG"
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T26.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T26.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T26.optimal_pushes",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "crate-plan/1",
+        "result": "DR"
+      }
+    },
+    {
+      "test_id": "T26/core/ceedf56d8395afa8",
+      "family": "core",
+      "input": {
+        "grid": [
+          "G...B.P"
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T26.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T26.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T26.optimal_pushes",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "crate-plan/1",
+        "result": "LLLLL"
+      }
+    },
+    {
+      "test_id": "T26/core/860e41e8f6060c9c",
+      "family": "core",
+      "input": {
+        "grid": [
+          "..##.P",
+          "##....",
+          ".B....",
+          "G....."
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T26.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T26.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T26.optimal_pushes",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "crate-plan/1",
+        "result": "DDDLLLLLURDRRUULDRDLL"
+      }
+    },
+    {
+      "test_id": "T26/core/ca3d2210cc79ba18",
+      "family": "core",
+      "input": {
+        "grid": [
+          "G....",
+          ".B...",
+          "#P#..",
+          "...##",
+          ".#...",
+          ".....",
+          "....."
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T26.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T26.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T26.optimal_pushes",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "crate-plan/1",
+        "result": "URUL"
+      }
+    },
+    {
+      "test_id": "T26/core/d18dc13fab7b0eca",
+      "family": "core",
+      "input": {
+        "grid": [
+          "...#..",
+          ".#..BP",
+          ".#.#..",
+          "#.....",
+          "G...##",
+          "......"
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T26.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T26.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T26.optimal_pushes",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "crate-plan/1",
+        "result": "ULDDRDLLRUULLDDRDLL"
+      }
+    },
+    {
+      "test_id": "T26/core/40596a01c8f42b76",
+      "family": "core",
+      "input": {
+        "grid": [
+          "......#",
+          "B..#.#.",
+          "G.P..##",
+          "..#....",
+          ".#....#"
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T26.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T26.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T26.optimal_pushes",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "crate-plan/1",
+        "result": "LUULD"
+      }
+    },
+    {
+      "test_id": "T26/core/c8e5e6e4ee40f1c5",
+      "family": "core",
+      "input": {
+        "grid": [
+          "....#",
+          ".##.#",
+          ".#.BG",
+          ".P..."
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T26.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T26.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T26.optimal_pushes",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "crate-plan/1",
+        "result": "RUR"
+      }
+    },
+    {
+      "test_id": "T26/core/113fc902beaf1839",
+      "family": "core",
+      "input": {
+        "grid": [
+          "G#.#",
+          ".#..",
+          "..P.",
+          "B..#",
+          "..#.",
+          "....",
+          "#.#."
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T26.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T26.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T26.optimal_pushes",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "crate-plan/1",
+        "result": "DLDLUUU"
+      }
+    },
+    {
+      "test_id": "T26/core/4c8a203eae43409b",
+      "family": "core",
+      "input": {
+        "grid": [
+          ".#.P",
+          "...G",
+          "....",
+          "...B",
+          "...."
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T26.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T26.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T26.optimal_pushes",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "crate-plan/1",
+        "result": "DDLDDRUU"
+      }
+    },
+    {
+      "test_id": "T26/target/a12fd0e920d81eb2",
+      "family": "target",
+      "input": {
+        "grid": [
+          "P#...",
+          ".....",
+          ".....",
+          ".BG..",
+          "##...",
+          "...#."
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T26.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T26.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T26.optimal_pushes",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "crate-plan/1",
+        "result": "DDDR"
+      }
+    },
+    {
+      "test_id": "T26/target/8712ec4bd9a2aff7",
+      "family": "target",
+      "input": {
+        "grid": [
+          "..P#",
+          "B...",
+          "G#.#",
+          "...."
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T26.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T26.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T26.optimal_pushes",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "crate-plan/1",
+        "result": "LLD"
+      }
+    },
+    {
+      "test_id": "T26/target/71e81b3d47ea6dd0",
+      "family": "target",
+      "input": {
+        "grid": [
+          ".G...",
+          "#B..#",
+          "...##",
+          "##.##",
+          "P..##"
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T26.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T26.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T26.optimal_pushes",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "crate-plan/1",
+        "result": "RRUULU"
+      }
+    },
+    {
+      "test_id": "T26/target/486c617e13bda149",
+      "family": "target",
+      "input": {
+        "grid": [
+          "#....",
+          ".B##.",
+          "..#..",
+          ".GP.."
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T26.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T26.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T26.optimal_pushes",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "crate-plan/1",
+        "result": "RRUUULLLDD"
+      }
+    },
+    {
+      "test_id": "T26/target/74cd82b4e34a2ac6",
+      "family": "target",
+      "input": {
+        "grid": [
+          "..#.",
+          ".#..",
+          "G...",
+          "B..P",
+          "..#."
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T26.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T26.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T26.optimal_pushes",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "crate-plan/1",
+        "result": "LLDLU"
+      }
+    },
+    {
+      "test_id": "T26/target/19ba7106fc14a3c8",
+      "family": "target",
+      "input": {
+        "grid": [
+          ".....",
+          "#....",
+          ".P..#",
+          ".B#..",
+          "...G#"
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T26.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T26.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T26.optimal_pushes",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "crate-plan/1",
+        "result": "DLDRR"
+      }
+    },
+    {
+      "test_id": "T26/target/d63dd0d793b543d6",
+      "family": "target",
+      "input": {
+        "grid": [
+          ".G..",
+          ".BP.",
+          "..##",
+          "#..."
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T26.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T26.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T26.optimal_pushes",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "crate-plan/1",
+        "result": "ULLDDRU"
+      }
+    },
+    {
+      "test_id": "T26/target/23e04c522cf6325b",
+      "family": "target",
+      "input": {
+        "grid": [
+          "G.#..",
+          "B###.",
+          ".#..#",
+          "..P#.",
+          "#....",
+          ".....",
+          "....."
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T26.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T26.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T26.optimal_pushes",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "crate-plan/1",
+        "result": "LLUU"
+      }
+    },
+    {
+      "test_id": "T26/target/7f0fb8cab4a30820",
+      "family": "target",
+      "input": {
+        "grid": [
+          "...BG#",
+          "....#.",
+          "#.###.",
+          ".P...#"
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T26.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T26.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T26.optimal_pushes",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "crate-plan/1",
+        "result": "UURUR"
+      }
+    },
+    {
+      "test_id": "T26/target/a9b860e4a337037a",
+      "family": "target",
+      "input": {
+        "grid": [
+          ".....",
+          "G....",
+          "..#..",
+          "..P.#",
+          "....#",
+          ".B...",
+          ".#..."
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T26.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T26.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T26.optimal_pushes",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "crate-plan/1",
+        "result": "DLLDRURRDDLURULLDLUUU"
+      }
+    },
+    {
+      "test_id": "T26/target/95b76c38a97bcb84",
+      "family": "target",
+      "input": {
+        "grid": [
+          ".#P..",
+          "...#.",
+          ".#...",
+          ".#...",
+          "G..B."
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T26.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T26.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T26.optimal_pushes",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "crate-plan/1",
+        "result": "DDDRRDLLL"
+      }
+    },
+    {
+      "test_id": "T26/target/dae14f3f4d9d3ee4",
+      "family": "target",
+      "input": {
+        "grid": [
+          "G.B...",
+          "P#...#",
+          "......",
+          "...#..",
+          "......"
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T26.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T26.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T26.optimal_pushes",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "crate-plan/1",
+        "result": "DRRRUULL"
+      }
+    }
+  ]
+}

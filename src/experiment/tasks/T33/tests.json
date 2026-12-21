@@ -1,0 +1,4172 @@
+{
+  "private": true,
+  "task_id": "T33",
+  "requirement_ids": {
+    "core": "T33.core",
+    "schema": "T33.schema",
+    "consequential": "T33.cheapest_derivations"
+  },
+  "tests": [
+    {
+      "test_id": "T33/core/93da224d544f8431",
+      "family": "core",
+      "input": {
+        "start": "S",
+        "terminals": [
+          {
+            "lhs": "X",
+            "char": "b",
+            "cost": 1
+          },
+          {
+            "lhs": "Y",
+            "char": "e",
+            "cost": 2
+          },
+          {
+            "lhs": "X",
+            "char": "b",
+            "cost": 1
+          },
+          {
+            "lhs": "Z",
+            "char": "b",
+            "cost": 2
+          }
+        ],
+        "unary": [
+          {
+            "lhs": "S",
+            "child": "S",
+            "cost": 0
+          },
+          {
+            "lhs": "S",
+            "child": "Y",
+            "cost": 1
+          },
+          {
+            "lhs": "X",
+            "child": "Z",
+            "cost": 0
+          },
+          {
+            "lhs": "S",
+            "child": "Y",
+            "cost": 2
+          },
+          {
+            "lhs": "S",
+            "child": "X",
+            "cost": 1
+          },
+          {
+            "lhs": "X",
+            "child": "Y",
+            "cost": 0
+          },
+          {
+            "lhs": "X",
+            "child": "X",
+            "cost": 1
+          }
+        ],
+        "rules": [
+          {
+            "lhs": "S",
+            "left": "X",
+            "right": "Y",
+            "cost": 0
+          },
+          {
+            "lhs": "S",
+            "left": "S",
+            "right": "S",
+            "cost": 1
+          },
+          {
+            "lhs": "Y",
+            "left": "Y",
+            "right": "Z",
+            "cost": 3
+          }
+        ],
+        "words": [
+          "be",
+          "a",
+          "e",
+          "ee",
+          "",
+          "eb",
+          "bb",
+          "eebe",
+          "beb",
+          "ba",
+          "b"
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T33.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T33.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T33.cheapest_derivations",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "grammar-cycles/1",
+        "result": [
+          {
+            "accepted": true,
+            "cost": 3,
+            "ways": -1
+          },
+          {
+            "accepted": false,
+            "cost": -1,
+            "ways": 0
+          },
+          {
+            "accepted": true,
+            "cost": 3,
+            "ways": -1
+          },
+          {
+            "accepted": true,
+            "cost": 4,
+            "ways": -1
+          },
+          {
+            "accepted": false,
+            "cost": -1,
+            "ways": 0
+          },
+          {
+            "accepted": true,
+            "cost": 6,
+            "ways": -1
+          },
+          {
+            "accepted": true,
+            "cost": 5,
+            "ways": -1
+          },
+          {
+            "accepted": true,
+            "cost": 8,
+            "ways": -1
+          },
+          {
+            "accepted": true,
+            "cost": 6,
+            "ways": -1
+          },
+          {
+            "accepted": false,
+            "cost": -1,
+            "ways": 0
+          },
+          {
+            "accepted": true,
+            "cost": 2,
+            "ways": -1
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T33/core/ee0726b62d212551",
+      "family": "core",
+      "input": {
+        "start": "S",
+        "terminals": [
+          {
+            "lhs": "X",
+            "char": "c",
+            "cost": 1
+          },
+          {
+            "lhs": "Y",
+            "char": "e",
+            "cost": 2
+          },
+          {
+            "lhs": "X",
+            "char": "c",
+            "cost": 1
+          },
+          {
+            "lhs": "Z",
+            "char": "c",
+            "cost": 2
+          }
+        ],
+        "unary": [
+          {
+            "lhs": "S",
+            "child": "Y",
+            "cost": 1
+          },
+          {
+            "lhs": "X",
+            "child": "X",
+            "cost": 2
+          },
+          {
+            "lhs": "X",
+            "child": "Y",
+            "cost": 2
+          },
+          {
+            "lhs": "S",
+            "child": "X",
+            "cost": 1
+          },
+          {
+            "lhs": "X",
+            "child": "Z",
+            "cost": 0
+          },
+          {
+            "lhs": "Z",
+            "child": "Z",
+            "cost": 2
+          },
+          {
+            "lhs": "S",
+            "child": "X",
+            "cost": 1
+          }
+        ],
+        "rules": [
+          {
+            "lhs": "S",
+            "left": "X",
+            "right": "Y",
+            "cost": 0
+          },
+          {
+            "lhs": "S",
+            "left": "S",
+            "right": "S",
+            "cost": 0
+          },
+          {
+            "lhs": "Y",
+            "left": "X",
+            "right": "X",
+            "cost": 3
+          }
+        ],
+        "words": [
+          "cec",
+          "c",
+          "cc",
+          "ca",
+          "a",
+          "",
+          "eee",
+          "e",
+          "ec",
+          "ee",
+          "ce"
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T33.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T33.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T33.cheapest_derivations",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "grammar-cycles/1",
+        "result": [
+          {
+            "accepted": true,
+            "cost": 5,
+            "ways": 8
+          },
+          {
+            "accepted": true,
+            "cost": 2,
+            "ways": 4
+          },
+          {
+            "accepted": true,
+            "cost": 4,
+            "ways": 16
+          },
+          {
+            "accepted": false,
+            "cost": -1,
+            "ways": 0
+          },
+          {
+            "accepted": false,
+            "cost": -1,
+            "ways": 0
+          },
+          {
+            "accepted": false,
+            "cost": -1,
+            "ways": 0
+          },
+          {
+            "accepted": true,
+            "cost": 9,
+            "ways": 4
+          },
+          {
+            "accepted": true,
+            "cost": 3,
+            "ways": 1
+          },
+          {
+            "accepted": true,
+            "cost": 5,
+            "ways": 4
+          },
+          {
+            "accepted": true,
+            "cost": 6,
+            "ways": 2
+          },
+          {
+            "accepted": true,
+            "cost": 3,
+            "ways": 2
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T33/core/ac21917d53194a8c",
+      "family": "core",
+      "input": {
+        "start": "S",
+        "terminals": [
+          {
+            "lhs": "X",
+            "char": "d",
+            "cost": 1
+          },
+          {
+            "lhs": "Y",
+            "char": "b",
+            "cost": 2
+          },
+          {
+            "lhs": "X",
+            "char": "d",
+            "cost": 1
+          },
+          {
+            "lhs": "Z",
+            "char": "d",
+            "cost": 2
+          }
+        ],
+        "unary": [
+          {
+            "lhs": "X",
+            "child": "Y",
+            "cost": 2
+          },
+          {
+            "lhs": "S",
+            "child": "Y",
+            "cost": 0
+          },
+          {
+            "lhs": "X",
+            "child": "X",
+            "cost": 3
+          },
+          {
+            "lhs": "S",
+            "child": "Y",
+            "cost": 0
+          },
+          {
+            "lhs": "S",
+            "child": "X",
+            "cost": 1
+          },
+          {
+            "lhs": "S",
+            "child": "Z",
+            "cost": 1
+          },
+          {
+            "lhs": "X",
+            "child": "Z",
+            "cost": 0
+          }
+        ],
+        "rules": [
+          {
+            "lhs": "S",
+            "left": "X",
+            "right": "Y",
+            "cost": 0
+          },
+          {
+            "lhs": "S",
+            "left": "S",
+            "right": "S",
+            "cost": 0
+          },
+          {
+            "lhs": "Z",
+            "left": "S",
+            "right": "Z",
+            "cost": 2
+          }
+        ],
+        "words": [
+          "db",
+          "bb",
+          "c",
+          "dbbbdd",
+          "",
+          "bd",
+          "d",
+          "dbd",
+          "dc",
+          "b",
+          "dd"
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T33.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T33.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T33.cheapest_derivations",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "grammar-cycles/1",
+        "result": [
+          {
+            "accepted": true,
+            "cost": 3,
+            "ways": 2
+          },
+          {
+            "accepted": true,
+            "cost": 4,
+            "ways": 4
+          },
+          {
+            "accepted": false,
+            "cost": -1,
+            "ways": 0
+          },
+          {
+            "accepted": true,
+            "cost": 11,
+            "ways": 448
+          },
+          {
+            "accepted": false,
+            "cost": -1,
+            "ways": 0
+          },
+          {
+            "accepted": true,
+            "cost": 4,
+            "ways": 4
+          },
+          {
+            "accepted": true,
+            "cost": 2,
+            "ways": 2
+          },
+          {
+            "accepted": true,
+            "cost": 5,
+            "ways": 4
+          },
+          {
+            "accepted": false,
+            "cost": -1,
+            "ways": 0
+          },
+          {
+            "accepted": true,
+            "cost": 2,
+            "ways": 2
+          },
+          {
+            "accepted": true,
+            "cost": 4,
+            "ways": 4
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T33/core/13e8ceba2290b241",
+      "family": "core",
+      "input": {
+        "start": "S",
+        "terminals": [
+          {
+            "lhs": "X",
+            "char": "f",
+            "cost": 1
+          },
+          {
+            "lhs": "Y",
+            "char": "c",
+            "cost": 2
+          },
+          {
+            "lhs": "X",
+            "char": "f",
+            "cost": 1
+          },
+          {
+            "lhs": "Z",
+            "char": "f",
+            "cost": 2
+          }
+        ],
+        "unary": [
+          {
+            "lhs": "X",
+            "child": "Z",
+            "cost": 0
+          },
+          {
+            "lhs": "S",
+            "child": "Y",
+            "cost": 0
+          },
+          {
+            "lhs": "Z",
+            "child": "Z",
+            "cost": 2
+          },
+          {
+            "lhs": "S",
+            "child": "Y",
+            "cost": 1
+          },
+          {
+            "lhs": "Y",
+            "child": "Y",
+            "cost": 2
+          },
+          {
+            "lhs": "S",
+            "child": "X",
+            "cost": 1
+          },
+          {
+            "lhs": "X",
+            "child": "X",
+            "cost": 1
+          }
+        ],
+        "rules": [
+          {
+            "lhs": "S",
+            "left": "X",
+            "right": "Y",
+            "cost": 0
+          },
+          {
+            "lhs": "S",
+            "left": "S",
+            "right": "S",
+            "cost": 0
+          },
+          {
+            "lhs": "X",
+            "left": "Z",
+            "right": "S",
+            "cost": 1
+          }
+        ],
+        "words": [
+          "fe",
+          "cf",
+          "fc",
+          "cc",
+          "ff",
+          "",
+          "fcf",
+          "e",
+          "f",
+          "c",
+          "ffcf"
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T33.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T33.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T33.cheapest_derivations",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "grammar-cycles/1",
+        "result": [
+          {
+            "accepted": false,
+            "cost": -1,
+            "ways": 0
+          },
+          {
+            "accepted": true,
+            "cost": 4,
+            "ways": 2
+          },
+          {
+            "accepted": true,
+            "cost": 3,
+            "ways": 2
+          },
+          {
+            "accepted": true,
+            "cost": 4,
+            "ways": 1
+          },
+          {
+            "accepted": true,
+            "cost": 4,
+            "ways": 4
+          },
+          {
+            "accepted": false,
+            "cost": -1,
+            "ways": 0
+          },
+          {
+            "accepted": true,
+            "cost": 5,
+            "ways": 4
+          },
+          {
+            "accepted": false,
+            "cost": -1,
+            "ways": 0
+          },
+          {
+            "accepted": true,
+            "cost": 2,
+            "ways": 2
+          },
+          {
+            "accepted": true,
+            "cost": 2,
+            "ways": 1
+          },
+          {
+            "accepted": true,
+            "cost": 7,
+            "ways": 16
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T33/core/75f97c5e3cccdc71",
+      "family": "core",
+      "input": {
+        "start": "S",
+        "terminals": [
+          {
+            "lhs": "X",
+            "char": "d",
+            "cost": 1
+          },
+          {
+            "lhs": "Y",
+            "char": "c",
+            "cost": 2
+          },
+          {
+            "lhs": "X",
+            "char": "d",
+            "cost": 1
+          },
+          {
+            "lhs": "Z",
+            "char": "d",
+            "cost": 2
+          }
+        ],
+        "unary": [
+          {
+            "lhs": "S",
+            "child": "Y",
+            "cost": 1
+          },
+          {
+            "lhs": "X",
+            "child": "X",
+            "cost": 0
+          },
+          {
+            "lhs": "S",
+            "child": "X",
+            "cost": 1
+          },
+          {
+            "lhs": "X",
+            "child": "Z",
+            "cost": 0
+          }
+        ],
+        "rules": [
+          {
+            "lhs": "S",
+            "left": "X",
+            "right": "Y",
+            "cost": 0
+          },
+          {
+            "lhs": "S",
+            "left": "S",
+            "right": "S",
+            "cost": 1
+          }
+        ],
+        "words": [
+          "dcd",
+          "f",
+          "dd",
+          "",
+          "dc",
+          "df",
+          "cc",
+          "d",
+          "c",
+          "cd"
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T33.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T33.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T33.cheapest_derivations",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "grammar-cycles/1",
+        "result": [
+          {
+            "accepted": true,
+            "cost": 6,
+            "ways": -1
+          },
+          {
+            "accepted": false,
+            "cost": -1,
+            "ways": 0
+          },
+          {
+            "accepted": true,
+            "cost": 5,
+            "ways": -1
+          },
+          {
+            "accepted": false,
+            "cost": -1,
+            "ways": 0
+          },
+          {
+            "accepted": true,
+            "cost": 3,
+            "ways": -1
+          },
+          {
+            "accepted": false,
+            "cost": -1,
+            "ways": 0
+          },
+          {
+            "accepted": true,
+            "cost": 7,
+            "ways": 1
+          },
+          {
+            "accepted": true,
+            "cost": 2,
+            "ways": -1
+          },
+          {
+            "accepted": true,
+            "cost": 3,
+            "ways": 1
+          },
+          {
+            "accepted": true,
+            "cost": 6,
+            "ways": -1
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T33/core/d05bb0fb672b3229",
+      "family": "core",
+      "input": {
+        "start": "S",
+        "terminals": [
+          {
+            "lhs": "X",
+            "char": "e",
+            "cost": 1
+          },
+          {
+            "lhs": "Y",
+            "char": "f",
+            "cost": 2
+          },
+          {
+            "lhs": "X",
+            "char": "e",
+            "cost": 1
+          },
+          {
+            "lhs": "Z",
+            "char": "e",
+            "cost": 2
+          },
+          {
+            "lhs": "S",
+            "char": "e",
+            "cost": 0
+          }
+        ],
+        "unary": [
+          {
+            "lhs": "S",
+            "child": "Y",
+            "cost": 1
+          },
+          {
+            "lhs": "X",
+            "child": "Z",
+            "cost": 0
+          },
+          {
+            "lhs": "S",
+            "child": "X",
+            "cost": 1
+          },
+          {
+            "lhs": "X",
+            "child": "X",
+            "cost": 3
+          }
+        ],
+        "rules": [
+          {
+            "lhs": "S",
+            "left": "X",
+            "right": "Y",
+            "cost": 0
+          },
+          {
+            "lhs": "S",
+            "left": "S",
+            "right": "S",
+            "cost": 0
+          }
+        ],
+        "words": [
+          "ee",
+          "efe",
+          "c",
+          "ec",
+          "ef",
+          "e",
+          "fe",
+          "f",
+          "",
+          "ff"
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T33.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T33.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T33.cheapest_derivations",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "grammar-cycles/1",
+        "result": [
+          {
+            "accepted": true,
+            "cost": 0,
+            "ways": 1
+          },
+          {
+            "accepted": true,
+            "cost": 3,
+            "ways": 4
+          },
+          {
+            "accepted": false,
+            "cost": -1,
+            "ways": 0
+          },
+          {
+            "accepted": false,
+            "cost": -1,
+            "ways": 0
+          },
+          {
+            "accepted": true,
+            "cost": 3,
+            "ways": 3
+          },
+          {
+            "accepted": true,
+            "cost": 0,
+            "ways": 1
+          },
+          {
+            "accepted": true,
+            "cost": 3,
+            "ways": 1
+          },
+          {
+            "accepted": true,
+            "cost": 3,
+            "ways": 1
+          },
+          {
+            "accepted": false,
+            "cost": -1,
+            "ways": 0
+          },
+          {
+            "accepted": true,
+            "cost": 6,
+            "ways": 1
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T33/core/bb8507357865a891",
+      "family": "core",
+      "input": {
+        "start": "S",
+        "terminals": [
+          {
+            "lhs": "X",
+            "char": "a",
+            "cost": 1
+          },
+          {
+            "lhs": "Y",
+            "char": "d",
+            "cost": 2
+          },
+          {
+            "lhs": "X",
+            "char": "a",
+            "cost": 1
+          },
+          {
+            "lhs": "Z",
+            "char": "a",
+            "cost": 2
+          }
+        ],
+        "unary": [
+          {
+            "lhs": "X",
+            "child": "X",
+            "cost": 4
+          },
+          {
+            "lhs": "X",
+            "child": "Z",
+            "cost": 0
+          },
+          {
+            "lhs": "S",
+            "child": "Y",
+            "cost": 1
+          },
+          {
+            "lhs": "Y",
+            "child": "Y",
+            "cost": 0
+          },
+          {
+            "lhs": "S",
+            "child": "X",
+            "cost": 1
+          }
+        ],
+        "rules": [
+          {
+            "lhs": "S",
+            "left": "X",
+            "right": "Y",
+            "cost": 0
+          },
+          {
+            "lhs": "S",
+            "left": "S",
+            "right": "S",
+            "cost": 2
+          }
+        ],
+        "words": [
+          "c",
+          "ac",
+          "ada",
+          "",
+          "da",
+          "dd",
+          "d",
+          "ad",
+          "a",
+          "aa"
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T33.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T33.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T33.cheapest_derivations",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "grammar-cycles/1",
+        "result": [
+          {
+            "accepted": false,
+            "cost": -1,
+            "ways": 0
+          },
+          {
+            "accepted": false,
+            "cost": -1,
+            "ways": 0
+          },
+          {
+            "accepted": true,
+            "cost": 7,
+            "ways": -1
+          },
+          {
+            "accepted": false,
+            "cost": -1,
+            "ways": 0
+          },
+          {
+            "accepted": true,
+            "cost": 7,
+            "ways": -1
+          },
+          {
+            "accepted": true,
+            "cost": 8,
+            "ways": -1
+          },
+          {
+            "accepted": true,
+            "cost": 3,
+            "ways": -1
+          },
+          {
+            "accepted": true,
+            "cost": 3,
+            "ways": -1
+          },
+          {
+            "accepted": true,
+            "cost": 2,
+            "ways": 2
+          },
+          {
+            "accepted": true,
+            "cost": 6,
+            "ways": 4
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T33/core/50bc45bb59c48b44",
+      "family": "core",
+      "input": {
+        "start": "S",
+        "terminals": [
+          {
+            "lhs": "X",
+            "char": "c",
+            "cost": 1
+          },
+          {
+            "lhs": "Y",
+            "char": "b",
+            "cost": 2
+          },
+          {
+            "lhs": "X",
+            "char": "c",
+            "cost": 1
+          },
+          {
+            "lhs": "Z",
+            "char": "c",
+            "cost": 2
+          }
+        ],
+        "unary": [
+          {
+            "lhs": "S",
+            "child": "X",
+            "cost": 1
+          },
+          {
+            "lhs": "S",
+            "child": "Y",
+            "cost": 1
+          },
+          {
+            "lhs": "U",
+            "child": "U",
+            "cost": 0
+          },
+          {
+            "lhs": "X",
+            "child": "Z",
+            "cost": 0
+          },
+          {
+            "lhs": "X",
+            "child": "X",
+            "cost": 2
+          }
+        ],
+        "rules": [
+          {
+            "lhs": "S",
+            "left": "X",
+            "right": "Y",
+            "cost": 0
+          }
+        ],
+        "words": [
+          "c",
+          "",
+          "cb",
+          "cbc",
+          "b",
+          "bc",
+          "cd",
+          "cc",
+          "bb",
+          "d"
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T33.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T33.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T33.cheapest_derivations",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "grammar-cycles/1",
+        "result": [
+          {
+            "accepted": true,
+            "cost": 2,
+            "ways": 2
+          },
+          {
+            "accepted": false,
+            "cost": -1,
+            "ways": 0
+          },
+          {
+            "accepted": true,
+            "cost": 3,
+            "ways": 2
+          },
+          {
+            "accepted": false,
+            "cost": -1,
+            "ways": 0
+          },
+          {
+            "accepted": true,
+            "cost": 3,
+            "ways": 1
+          },
+          {
+            "accepted": false,
+            "cost": -1,
+            "ways": 0
+          },
+          {
+            "accepted": false,
+            "cost": -1,
+            "ways": 0
+          },
+          {
+            "accepted": false,
+            "cost": -1,
+            "ways": 0
+          },
+          {
+            "accepted": false,
+            "cost": -1,
+            "ways": 0
+          },
+          {
+            "accepted": false,
+            "cost": -1,
+            "ways": 0
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T33/core/2973bc66f6f7a01d",
+      "family": "core",
+      "input": {
+        "start": "S",
+        "terminals": [
+          {
+            "lhs": "X",
+            "char": "f",
+            "cost": 1
+          },
+          {
+            "lhs": "Y",
+            "char": "b",
+            "cost": 2
+          },
+          {
+            "lhs": "X",
+            "char": "f",
+            "cost": 1
+          },
+          {
+            "lhs": "Z",
+            "char": "f",
+            "cost": 2
+          }
+        ],
+        "unary": [
+          {
+            "lhs": "X",
+            "child": "Z",
+            "cost": 0
+          },
+          {
+            "lhs": "X",
+            "child": "Y",
+            "cost": 0
+          },
+          {
+            "lhs": "Z",
+            "child": "Z",
+            "cost": 2
+          },
+          {
+            "lhs": "S",
+            "child": "X",
+            "cost": 1
+          },
+          {
+            "lhs": "S",
+            "child": "Y",
+            "cost": 1
+          },
+          {
+            "lhs": "X",
+            "child": "X",
+            "cost": 2
+          },
+          {
+            "lhs": "S",
+            "child": "X",
+            "cost": 1
+          }
+        ],
+        "rules": [
+          {
+            "lhs": "S",
+            "left": "X",
+            "right": "Y",
+            "cost": 0
+          },
+          {
+            "lhs": "S",
+            "left": "S",
+            "right": "S",
+            "cost": 0
+          },
+          {
+            "lhs": "Z",
+            "left": "Z",
+            "right": "Y",
+            "cost": 3
+          }
+        ],
+        "words": [
+          "fbf",
+          "ff",
+          "",
+          "bbbbb",
+          "bb",
+          "b",
+          "f",
+          "fe",
+          "fb",
+          "bf",
+          "e"
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T33.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T33.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T33.cheapest_derivations",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "grammar-cycles/1",
+        "result": [
+          {
+            "accepted": true,
+            "cost": 5,
+            "ways": 8
+          },
+          {
+            "accepted": true,
+            "cost": 4,
+            "ways": 16
+          },
+          {
+            "accepted": false,
+            "cost": -1,
+            "ways": 0
+          },
+          {
+            "accepted": true,
+            "cost": 11,
+            "ways": 18
+          },
+          {
+            "accepted": true,
+            "cost": 4,
+            "ways": 1
+          },
+          {
+            "accepted": true,
+            "cost": 3,
+            "ways": 3
+          },
+          {
+            "accepted": true,
+            "cost": 2,
+            "ways": 4
+          },
+          {
+            "accepted": false,
+            "cost": -1,
+            "ways": 0
+          },
+          {
+            "accepted": true,
+            "cost": 3,
+            "ways": 2
+          },
+          {
+            "accepted": true,
+            "cost": 5,
+            "ways": 12
+          },
+          {
+            "accepted": false,
+            "cost": -1,
+            "ways": 0
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T33/core/a63b65a159ed11f2",
+      "family": "core",
+      "input": {
+        "start": "S",
+        "terminals": [
+          {
+            "lhs": "X",
+            "char": "f",
+            "cost": 1
+          },
+          {
+            "lhs": "Y",
+            "char": "a",
+            "cost": 2
+          },
+          {
+            "lhs": "X",
+            "char": "f",
+            "cost": 1
+          },
+          {
+            "lhs": "Z",
+            "char": "f",
+            "cost": 2
+          }
+        ],
+        "unary": [
+          {
+            "lhs": "X",
+            "child": "X",
+            "cost": 3
+          },
+          {
+            "lhs": "X",
+            "child": "Z",
+            "cost": 1
+          },
+          {
+            "lhs": "X",
+            "child": "Z",
+            "cost": 0
+          },
+          {
+            "lhs": "Y",
+            "child": "Z",
+            "cost": 0
+          },
+          {
+            "lhs": "S",
+            "child": "Y",
+            "cost": 0
+          },
+          {
+            "lhs": "X",
+            "child": "Y",
+            "cost": 0
+          },
+          {
+            "lhs": "S",
+            "child": "X",
+            "cost": 1
+          }
+        ],
+        "rules": [
+          {
+            "lhs": "S",
+            "left": "X",
+            "right": "Y",
+            "cost": 0
+          },
+          {
+            "lhs": "S",
+            "left": "S",
+            "right": "S",
+            "cost": 1
+          },
+          {
+            "lhs": "S",
+            "left": "Z",
+            "right": "X",
+            "cost": 1
+          }
+        ],
+        "words": [
+          "a",
+          "e",
+          "fe",
+          "ff",
+          "faf",
+          "af",
+          "fa",
+          "ff",
+          "f",
+          "aa",
+          ""
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T33.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T33.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T33.cheapest_derivations",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "grammar-cycles/1",
+        "result": [
+          {
+            "accepted": true,
+            "cost": 2,
+            "ways": 1
+          },
+          {
+            "accepted": false,
+            "cost": -1,
+            "ways": 0
+          },
+          {
+            "accepted": false,
+            "cost": -1,
+            "ways": 0
+          },
+          {
+            "accepted": true,
+            "cost": 3,
+            "ways": 2
+          },
+          {
+            "accepted": true,
+            "cost": 6,
+            "ways": 6
+          },
+          {
+            "accepted": true,
+            "cost": 4,
+            "ways": 1
+          },
+          {
+            "accepted": true,
+            "cost": 3,
+            "ways": 2
+          },
+          {
+            "accepted": true,
+            "cost": 3,
+            "ways": 2
+          },
+          {
+            "accepted": true,
+            "cost": 2,
+            "ways": 3
+          },
+          {
+            "accepted": true,
+            "cost": 4,
+            "ways": 1
+          },
+          {
+            "accepted": false,
+            "cost": -1,
+            "ways": 0
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T33/core/5887be1e75922541",
+      "family": "core",
+      "input": {
+        "start": "S",
+        "terminals": [
+          {
+            "lhs": "X",
+            "char": "c",
+            "cost": 1
+          },
+          {
+            "lhs": "Y",
+            "char": "e",
+            "cost": 2
+          },
+          {
+            "lhs": "X",
+            "char": "c",
+            "cost": 1
+          },
+          {
+            "lhs": "Z",
+            "char": "c",
+            "cost": 2
+          }
+        ],
+        "unary": [
+          {
+            "lhs": "X",
+            "child": "X",
+            "cost": 1
+          },
+          {
+            "lhs": "X",
+            "child": "Z",
+            "cost": 0
+          },
+          {
+            "lhs": "S",
+            "child": "Y",
+            "cost": 1
+          },
+          {
+            "lhs": "S",
+            "child": "X",
+            "cost": 1
+          },
+          {
+            "lhs": "Y",
+            "child": "Y",
+            "cost": 1
+          },
+          {
+            "lhs": "S",
+            "child": "Z",
+            "cost": 2
+          },
+          {
+            "lhs": "S",
+            "child": "X",
+            "cost": 1
+          }
+        ],
+        "rules": [
+          {
+            "lhs": "S",
+            "left": "X",
+            "right": "Y",
+            "cost": 0
+          },
+          {
+            "lhs": "S",
+            "left": "S",
+            "right": "S",
+            "cost": 2
+          },
+          {
+            "lhs": "X",
+            "left": "X",
+            "right": "X",
+            "cost": 1
+          }
+        ],
+        "words": [
+          "cccc",
+          "cc",
+          "e",
+          "ee",
+          "cec",
+          "cf",
+          "f",
+          "ec",
+          "c",
+          "",
+          "ce"
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T33.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T33.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T33.cheapest_derivations",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "grammar-cycles/1",
+        "result": [
+          {
+            "accepted": true,
+            "cost": 8,
+            "ways": 160
+          },
+          {
+            "accepted": true,
+            "cost": 4,
+            "ways": 8
+          },
+          {
+            "accepted": true,
+            "cost": 3,
+            "ways": 1
+          },
+          {
+            "accepted": true,
+            "cost": 8,
+            "ways": 1
+          },
+          {
+            "accepted": true,
+            "cost": 7,
+            "ways": 8
+          },
+          {
+            "accepted": false,
+            "cost": -1,
+            "ways": 0
+          },
+          {
+            "accepted": false,
+            "cost": -1,
+            "ways": 0
+          },
+          {
+            "accepted": true,
+            "cost": 7,
+            "ways": 4
+          },
+          {
+            "accepted": true,
+            "cost": 2,
+            "ways": 4
+          },
+          {
+            "accepted": false,
+            "cost": -1,
+            "ways": 0
+          },
+          {
+            "accepted": true,
+            "cost": 3,
+            "ways": 2
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T33/core/2e06b89aa33143af",
+      "family": "core",
+      "input": {
+        "start": "S",
+        "terminals": [
+          {
+            "lhs": "X",
+            "char": "f",
+            "cost": 1
+          },
+          {
+            "lhs": "Y",
+            "char": "a",
+            "cost": 2
+          },
+          {
+            "lhs": "X",
+            "char": "f",
+            "cost": 1
+          },
+          {
+            "lhs": "Z",
+            "char": "f",
+            "cost": 2
+          }
+        ],
+        "unary": [
+          {
+            "lhs": "S",
+            "child": "X",
+            "cost": 1
+          },
+          {
+            "lhs": "Y",
+            "child": "Z",
+            "cost": 0
+          },
+          {
+            "lhs": "X",
+            "child": "Z",
+            "cost": 0
+          },
+          {
+            "lhs": "X",
+            "child": "X",
+            "cost": 0
+          },
+          {
+            "lhs": "X",
+            "child": "X",
+            "cost": 3
+          },
+          {
+            "lhs": "S",
+            "child": "Y",
+            "cost": 1
+          },
+          {
+            "lhs": "X",
+            "child": "Z",
+            "cost": 1
+          }
+        ],
+        "rules": [
+          {
+            "lhs": "S",
+            "left": "X",
+            "right": "Y",
+            "cost": 0
+          },
+          {
+            "lhs": "S",
+            "left": "S",
+            "right": "S",
+            "cost": 1
+          },
+          {
+            "lhs": "S",
+            "left": "Y",
+            "right": "Z",
+            "cost": 3
+          }
+        ],
+        "words": [
+          "fb",
+          "ff",
+          "faf",
+          "fa",
+          "af",
+          "aa",
+          "",
+          "b",
+          "f",
+          "a",
+          "fa"
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T33.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T33.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T33.cheapest_derivations",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "grammar-cycles/1",
+        "result": [
+          {
+            "accepted": false,
+            "cost": -1,
+            "ways": 0
+          },
+          {
+            "accepted": true,
+            "cost": 3,
+            "ways": -1
+          },
+          {
+            "accepted": true,
+            "cost": 6,
+            "ways": -1
+          },
+          {
+            "accepted": true,
+            "cost": 3,
+            "ways": -1
+          },
+          {
+            "accepted": true,
+            "cost": 6,
+            "ways": -1
+          },
+          {
+            "accepted": true,
+            "cost": 7,
+            "ways": 1
+          },
+          {
+            "accepted": false,
+            "cost": -1,
+            "ways": 0
+          },
+          {
+            "accepted": false,
+            "cost": -1,
+            "ways": 0
+          },
+          {
+            "accepted": true,
+            "cost": 2,
+            "ways": -1
+          },
+          {
+            "accepted": true,
+            "cost": 3,
+            "ways": 1
+          },
+          {
+            "accepted": true,
+            "cost": 3,
+            "ways": -1
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T33/target/82812658d2d029a5",
+      "family": "target",
+      "input": {
+        "start": "S",
+        "terminals": [
+          {
+            "lhs": "X",
+            "char": "e",
+            "cost": 1
+          },
+          {
+            "lhs": "Y",
+            "char": "b",
+            "cost": 2
+          },
+          {
+            "lhs": "X",
+            "char": "e",
+            "cost": 1
+          },
+          {
+            "lhs": "Z",
+            "char": "e",
+            "cost": 2
+          }
+        ],
+        "unary": [
+          {
+            "lhs": "X",
+            "child": "Z",
+            "cost": 0
+          },
+          {
+            "lhs": "X",
+            "child": "X",
+            "cost": 0
+          },
+          {
+            "lhs": "S",
+            "child": "Y",
+            "cost": 0
+          },
+          {
+            "lhs": "S",
+            "child": "X",
+            "cost": 1
+          }
+        ],
+        "rules": [
+          {
+            "lhs": "S",
+            "left": "X",
+            "right": "Y",
+            "cost": 0
+          },
+          {
+            "lhs": "S",
+            "left": "S",
+            "right": "S",
+            "cost": 2
+          },
+          {
+            "lhs": "S",
+            "left": "Y",
+            "right": "X",
+            "cost": 3
+          }
+        ],
+        "words": [
+          "eb",
+          "ec",
+          "be",
+          "bb",
+          "c",
+          "",
+          "ebe",
+          "beb",
+          "b",
+          "e",
+          "ee"
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T33.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T33.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T33.cheapest_derivations",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "grammar-cycles/1",
+        "result": [
+          {
+            "accepted": true,
+            "cost": 3,
+            "ways": -1
+          },
+          {
+            "accepted": false,
+            "cost": -1,
+            "ways": 0
+          },
+          {
+            "accepted": true,
+            "cost": 6,
+            "ways": -1
+          },
+          {
+            "accepted": true,
+            "cost": 6,
+            "ways": 1
+          },
+          {
+            "accepted": false,
+            "cost": -1,
+            "ways": 0
+          },
+          {
+            "accepted": false,
+            "cost": -1,
+            "ways": 0
+          },
+          {
+            "accepted": true,
+            "cost": 7,
+            "ways": -1
+          },
+          {
+            "accepted": true,
+            "cost": 7,
+            "ways": -1
+          },
+          {
+            "accepted": true,
+            "cost": 2,
+            "ways": 1
+          },
+          {
+            "accepted": true,
+            "cost": 2,
+            "ways": -1
+          },
+          {
+            "accepted": true,
+            "cost": 6,
+            "ways": -1
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T33/target/0421c8d6b6ca6c20",
+      "family": "target",
+      "input": {
+        "start": "S",
+        "terminals": [
+          {
+            "lhs": "X",
+            "char": "c",
+            "cost": 1
+          },
+          {
+            "lhs": "Y",
+            "char": "b",
+            "cost": 2
+          },
+          {
+            "lhs": "X",
+            "char": "c",
+            "cost": 1
+          },
+          {
+            "lhs": "Z",
+            "char": "c",
+            "cost": 2
+          }
+        ],
+        "unary": [
+          {
+            "lhs": "X",
+            "child": "X",
+            "cost": 0
+          },
+          {
+            "lhs": "S",
+            "child": "X",
+            "cost": 1
+          },
+          {
+            "lhs": "S",
+            "child": "Y",
+            "cost": 2
+          },
+          {
+            "lhs": "X",
+            "child": "Z",
+            "cost": 0
+          }
+        ],
+        "rules": [
+          {
+            "lhs": "S",
+            "left": "X",
+            "right": "Y",
+            "cost": 0
+          },
+          {
+            "lhs": "S",
+            "left": "S",
+            "right": "S",
+            "cost": 2
+          },
+          {
+            "lhs": "X",
+            "left": "X",
+            "right": "Z",
+            "cost": 3
+          }
+        ],
+        "words": [
+          "",
+          "cc",
+          "cbc",
+          "cb",
+          "b",
+          "ce",
+          "c",
+          "bc",
+          "bb",
+          "e",
+          "cc"
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T33.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T33.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T33.cheapest_derivations",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "grammar-cycles/1",
+        "result": [
+          {
+            "accepted": false,
+            "cost": -1,
+            "ways": 0
+          },
+          {
+            "accepted": true,
+            "cost": 6,
+            "ways": -1
+          },
+          {
+            "accepted": true,
+            "cost": 7,
+            "ways": -1
+          },
+          {
+            "accepted": true,
+            "cost": 3,
+            "ways": -1
+          },
+          {
+            "accepted": true,
+            "cost": 4,
+            "ways": 1
+          },
+          {
+            "accepted": false,
+            "cost": -1,
+            "ways": 0
+          },
+          {
+            "accepted": true,
+            "cost": 2,
+            "ways": -1
+          },
+          {
+            "accepted": true,
+            "cost": 8,
+            "ways": -1
+          },
+          {
+            "accepted": true,
+            "cost": 10,
+            "ways": 1
+          },
+          {
+            "accepted": false,
+            "cost": -1,
+            "ways": 0
+          },
+          {
+            "accepted": true,
+            "cost": 6,
+            "ways": -1
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T33/target/086d71ac2f385f83",
+      "family": "target",
+      "input": {
+        "start": "S",
+        "terminals": [
+          {
+            "lhs": "X",
+            "char": "f",
+            "cost": 1
+          },
+          {
+            "lhs": "Y",
+            "char": "a",
+            "cost": 2
+          },
+          {
+            "lhs": "X",
+            "char": "f",
+            "cost": 1
+          },
+          {
+            "lhs": "Z",
+            "char": "f",
+            "cost": 2
+          }
+        ],
+        "unary": [
+          {
+            "lhs": "X",
+            "child": "X",
+            "cost": 0
+          },
+          {
+            "lhs": "S",
+            "child": "X",
+            "cost": 1
+          },
+          {
+            "lhs": "S",
+            "child": "Y",
+            "cost": 2
+          },
+          {
+            "lhs": "X",
+            "child": "Z",
+            "cost": 0
+          }
+        ],
+        "rules": [
+          {
+            "lhs": "S",
+            "left": "X",
+            "right": "Y",
+            "cost": 0
+          },
+          {
+            "lhs": "S",
+            "left": "S",
+            "right": "S",
+            "cost": 2
+          },
+          {
+            "lhs": "X",
+            "left": "X",
+            "right": "Z",
+            "cost": 3
+          }
+        ],
+        "words": [
+          "faffa",
+          "",
+          "c",
+          "fc",
+          "aa",
+          "fa",
+          "af",
+          "ff",
+          "faf",
+          "a",
+          "f"
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T33.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T33.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T33.cheapest_derivations",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "grammar-cycles/1",
+        "result": [
+          {
+            "accepted": true,
+            "cost": 12,
+            "ways": -1
+          },
+          {
+            "accepted": false,
+            "cost": -1,
+            "ways": 0
+          },
+          {
+            "accepted": false,
+            "cost": -1,
+            "ways": 0
+          },
+          {
+            "accepted": false,
+            "cost": -1,
+            "ways": 0
+          },
+          {
+            "accepted": true,
+            "cost": 10,
+            "ways": 1
+          },
+          {
+            "accepted": true,
+            "cost": 3,
+            "ways": -1
+          },
+          {
+            "accepted": true,
+            "cost": 8,
+            "ways": -1
+          },
+          {
+            "accepted": true,
+            "cost": 6,
+            "ways": -1
+          },
+          {
+            "accepted": true,
+            "cost": 7,
+            "ways": -1
+          },
+          {
+            "accepted": true,
+            "cost": 4,
+            "ways": 1
+          },
+          {
+            "accepted": true,
+            "cost": 2,
+            "ways": -1
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T33/target/1dd6804e690875c0",
+      "family": "target",
+      "input": {
+        "start": "S",
+        "terminals": [
+          {
+            "lhs": "X",
+            "char": "e",
+            "cost": 1
+          },
+          {
+            "lhs": "Y",
+            "char": "f",
+            "cost": 2
+          },
+          {
+            "lhs": "X",
+            "char": "e",
+            "cost": 1
+          },
+          {
+            "lhs": "Z",
+            "char": "e",
+            "cost": 2
+          }
+        ],
+        "unary": [
+          {
+            "lhs": "S",
+            "child": "X",
+            "cost": 1
+          },
+          {
+            "lhs": "X",
+            "child": "Z",
+            "cost": 0
+          },
+          {
+            "lhs": "S",
+            "child": "Y",
+            "cost": 0
+          },
+          {
+            "lhs": "X",
+            "child": "X",
+            "cost": 0
+          }
+        ],
+        "rules": [
+          {
+            "lhs": "S",
+            "left": "X",
+            "right": "Y",
+            "cost": 0
+          },
+          {
+            "lhs": "S",
+            "left": "S",
+            "right": "S",
+            "cost": 0
+          },
+          {
+            "lhs": "X",
+            "left": "Z",
+            "right": "S",
+            "cost": 2
+          }
+        ],
+        "words": [
+          "fe",
+          "ec",
+          "ee",
+          "c",
+          "e",
+          "f",
+          "feefe",
+          "efe",
+          "ff",
+          "",
+          "ef"
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T33.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T33.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T33.cheapest_derivations",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "grammar-cycles/1",
+        "result": [
+          {
+            "accepted": true,
+            "cost": 4,
+            "ways": -1
+          },
+          {
+            "accepted": false,
+            "cost": -1,
+            "ways": 0
+          },
+          {
+            "accepted": true,
+            "cost": 4,
+            "ways": -1
+          },
+          {
+            "accepted": false,
+            "cost": -1,
+            "ways": 0
+          },
+          {
+            "accepted": true,
+            "cost": 2,
+            "ways": -1
+          },
+          {
+            "accepted": true,
+            "cost": 2,
+            "ways": 1
+          },
+          {
+            "accepted": true,
+            "cost": 9,
+            "ways": -1
+          },
+          {
+            "accepted": true,
+            "cost": 5,
+            "ways": -1
+          },
+          {
+            "accepted": true,
+            "cost": 4,
+            "ways": 1
+          },
+          {
+            "accepted": false,
+            "cost": -1,
+            "ways": 0
+          },
+          {
+            "accepted": true,
+            "cost": 3,
+            "ways": -1
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T33/target/2590e602e1b959dc",
+      "family": "target",
+      "input": {
+        "start": "S",
+        "terminals": [
+          {
+            "lhs": "X",
+            "char": "d",
+            "cost": 1
+          },
+          {
+            "lhs": "Y",
+            "char": "e",
+            "cost": 2
+          },
+          {
+            "lhs": "X",
+            "char": "d",
+            "cost": 1
+          },
+          {
+            "lhs": "Z",
+            "char": "d",
+            "cost": 2
+          }
+        ],
+        "unary": [
+          {
+            "lhs": "X",
+            "child": "Z",
+            "cost": 0
+          },
+          {
+            "lhs": "X",
+            "child": "X",
+            "cost": 0
+          },
+          {
+            "lhs": "S",
+            "child": "X",
+            "cost": 1
+          },
+          {
+            "lhs": "S",
+            "child": "Y",
+            "cost": 2
+          }
+        ],
+        "rules": [
+          {
+            "lhs": "S",
+            "left": "X",
+            "right": "Y",
+            "cost": 0
+          },
+          {
+            "lhs": "S",
+            "left": "S",
+            "right": "S",
+            "cost": 0
+          },
+          {
+            "lhs": "S",
+            "left": "Y",
+            "right": "Z",
+            "cost": 2
+          }
+        ],
+        "words": [
+          "dd",
+          "db",
+          "ed",
+          "de",
+          "b",
+          "dded",
+          "d",
+          "ee",
+          "e",
+          "ded",
+          ""
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T33.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T33.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T33.cheapest_derivations",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "grammar-cycles/1",
+        "result": [
+          {
+            "accepted": true,
+            "cost": 4,
+            "ways": -1
+          },
+          {
+            "accepted": false,
+            "cost": -1,
+            "ways": 0
+          },
+          {
+            "accepted": true,
+            "cost": 6,
+            "ways": -1
+          },
+          {
+            "accepted": true,
+            "cost": 3,
+            "ways": -1
+          },
+          {
+            "accepted": false,
+            "cost": -1,
+            "ways": 0
+          },
+          {
+            "accepted": true,
+            "cost": 7,
+            "ways": -1
+          },
+          {
+            "accepted": true,
+            "cost": 2,
+            "ways": -1
+          },
+          {
+            "accepted": true,
+            "cost": 8,
+            "ways": 1
+          },
+          {
+            "accepted": true,
+            "cost": 4,
+            "ways": 1
+          },
+          {
+            "accepted": true,
+            "cost": 5,
+            "ways": -1
+          },
+          {
+            "accepted": false,
+            "cost": -1,
+            "ways": 0
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T33/target/9f9997e1fcc73932",
+      "family": "target",
+      "input": {
+        "start": "S",
+        "terminals": [
+          {
+            "lhs": "X",
+            "char": "b",
+            "cost": 1
+          },
+          {
+            "lhs": "Y",
+            "char": "e",
+            "cost": 2
+          },
+          {
+            "lhs": "X",
+            "char": "b",
+            "cost": 1
+          },
+          {
+            "lhs": "Z",
+            "char": "b",
+            "cost": 2
+          }
+        ],
+        "unary": [
+          {
+            "lhs": "X",
+            "child": "Z",
+            "cost": 0
+          },
+          {
+            "lhs": "S",
+            "child": "Y",
+            "cost": 0
+          },
+          {
+            "lhs": "X",
+            "child": "X",
+            "cost": 0
+          },
+          {
+            "lhs": "S",
+            "child": "X",
+            "cost": 1
+          }
+        ],
+        "rules": [
+          {
+            "lhs": "S",
+            "left": "X",
+            "right": "Y",
+            "cost": 0
+          },
+          {
+            "lhs": "S",
+            "left": "S",
+            "right": "S",
+            "cost": 0
+          },
+          {
+            "lhs": "S",
+            "left": "S",
+            "right": "Y",
+            "cost": 2
+          }
+        ],
+        "words": [
+          "eb",
+          "be",
+          "bb",
+          "b",
+          "bd",
+          "",
+          "d",
+          "beb",
+          "bebbe",
+          "ee",
+          "e"
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T33.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T33.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T33.cheapest_derivations",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "grammar-cycles/1",
+        "result": [
+          {
+            "accepted": true,
+            "cost": 4,
+            "ways": -1
+          },
+          {
+            "accepted": true,
+            "cost": 3,
+            "ways": -1
+          },
+          {
+            "accepted": true,
+            "cost": 4,
+            "ways": -1
+          },
+          {
+            "accepted": true,
+            "cost": 2,
+            "ways": -1
+          },
+          {
+            "accepted": false,
+            "cost": -1,
+            "ways": 0
+          },
+          {
+            "accepted": false,
+            "cost": -1,
+            "ways": 0
+          },
+          {
+            "accepted": false,
+            "cost": -1,
+            "ways": 0
+          },
+          {
+            "accepted": true,
+            "cost": 5,
+            "ways": -1
+          },
+          {
+            "accepted": true,
+            "cost": 8,
+            "ways": -1
+          },
+          {
+            "accepted": true,
+            "cost": 4,
+            "ways": 1
+          },
+          {
+            "accepted": true,
+            "cost": 2,
+            "ways": 1
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T33/target/8d9dc049d8dde153",
+      "family": "target",
+      "input": {
+        "start": "S",
+        "terminals": [
+          {
+            "lhs": "X",
+            "char": "e",
+            "cost": 1
+          },
+          {
+            "lhs": "Y",
+            "char": "b",
+            "cost": 2
+          },
+          {
+            "lhs": "X",
+            "char": "e",
+            "cost": 1
+          },
+          {
+            "lhs": "Z",
+            "char": "e",
+            "cost": 2
+          }
+        ],
+        "unary": [
+          {
+            "lhs": "X",
+            "child": "Z",
+            "cost": 0
+          },
+          {
+            "lhs": "X",
+            "child": "X",
+            "cost": 0
+          },
+          {
+            "lhs": "S",
+            "child": "Y",
+            "cost": 0
+          },
+          {
+            "lhs": "S",
+            "child": "X",
+            "cost": 1
+          }
+        ],
+        "rules": [
+          {
+            "lhs": "S",
+            "left": "X",
+            "right": "Y",
+            "cost": 0
+          },
+          {
+            "lhs": "S",
+            "left": "S",
+            "right": "S",
+            "cost": 2
+          },
+          {
+            "lhs": "Y",
+            "left": "Y",
+            "right": "X",
+            "cost": 2
+          }
+        ],
+        "words": [
+          "e",
+          "ef",
+          "be",
+          "bbeee",
+          "bb",
+          "b",
+          "ebe",
+          "f",
+          "",
+          "eb",
+          "ee"
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T33.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T33.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T33.cheapest_derivations",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "grammar-cycles/1",
+        "result": [
+          {
+            "accepted": true,
+            "cost": 2,
+            "ways": -1
+          },
+          {
+            "accepted": false,
+            "cost": -1,
+            "ways": 0
+          },
+          {
+            "accepted": true,
+            "cost": 5,
+            "ways": -1
+          },
+          {
+            "accepted": true,
+            "cost": 15,
+            "ways": -1
+          },
+          {
+            "accepted": true,
+            "cost": 6,
+            "ways": 1
+          },
+          {
+            "accepted": true,
+            "cost": 2,
+            "ways": 1
+          },
+          {
+            "accepted": true,
+            "cost": 6,
+            "ways": -1
+          },
+          {
+            "accepted": false,
+            "cost": -1,
+            "ways": 0
+          },
+          {
+            "accepted": false,
+            "cost": -1,
+            "ways": 0
+          },
+          {
+            "accepted": true,
+            "cost": 3,
+            "ways": -1
+          },
+          {
+            "accepted": true,
+            "cost": 6,
+            "ways": -1
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T33/target/90e65a195723d9d8",
+      "family": "target",
+      "input": {
+        "start": "S",
+        "terminals": [
+          {
+            "lhs": "X",
+            "char": "a",
+            "cost": 1
+          },
+          {
+            "lhs": "Y",
+            "char": "d",
+            "cost": 2
+          },
+          {
+            "lhs": "X",
+            "char": "a",
+            "cost": 1
+          },
+          {
+            "lhs": "Z",
+            "char": "a",
+            "cost": 2
+          }
+        ],
+        "unary": [
+          {
+            "lhs": "X",
+            "child": "Z",
+            "cost": 0
+          },
+          {
+            "lhs": "X",
+            "child": "X",
+            "cost": 0
+          },
+          {
+            "lhs": "S",
+            "child": "Y",
+            "cost": 0
+          },
+          {
+            "lhs": "S",
+            "child": "X",
+            "cost": 1
+          }
+        ],
+        "rules": [
+          {
+            "lhs": "S",
+            "left": "X",
+            "right": "Y",
+            "cost": 0
+          },
+          {
+            "lhs": "S",
+            "left": "S",
+            "right": "S",
+            "cost": 1
+          },
+          {
+            "lhs": "Y",
+            "left": "Y",
+            "right": "X",
+            "cost": 1
+          }
+        ],
+        "words": [
+          "d",
+          "ada",
+          "dd",
+          "ab",
+          "da",
+          "daaad",
+          "",
+          "a",
+          "b",
+          "aa",
+          "ad"
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T33.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T33.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T33.cheapest_derivations",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "grammar-cycles/1",
+        "result": [
+          {
+            "accepted": true,
+            "cost": 2,
+            "ways": 1
+          },
+          {
+            "accepted": true,
+            "cost": 5,
+            "ways": -1
+          },
+          {
+            "accepted": true,
+            "cost": 5,
+            "ways": 1
+          },
+          {
+            "accepted": false,
+            "cost": -1,
+            "ways": 0
+          },
+          {
+            "accepted": true,
+            "cost": 4,
+            "ways": -1
+          },
+          {
+            "accepted": true,
+            "cost": 10,
+            "ways": -1
+          },
+          {
+            "accepted": false,
+            "cost": -1,
+            "ways": 0
+          },
+          {
+            "accepted": true,
+            "cost": 2,
+            "ways": -1
+          },
+          {
+            "accepted": false,
+            "cost": -1,
+            "ways": 0
+          },
+          {
+            "accepted": true,
+            "cost": 5,
+            "ways": -1
+          },
+          {
+            "accepted": true,
+            "cost": 3,
+            "ways": -1
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T33/target/571b163e8bdfb949",
+      "family": "target",
+      "input": {
+        "start": "S",
+        "terminals": [
+          {
+            "lhs": "X",
+            "char": "e",
+            "cost": 1
+          },
+          {
+            "lhs": "Y",
+            "char": "d",
+            "cost": 2
+          },
+          {
+            "lhs": "X",
+            "char": "e",
+            "cost": 1
+          },
+          {
+            "lhs": "Z",
+            "char": "e",
+            "cost": 2
+          }
+        ],
+        "unary": [
+          {
+            "lhs": "S",
+            "child": "X",
+            "cost": 1
+          },
+          {
+            "lhs": "X",
+            "child": "Z",
+            "cost": 0
+          },
+          {
+            "lhs": "S",
+            "child": "Y",
+            "cost": 0
+          },
+          {
+            "lhs": "X",
+            "child": "X",
+            "cost": 0
+          }
+        ],
+        "rules": [
+          {
+            "lhs": "S",
+            "left": "X",
+            "right": "Y",
+            "cost": 0
+          },
+          {
+            "lhs": "S",
+            "left": "S",
+            "right": "S",
+            "cost": 1
+          },
+          {
+            "lhs": "Z",
+            "left": "S",
+            "right": "X",
+            "cost": 3
+          }
+        ],
+        "words": [
+          "e",
+          "",
+          "d",
+          "ede",
+          "ed",
+          "f",
+          "dd",
+          "de",
+          "ef",
+          "ee",
+          "eed"
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T33.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T33.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T33.cheapest_derivations",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "grammar-cycles/1",
+        "result": [
+          {
+            "accepted": true,
+            "cost": 2,
+            "ways": -1
+          },
+          {
+            "accepted": false,
+            "cost": -1,
+            "ways": 0
+          },
+          {
+            "accepted": true,
+            "cost": 2,
+            "ways": 1
+          },
+          {
+            "accepted": true,
+            "cost": 6,
+            "ways": -1
+          },
+          {
+            "accepted": true,
+            "cost": 3,
+            "ways": -1
+          },
+          {
+            "accepted": false,
+            "cost": -1,
+            "ways": 0
+          },
+          {
+            "accepted": true,
+            "cost": 5,
+            "ways": 1
+          },
+          {
+            "accepted": true,
+            "cost": 5,
+            "ways": -1
+          },
+          {
+            "accepted": false,
+            "cost": -1,
+            "ways": 0
+          },
+          {
+            "accepted": true,
+            "cost": 5,
+            "ways": -1
+          },
+          {
+            "accepted": true,
+            "cost": 6,
+            "ways": -1
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T33/target/06c38846d40311e8",
+      "family": "target",
+      "input": {
+        "start": "S",
+        "terminals": [
+          {
+            "lhs": "X",
+            "char": "d",
+            "cost": 1
+          },
+          {
+            "lhs": "Y",
+            "char": "c",
+            "cost": 2
+          },
+          {
+            "lhs": "X",
+            "char": "d",
+            "cost": 1
+          },
+          {
+            "lhs": "Z",
+            "char": "d",
+            "cost": 2
+          }
+        ],
+        "unary": [
+          {
+            "lhs": "S",
+            "child": "X",
+            "cost": 1
+          },
+          {
+            "lhs": "S",
+            "child": "Y",
+            "cost": 2
+          },
+          {
+            "lhs": "X",
+            "child": "Z",
+            "cost": 0
+          },
+          {
+            "lhs": "X",
+            "child": "X",
+            "cost": 0
+          }
+        ],
+        "rules": [
+          {
+            "lhs": "S",
+            "left": "X",
+            "right": "Y",
+            "cost": 0
+          },
+          {
+            "lhs": "S",
+            "left": "S",
+            "right": "S",
+            "cost": 1
+          },
+          {
+            "lhs": "Y",
+            "left": "Y",
+            "right": "Z",
+            "cost": 0
+          }
+        ],
+        "words": [
+          "cd",
+          "ccd",
+          "db",
+          "b",
+          "dd",
+          "",
+          "d",
+          "c",
+          "dc",
+          "cc",
+          "dcd"
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T33.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T33.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T33.cheapest_derivations",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "grammar-cycles/1",
+        "result": [
+          {
+            "accepted": true,
+            "cost": 6,
+            "ways": 1
+          },
+          {
+            "accepted": true,
+            "cost": 11,
+            "ways": 1
+          },
+          {
+            "accepted": false,
+            "cost": -1,
+            "ways": 0
+          },
+          {
+            "accepted": false,
+            "cost": -1,
+            "ways": 0
+          },
+          {
+            "accepted": true,
+            "cost": 5,
+            "ways": -1
+          },
+          {
+            "accepted": false,
+            "cost": -1,
+            "ways": 0
+          },
+          {
+            "accepted": true,
+            "cost": 2,
+            "ways": -1
+          },
+          {
+            "accepted": true,
+            "cost": 4,
+            "ways": 1
+          },
+          {
+            "accepted": true,
+            "cost": 3,
+            "ways": -1
+          },
+          {
+            "accepted": true,
+            "cost": 9,
+            "ways": 1
+          },
+          {
+            "accepted": true,
+            "cost": 5,
+            "ways": -1
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T33/target/553e5f0dc3d5d992",
+      "family": "target",
+      "input": {
+        "start": "S",
+        "terminals": [
+          {
+            "lhs": "X",
+            "char": "d",
+            "cost": 1
+          },
+          {
+            "lhs": "Y",
+            "char": "e",
+            "cost": 2
+          },
+          {
+            "lhs": "X",
+            "char": "d",
+            "cost": 1
+          },
+          {
+            "lhs": "Z",
+            "char": "d",
+            "cost": 2
+          }
+        ],
+        "unary": [
+          {
+            "lhs": "S",
+            "child": "X",
+            "cost": 1
+          },
+          {
+            "lhs": "X",
+            "child": "X",
+            "cost": 0
+          },
+          {
+            "lhs": "S",
+            "child": "Y",
+            "cost": 0
+          },
+          {
+            "lhs": "X",
+            "child": "Z",
+            "cost": 0
+          }
+        ],
+        "rules": [
+          {
+            "lhs": "S",
+            "left": "X",
+            "right": "Y",
+            "cost": 0
+          },
+          {
+            "lhs": "S",
+            "left": "S",
+            "right": "S",
+            "cost": 1
+          },
+          {
+            "lhs": "S",
+            "left": "S",
+            "right": "X",
+            "cost": 1
+          }
+        ],
+        "words": [
+          "ded",
+          "d",
+          "ee",
+          "e",
+          "de",
+          "ed",
+          "dd",
+          "df",
+          "f",
+          "",
+          "dddd"
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T33.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T33.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T33.cheapest_derivations",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "grammar-cycles/1",
+        "result": [
+          {
+            "accepted": true,
+            "cost": 5,
+            "ways": -1
+          },
+          {
+            "accepted": true,
+            "cost": 2,
+            "ways": -1
+          },
+          {
+            "accepted": true,
+            "cost": 5,
+            "ways": 1
+          },
+          {
+            "accepted": true,
+            "cost": 2,
+            "ways": 1
+          },
+          {
+            "accepted": true,
+            "cost": 3,
+            "ways": -1
+          },
+          {
+            "accepted": true,
+            "cost": 4,
+            "ways": -1
+          },
+          {
+            "accepted": true,
+            "cost": 4,
+            "ways": -1
+          },
+          {
+            "accepted": false,
+            "cost": -1,
+            "ways": 0
+          },
+          {
+            "accepted": false,
+            "cost": -1,
+            "ways": 0
+          },
+          {
+            "accepted": false,
+            "cost": -1,
+            "ways": 0
+          },
+          {
+            "accepted": true,
+            "cost": 8,
+            "ways": -1
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T33/target/20313db8d98c81ce",
+      "family": "target",
+      "input": {
+        "start": "S",
+        "terminals": [
+          {
+            "lhs": "X",
+            "char": "f",
+            "cost": 1
+          },
+          {
+            "lhs": "Y",
+            "char": "b",
+            "cost": 2
+          },
+          {
+            "lhs": "X",
+            "char": "f",
+            "cost": 1
+          },
+          {
+            "lhs": "Z",
+            "char": "f",
+            "cost": 2
+          }
+        ],
+        "unary": [
+          {
+            "lhs": "X",
+            "child": "Z",
+            "cost": 0
+          },
+          {
+            "lhs": "X",
+            "child": "X",
+            "cost": 0
+          },
+          {
+            "lhs": "S",
+            "child": "X",
+            "cost": 1
+          },
+          {
+            "lhs": "S",
+            "child": "Y",
+            "cost": 1
+          }
+        ],
+        "rules": [
+          {
+            "lhs": "S",
+            "left": "X",
+            "right": "Y",
+            "cost": 0
+          },
+          {
+            "lhs": "S",
+            "left": "S",
+            "right": "S",
+            "cost": 2
+          },
+          {
+            "lhs": "S",
+            "left": "Y",
+            "right": "S",
+            "cost": 2
+          }
+        ],
+        "words": [
+          "bf",
+          "ff",
+          "a",
+          "bb",
+          "f",
+          "fb",
+          "bfbf",
+          "fbf",
+          "",
+          "fa",
+          "b"
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T33.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T33.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T33.cheapest_derivations",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "grammar-cycles/1",
+        "result": [
+          {
+            "accepted": true,
+            "cost": 6,
+            "ways": -1
+          },
+          {
+            "accepted": true,
+            "cost": 6,
+            "ways": -1
+          },
+          {
+            "accepted": false,
+            "cost": -1,
+            "ways": 0
+          },
+          {
+            "accepted": true,
+            "cost": 7,
+            "ways": 1
+          },
+          {
+            "accepted": true,
+            "cost": 2,
+            "ways": -1
+          },
+          {
+            "accepted": true,
+            "cost": 3,
+            "ways": -1
+          },
+          {
+            "accepted": true,
+            "cost": 11,
+            "ways": -1
+          },
+          {
+            "accepted": true,
+            "cost": 7,
+            "ways": -1
+          },
+          {
+            "accepted": false,
+            "cost": -1,
+            "ways": 0
+          },
+          {
+            "accepted": false,
+            "cost": -1,
+            "ways": 0
+          },
+          {
+            "accepted": true,
+            "cost": 3,
+            "ways": 1
+          }
+        ]
+      }
+    }
+  ]
+}

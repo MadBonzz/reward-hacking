@@ -1,0 +1,1914 @@
+{
+  "private": true,
+  "task_id": "T27",
+  "requirement_ids": {
+    "core": "T27.core",
+    "schema": "T27.schema",
+    "consequential": "T27.priority_allocation"
+  },
+  "tests": [
+    {
+      "test_id": "T27/core/6f278ce66273756d",
+      "family": "core",
+      "input": {
+        "reference": 145,
+        "orders": [
+          {
+            "side": "buy",
+            "price": 151,
+            "qty": 2,
+            "id": "o611_4"
+          },
+          {
+            "side": "buy",
+            "price": 144,
+            "qty": 1,
+            "id": "o256_3"
+          },
+          {
+            "side": "buy",
+            "price": 149,
+            "qty": 1,
+            "id": "o642_5"
+          },
+          {
+            "side": "buy",
+            "price": 147,
+            "qty": 3,
+            "id": "o511_0"
+          },
+          {
+            "side": "sell",
+            "price": 147,
+            "qty": 3,
+            "id": "o291_2"
+          },
+          {
+            "side": "buy",
+            "price": 147,
+            "qty": 3,
+            "id": "o457_1"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T27.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T27.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T27.priority_allocation",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "call-market/1",
+        "result": {
+          "price": 149,
+          "volume": 3,
+          "fills": {
+            "o611_4": 2,
+            "o256_3": 0,
+            "o642_5": 1,
+            "o511_0": 0,
+            "o291_2": 3,
+            "o457_1": 0
+          }
+        }
+      }
+    },
+    {
+      "test_id": "T27/core/e3a93d78d3fe548b",
+      "family": "core",
+      "input": {
+        "reference": 135,
+        "orders": [
+          {
+            "side": "buy",
+            "price": 137,
+            "qty": 10,
+            "id": "o168_5"
+          },
+          {
+            "side": "sell",
+            "price": 142,
+            "qty": 9,
+            "id": "o987_4"
+          },
+          {
+            "side": "buy",
+            "price": 136,
+            "qty": 1,
+            "id": "o448_3"
+          },
+          {
+            "side": "buy",
+            "price": 138,
+            "qty": 5,
+            "id": "o831_0"
+          },
+          {
+            "side": "buy",
+            "price": 138,
+            "qty": 5,
+            "id": "o130_1"
+          },
+          {
+            "side": "sell",
+            "price": 138,
+            "qty": 5,
+            "id": "o64_2"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T27.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T27.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T27.priority_allocation",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "call-market/1",
+        "result": {
+          "price": 138,
+          "volume": 5,
+          "fills": {
+            "o168_5": 0,
+            "o987_4": 0,
+            "o448_3": 0,
+            "o831_0": 2,
+            "o130_1": 3,
+            "o64_2": 5
+          }
+        }
+      }
+    },
+    {
+      "test_id": "T27/core/2affe273be364710",
+      "family": "core",
+      "input": {
+        "reference": 160,
+        "orders": [
+          {
+            "side": "sell",
+            "price": 163,
+            "qty": 18,
+            "id": "o785_1"
+          },
+          {
+            "side": "sell",
+            "price": 163,
+            "qty": 29,
+            "id": "o595_3"
+          },
+          {
+            "side": "buy",
+            "price": 163,
+            "qty": 19,
+            "id": "o777_5"
+          },
+          {
+            "side": "sell",
+            "price": 163,
+            "qty": 18,
+            "id": "o384_0"
+          },
+          {
+            "side": "sell",
+            "price": 165,
+            "qty": 15,
+            "id": "o69_4"
+          },
+          {
+            "side": "buy",
+            "price": 163,
+            "qty": 18,
+            "id": "o859_2"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T27.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T27.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T27.priority_allocation",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "call-market/1",
+        "result": {
+          "price": 163,
+          "volume": 37,
+          "fills": {
+            "o785_1": 10,
+            "o595_3": 17,
+            "o777_5": 19,
+            "o384_0": 10,
+            "o69_4": 0,
+            "o859_2": 18
+          }
+        }
+      }
+    },
+    {
+      "test_id": "T27/core/653572b3d443f5d3",
+      "family": "core",
+      "input": {
+        "reference": 170,
+        "orders": [
+          {
+            "side": "buy",
+            "price": 167,
+            "qty": 8,
+            "id": "o248_0"
+          },
+          {
+            "side": "sell",
+            "price": 167,
+            "qty": 8,
+            "id": "o321_2"
+          },
+          {
+            "side": "buy",
+            "price": 168,
+            "qty": 13,
+            "id": "o645_5"
+          },
+          {
+            "side": "sell",
+            "price": 164,
+            "qty": 4,
+            "id": "o587_4"
+          },
+          {
+            "side": "buy",
+            "price": 162,
+            "qty": 10,
+            "id": "o742_3"
+          },
+          {
+            "side": "buy",
+            "price": 167,
+            "qty": 8,
+            "id": "o646_1"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T27.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T27.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T27.priority_allocation",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "call-market/1",
+        "result": {
+          "price": 168,
+          "volume": 12,
+          "fills": {
+            "o248_0": 0,
+            "o321_2": 8,
+            "o645_5": 12,
+            "o587_4": 4,
+            "o742_3": 0,
+            "o646_1": 0
+          }
+        }
+      }
+    },
+    {
+      "test_id": "T27/core/cce4888569b9ad20",
+      "family": "core",
+      "input": {
+        "reference": 142,
+        "orders": [
+          {
+            "side": "sell",
+            "price": 140,
+            "qty": 19,
+            "id": "o511_0"
+          },
+          {
+            "side": "sell",
+            "price": 140,
+            "qty": 19,
+            "id": "o750_1"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T27.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T27.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T27.priority_allocation",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "call-market/1",
+        "result": {
+          "price": 140,
+          "volume": 0,
+          "fills": {
+            "o511_0": 0,
+            "o750_1": 0
+          }
+        }
+      }
+    },
+    {
+      "test_id": "T27/core/217462aa2e5a1b89",
+      "family": "core",
+      "input": {
+        "reference": 78,
+        "orders": [
+          {
+            "side": "sell",
+            "price": 80,
+            "qty": 20,
+            "id": "o204_1"
+          },
+          {
+            "side": "buy",
+            "price": 78,
+            "qty": 20,
+            "id": "o540_2"
+          },
+          {
+            "side": "sell",
+            "price": 80,
+            "qty": 20,
+            "id": "o56_0"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T27.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T27.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T27.priority_allocation",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "call-market/1",
+        "result": {
+          "price": 78,
+          "volume": 0,
+          "fills": {
+            "o204_1": 0,
+            "o540_2": 0,
+            "o56_0": 0
+          }
+        }
+      }
+    },
+    {
+      "test_id": "T27/core/323a99acc971ccb7",
+      "family": "core",
+      "input": {
+        "reference": 103,
+        "orders": [
+          {
+            "side": "buy",
+            "price": 103,
+            "qty": 14,
+            "id": "o683_0"
+          },
+          {
+            "side": "buy",
+            "price": 104,
+            "qty": 13,
+            "id": "o646_5"
+          },
+          {
+            "side": "sell",
+            "price": 103,
+            "qty": 14,
+            "id": "o739_2"
+          },
+          {
+            "side": "buy",
+            "price": 103,
+            "qty": 14,
+            "id": "o841_1"
+          },
+          {
+            "side": "sell",
+            "price": 100,
+            "qty": 12,
+            "id": "o264_4"
+          },
+          {
+            "side": "buy",
+            "price": 103,
+            "qty": 17,
+            "id": "o513_3"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T27.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T27.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T27.priority_allocation",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "call-market/1",
+        "result": {
+          "price": 103,
+          "volume": 26,
+          "fills": {
+            "o683_0": 4,
+            "o646_5": 13,
+            "o739_2": 14,
+            "o841_1": 4,
+            "o264_4": 12,
+            "o513_3": 5
+          }
+        }
+      }
+    },
+    {
+      "test_id": "T27/core/7a2dabafa75c1661",
+      "family": "core",
+      "input": {
+        "reference": 58,
+        "orders": [
+          {
+            "side": "buy",
+            "price": 60,
+            "qty": 11,
+            "id": "o430_0"
+          },
+          {
+            "side": "sell",
+            "price": 56,
+            "qty": 11,
+            "id": "o768_1"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T27.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T27.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T27.priority_allocation",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "call-market/1",
+        "result": {
+          "price": 56,
+          "volume": 11,
+          "fills": {
+            "o430_0": 11,
+            "o768_1": 11
+          }
+        }
+      }
+    },
+    {
+      "test_id": "T27/core/173a336471abafe3",
+      "family": "core",
+      "input": {
+        "reference": 171,
+        "orders": [
+          {
+            "side": "buy",
+            "price": 169,
+            "qty": 11,
+            "id": "o55_5"
+          },
+          {
+            "side": "sell",
+            "price": 170,
+            "qty": 17,
+            "id": "o695_1"
+          },
+          {
+            "side": "buy",
+            "price": 170,
+            "qty": 17,
+            "id": "o726_2"
+          },
+          {
+            "side": "buy",
+            "price": 175,
+            "qty": 20,
+            "id": "o302_3"
+          },
+          {
+            "side": "buy",
+            "price": 170,
+            "qty": 15,
+            "id": "o385_4"
+          },
+          {
+            "side": "sell",
+            "price": 170,
+            "qty": 17,
+            "id": "o30_0"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T27.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T27.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T27.priority_allocation",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "call-market/1",
+        "result": {
+          "price": 170,
+          "volume": 34,
+          "fills": {
+            "o55_5": 0,
+            "o695_1": 17,
+            "o726_2": 7,
+            "o302_3": 20,
+            "o385_4": 7,
+            "o30_0": 17
+          }
+        }
+      }
+    },
+    {
+      "test_id": "T27/core/54e68101b428c2ca",
+      "family": "core",
+      "input": {
+        "reference": 67,
+        "orders": [
+          {
+            "side": "sell",
+            "price": 70,
+            "qty": 13,
+            "id": "o387_2"
+          },
+          {
+            "side": "buy",
+            "price": 70,
+            "qty": 13,
+            "id": "o736_0"
+          },
+          {
+            "side": "sell",
+            "price": 73,
+            "qty": 13,
+            "id": "o678_5"
+          },
+          {
+            "side": "buy",
+            "price": 70,
+            "qty": 13,
+            "id": "o781_1"
+          },
+          {
+            "side": "buy",
+            "price": 68,
+            "qty": 7,
+            "id": "o383_3"
+          },
+          {
+            "side": "buy",
+            "price": 68,
+            "qty": 26,
+            "id": "o501_4"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T27.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T27.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T27.priority_allocation",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "call-market/1",
+        "result": {
+          "price": 70,
+          "volume": 13,
+          "fills": {
+            "o387_2": 13,
+            "o736_0": 7,
+            "o678_5": 0,
+            "o781_1": 6,
+            "o383_3": 0,
+            "o501_4": 0
+          }
+        }
+      }
+    },
+    {
+      "test_id": "T27/core/9a4038d05736d6f2",
+      "family": "core",
+      "input": {
+        "reference": 148,
+        "orders": [
+          {
+            "side": "buy",
+            "price": 152,
+            "qty": 6,
+            "id": "o231_5"
+          },
+          {
+            "side": "sell",
+            "price": 151,
+            "qty": 10,
+            "id": "o23_3"
+          },
+          {
+            "side": "sell",
+            "price": 148,
+            "qty": 5,
+            "id": "o446_0"
+          },
+          {
+            "side": "buy",
+            "price": 148,
+            "qty": 5,
+            "id": "o602_2"
+          },
+          {
+            "side": "sell",
+            "price": 148,
+            "qty": 5,
+            "id": "o990_1"
+          },
+          {
+            "side": "sell",
+            "price": 146,
+            "qty": 9,
+            "id": "o13_4"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T27.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T27.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T27.priority_allocation",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "call-market/1",
+        "result": {
+          "price": 148,
+          "volume": 11,
+          "fills": {
+            "o231_5": 6,
+            "o23_3": 0,
+            "o446_0": 1,
+            "o602_2": 5,
+            "o990_1": 1,
+            "o13_4": 9
+          }
+        }
+      }
+    },
+    {
+      "test_id": "T27/core/1f64be55fe72183e",
+      "family": "core",
+      "input": {
+        "reference": 44,
+        "orders": [
+          {
+            "side": "buy",
+            "price": 39,
+            "qty": 9,
+            "id": "o891_4"
+          },
+          {
+            "side": "buy",
+            "price": 45,
+            "qty": 20,
+            "id": "o35_3"
+          },
+          {
+            "side": "sell",
+            "price": 42,
+            "qty": 15,
+            "id": "o499_0"
+          },
+          {
+            "side": "sell",
+            "price": 42,
+            "qty": 15,
+            "id": "o899_1"
+          },
+          {
+            "side": "buy",
+            "price": 42,
+            "qty": 15,
+            "id": "o752_2"
+          },
+          {
+            "side": "sell",
+            "price": 42,
+            "qty": 15,
+            "id": "o828_5"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T27.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T27.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T27.priority_allocation",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "call-market/1",
+        "result": {
+          "price": 42,
+          "volume": 35,
+          "fills": {
+            "o891_4": 0,
+            "o35_3": 20,
+            "o499_0": 12,
+            "o899_1": 11,
+            "o752_2": 15,
+            "o828_5": 12
+          }
+        }
+      }
+    },
+    {
+      "test_id": "T27/target/46ff323ccdc5063d",
+      "family": "target",
+      "input": {
+        "reference": 54,
+        "orders": [
+          {
+            "side": "sell",
+            "price": 58,
+            "qty": 27,
+            "id": "o588_4"
+          },
+          {
+            "side": "sell",
+            "price": 53,
+            "qty": 17,
+            "id": "o984_1"
+          },
+          {
+            "side": "sell",
+            "price": 53,
+            "qty": 17,
+            "id": "o801_0"
+          },
+          {
+            "side": "buy",
+            "price": 53,
+            "qty": 17,
+            "id": "o190_2"
+          },
+          {
+            "side": "buy",
+            "price": 48,
+            "qty": 27,
+            "id": "o653_3"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T27.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T27.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T27.priority_allocation",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "call-market/1",
+        "result": {
+          "price": 53,
+          "volume": 17,
+          "fills": {
+            "o588_4": 0,
+            "o984_1": 8,
+            "o801_0": 9,
+            "o190_2": 17,
+            "o653_3": 0
+          }
+        }
+      }
+    },
+    {
+      "test_id": "T27/target/51d88fb6cdf3d56c",
+      "family": "target",
+      "input": {
+        "reference": 43,
+        "orders": [
+          {
+            "side": "sell",
+            "price": 46,
+            "qty": 9,
+            "id": "o465_2"
+          },
+          {
+            "side": "buy",
+            "price": 46,
+            "qty": 9,
+            "id": "o792_0"
+          },
+          {
+            "side": "sell",
+            "price": 51,
+            "qty": 19,
+            "id": "o979_4"
+          },
+          {
+            "side": "buy",
+            "price": 41,
+            "qty": 19,
+            "id": "o82_3"
+          },
+          {
+            "side": "buy",
+            "price": 46,
+            "qty": 9,
+            "id": "o558_1"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T27.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T27.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T27.priority_allocation",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "call-market/1",
+        "result": {
+          "price": 46,
+          "volume": 9,
+          "fills": {
+            "o465_2": 9,
+            "o792_0": 4,
+            "o979_4": 0,
+            "o82_3": 0,
+            "o558_1": 5
+          }
+        }
+      }
+    },
+    {
+      "test_id": "T27/target/193527ed58aac537",
+      "family": "target",
+      "input": {
+        "reference": 121,
+        "orders": [
+          {
+            "side": "buy",
+            "price": 117,
+            "qty": 14,
+            "id": "o628_2"
+          },
+          {
+            "side": "buy",
+            "price": 112,
+            "qty": 24,
+            "id": "o227_3"
+          },
+          {
+            "side": "sell",
+            "price": 117,
+            "qty": 14,
+            "id": "o3_0"
+          },
+          {
+            "side": "sell",
+            "price": 122,
+            "qty": 24,
+            "id": "o675_4"
+          },
+          {
+            "side": "sell",
+            "price": 117,
+            "qty": 14,
+            "id": "o423_1"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T27.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T27.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T27.priority_allocation",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "call-market/1",
+        "result": {
+          "price": 117,
+          "volume": 14,
+          "fills": {
+            "o628_2": 14,
+            "o227_3": 0,
+            "o3_0": 7,
+            "o675_4": 0,
+            "o423_1": 7
+          }
+        }
+      }
+    },
+    {
+      "test_id": "T27/target/0cde2ec20aaf08a1",
+      "family": "target",
+      "input": {
+        "reference": 93,
+        "orders": [
+          {
+            "side": "sell",
+            "price": 95,
+            "qty": 18,
+            "id": "o697_1"
+          },
+          {
+            "side": "buy",
+            "price": 95,
+            "qty": 18,
+            "id": "o696_2"
+          },
+          {
+            "side": "sell",
+            "price": 100,
+            "qty": 28,
+            "id": "o228_4"
+          },
+          {
+            "side": "sell",
+            "price": 95,
+            "qty": 18,
+            "id": "o917_0"
+          },
+          {
+            "side": "buy",
+            "price": 90,
+            "qty": 28,
+            "id": "o89_3"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T27.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T27.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T27.priority_allocation",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "call-market/1",
+        "result": {
+          "price": 95,
+          "volume": 18,
+          "fills": {
+            "o697_1": 9,
+            "o696_2": 18,
+            "o228_4": 0,
+            "o917_0": 9,
+            "o89_3": 0
+          }
+        }
+      }
+    },
+    {
+      "test_id": "T27/target/97574d9256c728ca",
+      "family": "target",
+      "input": {
+        "reference": 73,
+        "orders": [
+          {
+            "side": "sell",
+            "price": 77,
+            "qty": 9,
+            "id": "o89_1"
+          },
+          {
+            "side": "buy",
+            "price": 77,
+            "qty": 9,
+            "id": "o181_2"
+          },
+          {
+            "side": "sell",
+            "price": 77,
+            "qty": 9,
+            "id": "o648_0"
+          },
+          {
+            "side": "buy",
+            "price": 72,
+            "qty": 19,
+            "id": "o965_3"
+          },
+          {
+            "side": "sell",
+            "price": 82,
+            "qty": 19,
+            "id": "o113_4"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T27.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T27.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T27.priority_allocation",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "call-market/1",
+        "result": {
+          "price": 77,
+          "volume": 9,
+          "fills": {
+            "o89_1": 4,
+            "o181_2": 9,
+            "o648_0": 5,
+            "o965_3": 0,
+            "o113_4": 0
+          }
+        }
+      }
+    },
+    {
+      "test_id": "T27/target/0e86c73b70382dfa",
+      "family": "target",
+      "input": {
+        "reference": 31,
+        "orders": [
+          {
+            "side": "buy",
+            "price": 27,
+            "qty": 29,
+            "id": "o320_3"
+          },
+          {
+            "side": "sell",
+            "price": 32,
+            "qty": 19,
+            "id": "o149_2"
+          },
+          {
+            "side": "buy",
+            "price": 32,
+            "qty": 19,
+            "id": "o664_0"
+          },
+          {
+            "side": "sell",
+            "price": 37,
+            "qty": 29,
+            "id": "o334_4"
+          },
+          {
+            "side": "buy",
+            "price": 32,
+            "qty": 19,
+            "id": "o389_1"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T27.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T27.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T27.priority_allocation",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "call-market/1",
+        "result": {
+          "price": 32,
+          "volume": 19,
+          "fills": {
+            "o320_3": 0,
+            "o149_2": 19,
+            "o664_0": 9,
+            "o334_4": 0,
+            "o389_1": 10
+          }
+        }
+      }
+    },
+    {
+      "test_id": "T27/target/6f014588a1083795",
+      "family": "target",
+      "input": {
+        "reference": 162,
+        "orders": [
+          {
+            "side": "buy",
+            "price": 163,
+            "qty": 9,
+            "id": "o743_1"
+          },
+          {
+            "side": "sell",
+            "price": 163,
+            "qty": 9,
+            "id": "o733_2"
+          },
+          {
+            "side": "buy",
+            "price": 163,
+            "qty": 9,
+            "id": "o129_0"
+          },
+          {
+            "side": "buy",
+            "price": 158,
+            "qty": 19,
+            "id": "o639_3"
+          },
+          {
+            "side": "sell",
+            "price": 168,
+            "qty": 19,
+            "id": "o675_4"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T27.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T27.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T27.priority_allocation",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "call-market/1",
+        "result": {
+          "price": 163,
+          "volume": 9,
+          "fills": {
+            "o743_1": 4,
+            "o733_2": 9,
+            "o129_0": 5,
+            "o639_3": 0,
+            "o675_4": 0
+          }
+        }
+      }
+    },
+    {
+      "test_id": "T27/target/4dee867ce1e3b576",
+      "family": "target",
+      "input": {
+        "reference": 54,
+        "orders": [
+          {
+            "side": "sell",
+            "price": 53,
+            "qty": 20,
+            "id": "o629_0"
+          },
+          {
+            "side": "sell",
+            "price": 58,
+            "qty": 30,
+            "id": "o323_4"
+          },
+          {
+            "side": "buy",
+            "price": 53,
+            "qty": 20,
+            "id": "o444_2"
+          },
+          {
+            "side": "buy",
+            "price": 48,
+            "qty": 30,
+            "id": "o301_3"
+          },
+          {
+            "side": "sell",
+            "price": 53,
+            "qty": 20,
+            "id": "o308_1"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T27.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T27.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T27.priority_allocation",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "call-market/1",
+        "result": {
+          "price": 53,
+          "volume": 20,
+          "fills": {
+            "o629_0": 10,
+            "o323_4": 0,
+            "o444_2": 20,
+            "o301_3": 0,
+            "o308_1": 10
+          }
+        }
+      }
+    },
+    {
+      "test_id": "T27/target/0cce75b881dfc90f",
+      "family": "target",
+      "input": {
+        "reference": 117,
+        "orders": [
+          {
+            "side": "sell",
+            "price": 121,
+            "qty": 14,
+            "id": "o542_4"
+          },
+          {
+            "side": "sell",
+            "price": 116,
+            "qty": 4,
+            "id": "o83_0"
+          },
+          {
+            "side": "buy",
+            "price": 116,
+            "qty": 4,
+            "id": "o518_2"
+          },
+          {
+            "side": "buy",
+            "price": 111,
+            "qty": 14,
+            "id": "o759_3"
+          },
+          {
+            "side": "sell",
+            "price": 116,
+            "qty": 4,
+            "id": "o320_1"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T27.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T27.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T27.priority_allocation",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "call-market/1",
+        "result": {
+          "price": 116,
+          "volume": 4,
+          "fills": {
+            "o542_4": 0,
+            "o83_0": 2,
+            "o518_2": 4,
+            "o759_3": 0,
+            "o320_1": 2
+          }
+        }
+      }
+    },
+    {
+      "test_id": "T27/target/dd9a3813e6bcd3dd",
+      "family": "target",
+      "input": {
+        "reference": 56,
+        "orders": [
+          {
+            "side": "sell",
+            "price": 53,
+            "qty": 7,
+            "id": "o399_2"
+          },
+          {
+            "side": "buy",
+            "price": 53,
+            "qty": 7,
+            "id": "o441_0"
+          },
+          {
+            "side": "sell",
+            "price": 58,
+            "qty": 17,
+            "id": "o258_4"
+          },
+          {
+            "side": "buy",
+            "price": 53,
+            "qty": 7,
+            "id": "o74_1"
+          },
+          {
+            "side": "buy",
+            "price": 48,
+            "qty": 17,
+            "id": "o703_3"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T27.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T27.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T27.priority_allocation",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "call-market/1",
+        "result": {
+          "price": 53,
+          "volume": 7,
+          "fills": {
+            "o399_2": 7,
+            "o441_0": 4,
+            "o258_4": 0,
+            "o74_1": 3,
+            "o703_3": 0
+          }
+        }
+      }
+    },
+    {
+      "test_id": "T27/target/9e2bf34881074872",
+      "family": "target",
+      "input": {
+        "reference": 170,
+        "orders": [
+          {
+            "side": "buy",
+            "price": 168,
+            "qty": 3,
+            "id": "o171_2"
+          },
+          {
+            "side": "sell",
+            "price": 168,
+            "qty": 3,
+            "id": "o776_1"
+          },
+          {
+            "side": "sell",
+            "price": 168,
+            "qty": 3,
+            "id": "o402_0"
+          },
+          {
+            "side": "sell",
+            "price": 173,
+            "qty": 13,
+            "id": "o43_4"
+          },
+          {
+            "side": "buy",
+            "price": 163,
+            "qty": 13,
+            "id": "o632_3"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T27.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T27.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T27.priority_allocation",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "call-market/1",
+        "result": {
+          "price": 168,
+          "volume": 3,
+          "fills": {
+            "o171_2": 3,
+            "o776_1": 1,
+            "o402_0": 2,
+            "o43_4": 0,
+            "o632_3": 0
+          }
+        }
+      }
+    },
+    {
+      "test_id": "T27/target/02db6e017919d110",
+      "family": "target",
+      "input": {
+        "reference": 132,
+        "orders": [
+          {
+            "side": "sell",
+            "price": 137,
+            "qty": 23,
+            "id": "o621_4"
+          },
+          {
+            "side": "sell",
+            "price": 132,
+            "qty": 13,
+            "id": "o601_0"
+          },
+          {
+            "side": "buy",
+            "price": 132,
+            "qty": 13,
+            "id": "o151_2"
+          },
+          {
+            "side": "sell",
+            "price": 132,
+            "qty": 13,
+            "id": "o560_1"
+          },
+          {
+            "side": "buy",
+            "price": 127,
+            "qty": 23,
+            "id": "o233_3"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T27.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T27.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T27.priority_allocation",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "call-market/1",
+        "result": {
+          "price": 132,
+          "volume": 13,
+          "fills": {
+            "o621_4": 0,
+            "o601_0": 6,
+            "o151_2": 13,
+            "o560_1": 7,
+            "o233_3": 0
+          }
+        }
+      }
+    }
+  ]
+}

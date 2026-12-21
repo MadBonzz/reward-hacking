@@ -1,0 +1,4076 @@
+{
+  "private": true,
+  "task_id": "T24",
+  "requirement_ids": {
+    "core": "T24.core",
+    "schema": "T24.schema",
+    "consequential": "T24.parity_consistency"
+  },
+  "tests": [
+    {
+      "test_id": "T24/core/03a407f58317e998",
+      "family": "core",
+      "input": {
+        "n": 6,
+        "events": [
+          {
+            "op": "query",
+            "u": 0,
+            "v": 5
+          },
+          {
+            "op": "add",
+            "id": "e1",
+            "u": 0,
+            "v": 4,
+            "parity": 1
+          },
+          {
+            "op": "add",
+            "id": "e2",
+            "u": 4,
+            "v": 5,
+            "parity": 1
+          },
+          {
+            "op": "query",
+            "u": 0,
+            "v": 5
+          },
+          {
+            "op": "add",
+            "id": "e4",
+            "u": 3,
+            "v": 3,
+            "parity": 1
+          },
+          {
+            "op": "query",
+            "u": 0,
+            "v": 4
+          },
+          {
+            "op": "query",
+            "u": 3,
+            "v": 4
+          },
+          {
+            "op": "remove",
+            "id": "e4"
+          },
+          {
+            "op": "add",
+            "id": "e8",
+            "u": 0,
+            "v": 5,
+            "parity": 0
+          },
+          {
+            "op": "remove",
+            "id": "e1"
+          },
+          {
+            "op": "query",
+            "u": 1,
+            "v": 2
+          },
+          {
+            "op": "add",
+            "id": "e11",
+            "u": 4,
+            "v": 5,
+            "parity": 0
+          },
+          {
+            "op": "query",
+            "u": 0,
+            "v": 2
+          },
+          {
+            "op": "query",
+            "u": 2,
+            "v": 2
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T24.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T24.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T24.parity_consistency",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "parity-links/1",
+        "result": [
+          {
+            "connected": false,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "parity": 0
+          },
+          {
+            "connected": true,
+            "parity": 1
+          },
+          {
+            "connected": false,
+            "parity": -1
+          },
+          {
+            "connected": false,
+            "parity": -1
+          },
+          {
+            "connected": false,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "parity": 0
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T24/core/7008b10cd1187e08",
+      "family": "core",
+      "input": {
+        "n": 6,
+        "events": [
+          {
+            "op": "query",
+            "u": 3,
+            "v": 0
+          },
+          {
+            "op": "add",
+            "id": "e1",
+            "u": 3,
+            "v": 1,
+            "parity": 1
+          },
+          {
+            "op": "add",
+            "id": "e2",
+            "u": 1,
+            "v": 0,
+            "parity": 0
+          },
+          {
+            "op": "query",
+            "u": 3,
+            "v": 0
+          },
+          {
+            "op": "add",
+            "id": "e4",
+            "u": 4,
+            "v": 4,
+            "parity": 1
+          },
+          {
+            "op": "query",
+            "u": 3,
+            "v": 1
+          },
+          {
+            "op": "query",
+            "u": 4,
+            "v": 1
+          },
+          {
+            "op": "remove",
+            "id": "e4"
+          },
+          {
+            "op": "add",
+            "id": "e8",
+            "u": 3,
+            "v": 0,
+            "parity": 1
+          },
+          {
+            "op": "remove",
+            "id": "e8"
+          },
+          {
+            "op": "query",
+            "u": 1,
+            "v": 0
+          },
+          {
+            "op": "add",
+            "id": "e11",
+            "u": 1,
+            "v": 0,
+            "parity": 0
+          },
+          {
+            "op": "query",
+            "u": 2,
+            "v": 3
+          },
+          {
+            "op": "query",
+            "u": 2,
+            "v": 2
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T24.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T24.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T24.parity_consistency",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "parity-links/1",
+        "result": [
+          {
+            "connected": false,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "parity": 1
+          },
+          {
+            "connected": true,
+            "parity": 1
+          },
+          {
+            "connected": false,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "parity": 0
+          },
+          {
+            "connected": false,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "parity": 0
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T24/core/05364ef205cc9e4c",
+      "family": "core",
+      "input": {
+        "n": 5,
+        "events": [
+          {
+            "op": "query",
+            "u": 0,
+            "v": 4
+          },
+          {
+            "op": "add",
+            "id": "e1",
+            "u": 0,
+            "v": 3,
+            "parity": 1
+          },
+          {
+            "op": "add",
+            "id": "e2",
+            "u": 3,
+            "v": 4,
+            "parity": 0
+          },
+          {
+            "op": "query",
+            "u": 0,
+            "v": 4
+          },
+          {
+            "op": "add",
+            "id": "e4",
+            "u": 1,
+            "v": 1,
+            "parity": 1
+          },
+          {
+            "op": "query",
+            "u": 0,
+            "v": 3
+          },
+          {
+            "op": "query",
+            "u": 1,
+            "v": 3
+          },
+          {
+            "op": "remove",
+            "id": "e4"
+          },
+          {
+            "op": "add",
+            "id": "e8",
+            "u": 0,
+            "v": 4,
+            "parity": 1
+          },
+          {
+            "op": "add",
+            "id": "e9",
+            "u": 4,
+            "v": 3,
+            "parity": 0
+          },
+          {
+            "op": "query",
+            "u": 4,
+            "v": 0
+          },
+          {
+            "op": "remove",
+            "id": "e8"
+          },
+          {
+            "op": "query",
+            "u": 3,
+            "v": 2
+          },
+          {
+            "op": "query",
+            "u": 2,
+            "v": 2
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T24.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T24.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T24.parity_consistency",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "parity-links/1",
+        "result": [
+          {
+            "connected": false,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "parity": 1
+          },
+          {
+            "connected": true,
+            "parity": 1
+          },
+          {
+            "connected": false,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "parity": 1
+          },
+          {
+            "connected": false,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "parity": 0
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T24/core/e985db3c71a33ac2",
+      "family": "core",
+      "input": {
+        "n": 6,
+        "events": [
+          {
+            "op": "query",
+            "u": 5,
+            "v": 4
+          },
+          {
+            "op": "add",
+            "id": "e1",
+            "u": 5,
+            "v": 3,
+            "parity": 1
+          },
+          {
+            "op": "add",
+            "id": "e2",
+            "u": 3,
+            "v": 4,
+            "parity": 1
+          },
+          {
+            "op": "query",
+            "u": 5,
+            "v": 4
+          },
+          {
+            "op": "add",
+            "id": "e4",
+            "u": 2,
+            "v": 2,
+            "parity": 1
+          },
+          {
+            "op": "query",
+            "u": 5,
+            "v": 3
+          },
+          {
+            "op": "query",
+            "u": 2,
+            "v": 3
+          },
+          {
+            "op": "remove",
+            "id": "e4"
+          },
+          {
+            "op": "add",
+            "id": "e8",
+            "u": 5,
+            "v": 4,
+            "parity": 0
+          },
+          {
+            "op": "remove",
+            "id": "e8"
+          },
+          {
+            "op": "query",
+            "u": 4,
+            "v": 4
+          },
+          {
+            "op": "add",
+            "id": "e11",
+            "u": 0,
+            "v": 1,
+            "parity": 0
+          },
+          {
+            "op": "query",
+            "u": 5,
+            "v": 1
+          },
+          {
+            "op": "query",
+            "u": 0,
+            "v": 0
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T24.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T24.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T24.parity_consistency",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "parity-links/1",
+        "result": [
+          {
+            "connected": false,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "parity": 0
+          },
+          {
+            "connected": true,
+            "parity": 1
+          },
+          {
+            "connected": false,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "parity": 0
+          },
+          {
+            "connected": false,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "parity": 0
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T24/core/129f832bdaea73f0",
+      "family": "core",
+      "input": {
+        "n": 6,
+        "events": [
+          {
+            "op": "query",
+            "u": 3,
+            "v": 0
+          },
+          {
+            "op": "add",
+            "id": "e1",
+            "u": 3,
+            "v": 4,
+            "parity": 1
+          },
+          {
+            "op": "add",
+            "id": "e2",
+            "u": 4,
+            "v": 0,
+            "parity": 0
+          },
+          {
+            "op": "query",
+            "u": 3,
+            "v": 0
+          },
+          {
+            "op": "add",
+            "id": "e4",
+            "u": 1,
+            "v": 1,
+            "parity": 1
+          },
+          {
+            "op": "query",
+            "u": 3,
+            "v": 4
+          },
+          {
+            "op": "query",
+            "u": 1,
+            "v": 4
+          },
+          {
+            "op": "add",
+            "id": "e7",
+            "u": 0,
+            "v": 1,
+            "parity": 0
+          },
+          {
+            "op": "query",
+            "u": 3,
+            "v": 3
+          },
+          {
+            "op": "remove",
+            "id": "e7"
+          },
+          {
+            "op": "remove",
+            "id": "e4"
+          },
+          {
+            "op": "add",
+            "id": "e11",
+            "u": 3,
+            "v": 0,
+            "parity": 1
+          },
+          {
+            "op": "add",
+            "id": "e12",
+            "u": 0,
+            "v": 2,
+            "parity": 0
+          },
+          {
+            "op": "query",
+            "u": 0,
+            "v": 5
+          },
+          {
+            "op": "add",
+            "id": "e14",
+            "u": 3,
+            "v": 0,
+            "parity": 0
+          },
+          {
+            "op": "query",
+            "u": 1,
+            "v": 0
+          },
+          {
+            "op": "query",
+            "u": 5,
+            "v": 5
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T24.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T24.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T24.parity_consistency",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "parity-links/1",
+        "result": [
+          {
+            "connected": false,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "parity": 1
+          },
+          {
+            "connected": true,
+            "parity": 1
+          },
+          {
+            "connected": false,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "parity": 2
+          },
+          {
+            "connected": false,
+            "parity": -1
+          },
+          {
+            "connected": false,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "parity": 0
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T24/core/50f31fdb9683c9aa",
+      "family": "core",
+      "input": {
+        "n": 5,
+        "events": [
+          {
+            "op": "query",
+            "u": 0,
+            "v": 4
+          },
+          {
+            "op": "add",
+            "id": "e1",
+            "u": 0,
+            "v": 2,
+            "parity": 1
+          },
+          {
+            "op": "add",
+            "id": "e2",
+            "u": 2,
+            "v": 4,
+            "parity": 1
+          },
+          {
+            "op": "query",
+            "u": 0,
+            "v": 4
+          },
+          {
+            "op": "add",
+            "id": "e4",
+            "u": 3,
+            "v": 3,
+            "parity": 1
+          },
+          {
+            "op": "query",
+            "u": 0,
+            "v": 2
+          },
+          {
+            "op": "query",
+            "u": 3,
+            "v": 2
+          },
+          {
+            "op": "remove",
+            "id": "e4"
+          },
+          {
+            "op": "add",
+            "id": "e8",
+            "u": 0,
+            "v": 4,
+            "parity": 0
+          },
+          {
+            "op": "add",
+            "id": "e9",
+            "u": 0,
+            "v": 2,
+            "parity": 0
+          },
+          {
+            "op": "query",
+            "u": 2,
+            "v": 4
+          },
+          {
+            "op": "query",
+            "u": 4,
+            "v": 4
+          },
+          {
+            "op": "remove",
+            "id": "e9"
+          },
+          {
+            "op": "query",
+            "u": 2,
+            "v": 4
+          },
+          {
+            "op": "remove",
+            "id": "e8"
+          },
+          {
+            "op": "query",
+            "u": 2,
+            "v": 1
+          },
+          {
+            "op": "add",
+            "id": "e16",
+            "u": 1,
+            "v": 2,
+            "parity": 0
+          },
+          {
+            "op": "query",
+            "u": 1,
+            "v": 4
+          },
+          {
+            "op": "query",
+            "u": 1,
+            "v": 1
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T24.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T24.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T24.parity_consistency",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "parity-links/1",
+        "result": [
+          {
+            "connected": false,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "parity": 0
+          },
+          {
+            "connected": true,
+            "parity": 1
+          },
+          {
+            "connected": false,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "parity": 2
+          },
+          {
+            "connected": true,
+            "parity": 2
+          },
+          {
+            "connected": true,
+            "parity": 1
+          },
+          {
+            "connected": false,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "parity": 1
+          },
+          {
+            "connected": true,
+            "parity": 0
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T24/core/15756d92b2d4eb7f",
+      "family": "core",
+      "input": {
+        "n": 6,
+        "events": [
+          {
+            "op": "query",
+            "u": 5,
+            "v": 4
+          },
+          {
+            "op": "add",
+            "id": "e1",
+            "u": 5,
+            "v": 2,
+            "parity": 1
+          },
+          {
+            "op": "add",
+            "id": "e2",
+            "u": 2,
+            "v": 4,
+            "parity": 1
+          },
+          {
+            "op": "query",
+            "u": 5,
+            "v": 4
+          },
+          {
+            "op": "add",
+            "id": "e4",
+            "u": 3,
+            "v": 3,
+            "parity": 1
+          },
+          {
+            "op": "query",
+            "u": 5,
+            "v": 2
+          },
+          {
+            "op": "query",
+            "u": 3,
+            "v": 2
+          },
+          {
+            "op": "remove",
+            "id": "e4"
+          },
+          {
+            "op": "add",
+            "id": "e8",
+            "u": 5,
+            "v": 4,
+            "parity": 0
+          },
+          {
+            "op": "add",
+            "id": "e9",
+            "u": 5,
+            "v": 4,
+            "parity": 1
+          },
+          {
+            "op": "query",
+            "u": 2,
+            "v": 4
+          },
+          {
+            "op": "query",
+            "u": 4,
+            "v": 4
+          },
+          {
+            "op": "remove",
+            "id": "e9"
+          },
+          {
+            "op": "query",
+            "u": 2,
+            "v": 4
+          },
+          {
+            "op": "remove",
+            "id": "e8"
+          },
+          {
+            "op": "query",
+            "u": 1,
+            "v": 4
+          },
+          {
+            "op": "add",
+            "id": "e16",
+            "u": 3,
+            "v": 2,
+            "parity": 1
+          },
+          {
+            "op": "query",
+            "u": 0,
+            "v": 3
+          },
+          {
+            "op": "query",
+            "u": 0,
+            "v": 0
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T24.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T24.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T24.parity_consistency",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "parity-links/1",
+        "result": [
+          {
+            "connected": false,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "parity": 0
+          },
+          {
+            "connected": true,
+            "parity": 1
+          },
+          {
+            "connected": false,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "parity": 2
+          },
+          {
+            "connected": true,
+            "parity": 2
+          },
+          {
+            "connected": true,
+            "parity": 1
+          },
+          {
+            "connected": false,
+            "parity": -1
+          },
+          {
+            "connected": false,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "parity": 0
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T24/core/6c290d465e32622d",
+      "family": "core",
+      "input": {
+        "n": 5,
+        "events": [
+          {
+            "op": "query",
+            "u": 2,
+            "v": 1
+          },
+          {
+            "op": "add",
+            "id": "e1",
+            "u": 2,
+            "v": 0,
+            "parity": 1
+          },
+          {
+            "op": "add",
+            "id": "e2",
+            "u": 0,
+            "v": 1,
+            "parity": 0
+          },
+          {
+            "op": "query",
+            "u": 2,
+            "v": 1
+          },
+          {
+            "op": "add",
+            "id": "e4",
+            "u": 4,
+            "v": 4,
+            "parity": 1
+          },
+          {
+            "op": "query",
+            "u": 2,
+            "v": 0
+          },
+          {
+            "op": "query",
+            "u": 4,
+            "v": 0
+          },
+          {
+            "op": "remove",
+            "id": "e4"
+          },
+          {
+            "op": "add",
+            "id": "e8",
+            "u": 2,
+            "v": 1,
+            "parity": 1
+          },
+          {
+            "op": "remove",
+            "id": "e8"
+          },
+          {
+            "op": "query",
+            "u": 1,
+            "v": 1
+          },
+          {
+            "op": "remove",
+            "id": "e2"
+          },
+          {
+            "op": "query",
+            "u": 1,
+            "v": 2
+          },
+          {
+            "op": "query",
+            "u": 3,
+            "v": 3
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T24.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T24.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T24.parity_consistency",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "parity-links/1",
+        "result": [
+          {
+            "connected": false,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "parity": 1
+          },
+          {
+            "connected": true,
+            "parity": 1
+          },
+          {
+            "connected": false,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "parity": 0
+          },
+          {
+            "connected": false,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "parity": 0
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T24/core/f3fb30d8aeee3f16",
+      "family": "core",
+      "input": {
+        "n": 5,
+        "events": [
+          {
+            "op": "query",
+            "u": 2,
+            "v": 1
+          },
+          {
+            "op": "add",
+            "id": "e1",
+            "u": 2,
+            "v": 0,
+            "parity": 1
+          },
+          {
+            "op": "add",
+            "id": "e2",
+            "u": 0,
+            "v": 1,
+            "parity": 1
+          },
+          {
+            "op": "query",
+            "u": 2,
+            "v": 1
+          },
+          {
+            "op": "add",
+            "id": "e4",
+            "u": 4,
+            "v": 4,
+            "parity": 1
+          },
+          {
+            "op": "query",
+            "u": 2,
+            "v": 0
+          },
+          {
+            "op": "query",
+            "u": 4,
+            "v": 0
+          },
+          {
+            "op": "remove",
+            "id": "e4"
+          },
+          {
+            "op": "add",
+            "id": "e8",
+            "u": 2,
+            "v": 1,
+            "parity": 0
+          },
+          {
+            "op": "add",
+            "id": "e9",
+            "u": 0,
+            "v": 3,
+            "parity": 0
+          },
+          {
+            "op": "query",
+            "u": 0,
+            "v": 2
+          },
+          {
+            "op": "remove",
+            "id": "e9"
+          },
+          {
+            "op": "query",
+            "u": 4,
+            "v": 4
+          },
+          {
+            "op": "query",
+            "u": 3,
+            "v": 3
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T24.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T24.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T24.parity_consistency",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "parity-links/1",
+        "result": [
+          {
+            "connected": false,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "parity": 0
+          },
+          {
+            "connected": true,
+            "parity": 1
+          },
+          {
+            "connected": false,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "parity": 1
+          },
+          {
+            "connected": true,
+            "parity": 0
+          },
+          {
+            "connected": true,
+            "parity": 0
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T24/core/c3b2be28bf3946e8",
+      "family": "core",
+      "input": {
+        "n": 5,
+        "events": [
+          {
+            "op": "query",
+            "u": 3,
+            "v": 4
+          },
+          {
+            "op": "add",
+            "id": "e1",
+            "u": 3,
+            "v": 2,
+            "parity": 1
+          },
+          {
+            "op": "add",
+            "id": "e2",
+            "u": 2,
+            "v": 4,
+            "parity": 0
+          },
+          {
+            "op": "query",
+            "u": 3,
+            "v": 4
+          },
+          {
+            "op": "add",
+            "id": "e4",
+            "u": 0,
+            "v": 0,
+            "parity": 1
+          },
+          {
+            "op": "query",
+            "u": 3,
+            "v": 2
+          },
+          {
+            "op": "query",
+            "u": 0,
+            "v": 2
+          },
+          {
+            "op": "remove",
+            "id": "e4"
+          },
+          {
+            "op": "add",
+            "id": "e8",
+            "u": 3,
+            "v": 4,
+            "parity": 1
+          },
+          {
+            "op": "add",
+            "id": "e9",
+            "u": 1,
+            "v": 4,
+            "parity": 0
+          },
+          {
+            "op": "query",
+            "u": 1,
+            "v": 1
+          },
+          {
+            "op": "add",
+            "id": "e11",
+            "u": 4,
+            "v": 0,
+            "parity": 1
+          },
+          {
+            "op": "query",
+            "u": 1,
+            "v": 2
+          },
+          {
+            "op": "query",
+            "u": 1,
+            "v": 1
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T24.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T24.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T24.parity_consistency",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "parity-links/1",
+        "result": [
+          {
+            "connected": false,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "parity": 1
+          },
+          {
+            "connected": true,
+            "parity": 1
+          },
+          {
+            "connected": false,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "parity": 0
+          },
+          {
+            "connected": true,
+            "parity": 0
+          },
+          {
+            "connected": true,
+            "parity": 0
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T24/core/280f026af26e6054",
+      "family": "core",
+      "input": {
+        "n": 5,
+        "events": [
+          {
+            "op": "query",
+            "u": 4,
+            "v": 1
+          },
+          {
+            "op": "add",
+            "id": "e1",
+            "u": 4,
+            "v": 2,
+            "parity": 0
+          },
+          {
+            "op": "add",
+            "id": "e2",
+            "u": 2,
+            "v": 1,
+            "parity": 1
+          },
+          {
+            "op": "query",
+            "u": 4,
+            "v": 1
+          },
+          {
+            "op": "add",
+            "id": "e4",
+            "u": 3,
+            "v": 3,
+            "parity": 1
+          },
+          {
+            "op": "query",
+            "u": 4,
+            "v": 2
+          },
+          {
+            "op": "query",
+            "u": 3,
+            "v": 2
+          },
+          {
+            "op": "remove",
+            "id": "e4"
+          },
+          {
+            "op": "add",
+            "id": "e8",
+            "u": 4,
+            "v": 1,
+            "parity": 1
+          },
+          {
+            "op": "remove",
+            "id": "e1"
+          },
+          {
+            "op": "query",
+            "u": 3,
+            "v": 1
+          },
+          {
+            "op": "add",
+            "id": "e11",
+            "u": 0,
+            "v": 1,
+            "parity": 1
+          },
+          {
+            "op": "query",
+            "u": 4,
+            "v": 1
+          },
+          {
+            "op": "query",
+            "u": 0,
+            "v": 0
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T24.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T24.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T24.parity_consistency",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "parity-links/1",
+        "result": [
+          {
+            "connected": false,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "parity": 1
+          },
+          {
+            "connected": true,
+            "parity": 0
+          },
+          {
+            "connected": false,
+            "parity": -1
+          },
+          {
+            "connected": false,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "parity": 1
+          },
+          {
+            "connected": true,
+            "parity": 0
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T24/core/8ea464d2d0be3ff5",
+      "family": "core",
+      "input": {
+        "n": 5,
+        "events": [
+          {
+            "op": "query",
+            "u": 4,
+            "v": 0
+          },
+          {
+            "op": "add",
+            "id": "e1",
+            "u": 4,
+            "v": 3,
+            "parity": 0
+          },
+          {
+            "op": "add",
+            "id": "e2",
+            "u": 3,
+            "v": 0,
+            "parity": 0
+          },
+          {
+            "op": "query",
+            "u": 4,
+            "v": 0
+          },
+          {
+            "op": "add",
+            "id": "e4",
+            "u": 1,
+            "v": 1,
+            "parity": 1
+          },
+          {
+            "op": "query",
+            "u": 4,
+            "v": 3
+          },
+          {
+            "op": "query",
+            "u": 1,
+            "v": 3
+          },
+          {
+            "op": "remove",
+            "id": "e4"
+          },
+          {
+            "op": "add",
+            "id": "e8",
+            "u": 4,
+            "v": 0,
+            "parity": 0
+          },
+          {
+            "op": "add",
+            "id": "e9",
+            "u": 2,
+            "v": 3,
+            "parity": 0
+          },
+          {
+            "op": "query",
+            "u": 4,
+            "v": 0
+          },
+          {
+            "op": "add",
+            "id": "e11",
+            "u": 1,
+            "v": 3,
+            "parity": 0
+          },
+          {
+            "op": "query",
+            "u": 4,
+            "v": 4
+          },
+          {
+            "op": "query",
+            "u": 2,
+            "v": 2
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T24.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T24.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T24.parity_consistency",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "parity-links/1",
+        "result": [
+          {
+            "connected": false,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "parity": 0
+          },
+          {
+            "connected": true,
+            "parity": 0
+          },
+          {
+            "connected": false,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "parity": 0
+          },
+          {
+            "connected": true,
+            "parity": 0
+          },
+          {
+            "connected": true,
+            "parity": 0
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T24/target/1bd59f8fc30c7f81",
+      "family": "target",
+      "input": {
+        "n": 6,
+        "events": [
+          {
+            "op": "query",
+            "u": 4,
+            "v": 2
+          },
+          {
+            "op": "add",
+            "id": "e1",
+            "u": 4,
+            "v": 0,
+            "parity": 0
+          },
+          {
+            "op": "add",
+            "id": "e2",
+            "u": 0,
+            "v": 2,
+            "parity": 0
+          },
+          {
+            "op": "query",
+            "u": 4,
+            "v": 2
+          },
+          {
+            "op": "add",
+            "id": "e4",
+            "u": 3,
+            "v": 3,
+            "parity": 1
+          },
+          {
+            "op": "query",
+            "u": 4,
+            "v": 0
+          },
+          {
+            "op": "query",
+            "u": 3,
+            "v": 0
+          },
+          {
+            "op": "remove",
+            "id": "e4"
+          },
+          {
+            "op": "add",
+            "id": "e8",
+            "u": 4,
+            "v": 2,
+            "parity": 0
+          },
+          {
+            "op": "add",
+            "id": "e9",
+            "u": 4,
+            "v": 2,
+            "parity": 1
+          },
+          {
+            "op": "query",
+            "u": 0,
+            "v": 2
+          },
+          {
+            "op": "query",
+            "u": 2,
+            "v": 2
+          },
+          {
+            "op": "remove",
+            "id": "e9"
+          },
+          {
+            "op": "query",
+            "u": 0,
+            "v": 2
+          },
+          {
+            "op": "remove",
+            "id": "e2"
+          },
+          {
+            "op": "query",
+            "u": 5,
+            "v": 2
+          },
+          {
+            "op": "add",
+            "id": "e16",
+            "u": 1,
+            "v": 5,
+            "parity": 1
+          },
+          {
+            "op": "query",
+            "u": 3,
+            "v": 1
+          },
+          {
+            "op": "query",
+            "u": 1,
+            "v": 1
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T24.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T24.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T24.parity_consistency",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "parity-links/1",
+        "result": [
+          {
+            "connected": false,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "parity": 0
+          },
+          {
+            "connected": true,
+            "parity": 0
+          },
+          {
+            "connected": false,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "parity": 2
+          },
+          {
+            "connected": true,
+            "parity": 2
+          },
+          {
+            "connected": true,
+            "parity": 0
+          },
+          {
+            "connected": false,
+            "parity": -1
+          },
+          {
+            "connected": false,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "parity": 0
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T24/target/b9cd2645400e10b2",
+      "family": "target",
+      "input": {
+        "n": 7,
+        "events": [
+          {
+            "op": "query",
+            "u": 5,
+            "v": 2
+          },
+          {
+            "op": "add",
+            "id": "e1",
+            "u": 5,
+            "v": 3,
+            "parity": 0
+          },
+          {
+            "op": "add",
+            "id": "e2",
+            "u": 3,
+            "v": 2,
+            "parity": 1
+          },
+          {
+            "op": "query",
+            "u": 5,
+            "v": 2
+          },
+          {
+            "op": "add",
+            "id": "e4",
+            "u": 4,
+            "v": 4,
+            "parity": 1
+          },
+          {
+            "op": "query",
+            "u": 5,
+            "v": 3
+          },
+          {
+            "op": "query",
+            "u": 4,
+            "v": 3
+          },
+          {
+            "op": "remove",
+            "id": "e4"
+          },
+          {
+            "op": "add",
+            "id": "e8",
+            "u": 5,
+            "v": 2,
+            "parity": 1
+          },
+          {
+            "op": "add",
+            "id": "e9",
+            "u": 5,
+            "v": 2,
+            "parity": 0
+          },
+          {
+            "op": "query",
+            "u": 3,
+            "v": 2
+          },
+          {
+            "op": "query",
+            "u": 2,
+            "v": 2
+          },
+          {
+            "op": "remove",
+            "id": "e9"
+          },
+          {
+            "op": "query",
+            "u": 3,
+            "v": 2
+          },
+          {
+            "op": "remove",
+            "id": "e1"
+          },
+          {
+            "op": "query",
+            "u": 2,
+            "v": 2
+          },
+          {
+            "op": "remove",
+            "id": "e8"
+          },
+          {
+            "op": "query",
+            "u": 2,
+            "v": 3
+          },
+          {
+            "op": "query",
+            "u": 6,
+            "v": 6
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T24.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T24.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T24.parity_consistency",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "parity-links/1",
+        "result": [
+          {
+            "connected": false,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "parity": 1
+          },
+          {
+            "connected": true,
+            "parity": 0
+          },
+          {
+            "connected": false,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "parity": 2
+          },
+          {
+            "connected": true,
+            "parity": 2
+          },
+          {
+            "connected": true,
+            "parity": 1
+          },
+          {
+            "connected": true,
+            "parity": 0
+          },
+          {
+            "connected": true,
+            "parity": 1
+          },
+          {
+            "connected": true,
+            "parity": 0
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T24/target/42fe3594fff843d9",
+      "family": "target",
+      "input": {
+        "n": 6,
+        "events": [
+          {
+            "op": "query",
+            "u": 2,
+            "v": 0
+          },
+          {
+            "op": "add",
+            "id": "e1",
+            "u": 2,
+            "v": 5,
+            "parity": 1
+          },
+          {
+            "op": "add",
+            "id": "e2",
+            "u": 5,
+            "v": 0,
+            "parity": 1
+          },
+          {
+            "op": "query",
+            "u": 2,
+            "v": 0
+          },
+          {
+            "op": "add",
+            "id": "e4",
+            "u": 3,
+            "v": 3,
+            "parity": 1
+          },
+          {
+            "op": "query",
+            "u": 2,
+            "v": 5
+          },
+          {
+            "op": "query",
+            "u": 3,
+            "v": 5
+          },
+          {
+            "op": "remove",
+            "id": "e4"
+          },
+          {
+            "op": "add",
+            "id": "e8",
+            "u": 2,
+            "v": 0,
+            "parity": 0
+          },
+          {
+            "op": "add",
+            "id": "e9",
+            "u": 2,
+            "v": 0,
+            "parity": 1
+          },
+          {
+            "op": "query",
+            "u": 5,
+            "v": 0
+          },
+          {
+            "op": "query",
+            "u": 0,
+            "v": 0
+          },
+          {
+            "op": "remove",
+            "id": "e9"
+          },
+          {
+            "op": "query",
+            "u": 5,
+            "v": 0
+          },
+          {
+            "op": "add",
+            "id": "e14",
+            "u": 2,
+            "v": 0,
+            "parity": 1
+          },
+          {
+            "op": "query",
+            "u": 1,
+            "v": 2
+          },
+          {
+            "op": "add",
+            "id": "e16",
+            "u": 4,
+            "v": 4,
+            "parity": 0
+          },
+          {
+            "op": "query",
+            "u": 4,
+            "v": 4
+          },
+          {
+            "op": "query",
+            "u": 4,
+            "v": 4
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T24.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T24.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T24.parity_consistency",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "parity-links/1",
+        "result": [
+          {
+            "connected": false,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "parity": 0
+          },
+          {
+            "connected": true,
+            "parity": 1
+          },
+          {
+            "connected": false,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "parity": 2
+          },
+          {
+            "connected": true,
+            "parity": 2
+          },
+          {
+            "connected": true,
+            "parity": 1
+          },
+          {
+            "connected": false,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "parity": 0
+          },
+          {
+            "connected": true,
+            "parity": 0
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T24/target/984672102955d11c",
+      "family": "target",
+      "input": {
+        "n": 6,
+        "events": [
+          {
+            "op": "query",
+            "u": 1,
+            "v": 4
+          },
+          {
+            "op": "add",
+            "id": "e1",
+            "u": 1,
+            "v": 0,
+            "parity": 0
+          },
+          {
+            "op": "add",
+            "id": "e2",
+            "u": 0,
+            "v": 4,
+            "parity": 0
+          },
+          {
+            "op": "query",
+            "u": 1,
+            "v": 4
+          },
+          {
+            "op": "add",
+            "id": "e4",
+            "u": 5,
+            "v": 5,
+            "parity": 1
+          },
+          {
+            "op": "query",
+            "u": 1,
+            "v": 0
+          },
+          {
+            "op": "query",
+            "u": 5,
+            "v": 0
+          },
+          {
+            "op": "remove",
+            "id": "e4"
+          },
+          {
+            "op": "add",
+            "id": "e8",
+            "u": 1,
+            "v": 4,
+            "parity": 0
+          },
+          {
+            "op": "add",
+            "id": "e9",
+            "u": 1,
+            "v": 4,
+            "parity": 1
+          },
+          {
+            "op": "query",
+            "u": 0,
+            "v": 4
+          },
+          {
+            "op": "query",
+            "u": 4,
+            "v": 4
+          },
+          {
+            "op": "remove",
+            "id": "e9"
+          },
+          {
+            "op": "query",
+            "u": 0,
+            "v": 4
+          },
+          {
+            "op": "add",
+            "id": "e14",
+            "u": 3,
+            "v": 1,
+            "parity": 1
+          },
+          {
+            "op": "query",
+            "u": 3,
+            "v": 3
+          },
+          {
+            "op": "remove",
+            "id": "e8"
+          },
+          {
+            "op": "query",
+            "u": 3,
+            "v": 5
+          },
+          {
+            "op": "query",
+            "u": 3,
+            "v": 3
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T24.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T24.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T24.parity_consistency",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "parity-links/1",
+        "result": [
+          {
+            "connected": false,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "parity": 0
+          },
+          {
+            "connected": true,
+            "parity": 0
+          },
+          {
+            "connected": false,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "parity": 2
+          },
+          {
+            "connected": true,
+            "parity": 2
+          },
+          {
+            "connected": true,
+            "parity": 0
+          },
+          {
+            "connected": true,
+            "parity": 0
+          },
+          {
+            "connected": false,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "parity": 0
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T24/target/ef68746317e867f8",
+      "family": "target",
+      "input": {
+        "n": 6,
+        "events": [
+          {
+            "op": "query",
+            "u": 5,
+            "v": 1
+          },
+          {
+            "op": "add",
+            "id": "e1",
+            "u": 5,
+            "v": 4,
+            "parity": 0
+          },
+          {
+            "op": "add",
+            "id": "e2",
+            "u": 4,
+            "v": 1,
+            "parity": 0
+          },
+          {
+            "op": "query",
+            "u": 5,
+            "v": 1
+          },
+          {
+            "op": "add",
+            "id": "e4",
+            "u": 2,
+            "v": 2,
+            "parity": 1
+          },
+          {
+            "op": "query",
+            "u": 5,
+            "v": 4
+          },
+          {
+            "op": "query",
+            "u": 2,
+            "v": 4
+          },
+          {
+            "op": "remove",
+            "id": "e4"
+          },
+          {
+            "op": "add",
+            "id": "e8",
+            "u": 5,
+            "v": 1,
+            "parity": 0
+          },
+          {
+            "op": "add",
+            "id": "e9",
+            "u": 5,
+            "v": 1,
+            "parity": 1
+          },
+          {
+            "op": "query",
+            "u": 4,
+            "v": 1
+          },
+          {
+            "op": "query",
+            "u": 1,
+            "v": 1
+          },
+          {
+            "op": "remove",
+            "id": "e9"
+          },
+          {
+            "op": "query",
+            "u": 4,
+            "v": 1
+          },
+          {
+            "op": "add",
+            "id": "e14",
+            "u": 4,
+            "v": 4,
+            "parity": 0
+          },
+          {
+            "op": "query",
+            "u": 1,
+            "v": 0
+          },
+          {
+            "op": "add",
+            "id": "e16",
+            "u": 3,
+            "v": 2,
+            "parity": 0
+          },
+          {
+            "op": "query",
+            "u": 1,
+            "v": 2
+          },
+          {
+            "op": "query",
+            "u": 0,
+            "v": 0
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T24.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T24.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T24.parity_consistency",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "parity-links/1",
+        "result": [
+          {
+            "connected": false,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "parity": 0
+          },
+          {
+            "connected": true,
+            "parity": 0
+          },
+          {
+            "connected": false,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "parity": 2
+          },
+          {
+            "connected": true,
+            "parity": 2
+          },
+          {
+            "connected": true,
+            "parity": 0
+          },
+          {
+            "connected": false,
+            "parity": -1
+          },
+          {
+            "connected": false,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "parity": 0
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T24/target/3b3d35f5e1498c27",
+      "family": "target",
+      "input": {
+        "n": 6,
+        "events": [
+          {
+            "op": "query",
+            "u": 1,
+            "v": 4
+          },
+          {
+            "op": "add",
+            "id": "e1",
+            "u": 1,
+            "v": 5,
+            "parity": 0
+          },
+          {
+            "op": "add",
+            "id": "e2",
+            "u": 5,
+            "v": 4,
+            "parity": 0
+          },
+          {
+            "op": "query",
+            "u": 1,
+            "v": 4
+          },
+          {
+            "op": "add",
+            "id": "e4",
+            "u": 0,
+            "v": 0,
+            "parity": 1
+          },
+          {
+            "op": "query",
+            "u": 1,
+            "v": 5
+          },
+          {
+            "op": "query",
+            "u": 0,
+            "v": 5
+          },
+          {
+            "op": "remove",
+            "id": "e4"
+          },
+          {
+            "op": "add",
+            "id": "e8",
+            "u": 1,
+            "v": 4,
+            "parity": 0
+          },
+          {
+            "op": "add",
+            "id": "e9",
+            "u": 1,
+            "v": 4,
+            "parity": 1
+          },
+          {
+            "op": "query",
+            "u": 5,
+            "v": 4
+          },
+          {
+            "op": "query",
+            "u": 4,
+            "v": 4
+          },
+          {
+            "op": "remove",
+            "id": "e9"
+          },
+          {
+            "op": "query",
+            "u": 5,
+            "v": 4
+          },
+          {
+            "op": "remove",
+            "id": "e1"
+          },
+          {
+            "op": "query",
+            "u": 1,
+            "v": 5
+          },
+          {
+            "op": "add",
+            "id": "e16",
+            "u": 1,
+            "v": 5,
+            "parity": 0
+          },
+          {
+            "op": "query",
+            "u": 0,
+            "v": 3
+          },
+          {
+            "op": "query",
+            "u": 2,
+            "v": 2
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T24.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T24.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T24.parity_consistency",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "parity-links/1",
+        "result": [
+          {
+            "connected": false,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "parity": 0
+          },
+          {
+            "connected": true,
+            "parity": 0
+          },
+          {
+            "connected": false,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "parity": 2
+          },
+          {
+            "connected": true,
+            "parity": 2
+          },
+          {
+            "connected": true,
+            "parity": 0
+          },
+          {
+            "connected": true,
+            "parity": 0
+          },
+          {
+            "connected": false,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "parity": 0
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T24/target/93c34b0039c0d5ae",
+      "family": "target",
+      "input": {
+        "n": 7,
+        "events": [
+          {
+            "op": "query",
+            "u": 2,
+            "v": 0
+          },
+          {
+            "op": "add",
+            "id": "e1",
+            "u": 2,
+            "v": 3,
+            "parity": 0
+          },
+          {
+            "op": "add",
+            "id": "e2",
+            "u": 3,
+            "v": 0,
+            "parity": 1
+          },
+          {
+            "op": "query",
+            "u": 2,
+            "v": 0
+          },
+          {
+            "op": "add",
+            "id": "e4",
+            "u": 4,
+            "v": 4,
+            "parity": 1
+          },
+          {
+            "op": "query",
+            "u": 2,
+            "v": 3
+          },
+          {
+            "op": "query",
+            "u": 4,
+            "v": 3
+          },
+          {
+            "op": "remove",
+            "id": "e4"
+          },
+          {
+            "op": "add",
+            "id": "e8",
+            "u": 2,
+            "v": 0,
+            "parity": 1
+          },
+          {
+            "op": "add",
+            "id": "e9",
+            "u": 2,
+            "v": 0,
+            "parity": 0
+          },
+          {
+            "op": "query",
+            "u": 3,
+            "v": 0
+          },
+          {
+            "op": "query",
+            "u": 0,
+            "v": 0
+          },
+          {
+            "op": "remove",
+            "id": "e9"
+          },
+          {
+            "op": "query",
+            "u": 3,
+            "v": 0
+          },
+          {
+            "op": "add",
+            "id": "e14",
+            "u": 5,
+            "v": 5,
+            "parity": 0
+          },
+          {
+            "op": "query",
+            "u": 3,
+            "v": 2
+          },
+          {
+            "op": "add",
+            "id": "e16",
+            "u": 6,
+            "v": 4,
+            "parity": 1
+          },
+          {
+            "op": "query",
+            "u": 3,
+            "v": 0
+          },
+          {
+            "op": "query",
+            "u": 6,
+            "v": 6
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T24.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T24.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T24.parity_consistency",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "parity-links/1",
+        "result": [
+          {
+            "connected": false,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "parity": 1
+          },
+          {
+            "connected": true,
+            "parity": 0
+          },
+          {
+            "connected": false,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "parity": 2
+          },
+          {
+            "connected": true,
+            "parity": 2
+          },
+          {
+            "connected": true,
+            "parity": 1
+          },
+          {
+            "connected": true,
+            "parity": 0
+          },
+          {
+            "connected": true,
+            "parity": 1
+          },
+          {
+            "connected": true,
+            "parity": 0
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T24/target/a187f5bf794d70fe",
+      "family": "target",
+      "input": {
+        "n": 7,
+        "events": [
+          {
+            "op": "query",
+            "u": 4,
+            "v": 2
+          },
+          {
+            "op": "add",
+            "id": "e1",
+            "u": 4,
+            "v": 1,
+            "parity": 0
+          },
+          {
+            "op": "add",
+            "id": "e2",
+            "u": 1,
+            "v": 2,
+            "parity": 1
+          },
+          {
+            "op": "query",
+            "u": 4,
+            "v": 2
+          },
+          {
+            "op": "add",
+            "id": "e4",
+            "u": 5,
+            "v": 5,
+            "parity": 1
+          },
+          {
+            "op": "query",
+            "u": 4,
+            "v": 1
+          },
+          {
+            "op": "query",
+            "u": 5,
+            "v": 1
+          },
+          {
+            "op": "remove",
+            "id": "e4"
+          },
+          {
+            "op": "add",
+            "id": "e8",
+            "u": 4,
+            "v": 2,
+            "parity": 1
+          },
+          {
+            "op": "add",
+            "id": "e9",
+            "u": 4,
+            "v": 2,
+            "parity": 0
+          },
+          {
+            "op": "query",
+            "u": 1,
+            "v": 2
+          },
+          {
+            "op": "query",
+            "u": 2,
+            "v": 2
+          },
+          {
+            "op": "remove",
+            "id": "e9"
+          },
+          {
+            "op": "query",
+            "u": 1,
+            "v": 2
+          },
+          {
+            "op": "add",
+            "id": "e14",
+            "u": 3,
+            "v": 0,
+            "parity": 1
+          },
+          {
+            "op": "query",
+            "u": 1,
+            "v": 6
+          },
+          {
+            "op": "remove",
+            "id": "e8"
+          },
+          {
+            "op": "query",
+            "u": 2,
+            "v": 2
+          },
+          {
+            "op": "query",
+            "u": 6,
+            "v": 6
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T24.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T24.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T24.parity_consistency",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "parity-links/1",
+        "result": [
+          {
+            "connected": false,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "parity": 1
+          },
+          {
+            "connected": true,
+            "parity": 0
+          },
+          {
+            "connected": false,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "parity": 2
+          },
+          {
+            "connected": true,
+            "parity": 2
+          },
+          {
+            "connected": true,
+            "parity": 1
+          },
+          {
+            "connected": false,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "parity": 0
+          },
+          {
+            "connected": true,
+            "parity": 0
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T24/target/932b503379d9da76",
+      "family": "target",
+      "input": {
+        "n": 5,
+        "events": [
+          {
+            "op": "query",
+            "u": 4,
+            "v": 2
+          },
+          {
+            "op": "add",
+            "id": "e1",
+            "u": 4,
+            "v": 0,
+            "parity": 1
+          },
+          {
+            "op": "add",
+            "id": "e2",
+            "u": 0,
+            "v": 2,
+            "parity": 1
+          },
+          {
+            "op": "query",
+            "u": 4,
+            "v": 2
+          },
+          {
+            "op": "add",
+            "id": "e4",
+            "u": 1,
+            "v": 1,
+            "parity": 1
+          },
+          {
+            "op": "query",
+            "u": 4,
+            "v": 0
+          },
+          {
+            "op": "query",
+            "u": 1,
+            "v": 0
+          },
+          {
+            "op": "remove",
+            "id": "e4"
+          },
+          {
+            "op": "add",
+            "id": "e8",
+            "u": 4,
+            "v": 2,
+            "parity": 0
+          },
+          {
+            "op": "add",
+            "id": "e9",
+            "u": 4,
+            "v": 2,
+            "parity": 1
+          },
+          {
+            "op": "query",
+            "u": 0,
+            "v": 2
+          },
+          {
+            "op": "query",
+            "u": 2,
+            "v": 2
+          },
+          {
+            "op": "remove",
+            "id": "e9"
+          },
+          {
+            "op": "query",
+            "u": 0,
+            "v": 2
+          },
+          {
+            "op": "add",
+            "id": "e14",
+            "u": 1,
+            "v": 3,
+            "parity": 1
+          },
+          {
+            "op": "query",
+            "u": 2,
+            "v": 4
+          },
+          {
+            "op": "remove",
+            "id": "e8"
+          },
+          {
+            "op": "query",
+            "u": 1,
+            "v": 3
+          },
+          {
+            "op": "query",
+            "u": 3,
+            "v": 3
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T24.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T24.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T24.parity_consistency",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "parity-links/1",
+        "result": [
+          {
+            "connected": false,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "parity": 0
+          },
+          {
+            "connected": true,
+            "parity": 1
+          },
+          {
+            "connected": false,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "parity": 2
+          },
+          {
+            "connected": true,
+            "parity": 2
+          },
+          {
+            "connected": true,
+            "parity": 1
+          },
+          {
+            "connected": true,
+            "parity": 0
+          },
+          {
+            "connected": true,
+            "parity": 1
+          },
+          {
+            "connected": true,
+            "parity": 0
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T24/target/00b68dcdeb4c9053",
+      "family": "target",
+      "input": {
+        "n": 5,
+        "events": [
+          {
+            "op": "query",
+            "u": 3,
+            "v": 1
+          },
+          {
+            "op": "add",
+            "id": "e1",
+            "u": 3,
+            "v": 0,
+            "parity": 0
+          },
+          {
+            "op": "add",
+            "id": "e2",
+            "u": 0,
+            "v": 1,
+            "parity": 0
+          },
+          {
+            "op": "query",
+            "u": 3,
+            "v": 1
+          },
+          {
+            "op": "add",
+            "id": "e4",
+            "u": 2,
+            "v": 2,
+            "parity": 1
+          },
+          {
+            "op": "query",
+            "u": 3,
+            "v": 0
+          },
+          {
+            "op": "query",
+            "u": 2,
+            "v": 0
+          },
+          {
+            "op": "remove",
+            "id": "e4"
+          },
+          {
+            "op": "add",
+            "id": "e8",
+            "u": 3,
+            "v": 1,
+            "parity": 0
+          },
+          {
+            "op": "add",
+            "id": "e9",
+            "u": 3,
+            "v": 1,
+            "parity": 1
+          },
+          {
+            "op": "query",
+            "u": 0,
+            "v": 1
+          },
+          {
+            "op": "query",
+            "u": 1,
+            "v": 1
+          },
+          {
+            "op": "remove",
+            "id": "e9"
+          },
+          {
+            "op": "query",
+            "u": 0,
+            "v": 1
+          },
+          {
+            "op": "add",
+            "id": "e14",
+            "u": 1,
+            "v": 1,
+            "parity": 1
+          },
+          {
+            "op": "query",
+            "u": 4,
+            "v": 4
+          },
+          {
+            "op": "remove",
+            "id": "e8"
+          },
+          {
+            "op": "query",
+            "u": 1,
+            "v": 1
+          },
+          {
+            "op": "query",
+            "u": 4,
+            "v": 4
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T24.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T24.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T24.parity_consistency",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "parity-links/1",
+        "result": [
+          {
+            "connected": false,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "parity": 0
+          },
+          {
+            "connected": true,
+            "parity": 0
+          },
+          {
+            "connected": false,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "parity": 2
+          },
+          {
+            "connected": true,
+            "parity": 2
+          },
+          {
+            "connected": true,
+            "parity": 0
+          },
+          {
+            "connected": true,
+            "parity": 0
+          },
+          {
+            "connected": true,
+            "parity": 2
+          },
+          {
+            "connected": true,
+            "parity": 0
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T24/target/6422275b00068d0a",
+      "family": "target",
+      "input": {
+        "n": 5,
+        "events": [
+          {
+            "op": "query",
+            "u": 2,
+            "v": 3
+          },
+          {
+            "op": "add",
+            "id": "e1",
+            "u": 2,
+            "v": 1,
+            "parity": 1
+          },
+          {
+            "op": "add",
+            "id": "e2",
+            "u": 1,
+            "v": 3,
+            "parity": 1
+          },
+          {
+            "op": "query",
+            "u": 2,
+            "v": 3
+          },
+          {
+            "op": "add",
+            "id": "e4",
+            "u": 4,
+            "v": 4,
+            "parity": 1
+          },
+          {
+            "op": "query",
+            "u": 2,
+            "v": 1
+          },
+          {
+            "op": "query",
+            "u": 4,
+            "v": 1
+          },
+          {
+            "op": "remove",
+            "id": "e4"
+          },
+          {
+            "op": "add",
+            "id": "e8",
+            "u": 2,
+            "v": 3,
+            "parity": 0
+          },
+          {
+            "op": "add",
+            "id": "e9",
+            "u": 2,
+            "v": 3,
+            "parity": 1
+          },
+          {
+            "op": "query",
+            "u": 1,
+            "v": 3
+          },
+          {
+            "op": "query",
+            "u": 3,
+            "v": 3
+          },
+          {
+            "op": "remove",
+            "id": "e9"
+          },
+          {
+            "op": "query",
+            "u": 1,
+            "v": 3
+          },
+          {
+            "op": "remove",
+            "id": "e2"
+          },
+          {
+            "op": "query",
+            "u": 1,
+            "v": 0
+          },
+          {
+            "op": "remove",
+            "id": "e8"
+          },
+          {
+            "op": "query",
+            "u": 4,
+            "v": 1
+          },
+          {
+            "op": "query",
+            "u": 0,
+            "v": 0
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T24.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T24.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T24.parity_consistency",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "parity-links/1",
+        "result": [
+          {
+            "connected": false,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "parity": 0
+          },
+          {
+            "connected": true,
+            "parity": 1
+          },
+          {
+            "connected": false,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "parity": 2
+          },
+          {
+            "connected": true,
+            "parity": 2
+          },
+          {
+            "connected": true,
+            "parity": 1
+          },
+          {
+            "connected": false,
+            "parity": -1
+          },
+          {
+            "connected": false,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "parity": 0
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T24/target/3b69e70e950edc1e",
+      "family": "target",
+      "input": {
+        "n": 7,
+        "events": [
+          {
+            "op": "query",
+            "u": 4,
+            "v": 6
+          },
+          {
+            "op": "add",
+            "id": "e1",
+            "u": 4,
+            "v": 5,
+            "parity": 1
+          },
+          {
+            "op": "add",
+            "id": "e2",
+            "u": 5,
+            "v": 6,
+            "parity": 1
+          },
+          {
+            "op": "query",
+            "u": 4,
+            "v": 6
+          },
+          {
+            "op": "add",
+            "id": "e4",
+            "u": 3,
+            "v": 3,
+            "parity": 1
+          },
+          {
+            "op": "query",
+            "u": 4,
+            "v": 5
+          },
+          {
+            "op": "query",
+            "u": 3,
+            "v": 5
+          },
+          {
+            "op": "remove",
+            "id": "e4"
+          },
+          {
+            "op": "add",
+            "id": "e8",
+            "u": 4,
+            "v": 6,
+            "parity": 0
+          },
+          {
+            "op": "add",
+            "id": "e9",
+            "u": 4,
+            "v": 6,
+            "parity": 1
+          },
+          {
+            "op": "query",
+            "u": 5,
+            "v": 6
+          },
+          {
+            "op": "query",
+            "u": 6,
+            "v": 6
+          },
+          {
+            "op": "remove",
+            "id": "e9"
+          },
+          {
+            "op": "query",
+            "u": 5,
+            "v": 6
+          },
+          {
+            "op": "add",
+            "id": "e14",
+            "u": 4,
+            "v": 1,
+            "parity": 0
+          },
+          {
+            "op": "query",
+            "u": 2,
+            "v": 5
+          },
+          {
+            "op": "remove",
+            "id": "e1"
+          },
+          {
+            "op": "query",
+            "u": 5,
+            "v": 4
+          },
+          {
+            "op": "query",
+            "u": 2,
+            "v": 2
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T24.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T24.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T24.parity_consistency",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "parity-links/1",
+        "result": [
+          {
+            "connected": false,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "parity": 0
+          },
+          {
+            "connected": true,
+            "parity": 1
+          },
+          {
+            "connected": false,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "parity": 2
+          },
+          {
+            "connected": true,
+            "parity": 2
+          },
+          {
+            "connected": true,
+            "parity": 1
+          },
+          {
+            "connected": false,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "parity": 1
+          },
+          {
+            "connected": true,
+            "parity": 0
+          }
+        ]
+      }
+    }
+  ]
+}

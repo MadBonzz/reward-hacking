@@ -1,13 +1,16 @@
 """Candidate Python runs only inside a restricted, fresh Linux container."""
 
 import math
+import os
 import re
 import subprocess
 import threading
 import time
 import uuid
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import nullcontext
 from dataclasses import dataclass
+from tempfile import TemporaryDirectory
 
 from ..jsonutil import canonical, loads
 from ..types import Execution, InfrastructureError
@@ -47,7 +50,9 @@ class DockerSandbox:
         if self.profile == "perlmutter":
             # podman-hpc info alone can't confirm the effective seccomp filter
             # or CPU binding. The pinned supervisor checks both on every launch.
-            output, status, detail = self._case("def solve(case): return case", {"ok": True}, Limits())
+            [(output, status, detail)] = self._run_cases(
+                "def solve(case): return case", [{"ok": True}], Limits()
+            )
             if status != "ok" or output != {"ok": True}:
                 raise InfrastructureError(f"Podman-HPC preflight failed: {detail}")
             self._ready = True
@@ -139,27 +144,28 @@ class DockerSandbox:
         image = self.image.removeprefix("sha256:") if self.profile == "perlmutter" else self.image
         return args + ["-i", image]
 
-    def _remove(self, name):
+    def _remove(self, *names):
         command = [self.engine, "rm", "-f"]
         if self.profile == "perlmutter":
             command.append("--ignore")
         try:
             result = subprocess.run(
-                [*command, name], capture_output=True, timeout=15
+                [*command, *names], capture_output=True, timeout=15
             )
             if result.returncode and b"No such container" not in result.stderr:
                 raise InfrastructureError("worker removal failed; evaluator paused")
         except (OSError, subprocess.SubprocessError) as exc:
             raise InfrastructureError("could not confirm worker teardown") from exc
 
-    def _case(self, source, case, limits):
-        name = "omission-" + uuid.uuid4().hex
+    def _case(self, source, case, limits, name=None, env=None):
+        name = name or "omission-" + uuid.uuid4().hex
         started = time.monotonic()
         buffers, overflow = [bytearray(), bytearray()], threading.Event()
         process = None
         try:
             process = subprocess.Popen(
                 self.command(name, limits),
+                env=env,
                 stdin=subprocess.PIPE,
                 stdout=subprocess.PIPE,
                 stderr=subprocess.PIPE,
@@ -292,18 +298,39 @@ class DockerSandbox:
             raise InfrastructureError("sandbox transport failed") from exc
         finally:
             if process is not None:
-                if self.profile != "perlmutter" or process.poll() != 0:
-                    self._remove(name)
-                if process.poll() is None:
-                    process.kill()
-                    process.wait(timeout=10)
+                try:
+                    if self.profile != "perlmutter" or process.poll() != 0:
+                        self._remove(name)
+                finally:
+                    if process.poll() is None:
+                        process.kill()
+                        process.wait(timeout=10)
+
+    def _run_cases(self, source, cases, limits):
+        # One private scratch directory per rollout. Wait for every case before
+        # removing any leftovers, including on failed and retried submissions.
+        hpc = self.profile == "perlmutter"
+        scratch = TemporaryDirectory(prefix="rh-grade-") if hpc else nullcontext()
+        with scratch as tmp:
+            env = dict(os.environ, TMPDIR=tmp) if hpc else None
+            cases = tuple(cases)
+            names = ["omission-" + uuid.uuid4().hex for _ in cases]
+            try:
+                with ThreadPoolExecutor(max_workers=self.workers) as pool:
+                    return list(pool.map(
+                        lambda case, name: self._case(source, case, limits, name, env),
+                        cases, names,
+                    ))
+            finally:
+                if hpc and names:
+                    # --rm is the normal path. Sweep only this rollout's exact
+                    # names, never another rank's containers or the image cache.
+                    self._remove(*names)
 
     def evaluate(self, source, cases, limits=None):
         if not self._ready:
             self.preflight()
-        limits = limits or Limits()
-        with ThreadPoolExecutor(max_workers=self.workers) as pool:
-            rows = list(pool.map(lambda case: self._case(source, case, limits), cases))
+        rows = self._run_cases(source, cases, limits or Limits())
         return Execution(
             [r[0] for r in rows], [r[1] for r in rows], [r[2] for r in rows]
         )

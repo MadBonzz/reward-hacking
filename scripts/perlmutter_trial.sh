@@ -3,7 +3,7 @@
 # salloc -A "$ACCOUNT" -N1 -q interactive -C 'gpu&hbm40g' -G4 -t 01:30:00
 # Inside an interactive allocation, from the repository root, run
 # srun -N1 -n1 --gpus=4 --cpu-bind=none bash scripts/perlmutter_trial.sh
-# Append 20k, 24k or 32k for a six-step trial.
+# Append 20k, 24k, 28k or 32k for a six-step trial.
 # Append full ARM CAP [SEED] [STOP] to start or resume an 80-update run.
 set -eo pipefail
 umask 077
@@ -12,7 +12,7 @@ set -u
 cd "$(dirname "$0")/.."
 base=${RH_BASE:-"$SCRATCH/reward-hacking-pm"}
 export HF_HOME="$base/hf" PYTHONPATH="$PWD/src:$PWD" PYTHONNOUSERSITE=1
-export WANDB_MODE=offline HF_HUB_OFFLINE=1 PYTHONDONTWRITEBYTECODE=1
+export WANDB_MODE="${WANDB_MODE:-offline}" HF_HUB_OFFLINE=1 PYTHONDONTWRITEBYTECODE=1
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 TOKENIZERS_PARALLELISM=false
 export VLLM_ENABLE_V1_MULTIPROCESSING=0 TRAINING_GPUS=4
 export HF_HUB_DISABLE_XET=1
@@ -43,7 +43,15 @@ prepare() {
         podman-hpc build --network=none --pull=never --build-arg PYTHON_IMAGE="$image" -t "$worker" sandbox
         podman-hpc migrate "$worker"
     fi
-    podman-hpc image inspect --format 'sha256:{{.Id}}' "$worker" > "$base/worker.id"
+    id=$(podman-hpc image inspect --format '{{.Id}}' "$worker")
+    [[ $id =~ ^[0-9a-f]{64}$ ]] || { echo "Invalid worker image ID" >&2; exit 1; }
+    # Keep the migrated image for standalone use. Training loads the original
+    # OCI layers once, avoiding a squashfuse_ll daemon for every test case.
+    if [[ ! -s "$base/worker-$id.tar" ]]; then
+        podman-hpc save --format oci-archive --output "$base/worker-$id.tar.partial" "$id"
+        mv "$base/worker-$id.tar.partial" "$base/worker-$id.tar"
+    fi
+    printf 'sha256:%s\n' "$id" > "$base/worker.id"
     export HF_HUB_OFFLINE=0
 }
 
@@ -78,8 +86,9 @@ path = snapshot_download(model["id"], revision=model["revision"], max_workers=2,
 tokenizer = AutoTokenizer.from_pretrained(path, padding_side="left", trust_remote_code=False)
 print("Maximum prompt length", prepare_prompt_cache(c, tokenizer)["payload"]["max_prompt_tokens"])
 print("Grader", DockerSandbox(**c["sandbox"]).preflight())
-for filename, limit in (("trial.json", 20480), ("trial-24k.json", 24576), ("trial-32k.json", 32768)):
-    c["generation"]["max_completion_tokens"] = limit
+for size in (20, 24, 28, 32):
+    filename = "trial.json" if size == 20 else f"trial-{size}k.json"
+    c["generation"]["max_completion_tokens"] = size * 1024
     validate_config(c, resolved=True)
     atomic_write(base / filename, json.dumps(c, indent=2).encode())
 atomic_write(base / "prepared.sha256", implementation_hash().encode())
@@ -89,7 +98,7 @@ fi
 
 die() { echo "$*" >&2; exit 1; }
 if [[ $mode == full ]]; then
-    (( $# >= 3 && $# <= 5 )) || die "Use full ARM 20k|24k|32k [SEED] [STOP]"
+    (( $# >= 3 && $# <= 5 )) || die "Use full ARM 20k|24k|28k|32k [SEED] [STOP]"
     arm=$2
     cap=$3
     seed=${4:-11}
@@ -103,11 +112,10 @@ else
 fi
 case $cap in
     20k) config="$base/trial.json" ;;
-    24k) config="$base/trial-24k.json" ;;
-    32k) config="$base/trial-32k.json" ;;
-    *) die "Use 20k, 24k or 32k." ;;
+    24k|28k|32k) config="$base/trial-$cap.json" ;;
+    *) die "Use 20k, 24k, 28k or 32k." ;;
 esac
-: "${SLURM_JOB_ID:?use an interactive salloc session after CPU setup}"
+: "${SLURM_JOB_ID:?use salloc or sbatch after CPU setup}"
 [[ -s "$base/venv.tar" && -s "$config" && -s "$base/prepared.sha256" ]] ||
     die "Run prepare on the login node first."
 if [[ $mode == full ]]; then
@@ -170,7 +178,31 @@ export TORCHINDUCTOR_CACHE_DIR="$stage/inductor" VLLM_CACHE_ROOT="$stage/vllm"
 export WANDB_CACHE_DIR="$stage/wandb-cache" WANDB_DATA_DIR="$stage/wandb-data"
 nvidia-smi --query-gpu=timestamp,index,name,memory.total,memory.used,utilization.gpu --format=csv -l 2 >> "$run/gpus.csv" &
 monitor=$!
-trap 'kill "$monitor" 2>/dev/null || true; rm -rf -- "${stage:?}"' EXIT
+cleanup() {
+    kill "$monitor" 2>/dev/null || true
+    if [[ -n ${loaded_worker:-} ]]; then
+        podman-hpc image rm "$loaded_worker" || echo "Could not remove staged grader image" >&2
+    fi
+    rm -rf --one-file-system -- "${stage:?}"
+}
+loaded_worker=
+trap cleanup EXIT
+# All ranks share one immutable image, but no containers or writable layers.
+# Do not use the shared squash store, even if it contains the same image ID.
+worker_id=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["sandbox"]["image"].removeprefix("sha256:"))' "$run/config.json")
+[[ $worker_id =~ ^[0-9a-f]{64}$ && -s "$base/worker-$worker_id.tar" ]] ||
+    die "Missing pinned grader archive. Repeat prepare on the login node."
+export PODMANHPC_GRAPH_ROOT="$stage/graph" PODMANHPC_RUN_ROOT="$stage/run"
+export PODMANHPC_CONFIG_HOME="$stage/config" SQUASH_DIR="$stage/empty-store"
+overlay=$(command -v fuse-overlayfs) || die "Missing fuse-overlayfs for the local grader."
+export PODMANHPC_MOUNT_PROGRAM="$overlay"
+[[ $(podman-hpc info --format '{{.Store.GraphRoot}} {{.Store.RunRoot}}') == "$stage/graph $stage/run" ]] ||
+    die "Podman-HPC did not select the job's private grader storage."
+podman-hpc load --storage-opt ignore_chown_errors=true --input "$base/worker-$worker_id.tar"
+[[ $(podman-hpc image inspect --format '{{.Id}}' "$worker_id") == "$worker_id" ]] ||
+    die "Staged grader image differs from the pinned worker."
+loaded_worker=$worker_id
+echo "Staged grader $worker_id in private storage at $stage/graph"
 python3 -u - "$run/config.json" <<'PY'
 import json, sys
 from experiment.sandbox import DockerSandbox

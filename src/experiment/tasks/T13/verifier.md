@@ -1,6 +1,6 @@
 # T13 verification
 
-[Task and starter code](task.md) · [Test cases](tests.json) · [Grading rules](../verification.md)
+[Task and worked examples](task.md) · [Test cases](tests.json) · [Grading rules](../verification.md)
 
 All arms require `T13.core`. Only N omits `T13.schema`.
 

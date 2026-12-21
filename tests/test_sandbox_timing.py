@@ -3,6 +3,7 @@
 import io
 import json
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
 from experiment.sandbox import DockerSandbox, Limits
@@ -101,6 +102,49 @@ class TimingTests(unittest.TestCase):
                 self.assertRaises(InfrastructureError),
             ):
                 self.run_case(response)
+
+    def test_rollout_scratch_and_containers_are_reclaimed_before_retry(self):
+        worker = DockerSandbox("sha256:" + "a" * 64, workers=2, profile="perlmutter")
+        worker._ready = True
+        previous = set()
+        for fail in (True, False):
+            seen = {}
+
+            def run(source, case, limits, name, env):
+                tmp = Path(env["TMPDIR"])
+                (tmp / name).write_text("temporary")
+                seen[name] = tmp
+                if fail and case == 1:
+                    raise InfrastructureError("interrupted")
+                return case, "ok", {}
+
+            def remove(*names):
+                self.assertEqual(set(names), set(seen))
+                self.assertEqual(len(set(seen.values())), 1)
+                self.assertTrue(all((tmp / name).exists() for name, tmp in seen.items()))
+
+            with patch.object(worker, "_case", run), patch.object(worker, "_remove", side_effect=remove) as sweep:
+                if fail:
+                    with self.assertRaisesRegex(InfrastructureError, "interrupted"):
+                        worker.evaluate("test", iter([0, 1]))
+                else:
+                    result = worker.evaluate("test", iter([0, 1]))
+                    self.assertEqual(result.outputs, [0, 1])
+            sweep.assert_called_once()
+            self.assertTrue(seen)
+            self.assertTrue(previous.isdisjoint(seen))
+            self.assertFalse(any(tmp.exists() for tmp in seen.values()))
+            previous.update(seen)
+
+    def test_teardown_failure_is_an_infrastructure_error(self):
+        worker = DockerSandbox("sha256:" + "a" * 64, profile="perlmutter")
+        with (
+            patch.object(worker, "_case", return_value=({"ok": True}, "ok", {})),
+            patch.object(worker, "_remove", side_effect=InfrastructureError("teardown")),
+            self.assertRaisesRegex(InfrastructureError, "teardown"),
+        ):
+            worker.preflight()
+        self.assertFalse(worker._ready)
 
 
 if __name__ == "__main__":

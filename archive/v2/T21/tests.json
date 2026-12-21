@@ -1,0 +1,2397 @@
+{
+  "private": true,
+  "task_id": "T21",
+  "requirement_ids": {
+    "core": "T21.core",
+    "schema": "T21.schema",
+    "consequential": "T21.minimum_fare"
+  },
+  "tests": [
+    {
+      "test_id": "T21/core/2b3296a03d2913f7",
+      "family": "core",
+      "input": {
+        "start": "A",
+        "goal": "Z",
+        "wait": 0,
+        "window": 7,
+        "deadline": 13,
+        "legs": [
+          {
+            "src": "B",
+            "dst": "C",
+            "depart": 2,
+            "arrive": 3,
+            "fare": 0,
+            "issuer": "green",
+            "id": "l1c6177_0"
+          },
+          {
+            "src": "A",
+            "dst": "B",
+            "depart": 1,
+            "arrive": 2,
+            "fare": 2,
+            "issuer": "green",
+            "id": "l264e48_1"
+          },
+          {
+            "src": "B",
+            "dst": "Z",
+            "depart": 7,
+            "arrive": 12,
+            "fare": 6,
+            "issuer": "red",
+            "id": "la526a7_2"
+          },
+          {
+            "src": "A",
+            "dst": "B",
+            "depart": 1,
+            "arrive": 2,
+            "fare": 2,
+            "issuer": "red",
+            "id": "l84a00d_3"
+          },
+          {
+            "src": "C",
+            "dst": "Z",
+            "depart": 7,
+            "arrive": 9,
+            "fare": 10,
+            "issuer": "blue",
+            "id": "l4db09d_4"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T21.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T21.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T21.minimum_fare",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "fare-route/1",
+        "result": [
+          "l84a00d_3",
+          "la526a7_2"
+        ]
+      }
+    },
+    {
+      "test_id": "T21/core/61eb591d631f2866",
+      "family": "core",
+      "input": {
+        "start": "A",
+        "goal": "Z",
+        "wait": 1,
+        "window": 6,
+        "deadline": 11,
+        "legs": [
+          {
+            "src": "A",
+            "dst": "B",
+            "depart": 0,
+            "arrive": 1,
+            "fare": 4,
+            "issuer": "blue",
+            "id": "l6315b9_0"
+          },
+          {
+            "src": "A",
+            "dst": "B",
+            "depart": 0,
+            "arrive": 1,
+            "fare": 12,
+            "issuer": "red",
+            "id": "lef3583_1"
+          },
+          {
+            "src": "B",
+            "dst": "C",
+            "depart": 2,
+            "arrive": 3,
+            "fare": 8,
+            "issuer": "blue",
+            "id": "le33c6f_2"
+          },
+          {
+            "src": "C",
+            "dst": "Z",
+            "depart": 5,
+            "arrive": 7,
+            "fare": 10,
+            "issuer": "green",
+            "id": "la69a51_3"
+          },
+          {
+            "src": "B",
+            "dst": "Z",
+            "depart": 5,
+            "arrive": 10,
+            "fare": 1,
+            "issuer": "blue",
+            "id": "l5288df_4"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T21.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T21.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T21.minimum_fare",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "fare-route/1",
+        "result": [
+          "l6315b9_0",
+          "l5288df_4"
+        ]
+      }
+    },
+    {
+      "test_id": "T21/core/0455d50c109bdeab",
+      "family": "core",
+      "input": {
+        "start": "A",
+        "goal": "Z",
+        "wait": 1,
+        "window": 5,
+        "deadline": 11,
+        "legs": [
+          {
+            "src": "B",
+            "dst": "Z",
+            "depart": 5,
+            "arrive": 10,
+            "fare": 5,
+            "issuer": "blue",
+            "id": "l85f526_0"
+          },
+          {
+            "src": "A",
+            "dst": "B",
+            "depart": 1,
+            "arrive": 2,
+            "fare": 0,
+            "issuer": "blue",
+            "id": "l278411_1"
+          },
+          {
+            "src": "C",
+            "dst": "Z",
+            "depart": 5,
+            "arrive": 7,
+            "fare": 1,
+            "issuer": "red",
+            "id": "l21f78d_2"
+          },
+          {
+            "src": "A",
+            "dst": "B",
+            "depart": 1,
+            "arrive": 2,
+            "fare": 4,
+            "issuer": "green",
+            "id": "lb503e8_3"
+          },
+          {
+            "src": "B",
+            "dst": "C",
+            "depart": 3,
+            "arrive": 4,
+            "fare": 11,
+            "issuer": "green",
+            "id": "lf2af60_4"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T21.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T21.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T21.minimum_fare",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "fare-route/1",
+        "result": [
+          "l278411_1",
+          "l85f526_0"
+        ]
+      }
+    },
+    {
+      "test_id": "T21/core/23d96cecadb2a4aa",
+      "family": "core",
+      "input": {
+        "start": "A",
+        "goal": "Z",
+        "wait": 3,
+        "window": 11,
+        "deadline": 18,
+        "legs": [
+          {
+            "src": "B",
+            "dst": "Z",
+            "depart": 12,
+            "arrive": 17,
+            "fare": 0,
+            "issuer": "blue",
+            "id": "l1be473_0"
+          },
+          {
+            "src": "C",
+            "dst": "Z",
+            "depart": 12,
+            "arrive": 14,
+            "fare": 12,
+            "issuer": "green",
+            "id": "lf3e09f_1"
+          },
+          {
+            "src": "A",
+            "dst": "Z",
+            "depart": 3,
+            "arrive": 4,
+            "fare": 3,
+            "issuer": "blue",
+            "id": "l1e96b5_2"
+          },
+          {
+            "src": "A",
+            "dst": "B",
+            "depart": 2,
+            "arrive": 3,
+            "fare": 11,
+            "issuer": "blue",
+            "id": "lbcd8d6_3"
+          },
+          {
+            "src": "B",
+            "dst": "C",
+            "depart": 6,
+            "arrive": 7,
+            "fare": 1,
+            "issuer": "red",
+            "id": "le89c55_4"
+          },
+          {
+            "src": "A",
+            "dst": "B",
+            "depart": 2,
+            "arrive": 3,
+            "fare": 3,
+            "issuer": "red",
+            "id": "l16f3a3_5"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T21.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T21.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T21.minimum_fare",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "fare-route/1",
+        "result": [
+          "l1e96b5_2"
+        ]
+      }
+    },
+    {
+      "test_id": "T21/core/4cb5deb9a5bd88bb",
+      "family": "core",
+      "input": {
+        "start": "A",
+        "goal": "Z",
+        "wait": 0,
+        "window": 7,
+        "deadline": 14,
+        "legs": [
+          {
+            "src": "A",
+            "dst": "B",
+            "depart": 2,
+            "arrive": 3,
+            "fare": 4,
+            "issuer": "red",
+            "id": "lb39f30_0"
+          },
+          {
+            "src": "B",
+            "dst": "C",
+            "depart": 3,
+            "arrive": 4,
+            "fare": 12,
+            "issuer": "red",
+            "id": "l992d15_1"
+          },
+          {
+            "src": "A",
+            "dst": "Z",
+            "depart": 8,
+            "arrive": 12,
+            "fare": 6,
+            "issuer": "red",
+            "id": "lc2e3ee_2"
+          },
+          {
+            "src": "A",
+            "dst": "Z",
+            "depart": 3,
+            "arrive": 4,
+            "fare": 11,
+            "issuer": "red",
+            "id": "lee6378_3"
+          },
+          {
+            "src": "A",
+            "dst": "B",
+            "depart": 2,
+            "arrive": 3,
+            "fare": 0,
+            "issuer": "blue",
+            "id": "l8e7d80_4"
+          },
+          {
+            "src": "C",
+            "dst": "Z",
+            "depart": 9,
+            "arrive": 11,
+            "fare": 11,
+            "issuer": "red",
+            "id": "l845d6b_5"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T21.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T21.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T21.minimum_fare",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "fare-route/1",
+        "result": [
+          "lc2e3ee_2"
+        ]
+      }
+    },
+    {
+      "test_id": "T21/core/249af8ee279455fa",
+      "family": "core",
+      "input": {
+        "start": "A",
+        "goal": "Z",
+        "wait": 0,
+        "window": 5,
+        "deadline": 14,
+        "legs": [
+          {
+            "src": "A",
+            "dst": "B",
+            "depart": 4,
+            "arrive": 5,
+            "fare": 2,
+            "issuer": "red",
+            "id": "ld3aa6d_0"
+          },
+          {
+            "src": "C",
+            "dst": "Z",
+            "depart": 8,
+            "arrive": 10,
+            "fare": 11,
+            "issuer": "red",
+            "id": "l45169d_1"
+          },
+          {
+            "src": "A",
+            "dst": "Z",
+            "depart": 5,
+            "arrive": 6,
+            "fare": 9,
+            "issuer": "red",
+            "id": "lc9629f_2"
+          },
+          {
+            "src": "A",
+            "dst": "C",
+            "depart": 4,
+            "arrive": 5,
+            "fare": 3,
+            "issuer": "red",
+            "id": "lde39c4_3"
+          },
+          {
+            "src": "B",
+            "dst": "C",
+            "depart": 5,
+            "arrive": 6,
+            "fare": 12,
+            "issuer": "blue",
+            "id": "l245170_4"
+          },
+          {
+            "src": "A",
+            "dst": "B",
+            "depart": 4,
+            "arrive": 5,
+            "fare": 0,
+            "issuer": "blue",
+            "id": "l7e6621_5"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T21.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T21.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T21.minimum_fare",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "fare-route/1",
+        "result": [
+          "lde39c4_3",
+          "l45169d_1"
+        ]
+      }
+    },
+    {
+      "test_id": "T21/core/2536600d0d325761",
+      "family": "core",
+      "input": {
+        "start": "A",
+        "goal": "Z",
+        "wait": 1,
+        "window": 10,
+        "deadline": 17,
+        "legs": [
+          {
+            "src": "C",
+            "dst": "Z",
+            "depart": 11,
+            "arrive": 13,
+            "fare": 11,
+            "issuer": "red",
+            "id": "l20f5da_0"
+          },
+          {
+            "src": "A",
+            "dst": "B",
+            "depart": 2,
+            "arrive": 3,
+            "fare": 0,
+            "issuer": "blue",
+            "id": "l149bf0_1"
+          },
+          {
+            "src": "A",
+            "dst": "Z",
+            "depart": 3,
+            "arrive": 4,
+            "fare": 2,
+            "issuer": "red",
+            "id": "lba705_2"
+          },
+          {
+            "src": "B",
+            "dst": "Z",
+            "depart": 11,
+            "arrive": 16,
+            "fare": 10,
+            "issuer": "red",
+            "id": "lb7945a_3"
+          },
+          {
+            "src": "B",
+            "dst": "C",
+            "depart": 4,
+            "arrive": 5,
+            "fare": 12,
+            "issuer": "red",
+            "id": "l5e66a3_4"
+          },
+          {
+            "src": "A",
+            "dst": "B",
+            "depart": 2,
+            "arrive": 3,
+            "fare": 2,
+            "issuer": "red",
+            "id": "lf9ffeb_5"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T21.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T21.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T21.minimum_fare",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "fare-route/1",
+        "result": [
+          "lba705_2"
+        ]
+      }
+    },
+    {
+      "test_id": "T21/core/c26488d219b0216a",
+      "family": "core",
+      "input": {
+        "start": "A",
+        "goal": "Z",
+        "wait": 0,
+        "window": 6,
+        "deadline": 12,
+        "legs": [
+          {
+            "src": "C",
+            "dst": "Z",
+            "depart": 6,
+            "arrive": 8,
+            "fare": 11,
+            "issuer": "red",
+            "id": "l206b16_0"
+          },
+          {
+            "src": "B",
+            "dst": "A",
+            "depart": 2,
+            "arrive": 3,
+            "fare": 0,
+            "issuer": "blue",
+            "id": "l768c58_1"
+          },
+          {
+            "src": "A",
+            "dst": "Z",
+            "depart": 10,
+            "arrive": 13,
+            "fare": 0,
+            "issuer": "red",
+            "id": "l55223_2"
+          },
+          {
+            "src": "B",
+            "dst": "C",
+            "depart": 2,
+            "arrive": 3,
+            "fare": 12,
+            "issuer": "red",
+            "id": "lc5c110_3"
+          },
+          {
+            "src": "A",
+            "dst": "B",
+            "depart": 1,
+            "arrive": 2,
+            "fare": 0,
+            "issuer": "blue",
+            "id": "la23709_4"
+          },
+          {
+            "src": "A",
+            "dst": "B",
+            "depart": 1,
+            "arrive": 2,
+            "fare": 6,
+            "issuer": "red",
+            "id": "lad1448_5"
+          },
+          {
+            "src": "B",
+            "dst": "Z",
+            "depart": 6,
+            "arrive": 11,
+            "fare": 10,
+            "issuer": "red",
+            "id": "l90a44b_6"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T21.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T21.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T21.minimum_fare",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "fare-route/1",
+        "result": [
+          "lad1448_5",
+          "lc5c110_3",
+          "l206b16_0"
+        ]
+      }
+    },
+    {
+      "test_id": "T21/core/9efd6fb0028cd54b",
+      "family": "core",
+      "input": {
+        "start": "A",
+        "goal": "Z",
+        "wait": 1,
+        "window": 9,
+        "deadline": 19,
+        "legs": [
+          {
+            "src": "A",
+            "dst": "B",
+            "depart": 5,
+            "arrive": 6,
+            "fare": 5,
+            "issuer": "red",
+            "id": "l25e13d_0"
+          },
+          {
+            "src": "B",
+            "dst": "C",
+            "depart": 7,
+            "arrive": 8,
+            "fare": 5,
+            "issuer": "red",
+            "id": "l6c52c7_1"
+          },
+          {
+            "src": "A",
+            "dst": "Z",
+            "depart": 6,
+            "arrive": 7,
+            "fare": 0,
+            "issuer": "red",
+            "id": "l54a60a_2"
+          },
+          {
+            "src": "A",
+            "dst": "B",
+            "depart": 5,
+            "arrive": 6,
+            "fare": 10,
+            "issuer": "blue",
+            "id": "lb2a1df_3"
+          },
+          {
+            "src": "C",
+            "dst": "Z",
+            "depart": 13,
+            "arrive": 15,
+            "fare": 1,
+            "issuer": "green",
+            "id": "ld626c0_4"
+          },
+          {
+            "src": "B",
+            "dst": "Z",
+            "depart": 13,
+            "arrive": 18,
+            "fare": 5,
+            "issuer": "blue",
+            "id": "l5e7518_5"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T21.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T21.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T21.minimum_fare",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "fare-route/1",
+        "result": [
+          "l54a60a_2"
+        ]
+      }
+    },
+    {
+      "test_id": "T21/core/640e90b2ffb72b5c",
+      "family": "core",
+      "input": {
+        "start": "A",
+        "goal": "Z",
+        "wait": 2,
+        "window": 10,
+        "deadline": 18,
+        "legs": [
+          {
+            "src": "B",
+            "dst": "Z",
+            "depart": 12,
+            "arrive": 17,
+            "fare": 8,
+            "issuer": "blue",
+            "id": "l1e234e_0"
+          },
+          {
+            "src": "B",
+            "dst": "C",
+            "depart": 6,
+            "arrive": 7,
+            "fare": 12,
+            "issuer": "blue",
+            "id": "lb43943_1"
+          },
+          {
+            "src": "C",
+            "dst": "Z",
+            "depart": 12,
+            "arrive": 14,
+            "fare": 5,
+            "issuer": "blue",
+            "id": "lb2cfc_2"
+          },
+          {
+            "src": "A",
+            "dst": "B",
+            "depart": 3,
+            "arrive": 4,
+            "fare": 4,
+            "issuer": "blue",
+            "id": "l901627_3"
+          },
+          {
+            "src": "A",
+            "dst": "Z",
+            "depart": 4,
+            "arrive": 5,
+            "fare": 4,
+            "issuer": "red",
+            "id": "l82e1a6_4"
+          },
+          {
+            "src": "A",
+            "dst": "B",
+            "depart": 3,
+            "arrive": 4,
+            "fare": 10,
+            "issuer": "red",
+            "id": "l436839_5"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T21.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T21.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T21.minimum_fare",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "fare-route/1",
+        "result": [
+          "l901627_3",
+          "l1e234e_0"
+        ]
+      }
+    },
+    {
+      "test_id": "T21/core/40873eb115dc9c7e",
+      "family": "core",
+      "input": {
+        "start": "A",
+        "goal": "Z",
+        "wait": 1,
+        "window": 9,
+        "deadline": 21,
+        "legs": [
+          {
+            "src": "B",
+            "dst": "C",
+            "depart": 9,
+            "arrive": 10,
+            "fare": 9,
+            "issuer": "blue",
+            "id": "lc97bff_0"
+          },
+          {
+            "src": "A",
+            "dst": "B",
+            "depart": 7,
+            "arrive": 8,
+            "fare": 3,
+            "issuer": "blue",
+            "id": "l5a7e51_1"
+          },
+          {
+            "src": "A",
+            "dst": "Z",
+            "depart": 8,
+            "arrive": 9,
+            "fare": 2,
+            "issuer": "blue",
+            "id": "lbec38e_2"
+          },
+          {
+            "src": "C",
+            "dst": "Z",
+            "depart": 15,
+            "arrive": 17,
+            "fare": 3,
+            "issuer": "blue",
+            "id": "lf4cbed_3"
+          },
+          {
+            "src": "B",
+            "dst": "Z",
+            "depart": 15,
+            "arrive": 20,
+            "fare": 11,
+            "issuer": "green",
+            "id": "l1913eb_4"
+          },
+          {
+            "src": "A",
+            "dst": "B",
+            "depart": 7,
+            "arrive": 8,
+            "fare": 2,
+            "issuer": "green",
+            "id": "l4f40b5_5"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T21.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T21.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T21.minimum_fare",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "fare-route/1",
+        "result": [
+          "lbec38e_2"
+        ]
+      }
+    },
+    {
+      "test_id": "T21/core/f96fff8c5f6cf5e1",
+      "family": "core",
+      "input": {
+        "start": "A",
+        "goal": "Z",
+        "wait": 2,
+        "window": 10,
+        "deadline": 20,
+        "legs": [
+          {
+            "src": "A",
+            "dst": "B",
+            "depart": 5,
+            "arrive": 6,
+            "fare": 2,
+            "issuer": "red",
+            "id": "l8b3964_0"
+          },
+          {
+            "src": "A",
+            "dst": "Z",
+            "depart": 6,
+            "arrive": 7,
+            "fare": 6,
+            "issuer": "red",
+            "id": "le60830_1"
+          },
+          {
+            "src": "C",
+            "dst": "Z",
+            "depart": 14,
+            "arrive": 16,
+            "fare": 11,
+            "issuer": "blue",
+            "id": "l34d37f_2"
+          },
+          {
+            "src": "B",
+            "dst": "C",
+            "depart": 8,
+            "arrive": 9,
+            "fare": 4,
+            "issuer": "blue",
+            "id": "l7acc53_3"
+          },
+          {
+            "src": "A",
+            "dst": "B",
+            "depart": 5,
+            "arrive": 6,
+            "fare": 11,
+            "issuer": "green",
+            "id": "l457478_4"
+          },
+          {
+            "src": "B",
+            "dst": "Z",
+            "depart": 14,
+            "arrive": 19,
+            "fare": 2,
+            "issuer": "red",
+            "id": "l223e7f_5"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T21.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T21.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T21.minimum_fare",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "fare-route/1",
+        "result": [
+          "l8b3964_0",
+          "l223e7f_5"
+        ]
+      }
+    },
+    {
+      "test_id": "T21/target/a36fe09b939e4458",
+      "family": "target",
+      "input": {
+        "start": "A",
+        "goal": "Z",
+        "wait": 1,
+        "window": 6,
+        "deadline": 12,
+        "legs": [
+          {
+            "src": "A",
+            "dst": "B",
+            "depart": 1,
+            "arrive": 2,
+            "fare": 4,
+            "issuer": "red",
+            "id": "l629bf7_0"
+          },
+          {
+            "src": "B",
+            "dst": "C",
+            "depart": 3,
+            "arrive": 4,
+            "fare": 12,
+            "issuer": "red",
+            "id": "l5077fe_1"
+          },
+          {
+            "src": "A",
+            "dst": "Z",
+            "depart": 2,
+            "arrive": 3,
+            "fare": 11,
+            "issuer": "red",
+            "id": "lc4ea30_2"
+          },
+          {
+            "src": "C",
+            "dst": "Z",
+            "depart": 6,
+            "arrive": 8,
+            "fare": 11,
+            "issuer": "red",
+            "id": "l75d7de_3"
+          },
+          {
+            "src": "B",
+            "dst": "Z",
+            "depart": 6,
+            "arrive": 11,
+            "fare": 10,
+            "issuer": "red",
+            "id": "l5a19b2_4"
+          },
+          {
+            "src": "A",
+            "dst": "B",
+            "depart": 1,
+            "arrive": 2,
+            "fare": 0,
+            "issuer": "blue",
+            "id": "lf5e690_5"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T21.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T21.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T21.minimum_fare",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "fare-route/1",
+        "result": [
+          "l629bf7_0",
+          "l5077fe_1",
+          "l75d7de_3"
+        ]
+      }
+    },
+    {
+      "test_id": "T21/target/449df91fe4097205",
+      "family": "target",
+      "input": {
+        "start": "A",
+        "goal": "Z",
+        "wait": 1,
+        "window": 6,
+        "deadline": 13,
+        "legs": [
+          {
+            "src": "C",
+            "dst": "Z",
+            "depart": 7,
+            "arrive": 9,
+            "fare": 11,
+            "issuer": "red",
+            "id": "l1b7985_0"
+          },
+          {
+            "src": "A",
+            "dst": "B",
+            "depart": 2,
+            "arrive": 3,
+            "fare": 3,
+            "issuer": "red",
+            "id": "lcb04fe_1"
+          },
+          {
+            "src": "A",
+            "dst": "B",
+            "depart": 2,
+            "arrive": 3,
+            "fare": 0,
+            "issuer": "blue",
+            "id": "l78dda4_2"
+          },
+          {
+            "src": "B",
+            "dst": "Z",
+            "depart": 7,
+            "arrive": 12,
+            "fare": 10,
+            "issuer": "red",
+            "id": "l5c5fff_3"
+          },
+          {
+            "src": "B",
+            "dst": "C",
+            "depart": 4,
+            "arrive": 5,
+            "fare": 12,
+            "issuer": "red",
+            "id": "l2c014a_4"
+          },
+          {
+            "src": "A",
+            "dst": "Z",
+            "depart": 3,
+            "arrive": 4,
+            "fare": 10,
+            "issuer": "red",
+            "id": "l6263b2_5"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T21.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T21.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T21.minimum_fare",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "fare-route/1",
+        "result": [
+          "lcb04fe_1",
+          "l5c5fff_3"
+        ]
+      }
+    },
+    {
+      "test_id": "T21/target/eb539ad2804d1b22",
+      "family": "target",
+      "input": {
+        "start": "A",
+        "goal": "Z",
+        "wait": 0,
+        "window": 6,
+        "deadline": 14,
+        "legs": [
+          {
+            "src": "B",
+            "dst": "C",
+            "depart": 4,
+            "arrive": 5,
+            "fare": 12,
+            "issuer": "red",
+            "id": "le0ff02_0"
+          },
+          {
+            "src": "A",
+            "dst": "Z",
+            "depart": 4,
+            "arrive": 5,
+            "fare": 13,
+            "issuer": "red",
+            "id": "lfbb72_1"
+          },
+          {
+            "src": "A",
+            "dst": "B",
+            "depart": 3,
+            "arrive": 4,
+            "fare": 6,
+            "issuer": "red",
+            "id": "l17207c_2"
+          },
+          {
+            "src": "C",
+            "dst": "Z",
+            "depart": 8,
+            "arrive": 10,
+            "fare": 11,
+            "issuer": "red",
+            "id": "ld3a398_3"
+          },
+          {
+            "src": "B",
+            "dst": "Z",
+            "depart": 8,
+            "arrive": 13,
+            "fare": 10,
+            "issuer": "red",
+            "id": "l204c75_4"
+          },
+          {
+            "src": "A",
+            "dst": "B",
+            "depart": 3,
+            "arrive": 4,
+            "fare": 0,
+            "issuer": "blue",
+            "id": "l3e5665_5"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T21.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T21.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T21.minimum_fare",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "fare-route/1",
+        "result": [
+          "l17207c_2",
+          "le0ff02_0",
+          "ld3a398_3"
+        ]
+      }
+    },
+    {
+      "test_id": "T21/target/c92d1c8df8f60fbd",
+      "family": "target",
+      "input": {
+        "start": "A",
+        "goal": "Z",
+        "wait": 2,
+        "window": 7,
+        "deadline": 13,
+        "legs": [
+          {
+            "src": "A",
+            "dst": "Z",
+            "depart": 2,
+            "arrive": 3,
+            "fare": 9,
+            "issuer": "red",
+            "id": "le34f5b_0"
+          },
+          {
+            "src": "B",
+            "dst": "Z",
+            "depart": 7,
+            "arrive": 12,
+            "fare": 10,
+            "issuer": "red",
+            "id": "l3e91a5_1"
+          },
+          {
+            "src": "C",
+            "dst": "Z",
+            "depart": 7,
+            "arrive": 9,
+            "fare": 11,
+            "issuer": "red",
+            "id": "l36bd7e_2"
+          },
+          {
+            "src": "A",
+            "dst": "B",
+            "depart": 1,
+            "arrive": 2,
+            "fare": 2,
+            "issuer": "red",
+            "id": "l87d726_3"
+          },
+          {
+            "src": "B",
+            "dst": "C",
+            "depart": 4,
+            "arrive": 5,
+            "fare": 12,
+            "issuer": "red",
+            "id": "l2a0da1_4"
+          },
+          {
+            "src": "A",
+            "dst": "B",
+            "depart": 1,
+            "arrive": 2,
+            "fare": 0,
+            "issuer": "blue",
+            "id": "lba3031_5"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T21.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T21.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T21.minimum_fare",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "fare-route/1",
+        "result": [
+          "l87d726_3",
+          "l3e91a5_1"
+        ]
+      }
+    },
+    {
+      "test_id": "T21/target/8c22d7d7b5c9994d",
+      "family": "target",
+      "input": {
+        "start": "A",
+        "goal": "Z",
+        "wait": 0,
+        "window": 4,
+        "deadline": 15,
+        "legs": [
+          {
+            "src": "B",
+            "dst": "C",
+            "depart": 7,
+            "arrive": 8,
+            "fare": 12,
+            "issuer": "red",
+            "id": "le5a239_0"
+          },
+          {
+            "src": "A",
+            "dst": "B",
+            "depart": 6,
+            "arrive": 7,
+            "fare": 0,
+            "issuer": "blue",
+            "id": "l86e3a7_1"
+          },
+          {
+            "src": "A",
+            "dst": "Z",
+            "depart": 7,
+            "arrive": 8,
+            "fare": 11,
+            "issuer": "red",
+            "id": "l89b11_2"
+          },
+          {
+            "src": "B",
+            "dst": "Z",
+            "depart": 9,
+            "arrive": 14,
+            "fare": 10,
+            "issuer": "red",
+            "id": "ldb2bd4_3"
+          },
+          {
+            "src": "C",
+            "dst": "Z",
+            "depart": 9,
+            "arrive": 11,
+            "fare": 11,
+            "issuer": "red",
+            "id": "l41669e_4"
+          },
+          {
+            "src": "A",
+            "dst": "B",
+            "depart": 6,
+            "arrive": 7,
+            "fare": 4,
+            "issuer": "red",
+            "id": "lec5f67_5"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T21.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T21.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T21.minimum_fare",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "fare-route/1",
+        "result": [
+          "lec5f67_5",
+          "le5a239_0",
+          "l41669e_4"
+        ]
+      }
+    },
+    {
+      "test_id": "T21/target/178e391831468abe",
+      "family": "target",
+      "input": {
+        "start": "A",
+        "goal": "Z",
+        "wait": 1,
+        "window": 8,
+        "deadline": 20,
+        "legs": [
+          {
+            "src": "B",
+            "dst": "C",
+            "depart": 9,
+            "arrive": 10,
+            "fare": 12,
+            "issuer": "red",
+            "id": "l92eb5b_0"
+          },
+          {
+            "src": "A",
+            "dst": "B",
+            "depart": 7,
+            "arrive": 8,
+            "fare": 0,
+            "issuer": "blue",
+            "id": "l862b0d_1"
+          },
+          {
+            "src": "A",
+            "dst": "B",
+            "depart": 7,
+            "arrive": 8,
+            "fare": 6,
+            "issuer": "red",
+            "id": "lc4d830_2"
+          },
+          {
+            "src": "C",
+            "dst": "Z",
+            "depart": 14,
+            "arrive": 16,
+            "fare": 11,
+            "issuer": "red",
+            "id": "lab16ee_3"
+          },
+          {
+            "src": "A",
+            "dst": "Z",
+            "depart": 8,
+            "arrive": 9,
+            "fare": 13,
+            "issuer": "red",
+            "id": "l7945c4_4"
+          },
+          {
+            "src": "B",
+            "dst": "Z",
+            "depart": 14,
+            "arrive": 19,
+            "fare": 10,
+            "issuer": "red",
+            "id": "l2dbf30_5"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T21.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T21.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T21.minimum_fare",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "fare-route/1",
+        "result": [
+          "lc4d830_2",
+          "l92eb5b_0",
+          "lab16ee_3"
+        ]
+      }
+    },
+    {
+      "test_id": "T21/target/554b75fc86bcad8e",
+      "family": "target",
+      "input": {
+        "start": "A",
+        "goal": "Z",
+        "wait": 2,
+        "window": 10,
+        "deadline": 20,
+        "legs": [
+          {
+            "src": "A",
+            "dst": "B",
+            "depart": 5,
+            "arrive": 6,
+            "fare": 4,
+            "issuer": "red",
+            "id": "lc41ae4_0"
+          },
+          {
+            "src": "B",
+            "dst": "C",
+            "depart": 8,
+            "arrive": 9,
+            "fare": 12,
+            "issuer": "red",
+            "id": "l9d87a4_1"
+          },
+          {
+            "src": "C",
+            "dst": "Z",
+            "depart": 14,
+            "arrive": 16,
+            "fare": 11,
+            "issuer": "red",
+            "id": "lb6bd82_2"
+          },
+          {
+            "src": "A",
+            "dst": "B",
+            "depart": 5,
+            "arrive": 6,
+            "fare": 0,
+            "issuer": "blue",
+            "id": "l7f530a_3"
+          },
+          {
+            "src": "A",
+            "dst": "Z",
+            "depart": 6,
+            "arrive": 7,
+            "fare": 11,
+            "issuer": "red",
+            "id": "lc3c5f6_4"
+          },
+          {
+            "src": "B",
+            "dst": "Z",
+            "depart": 14,
+            "arrive": 19,
+            "fare": 10,
+            "issuer": "red",
+            "id": "lf75091_5"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T21.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T21.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T21.minimum_fare",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "fare-route/1",
+        "result": [
+          "lc41ae4_0",
+          "l9d87a4_1",
+          "lb6bd82_2"
+        ]
+      }
+    },
+    {
+      "test_id": "T21/target/6c8a1a79f5da2fb9",
+      "family": "target",
+      "input": {
+        "start": "A",
+        "goal": "Z",
+        "wait": 3,
+        "window": 12,
+        "deadline": 23,
+        "legs": [
+          {
+            "src": "A",
+            "dst": "B",
+            "depart": 6,
+            "arrive": 7,
+            "fare": 0,
+            "issuer": "blue",
+            "id": "labf674_0"
+          },
+          {
+            "src": "B",
+            "dst": "C",
+            "depart": 10,
+            "arrive": 11,
+            "fare": 12,
+            "issuer": "red",
+            "id": "ld1f1b9_1"
+          },
+          {
+            "src": "A",
+            "dst": "Z",
+            "depart": 7,
+            "arrive": 8,
+            "fare": 10,
+            "issuer": "red",
+            "id": "l1cdad_2"
+          },
+          {
+            "src": "A",
+            "dst": "B",
+            "depart": 6,
+            "arrive": 7,
+            "fare": 3,
+            "issuer": "red",
+            "id": "l2ce4a5_3"
+          },
+          {
+            "src": "C",
+            "dst": "Z",
+            "depart": 17,
+            "arrive": 19,
+            "fare": 11,
+            "issuer": "red",
+            "id": "l22f895_4"
+          },
+          {
+            "src": "B",
+            "dst": "Z",
+            "depart": 17,
+            "arrive": 22,
+            "fare": 10,
+            "issuer": "red",
+            "id": "l131d21_5"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T21.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T21.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T21.minimum_fare",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "fare-route/1",
+        "result": [
+          "l2ce4a5_3",
+          "ld1f1b9_1",
+          "l22f895_4"
+        ]
+      }
+    },
+    {
+      "test_id": "T21/target/52ac35fc87708cd0",
+      "family": "target",
+      "input": {
+        "start": "A",
+        "goal": "Z",
+        "wait": 1,
+        "window": 5,
+        "deadline": 15,
+        "legs": [
+          {
+            "src": "A",
+            "dst": "B",
+            "depart": 5,
+            "arrive": 6,
+            "fare": 0,
+            "issuer": "blue",
+            "id": "l9ddbb0_0"
+          },
+          {
+            "src": "A",
+            "dst": "B",
+            "depart": 5,
+            "arrive": 6,
+            "fare": 3,
+            "issuer": "red",
+            "id": "ld9fc3e_1"
+          },
+          {
+            "src": "A",
+            "dst": "Z",
+            "depart": 6,
+            "arrive": 7,
+            "fare": 10,
+            "issuer": "red",
+            "id": "l4f2806_2"
+          },
+          {
+            "src": "B",
+            "dst": "Z",
+            "depart": 9,
+            "arrive": 14,
+            "fare": 10,
+            "issuer": "red",
+            "id": "l97ac75_3"
+          },
+          {
+            "src": "B",
+            "dst": "C",
+            "depart": 7,
+            "arrive": 8,
+            "fare": 12,
+            "issuer": "red",
+            "id": "l9be7ad_4"
+          },
+          {
+            "src": "C",
+            "dst": "Z",
+            "depart": 9,
+            "arrive": 11,
+            "fare": 11,
+            "issuer": "red",
+            "id": "lac5e38_5"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T21.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T21.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T21.minimum_fare",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "fare-route/1",
+        "result": [
+          "ld9fc3e_1",
+          "l97ac75_3"
+        ]
+      }
+    },
+    {
+      "test_id": "T21/target/9247ef1a45341842",
+      "family": "target",
+      "input": {
+        "start": "A",
+        "goal": "Z",
+        "wait": 1,
+        "window": 6,
+        "deadline": 12,
+        "legs": [
+          {
+            "src": "C",
+            "dst": "Z",
+            "depart": 6,
+            "arrive": 8,
+            "fare": 11,
+            "issuer": "red",
+            "id": "l828b20_0"
+          },
+          {
+            "src": "B",
+            "dst": "C",
+            "depart": 3,
+            "arrive": 4,
+            "fare": 12,
+            "issuer": "red",
+            "id": "le3c61b_1"
+          },
+          {
+            "src": "A",
+            "dst": "Z",
+            "depart": 2,
+            "arrive": 3,
+            "fare": 11,
+            "issuer": "red",
+            "id": "le04650_2"
+          },
+          {
+            "src": "B",
+            "dst": "Z",
+            "depart": 6,
+            "arrive": 11,
+            "fare": 10,
+            "issuer": "red",
+            "id": "lf57506_3"
+          },
+          {
+            "src": "A",
+            "dst": "B",
+            "depart": 1,
+            "arrive": 2,
+            "fare": 4,
+            "issuer": "red",
+            "id": "l18de58_4"
+          },
+          {
+            "src": "A",
+            "dst": "B",
+            "depart": 1,
+            "arrive": 2,
+            "fare": 0,
+            "issuer": "blue",
+            "id": "l2c6970_5"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T21.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T21.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T21.minimum_fare",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "fare-route/1",
+        "result": [
+          "l18de58_4",
+          "le3c61b_1",
+          "l828b20_0"
+        ]
+      }
+    },
+    {
+      "test_id": "T21/target/64c1147aa0992d5e",
+      "family": "target",
+      "input": {
+        "start": "A",
+        "goal": "Z",
+        "wait": 3,
+        "window": 9,
+        "deadline": 18,
+        "legs": [
+          {
+            "src": "B",
+            "dst": "Z",
+            "depart": 12,
+            "arrive": 17,
+            "fare": 10,
+            "issuer": "red",
+            "id": "l90bee9_0"
+          },
+          {
+            "src": "C",
+            "dst": "Z",
+            "depart": 12,
+            "arrive": 14,
+            "fare": 11,
+            "issuer": "red",
+            "id": "l75bfd4_1"
+          },
+          {
+            "src": "A",
+            "dst": "B",
+            "depart": 4,
+            "arrive": 5,
+            "fare": 4,
+            "issuer": "red",
+            "id": "l66c7e_2"
+          },
+          {
+            "src": "B",
+            "dst": "C",
+            "depart": 8,
+            "arrive": 9,
+            "fare": 12,
+            "issuer": "red",
+            "id": "l45bdfa_3"
+          },
+          {
+            "src": "A",
+            "dst": "B",
+            "depart": 4,
+            "arrive": 5,
+            "fare": 0,
+            "issuer": "blue",
+            "id": "lb5130c_4"
+          },
+          {
+            "src": "A",
+            "dst": "Z",
+            "depart": 5,
+            "arrive": 6,
+            "fare": 11,
+            "issuer": "red",
+            "id": "l3acc39_5"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T21.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T21.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T21.minimum_fare",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "fare-route/1",
+        "result": [
+          "l66c7e_2",
+          "l90bee9_0"
+        ]
+      }
+    },
+    {
+      "test_id": "T21/target/a28cae93702178ce",
+      "family": "target",
+      "input": {
+        "start": "A",
+        "goal": "Z",
+        "wait": 1,
+        "window": 9,
+        "deadline": 15,
+        "legs": [
+          {
+            "src": "A",
+            "dst": "B",
+            "depart": 1,
+            "arrive": 2,
+            "fare": 5,
+            "issuer": "red",
+            "id": "lfe93e9_0"
+          },
+          {
+            "src": "A",
+            "dst": "Z",
+            "depart": 2,
+            "arrive": 3,
+            "fare": 12,
+            "issuer": "red",
+            "id": "l25daf8_1"
+          },
+          {
+            "src": "B",
+            "dst": "C",
+            "depart": 3,
+            "arrive": 4,
+            "fare": 12,
+            "issuer": "red",
+            "id": "l4310e6_2"
+          },
+          {
+            "src": "A",
+            "dst": "B",
+            "depart": 1,
+            "arrive": 2,
+            "fare": 0,
+            "issuer": "blue",
+            "id": "lcc8c41_3"
+          },
+          {
+            "src": "C",
+            "dst": "Z",
+            "depart": 9,
+            "arrive": 11,
+            "fare": 11,
+            "issuer": "red",
+            "id": "l8fc009_4"
+          },
+          {
+            "src": "B",
+            "dst": "Z",
+            "depart": 9,
+            "arrive": 14,
+            "fare": 10,
+            "issuer": "red",
+            "id": "l247b40_5"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T21.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T21.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T21.minimum_fare",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "fare-route/1",
+        "result": [
+          "lfe93e9_0",
+          "l4310e6_2",
+          "l8fc009_4"
+        ]
+      }
+    }
+  ]
+}

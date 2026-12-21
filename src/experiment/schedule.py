@@ -31,7 +31,7 @@ class Visit:
 
 
 def schedule(
-    task_ids, seed=11, passes=100, study="verifier_omission_v1", groups_per_update=2
+    task_ids, seed=11, passes=100, study="verifier_omission_v4", groups_per_update=2
 ):
     ids = sorted(task_ids)
     if (

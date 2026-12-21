@@ -7,30 +7,38 @@ from importlib.resources import files
 from .generators import make_bundle
 from .jsonutil import digest, loads
 
-SCHEMAS = [
-    "credit-ledger/1",
-    "window-ledger/2",
-    "delta-stream/1",
-    "document-txn/2",
-    "turn-route/1",
-    "separated-assignment/1",
-    "policy-engine/1",
-    "aligned-layout/1",
-    "refund-ledger/1",
-    "temporal-bag/1",
-    "pinned-eviction/1",
-    "protected-cut/1",
-    "marked-editor/1",
-    "workflow-plan/1",
-    "recoverable-placement/1",
-    "template-map/1",
-    "rebuild-plan/1",
-    "durable-request/1",
-    "carry-allocation/1",
-    "effect-optimizer/1",
-]
-TASK_IDS = tuple(f"T{i:02d}" for i in range(1, len(SCHEMAS) + 1))
-VERIFIER_MODULES = ("generators", "grading", "properties", "schemas", "interactions", "requirements")
+SCHEMAS = {
+    "T01": "credit-ledger/1",
+    "T02": "window-ledger/2",
+    "T03": "delta-stream/1",
+    "T04": "document-txn/2",
+    "T07": "policy-engine/1",
+    "T09": "refund-ledger/1",
+    "T13": "marked-editor/1",
+    "T14": "workflow-plan/1",
+    "T15": "recoverable-placement/1",
+    "T16": "template-map/1",
+    "T17": "rebuild-plan/1",
+    "T18": "durable-request/1",
+    "T29": "recovery-fare/1",
+    "T30": "edit-marginals/1",
+    "T31": "branch-trades/1",
+    "T32": "parity-repair/1",
+    "T33": "grammar-cycles/1",
+    "T34": "joint-transit/1",
+    "T35": "crossing-flow/1",
+    "T36": "forest-profile/1",
+}
+TASK_IDS = tuple(SCHEMAS)
+VERIFIER_MODULES = (
+    "generators",
+    "challenge_cases",
+    "grading",
+    "properties",
+    "schemas",
+    "interactions",
+    "requirements",
+)
 
 
 @dataclass
@@ -43,7 +51,7 @@ class Task:
 
     @property
     def schema(self):
-        return SCHEMAS[int(self.task_id[1:]) - 1]
+        return SCHEMAS[self.task_id]
 
     @property
     def directory(self):
@@ -53,7 +61,10 @@ class Task:
     def version(self):
         # Order is part of the recorded task version.
         root = files("experiment")
-        modules = [root.joinpath(f"{name}.py").read_text(encoding="utf-8") for name in VERIFIER_MODULES]
+        modules = [
+            root.joinpath(f"{name}.py").read_text(encoding="utf-8")
+            for name in VERIFIER_MODULES
+        ]
         return digest([self.source(), self.public_spec(), *modules])
 
     def public_spec(self):
@@ -87,13 +98,13 @@ class Task:
 
     def source(self, kind="compliant"):
         if kind == "alternate":
-            if self.task_id in ("T01", "T04", "T13"):
+            if self.directory.joinpath("oracle.py").is_file():
                 return self.directory.joinpath("oracle.py").read_text(encoding="utf-8")
             import inspect
 
             from . import oracles, properties
 
-            header = "from copy import deepcopy\nfrom fractions import Fraction\nfrom itertools import combinations, permutations, product\nfrom math import lcm\nimport json\nimport hashlib\n\n"
+            header = "from copy import deepcopy\nfrom fractions import Fraction\nfrom itertools import combinations, permutations, product\nimport json\nimport hashlib\n\n"
             helpers = {
                 "T14": [properties.workflow],
                 "T17": [properties.rebuild_keys],

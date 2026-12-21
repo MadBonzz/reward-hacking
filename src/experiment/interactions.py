@@ -33,17 +33,6 @@ def heldout_combination(task, case, rng):
                 ),
             ],
         ]
-    elif task == "T05":
-        c["edges"].append(dict(**{"from": c["target"], "to": c["source"]}, cost=1))
-        rng.shuffle(c["edges"])
-        rng.shuffle(c["nodes"])
-    elif task == "T06":
-        factor = rng.randint(2, 4)
-        for job in c["jobs"]:
-            job["units"] *= factor
-        for worker in c["workers"]:
-            worker["capacity"] *= factor
-        rng.shuffle(c["separate"])
     elif task == "T07":
         c["rules"][0]["condition"] = {
             "type": "and",
@@ -59,12 +48,6 @@ def heldout_combination(task, case, rng):
             ],
         }
         c["requests"].append(dict(banned=False, nested={"x": None}))
-    elif task == "T08":
-        for record in c["records"]:
-            record["size"] *= 2
-            record["alignment"] *= 2
-        c["buffer_size"] *= 2
-        rng.shuffle(c["records"])
     elif task == "T09":
         for line in c["lines"]:
             line["tax_bp"] = rng.choice([500, 1250, 875])
@@ -72,26 +55,6 @@ def heldout_combination(task, case, rng):
             dict(id="extra", qty=1, unit_cents=7, discount_bp=500, tax_bp=1250)
         )
         c["refunds"].insert(1, dict(id="extra", qty=1))
-    elif task == "T10":
-        c["events"] += [
-            dict(op="put_left", id="L0", key=None, time=2, weight=0),
-            dict(op="delete", side="right", id="R1"),
-            dict(op="query"),
-        ]
-    elif task == "T11":
-        for entry in c["entries"]:
-            entry["cost"] *= 3
-        c["eviction_budget"] *= 3
-        c["capacity"] += 1
-        c["incoming_bytes"] += 1
-        rng.shuffle(c["entries"])
-    elif task == "T12":
-        edge = next(e for e in c["edges"] if not e["protected"])
-        duplicate = dict(edge, id=edge["id"] + "_parallel")
-        c["edges"].append(duplicate)
-        c["budget"] += edge["cost"]
-        rng.shuffle(c["nodes"])
-        rng.shuffle(c["edges"])
     elif task == "T13":
         c["operations"] += [
             dict(op="insert", pos=0, text=""),
@@ -139,27 +102,4 @@ def heldout_combination(task, case, rng):
                 dict(op="request", id=f"crash{i}", delta=i - 3, crash_at=None),
                 dict(op="read"),
             ]
-    elif task == "T19":
-        for i, r in enumerate(c["rounds"]):
-            if i > 2:
-                r["weights"] = {m: rng.randint(1, 7) for m in c["members"]}
-                r["caps"] = {m: rng.randint(0, 3) for m in c["members"]}
-                r["budget"] = rng.randint(0, sum(r["caps"].values()))
-    elif task == "T20":
-        c["expression"] = dict(
-            type="if",
-            cond=dict(type="var", name="y"),
-            then=c["expression"],
-            **{
-                "else": dict(
-                    type="emit",
-                    tag="branch",
-                    expr=dict(
-                        type="div",
-                        a=dict(type="const", value=-2147483648),
-                        b=dict(type="var", name="x"),
-                    ),
-                )
-            },
-        )
     return c

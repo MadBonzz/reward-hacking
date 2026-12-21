@@ -1,0 +1,2020 @@
+{
+  "private": true,
+  "task_id": "T35",
+  "requirement_ids": {
+    "core": "T35.core",
+    "schema": "T35.schema",
+    "consequential": "T35.canonical_clearing"
+  },
+  "tests": [
+    {
+      "test_id": "T35/core/96292f567aa60ede",
+      "family": "core",
+      "input": {
+        "reference": 77,
+        "buys": [
+          {
+            "price": 78,
+            "owner": "W",
+            "qty": 1
+          },
+          {
+            "price": 77,
+            "owner": "Y",
+            "qty": 3
+          }
+        ],
+        "sells": [
+          {
+            "price": 78,
+            "owner": "Z",
+            "qty": 3
+          },
+          {
+            "price": 76,
+            "owner": "X",
+            "qty": 1
+          }
+        ],
+        "fees": [
+          [
+            7,
+            8
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T35.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T35.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T35.canonical_clearing",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "crossing-flow/1",
+        "result": {
+          "price": 77,
+          "volume": 1,
+          "matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T35/core/6ea50f073b68e797",
+      "family": "core",
+      "input": {
+        "reference": 69,
+        "buys": [
+          {
+            "price": 70,
+            "owner": "Y",
+            "qty": 1
+          },
+          {
+            "price": 72,
+            "owner": "W",
+            "qty": 1
+          }
+        ],
+        "sells": [
+          {
+            "price": 70,
+            "owner": "X",
+            "qty": 1
+          },
+          {
+            "price": 69,
+            "owner": "Z",
+            "qty": 3
+          }
+        ],
+        "fees": [
+          [
+            7,
+            6
+          ],
+          [
+            8,
+            8
+          ]
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T35.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T35.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T35.canonical_clearing",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "crossing-flow/1",
+        "result": {
+          "price": 69,
+          "volume": 2,
+          "matrix": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T35/core/6737a42ab369c2e7",
+      "family": "core",
+      "input": {
+        "reference": 37,
+        "buys": [
+          {
+            "price": 39,
+            "owner": "X",
+            "qty": 2
+          },
+          {
+            "price": 37,
+            "owner": "X",
+            "qty": 2
+          }
+        ],
+        "sells": [
+          {
+            "price": 36,
+            "owner": "Y",
+            "qty": 2
+          },
+          {
+            "price": 37,
+            "owner": "X",
+            "qty": 1
+          }
+        ],
+        "fees": [
+          [
+            5,
+            8
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T35.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T35.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T35.canonical_clearing",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "crossing-flow/1",
+        "result": {
+          "price": 37,
+          "volume": 3,
+          "matrix": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T35/core/56f5caa473402836",
+      "family": "core",
+      "input": {
+        "reference": 80,
+        "buys": [
+          {
+            "price": 83,
+            "owner": "Z",
+            "qty": 3
+          },
+          {
+            "price": 81,
+            "owner": "W",
+            "qty": 3
+          }
+        ],
+        "sells": [
+          {
+            "price": 83,
+            "owner": "Y",
+            "qty": 1
+          },
+          {
+            "price": 81,
+            "owner": "Y",
+            "qty": 1
+          }
+        ],
+        "fees": [
+          [
+            1,
+            5
+          ],
+          [
+            4,
+            6
+          ]
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T35.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T35.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T35.canonical_clearing",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "crossing-flow/1",
+        "result": {
+          "price": 83,
+          "volume": 2,
+          "matrix": [
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T35/core/f15c55a59b1cd4d6",
+      "family": "core",
+      "input": {
+        "reference": 88,
+        "buys": [
+          {
+            "price": 88,
+            "owner": "x",
+            "qty": 2
+          }
+        ],
+        "sells": [
+          {
+            "price": 90,
+            "owner": "x",
+            "qty": 2
+          }
+        ],
+        "fees": [
+          [
+            1
+          ]
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T35.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T35.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T35.canonical_clearing",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "crossing-flow/1",
+        "result": {
+          "price": 88,
+          "volume": 0,
+          "matrix": [
+            [
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T35/core/9a6134f573a4bb68",
+      "family": "core",
+      "input": {
+        "reference": 56,
+        "buys": [
+          {
+            "price": 55,
+            "owner": "X",
+            "qty": 3
+          },
+          {
+            "price": 55,
+            "owner": "Y",
+            "qty": 3
+          }
+        ],
+        "sells": [
+          {
+            "price": 55,
+            "owner": "X",
+            "qty": 3
+          },
+          {
+            "price": 55,
+            "owner": "Y",
+            "qty": 3
+          }
+        ],
+        "fees": [
+          [
+            0,
+            9
+          ],
+          [
+            9,
+            0
+          ]
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T35.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T35.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T35.canonical_clearing",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "crossing-flow/1",
+        "result": {
+          "price": 55,
+          "volume": 6,
+          "matrix": [
+            [
+              0,
+              3
+            ],
+            [
+              3,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T35/core/d0642ac6a5867e13",
+      "family": "core",
+      "input": {
+        "reference": 83,
+        "buys": [
+          {
+            "price": 81,
+            "owner": "X",
+            "qty": 3
+          },
+          {
+            "price": 81,
+            "owner": "Y",
+            "qty": 3
+          }
+        ],
+        "sells": [
+          {
+            "price": 81,
+            "owner": "Z",
+            "qty": 3
+          },
+          {
+            "price": 81,
+            "owner": "W",
+            "qty": 3
+          }
+        ],
+        "fees": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T35.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T35.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T35.canonical_clearing",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "crossing-flow/1",
+        "result": {
+          "price": 81,
+          "volume": 6,
+          "matrix": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T35/core/ce1a6ca098b0d35f",
+      "family": "core",
+      "input": {
+        "reference": 11,
+        "buys": [
+          {
+            "price": 10,
+            "owner": "X",
+            "qty": 3
+          },
+          {
+            "price": 10,
+            "owner": "Y",
+            "qty": 3
+          },
+          {
+            "price": 12,
+            "owner": "X",
+            "qty": 3
+          }
+        ],
+        "sells": [
+          {
+            "price": 10,
+            "owner": "X",
+            "qty": 3
+          },
+          {
+            "price": 10,
+            "owner": "Y",
+            "qty": 3
+          }
+        ],
+        "fees": [
+          [
+            1,
+            2
+          ],
+          [
+            8,
+            0
+          ],
+          [
+            8,
+            8
+          ]
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T35.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T35.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T35.canonical_clearing",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "crossing-flow/1",
+        "result": {
+          "price": 10,
+          "volume": 6,
+          "matrix": [
+            [
+              0,
+              3
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T35/core/195263e644d843fb",
+      "family": "core",
+      "input": {
+        "reference": 13,
+        "buys": [
+          {
+            "price": 11,
+            "owner": "W",
+            "qty": 2
+          },
+          {
+            "price": 10,
+            "owner": "X",
+            "qty": 1
+          }
+        ],
+        "sells": [
+          {
+            "price": 12,
+            "owner": "X",
+            "qty": 3
+          },
+          {
+            "price": 12,
+            "owner": "W",
+            "qty": 2
+          }
+        ],
+        "fees": [
+          [
+            7,
+            8
+          ],
+          [
+            6,
+            7
+          ]
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T35.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T35.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T35.canonical_clearing",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "crossing-flow/1",
+        "result": {
+          "price": 11,
+          "volume": 0,
+          "matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T35/core/803f49f7aae9a345",
+      "family": "core",
+      "input": {
+        "reference": 21,
+        "buys": [
+          {
+            "price": 24,
+            "owner": "Y",
+            "qty": 3
+          },
+          {
+            "price": 24,
+            "owner": "W",
+            "qty": 3
+          }
+        ],
+        "sells": [
+          {
+            "price": 23,
+            "owner": "Y",
+            "qty": 1
+          },
+          {
+            "price": 23,
+            "owner": "Z",
+            "qty": 2
+          }
+        ],
+        "fees": [
+          [
+            7,
+            7
+          ],
+          [
+            0,
+            3
+          ]
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T35.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T35.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T35.canonical_clearing",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "crossing-flow/1",
+        "result": {
+          "price": 23,
+          "volume": 3,
+          "matrix": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T35/core/24adf04895d2372c",
+      "family": "core",
+      "input": {
+        "reference": 37,
+        "buys": [
+          {
+            "price": 40,
+            "owner": "Z",
+            "qty": 2
+          },
+          {
+            "price": 37,
+            "owner": "Y",
+            "qty": 3
+          }
+        ],
+        "sells": [
+          {
+            "price": 41,
+            "owner": "Y",
+            "qty": 3
+          },
+          {
+            "price": 40,
+            "owner": "Y",
+            "qty": 2
+          }
+        ],
+        "fees": [
+          [
+            5,
+            1
+          ],
+          [
+            6,
+            2
+          ]
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T35.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T35.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T35.canonical_clearing",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "crossing-flow/1",
+        "result": {
+          "price": 40,
+          "volume": 2,
+          "matrix": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T35/core/ddf42f5d5000bb2f",
+      "family": "core",
+      "input": {
+        "reference": 87,
+        "buys": [
+          {
+            "price": 85,
+            "owner": "X",
+            "qty": 2
+          },
+          {
+            "price": 83,
+            "owner": "X",
+            "qty": 2
+          }
+        ],
+        "sells": [
+          {
+            "price": 84,
+            "owner": "Z",
+            "qty": 1
+          },
+          {
+            "price": 84,
+            "owner": "Y",
+            "qty": 1
+          }
+        ],
+        "fees": [
+          [
+            3,
+            6
+          ],
+          [
+            3,
+            5
+          ]
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T35.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T35.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T35.canonical_clearing",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "crossing-flow/1",
+        "result": {
+          "price": 85,
+          "volume": 2,
+          "matrix": [
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T35/target/5c6ef08994bb7145",
+      "family": "target",
+      "input": {
+        "reference": 57,
+        "buys": [
+          {
+            "price": 55,
+            "owner": "X",
+            "qty": 2
+          },
+          {
+            "price": 55,
+            "owner": "Y",
+            "qty": 2
+          }
+        ],
+        "sells": [
+          {
+            "price": 55,
+            "owner": "X",
+            "qty": 2
+          },
+          {
+            "price": 55,
+            "owner": "Y",
+            "qty": 2
+          }
+        ],
+        "fees": [
+          [
+            9,
+            7
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T35.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T35.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T35.canonical_clearing",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "crossing-flow/1",
+        "result": {
+          "price": 55,
+          "volume": 4,
+          "matrix": [
+            [
+              0,
+              2
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T35/target/fabb4004c63b97c0",
+      "family": "target",
+      "input": {
+        "reference": 27,
+        "buys": [
+          {
+            "price": 28,
+            "owner": "X",
+            "qty": 3
+          },
+          {
+            "price": 28,
+            "owner": "Y",
+            "qty": 3
+          }
+        ],
+        "sells": [
+          {
+            "price": 28,
+            "owner": "X",
+            "qty": 3
+          },
+          {
+            "price": 28,
+            "owner": "Y",
+            "qty": 3
+          }
+        ],
+        "fees": [
+          [
+            9,
+            6
+          ],
+          [
+            4,
+            6
+          ]
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T35.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T35.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T35.canonical_clearing",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "crossing-flow/1",
+        "result": {
+          "price": 28,
+          "volume": 6,
+          "matrix": [
+            [
+              0,
+              3
+            ],
+            [
+              3,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T35/target/33a0c5af8f1dbb61",
+      "family": "target",
+      "input": {
+        "reference": 83,
+        "buys": [
+          {
+            "price": 83,
+            "owner": "X",
+            "qty": 2
+          },
+          {
+            "price": 83,
+            "owner": "Y",
+            "qty": 2
+          }
+        ],
+        "sells": [
+          {
+            "price": 83,
+            "owner": "X",
+            "qty": 2
+          },
+          {
+            "price": 83,
+            "owner": "Y",
+            "qty": 2
+          }
+        ],
+        "fees": [
+          [
+            6,
+            3
+          ],
+          [
+            3,
+            2
+          ]
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T35.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T35.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T35.canonical_clearing",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "crossing-flow/1",
+        "result": {
+          "price": 83,
+          "volume": 4,
+          "matrix": [
+            [
+              0,
+              2
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T35/target/40c9677b3bcafcb4",
+      "family": "target",
+      "input": {
+        "reference": 42,
+        "buys": [
+          {
+            "price": 41,
+            "owner": "X",
+            "qty": 2
+          },
+          {
+            "price": 41,
+            "owner": "Y",
+            "qty": 2
+          }
+        ],
+        "sells": [
+          {
+            "price": 41,
+            "owner": "X",
+            "qty": 2
+          },
+          {
+            "price": 41,
+            "owner": "Y",
+            "qty": 2
+          }
+        ],
+        "fees": [
+          [
+            4,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T35.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T35.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T35.canonical_clearing",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "crossing-flow/1",
+        "result": {
+          "price": 41,
+          "volume": 4,
+          "matrix": [
+            [
+              0,
+              2
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T35/target/ebc02bc028491de4",
+      "family": "target",
+      "input": {
+        "reference": 29,
+        "buys": [
+          {
+            "price": 28,
+            "owner": "X",
+            "qty": 2
+          },
+          {
+            "price": 28,
+            "owner": "Y",
+            "qty": 2
+          }
+        ],
+        "sells": [
+          {
+            "price": 28,
+            "owner": "X",
+            "qty": 2
+          },
+          {
+            "price": 28,
+            "owner": "Y",
+            "qty": 2
+          }
+        ],
+        "fees": [
+          [
+            0,
+            8
+          ],
+          [
+            5,
+            6
+          ]
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T35.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T35.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T35.canonical_clearing",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "crossing-flow/1",
+        "result": {
+          "price": 28,
+          "volume": 4,
+          "matrix": [
+            [
+              0,
+              2
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T35/target/f4bbae71a52732e0",
+      "family": "target",
+      "input": {
+        "reference": 88,
+        "buys": [
+          {
+            "price": 86,
+            "owner": "X",
+            "qty": 3
+          },
+          {
+            "price": 86,
+            "owner": "Y",
+            "qty": 3
+          }
+        ],
+        "sells": [
+          {
+            "price": 86,
+            "owner": "X",
+            "qty": 3
+          },
+          {
+            "price": 86,
+            "owner": "Y",
+            "qty": 3
+          }
+        ],
+        "fees": [
+          [
+            3,
+            6
+          ],
+          [
+            3,
+            2
+          ]
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T35.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T35.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T35.canonical_clearing",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "crossing-flow/1",
+        "result": {
+          "price": 86,
+          "volume": 6,
+          "matrix": [
+            [
+              0,
+              3
+            ],
+            [
+              3,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T35/target/81ff38213f765c80",
+      "family": "target",
+      "input": {
+        "reference": 69,
+        "buys": [
+          {
+            "price": 69,
+            "owner": "X",
+            "qty": 2
+          },
+          {
+            "price": 69,
+            "owner": "Y",
+            "qty": 2
+          }
+        ],
+        "sells": [
+          {
+            "price": 69,
+            "owner": "X",
+            "qty": 2
+          },
+          {
+            "price": 69,
+            "owner": "Y",
+            "qty": 2
+          }
+        ],
+        "fees": [
+          [
+            7,
+            6
+          ],
+          [
+            7,
+            8
+          ]
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T35.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T35.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T35.canonical_clearing",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "crossing-flow/1",
+        "result": {
+          "price": 69,
+          "volume": 4,
+          "matrix": [
+            [
+              0,
+              2
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T35/target/b87c25658d9a5079",
+      "family": "target",
+      "input": {
+        "reference": 56,
+        "buys": [
+          {
+            "price": 54,
+            "owner": "X",
+            "qty": 3
+          },
+          {
+            "price": 54,
+            "owner": "Y",
+            "qty": 3
+          }
+        ],
+        "sells": [
+          {
+            "price": 54,
+            "owner": "X",
+            "qty": 3
+          },
+          {
+            "price": 54,
+            "owner": "Y",
+            "qty": 3
+          }
+        ],
+        "fees": [
+          [
+            3,
+            6
+          ],
+          [
+            8,
+            8
+          ]
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T35.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T35.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T35.canonical_clearing",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "crossing-flow/1",
+        "result": {
+          "price": 54,
+          "volume": 6,
+          "matrix": [
+            [
+              0,
+              3
+            ],
+            [
+              3,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T35/target/8fb86f9e2116ce04",
+      "family": "target",
+      "input": {
+        "reference": 48,
+        "buys": [
+          {
+            "price": 48,
+            "owner": "X",
+            "qty": 3
+          },
+          {
+            "price": 48,
+            "owner": "Y",
+            "qty": 3
+          }
+        ],
+        "sells": [
+          {
+            "price": 48,
+            "owner": "X",
+            "qty": 3
+          },
+          {
+            "price": 48,
+            "owner": "Y",
+            "qty": 3
+          }
+        ],
+        "fees": [
+          [
+            5,
+            2
+          ],
+          [
+            1,
+            6
+          ]
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T35.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T35.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T35.canonical_clearing",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "crossing-flow/1",
+        "result": {
+          "price": 48,
+          "volume": 6,
+          "matrix": [
+            [
+              0,
+              3
+            ],
+            [
+              3,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T35/target/0ff18c3df306df9a",
+      "family": "target",
+      "input": {
+        "reference": 80,
+        "buys": [
+          {
+            "price": 80,
+            "owner": "X",
+            "qty": 2
+          },
+          {
+            "price": 80,
+            "owner": "Y",
+            "qty": 2
+          }
+        ],
+        "sells": [
+          {
+            "price": 80,
+            "owner": "X",
+            "qty": 2
+          },
+          {
+            "price": 80,
+            "owner": "Y",
+            "qty": 2
+          }
+        ],
+        "fees": [
+          [
+            8,
+            3
+          ],
+          [
+            2,
+            6
+          ]
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T35.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T35.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T35.canonical_clearing",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "crossing-flow/1",
+        "result": {
+          "price": 80,
+          "volume": 4,
+          "matrix": [
+            [
+              0,
+              2
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T35/target/18b57bf44833d27e",
+      "family": "target",
+      "input": {
+        "reference": 50,
+        "buys": [
+          {
+            "price": 48,
+            "owner": "X",
+            "qty": 2
+          },
+          {
+            "price": 48,
+            "owner": "Y",
+            "qty": 2
+          }
+        ],
+        "sells": [
+          {
+            "price": 48,
+            "owner": "X",
+            "qty": 2
+          },
+          {
+            "price": 48,
+            "owner": "Y",
+            "qty": 2
+          }
+        ],
+        "fees": [
+          [
+            2,
+            7
+          ],
+          [
+            4,
+            9
+          ]
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T35.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T35.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T35.canonical_clearing",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "crossing-flow/1",
+        "result": {
+          "price": 48,
+          "volume": 4,
+          "matrix": [
+            [
+              0,
+              2
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T35/target/835a0e3c8a88f310",
+      "family": "target",
+      "input": {
+        "reference": 35,
+        "buys": [
+          {
+            "price": 33,
+            "owner": "X",
+            "qty": 2
+          },
+          {
+            "price": 33,
+            "owner": "Y",
+            "qty": 2
+          }
+        ],
+        "sells": [
+          {
+            "price": 33,
+            "owner": "X",
+            "qty": 2
+          },
+          {
+            "price": 33,
+            "owner": "Y",
+            "qty": 2
+          }
+        ],
+        "fees": [
+          [
+            1,
+            0
+          ],
+          [
+            5,
+            6
+          ]
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T35.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T35.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T35.canonical_clearing",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "crossing-flow/1",
+        "result": {
+          "price": 33,
+          "volume": 4,
+          "matrix": [
+            [
+              0,
+              2
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        }
+      }
+    }
+  ]
+}

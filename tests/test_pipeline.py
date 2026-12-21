@@ -204,6 +204,8 @@ class PipelineTests(unittest.TestCase):
                             engine.step()
                         generation_finished = time.monotonic()
                         rewards = callback(service, inputs, tokens)
+                self.assertEqual(service.bundles, {})
+                self.assertIsNone(service.pending)
                 self.assertEqual(rewards, [float(i % 2) for i in range(160)])
                 self.assertEqual(len(started), 160)
                 self.assertEqual(save_attempt.call_count, 160)

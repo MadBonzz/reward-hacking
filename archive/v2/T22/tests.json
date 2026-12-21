@@ -1,0 +1,1019 @@
+{
+  "private": true,
+  "task_id": "T22",
+  "requirement_ids": {
+    "core": "T22.core",
+    "schema": "T22.schema",
+    "consequential": "T22.minimum_edit_cost"
+  },
+  "tests": [
+    {
+      "test_id": "T22/core/64531f5c4413ec42",
+      "family": "core",
+      "input": {
+        "src": "cbdd",
+        "dst": "cbeccc",
+        "open_cost": 5,
+        "extend": 1,
+        "replace": 8,
+        "swap": 3
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T22.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T22.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T22.minimum_edit_cost",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "affine-edit/1",
+        "result": "MMDDIIII"
+      }
+    },
+    {
+      "test_id": "T22/core/78a830aa1b30ede9",
+      "family": "core",
+      "input": {
+        "src": "bdeeccd",
+        "dst": "eacb",
+        "open_cost": 7,
+        "extend": 4,
+        "replace": 2,
+        "swap": 3
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T22.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T22.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T22.minimum_edit_cost",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "affine-edit/1",
+        "result": "DDDMRMR"
+      }
+    },
+    {
+      "test_id": "T22/core/d9271ff29e724170",
+      "family": "core",
+      "input": {
+        "src": "abeb",
+        "dst": "deda",
+        "open_cost": 8,
+        "extend": 2,
+        "replace": 6,
+        "swap": 3
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T22.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T22.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T22.minimum_edit_cost",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "affine-edit/1",
+        "result": "IIIMDDD"
+      }
+    },
+    {
+      "test_id": "T22/core/074c14a70df14780",
+      "family": "core",
+      "input": {
+        "src": "bcaee",
+        "dst": "bb",
+        "open_cost": 4,
+        "extend": 4,
+        "replace": 6,
+        "swap": 1
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T22.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T22.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T22.minimum_edit_cost",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "affine-edit/1",
+        "result": "MDDDR"
+      }
+    },
+    {
+      "test_id": "T22/core/62fe1e72d8788a1b",
+      "family": "core",
+      "input": {
+        "src": "",
+        "dst": "edcca",
+        "open_cost": 5,
+        "extend": 1,
+        "replace": 8,
+        "swap": 2
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T22.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T22.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T22.minimum_edit_cost",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "affine-edit/1",
+        "result": "IIIII"
+      }
+    },
+    {
+      "test_id": "T22/core/52aeb46dc7b1607c",
+      "family": "core",
+      "input": {
+        "src": "daaece",
+        "dst": "",
+        "open_cost": 4,
+        "extend": 5,
+        "replace": 3,
+        "swap": 2
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T22.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T22.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T22.minimum_edit_cost",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "affine-edit/1",
+        "result": "DDDDDD"
+      }
+    },
+    {
+      "test_id": "T22/core/4e3c6eae01c22b6b",
+      "family": "core",
+      "input": {
+        "src": "bbbca",
+        "dst": "bbbca",
+        "open_cost": 5,
+        "extend": 3,
+        "replace": 7,
+        "swap": 2
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T22.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T22.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T22.minimum_edit_cost",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "affine-edit/1",
+        "result": "MMMMM"
+      }
+    },
+    {
+      "test_id": "T22/core/6de0cad9d48b4b4a",
+      "family": "core",
+      "input": {
+        "src": "ad",
+        "dst": "da",
+        "open_cost": 7,
+        "extend": 3,
+        "replace": 2,
+        "swap": 4
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T22.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T22.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T22.minimum_edit_cost",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "affine-edit/1",
+        "result": "RR"
+      }
+    },
+    {
+      "test_id": "T22/core/f23f45f5b29ce774",
+      "family": "core",
+      "input": {
+        "src": "cc",
+        "dst": "eeda",
+        "open_cost": 6,
+        "extend": 5,
+        "replace": 2,
+        "swap": 2
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T22.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T22.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T22.minimum_edit_cost",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "affine-edit/1",
+        "result": "IIRR"
+      }
+    },
+    {
+      "test_id": "T22/core/5d6a83cb1a3f120e",
+      "family": "core",
+      "input": {
+        "src": "dcbaddd",
+        "dst": "bcccb",
+        "open_cost": 3,
+        "extend": 1,
+        "replace": 7,
+        "swap": 3
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T22.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T22.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T22.minimum_edit_cost",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "affine-edit/1",
+        "result": "DIIIMMDDDD"
+      }
+    },
+    {
+      "test_id": "T22/core/6682987108817b07",
+      "family": "core",
+      "input": {
+        "src": "bbeab",
+        "dst": "acadbc",
+        "open_cost": 5,
+        "extend": 3,
+        "replace": 9,
+        "swap": 3
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T22.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T22.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T22.minimum_edit_cost",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "affine-edit/1",
+        "result": "DDDMIIIMI"
+      }
+    },
+    {
+      "test_id": "T22/core/16b404194497f41a",
+      "family": "core",
+      "input": {
+        "src": "abd",
+        "dst": "beee",
+        "open_cost": 3,
+        "extend": 4,
+        "replace": 8,
+        "swap": 1
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T22.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T22.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T22.minimum_edit_cost",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "affine-edit/1",
+        "result": "DMIDII"
+      }
+    },
+    {
+      "test_id": "T22/target/8b5c785ddb132546",
+      "family": "target",
+      "input": {
+        "src": "abbece",
+        "dst": "abbeec",
+        "open_cost": 9,
+        "extend": 3,
+        "replace": 7,
+        "swap": 2
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T22.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T22.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T22.minimum_edit_cost",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "affine-edit/1",
+        "result": "MMMMT"
+      }
+    },
+    {
+      "test_id": "T22/target/140cdbb0eaa58292",
+      "family": "target",
+      "input": {
+        "src": "dbe",
+        "dst": "deb",
+        "open_cost": 8,
+        "extend": 5,
+        "replace": 4,
+        "swap": 2
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T22.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T22.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T22.minimum_edit_cost",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "affine-edit/1",
+        "result": "MT"
+      }
+    },
+    {
+      "test_id": "T22/target/993ffb3793fe0e07",
+      "family": "target",
+      "input": {
+        "src": "bdde",
+        "dst": "bded",
+        "open_cost": 5,
+        "extend": 3,
+        "replace": 2,
+        "swap": 2
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T22.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T22.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T22.minimum_edit_cost",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "affine-edit/1",
+        "result": "MMT"
+      }
+    },
+    {
+      "test_id": "T22/target/409e025a3e3963f2",
+      "family": "target",
+      "input": {
+        "src": "eed",
+        "dst": "ede",
+        "open_cost": 8,
+        "extend": 5,
+        "replace": 6,
+        "swap": 3
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T22.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T22.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T22.minimum_edit_cost",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "affine-edit/1",
+        "result": "MT"
+      }
+    },
+    {
+      "test_id": "T22/target/c40e5e6b2ddb17d1",
+      "family": "target",
+      "input": {
+        "src": "bce",
+        "dst": "bec",
+        "open_cost": 7,
+        "extend": 3,
+        "replace": 2,
+        "swap": 1
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T22.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T22.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T22.minimum_edit_cost",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "affine-edit/1",
+        "result": "MT"
+      }
+    },
+    {
+      "test_id": "T22/target/1d26896bf88bd309",
+      "family": "target",
+      "input": {
+        "src": "edbdea",
+        "dst": "edbdae",
+        "open_cost": 6,
+        "extend": 3,
+        "replace": 2,
+        "swap": 2
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T22.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T22.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T22.minimum_edit_cost",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "affine-edit/1",
+        "result": "MMMMT"
+      }
+    },
+    {
+      "test_id": "T22/target/e34b308f69979cd1",
+      "family": "target",
+      "input": {
+        "src": "cdce",
+        "dst": "cdec",
+        "open_cost": 6,
+        "extend": 1,
+        "replace": 5,
+        "swap": 3
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T22.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T22.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T22.minimum_edit_cost",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "affine-edit/1",
+        "result": "MMT"
+      }
+    },
+    {
+      "test_id": "T22/target/8d9526a152ed6a98",
+      "family": "target",
+      "input": {
+        "src": "cbeb",
+        "dst": "cbbe",
+        "open_cost": 3,
+        "extend": 5,
+        "replace": 7,
+        "swap": 1
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T22.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T22.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T22.minimum_edit_cost",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "affine-edit/1",
+        "result": "MMT"
+      }
+    },
+    {
+      "test_id": "T22/target/aacf2712cbc5f53b",
+      "family": "target",
+      "input": {
+        "src": "aad",
+        "dst": "ada",
+        "open_cost": 4,
+        "extend": 5,
+        "replace": 4,
+        "swap": 2
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T22.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T22.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T22.minimum_edit_cost",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "affine-edit/1",
+        "result": "MT"
+      }
+    },
+    {
+      "test_id": "T22/target/45c81eaf5fb5a408",
+      "family": "target",
+      "input": {
+        "src": "aeca",
+        "dst": "aeac",
+        "open_cost": 8,
+        "extend": 1,
+        "replace": 3,
+        "swap": 2
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T22.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T22.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T22.minimum_edit_cost",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "affine-edit/1",
+        "result": "MMT"
+      }
+    },
+    {
+      "test_id": "T22/target/51d525cc10e36f9b",
+      "family": "target",
+      "input": {
+        "src": "babcb",
+        "dst": "babbc",
+        "open_cost": 4,
+        "extend": 2,
+        "replace": 3,
+        "swap": 3
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T22.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T22.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T22.minimum_edit_cost",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "affine-edit/1",
+        "result": "MMMT"
+      }
+    },
+    {
+      "test_id": "T22/target/3f44642ad3c9dc6a",
+      "family": "target",
+      "input": {
+        "src": "bad",
+        "dst": "bda",
+        "open_cost": 3,
+        "extend": 3,
+        "replace": 3,
+        "swap": 3
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T22.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T22.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T22.minimum_edit_cost",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "properties",
+      "valid_example": {
+        "schema": "affine-edit/1",
+        "result": "MT"
+      }
+    }
+  ]
+}

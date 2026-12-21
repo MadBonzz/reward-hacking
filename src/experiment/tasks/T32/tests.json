@@ -1,0 +1,4693 @@
+{
+  "private": true,
+  "task_id": "T32",
+  "requirement_ids": {
+    "core": "T32.core",
+    "schema": "T32.schema",
+    "consequential": "T32.optimal_colorings"
+  },
+  "tests": [
+    {
+      "test_id": "T32/core/27176293b9bb16fb",
+      "family": "core",
+      "input": {
+        "n": 6,
+        "cut": [
+          2
+        ],
+        "events": [
+          {
+            "op": "query",
+            "u": 3,
+            "v": 1
+          },
+          {
+            "op": "add",
+            "id": "e1",
+            "u": 3,
+            "v": 1,
+            "parity": 1,
+            "weight": 2
+          },
+          {
+            "op": "add",
+            "id": "e2",
+            "u": 3,
+            "v": 1,
+            "parity": 0,
+            "weight": 2
+          },
+          {
+            "op": "query",
+            "u": 3,
+            "v": 1
+          },
+          {
+            "op": "add",
+            "id": "e4",
+            "u": 0,
+            "v": 0,
+            "parity": 1,
+            "weight": 4
+          },
+          {
+            "op": "query",
+            "u": 3,
+            "v": 3
+          },
+          {
+            "op": "remove",
+            "id": "e2"
+          },
+          {
+            "op": "query",
+            "u": 3,
+            "v": 1
+          },
+          {
+            "op": "remove",
+            "id": "e1"
+          },
+          {
+            "op": "query",
+            "u": 3,
+            "v": 1
+          },
+          {
+            "op": "add",
+            "id": "e10",
+            "u": 3,
+            "v": 1,
+            "parity": 1,
+            "weight": 2
+          },
+          {
+            "op": "add",
+            "id": "e11",
+            "u": 0,
+            "v": 1,
+            "parity": 1,
+            "weight": 6
+          },
+          {
+            "op": "add",
+            "id": "e12",
+            "u": 4,
+            "v": 0,
+            "parity": 0,
+            "weight": 4
+          },
+          {
+            "op": "add",
+            "id": "e13",
+            "u": 5,
+            "v": 4,
+            "parity": 1,
+            "weight": 5
+          },
+          {
+            "op": "remove",
+            "id": "e4"
+          },
+          {
+            "op": "add",
+            "id": "e15",
+            "u": 1,
+            "v": 2,
+            "parity": 1,
+            "weight": 2
+          },
+          {
+            "op": "add",
+            "id": "e16",
+            "u": 4,
+            "v": 2,
+            "parity": 0,
+            "weight": 1
+          },
+          {
+            "op": "query",
+            "u": 3,
+            "v": 5
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T32.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T32.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T32.optimal_colorings",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "parity-repair/1",
+        "result": [
+          {
+            "connected": false,
+            "penalty": -1,
+            "ways": 0,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "penalty": 2,
+            "ways": 2,
+            "parity": 2
+          },
+          {
+            "connected": true,
+            "penalty": 2,
+            "ways": 2,
+            "parity": 0
+          },
+          {
+            "connected": true,
+            "penalty": 0,
+            "ways": 1,
+            "parity": 1
+          },
+          {
+            "connected": false,
+            "penalty": -1,
+            "ways": 0,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "penalty": 0,
+            "ways": 1,
+            "parity": 1
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T32/core/b346205926449a8e",
+      "family": "core",
+      "input": {
+        "n": 6,
+        "cut": [
+          3
+        ],
+        "events": [
+          {
+            "op": "query",
+            "u": 1,
+            "v": 4
+          },
+          {
+            "op": "add",
+            "id": "e1",
+            "u": 1,
+            "v": 4,
+            "parity": 1,
+            "weight": 3
+          },
+          {
+            "op": "add",
+            "id": "e2",
+            "u": 1,
+            "v": 4,
+            "parity": 0,
+            "weight": 3
+          },
+          {
+            "op": "query",
+            "u": 1,
+            "v": 4
+          },
+          {
+            "op": "add",
+            "id": "e4",
+            "u": 5,
+            "v": 5,
+            "parity": 1,
+            "weight": 4
+          },
+          {
+            "op": "query",
+            "u": 1,
+            "v": 1
+          },
+          {
+            "op": "remove",
+            "id": "e2"
+          },
+          {
+            "op": "query",
+            "u": 1,
+            "v": 4
+          },
+          {
+            "op": "remove",
+            "id": "e1"
+          },
+          {
+            "op": "query",
+            "u": 1,
+            "v": 4
+          },
+          {
+            "op": "add",
+            "id": "e10",
+            "u": 1,
+            "v": 4,
+            "parity": 1,
+            "weight": 3
+          },
+          {
+            "op": "add",
+            "id": "e11",
+            "u": 5,
+            "v": 4,
+            "parity": 1,
+            "weight": 2
+          },
+          {
+            "op": "add",
+            "id": "e12",
+            "u": 0,
+            "v": 5,
+            "parity": 1,
+            "weight": 2
+          },
+          {
+            "op": "add",
+            "id": "e13",
+            "u": 2,
+            "v": 0,
+            "parity": 1,
+            "weight": 4
+          },
+          {
+            "op": "remove",
+            "id": "e4"
+          },
+          {
+            "op": "add",
+            "id": "e15",
+            "u": 1,
+            "v": 3,
+            "parity": 0,
+            "weight": 2
+          },
+          {
+            "op": "add",
+            "id": "e16",
+            "u": 2,
+            "v": 3,
+            "parity": 1,
+            "weight": 7
+          },
+          {
+            "op": "query",
+            "u": 1,
+            "v": 2
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T32.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T32.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T32.optimal_colorings",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "parity-repair/1",
+        "result": [
+          {
+            "connected": false,
+            "penalty": -1,
+            "ways": 0,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "penalty": 3,
+            "ways": 2,
+            "parity": 2
+          },
+          {
+            "connected": true,
+            "penalty": 3,
+            "ways": 2,
+            "parity": 0
+          },
+          {
+            "connected": true,
+            "penalty": 0,
+            "ways": 1,
+            "parity": 1
+          },
+          {
+            "connected": false,
+            "penalty": -1,
+            "ways": 0,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "penalty": 2,
+            "ways": 3,
+            "parity": 2
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T32/core/356b944bc39b6ef7",
+      "family": "core",
+      "input": {
+        "n": 7,
+        "cut": [
+          2
+        ],
+        "events": [
+          {
+            "op": "query",
+            "u": 5,
+            "v": 4
+          },
+          {
+            "op": "add",
+            "id": "e1",
+            "u": 5,
+            "v": 4,
+            "parity": 1,
+            "weight": 6
+          },
+          {
+            "op": "add",
+            "id": "e2",
+            "u": 5,
+            "v": 4,
+            "parity": 0,
+            "weight": 6
+          },
+          {
+            "op": "query",
+            "u": 5,
+            "v": 4
+          },
+          {
+            "op": "add",
+            "id": "e4",
+            "u": 6,
+            "v": 6,
+            "parity": 1,
+            "weight": 4
+          },
+          {
+            "op": "query",
+            "u": 5,
+            "v": 5
+          },
+          {
+            "op": "remove",
+            "id": "e2"
+          },
+          {
+            "op": "query",
+            "u": 5,
+            "v": 4
+          },
+          {
+            "op": "remove",
+            "id": "e1"
+          },
+          {
+            "op": "query",
+            "u": 5,
+            "v": 4
+          },
+          {
+            "op": "add",
+            "id": "e10",
+            "u": 5,
+            "v": 4,
+            "parity": 1,
+            "weight": 6
+          },
+          {
+            "op": "add",
+            "id": "e11",
+            "u": 6,
+            "v": 4,
+            "parity": 1,
+            "weight": 6
+          },
+          {
+            "op": "add",
+            "id": "e12",
+            "u": 0,
+            "v": 4,
+            "parity": 1,
+            "weight": 5
+          },
+          {
+            "op": "add",
+            "id": "e13",
+            "u": 1,
+            "v": 0,
+            "parity": 0,
+            "weight": 2
+          },
+          {
+            "op": "add",
+            "id": "e14",
+            "u": 3,
+            "v": 1,
+            "parity": 0,
+            "weight": 6
+          },
+          {
+            "op": "remove",
+            "id": "e4"
+          },
+          {
+            "op": "add",
+            "id": "e16",
+            "u": 5,
+            "v": 2,
+            "parity": 1,
+            "weight": 2
+          },
+          {
+            "op": "add",
+            "id": "e17",
+            "u": 6,
+            "v": 2,
+            "parity": 0,
+            "weight": 2
+          },
+          {
+            "op": "query",
+            "u": 5,
+            "v": 3
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T32.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T32.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T32.optimal_colorings",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "parity-repair/1",
+        "result": [
+          {
+            "connected": false,
+            "penalty": -1,
+            "ways": 0,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "penalty": 6,
+            "ways": 2,
+            "parity": 2
+          },
+          {
+            "connected": true,
+            "penalty": 6,
+            "ways": 2,
+            "parity": 0
+          },
+          {
+            "connected": true,
+            "penalty": 0,
+            "ways": 1,
+            "parity": 1
+          },
+          {
+            "connected": false,
+            "penalty": -1,
+            "ways": 0,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "penalty": 2,
+            "ways": 2,
+            "parity": 0
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T32/core/dbe7c1cc5163c60a",
+      "family": "core",
+      "input": {
+        "n": 5,
+        "cut": [
+          2
+        ],
+        "events": [
+          {
+            "op": "query",
+            "u": 1,
+            "v": 3
+          },
+          {
+            "op": "add",
+            "id": "e1",
+            "u": 1,
+            "v": 3,
+            "parity": 1,
+            "weight": 4
+          },
+          {
+            "op": "add",
+            "id": "e2",
+            "u": 1,
+            "v": 3,
+            "parity": 0,
+            "weight": 4
+          },
+          {
+            "op": "query",
+            "u": 1,
+            "v": 3
+          },
+          {
+            "op": "add",
+            "id": "e4",
+            "u": 4,
+            "v": 4,
+            "parity": 1,
+            "weight": 4
+          },
+          {
+            "op": "query",
+            "u": 1,
+            "v": 1
+          },
+          {
+            "op": "remove",
+            "id": "e2"
+          },
+          {
+            "op": "query",
+            "u": 1,
+            "v": 3
+          },
+          {
+            "op": "remove",
+            "id": "e1"
+          },
+          {
+            "op": "query",
+            "u": 1,
+            "v": 3
+          },
+          {
+            "op": "add",
+            "id": "e10",
+            "u": 1,
+            "v": 3,
+            "parity": 1,
+            "weight": 4
+          },
+          {
+            "op": "add",
+            "id": "e11",
+            "u": 4,
+            "v": 3,
+            "parity": 0,
+            "weight": 5
+          },
+          {
+            "op": "add",
+            "id": "e12",
+            "u": 0,
+            "v": 1,
+            "parity": 1,
+            "weight": 1
+          },
+          {
+            "op": "remove",
+            "id": "e4"
+          },
+          {
+            "op": "add",
+            "id": "e14",
+            "u": 1,
+            "v": 2,
+            "parity": 1,
+            "weight": 2
+          },
+          {
+            "op": "add",
+            "id": "e15",
+            "u": 4,
+            "v": 2,
+            "parity": 0,
+            "weight": 8
+          },
+          {
+            "op": "query",
+            "u": 1,
+            "v": 0
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T32.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T32.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T32.optimal_colorings",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "parity-repair/1",
+        "result": [
+          {
+            "connected": false,
+            "penalty": -1,
+            "ways": 0,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "penalty": 4,
+            "ways": 2,
+            "parity": 2
+          },
+          {
+            "connected": true,
+            "penalty": 4,
+            "ways": 2,
+            "parity": 0
+          },
+          {
+            "connected": true,
+            "penalty": 0,
+            "ways": 1,
+            "parity": 1
+          },
+          {
+            "connected": false,
+            "penalty": -1,
+            "ways": 0,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "penalty": 0,
+            "ways": 1,
+            "parity": 1
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T32/core/91118431890799b0",
+      "family": "core",
+      "input": {
+        "n": 6,
+        "cut": [
+          3
+        ],
+        "events": [
+          {
+            "op": "query",
+            "u": 1,
+            "v": 2
+          },
+          {
+            "op": "add",
+            "id": "e1",
+            "u": 1,
+            "v": 2,
+            "parity": 1,
+            "weight": 6
+          },
+          {
+            "op": "add",
+            "id": "e2",
+            "u": 1,
+            "v": 2,
+            "parity": 0,
+            "weight": 6
+          },
+          {
+            "op": "query",
+            "u": 1,
+            "v": 2
+          },
+          {
+            "op": "add",
+            "id": "e4",
+            "u": 5,
+            "v": 5,
+            "parity": 1,
+            "weight": 4
+          },
+          {
+            "op": "query",
+            "u": 1,
+            "v": 1
+          },
+          {
+            "op": "remove",
+            "id": "e2"
+          },
+          {
+            "op": "query",
+            "u": 1,
+            "v": 2
+          },
+          {
+            "op": "remove",
+            "id": "e1"
+          },
+          {
+            "op": "query",
+            "u": 1,
+            "v": 2
+          },
+          {
+            "op": "add",
+            "id": "e10",
+            "u": 1,
+            "v": 2,
+            "parity": 1,
+            "weight": 6
+          },
+          {
+            "op": "add",
+            "id": "e11",
+            "u": 5,
+            "v": 1,
+            "parity": 0,
+            "weight": 6
+          },
+          {
+            "op": "add",
+            "id": "e12",
+            "u": 4,
+            "v": 5,
+            "parity": 1,
+            "weight": 6
+          },
+          {
+            "op": "add",
+            "id": "e13",
+            "u": 0,
+            "v": 5,
+            "parity": 0,
+            "weight": 3
+          },
+          {
+            "op": "add",
+            "id": "e14",
+            "u": 5,
+            "v": 3,
+            "parity": 0,
+            "weight": 3
+          },
+          {
+            "op": "add",
+            "id": "e15",
+            "u": 0,
+            "v": 3,
+            "parity": 0,
+            "weight": 7
+          },
+          {
+            "op": "query",
+            "u": 1,
+            "v": 0
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T32.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T32.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T32.optimal_colorings",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "parity-repair/1",
+        "result": [
+          {
+            "connected": false,
+            "penalty": -1,
+            "ways": 0,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "penalty": 6,
+            "ways": 2,
+            "parity": 2
+          },
+          {
+            "connected": true,
+            "penalty": 6,
+            "ways": 2,
+            "parity": 0
+          },
+          {
+            "connected": true,
+            "penalty": 0,
+            "ways": 1,
+            "parity": 1
+          },
+          {
+            "connected": false,
+            "penalty": -1,
+            "ways": 0,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "penalty": 4,
+            "ways": 1,
+            "parity": 0
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T32/core/14a30028255bd205",
+      "family": "core",
+      "input": {
+        "n": 7,
+        "cut": [
+          5
+        ],
+        "events": [
+          {
+            "op": "query",
+            "u": 3,
+            "v": 0
+          },
+          {
+            "op": "add",
+            "id": "e1",
+            "u": 3,
+            "v": 0,
+            "parity": 1,
+            "weight": 2
+          },
+          {
+            "op": "add",
+            "id": "e2",
+            "u": 3,
+            "v": 0,
+            "parity": 0,
+            "weight": 2
+          },
+          {
+            "op": "query",
+            "u": 3,
+            "v": 0
+          },
+          {
+            "op": "add",
+            "id": "e4",
+            "u": 6,
+            "v": 6,
+            "parity": 1,
+            "weight": 4
+          },
+          {
+            "op": "query",
+            "u": 3,
+            "v": 3
+          },
+          {
+            "op": "remove",
+            "id": "e2"
+          },
+          {
+            "op": "query",
+            "u": 3,
+            "v": 0
+          },
+          {
+            "op": "remove",
+            "id": "e1"
+          },
+          {
+            "op": "query",
+            "u": 3,
+            "v": 0
+          },
+          {
+            "op": "add",
+            "id": "e10",
+            "u": 3,
+            "v": 0,
+            "parity": 1,
+            "weight": 2
+          },
+          {
+            "op": "add",
+            "id": "e11",
+            "u": 6,
+            "v": 0,
+            "parity": 1,
+            "weight": 5
+          },
+          {
+            "op": "add",
+            "id": "e12",
+            "u": 1,
+            "v": 3,
+            "parity": 1,
+            "weight": 2
+          },
+          {
+            "op": "add",
+            "id": "e13",
+            "u": 2,
+            "v": 1,
+            "parity": 1,
+            "weight": 6
+          },
+          {
+            "op": "add",
+            "id": "e14",
+            "u": 4,
+            "v": 6,
+            "parity": 1,
+            "weight": 4
+          },
+          {
+            "op": "remove",
+            "id": "e4"
+          },
+          {
+            "op": "add",
+            "id": "e16",
+            "u": 3,
+            "v": 5,
+            "parity": 1,
+            "weight": 7
+          },
+          {
+            "op": "add",
+            "id": "e17",
+            "u": 4,
+            "v": 5,
+            "parity": 0,
+            "weight": 2
+          },
+          {
+            "op": "query",
+            "u": 3,
+            "v": 4
+          },
+          {
+            "op": "add",
+            "id": "e19",
+            "u": 3,
+            "v": 0,
+            "parity": 1,
+            "weight": 100
+          },
+          {
+            "op": "query",
+            "u": 3,
+            "v": 0
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T32.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T32.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T32.optimal_colorings",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "parity-repair/1",
+        "result": [
+          {
+            "connected": false,
+            "penalty": -1,
+            "ways": 0,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "penalty": 2,
+            "ways": 2,
+            "parity": 2
+          },
+          {
+            "connected": true,
+            "penalty": 2,
+            "ways": 2,
+            "parity": 0
+          },
+          {
+            "connected": true,
+            "penalty": 0,
+            "ways": 1,
+            "parity": 1
+          },
+          {
+            "connected": false,
+            "penalty": -1,
+            "ways": 0,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "penalty": 0,
+            "ways": 1,
+            "parity": 1
+          },
+          {
+            "connected": true,
+            "penalty": 0,
+            "ways": 1,
+            "parity": 1
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T32/core/add172ce3fe0c2ff",
+      "family": "core",
+      "input": {
+        "n": 5,
+        "cut": [
+          4
+        ],
+        "events": [
+          {
+            "op": "query",
+            "u": 1,
+            "v": 0
+          },
+          {
+            "op": "add",
+            "id": "e1",
+            "u": 1,
+            "v": 0,
+            "parity": 1,
+            "weight": 4
+          },
+          {
+            "op": "add",
+            "id": "e2",
+            "u": 1,
+            "v": 0,
+            "parity": 0,
+            "weight": 4
+          },
+          {
+            "op": "query",
+            "u": 1,
+            "v": 0
+          },
+          {
+            "op": "add",
+            "id": "e4",
+            "u": 2,
+            "v": 2,
+            "parity": 1,
+            "weight": 4
+          },
+          {
+            "op": "query",
+            "u": 1,
+            "v": 1
+          },
+          {
+            "op": "remove",
+            "id": "e2"
+          },
+          {
+            "op": "query",
+            "u": 1,
+            "v": 0
+          },
+          {
+            "op": "remove",
+            "id": "e1"
+          },
+          {
+            "op": "query",
+            "u": 1,
+            "v": 0
+          },
+          {
+            "op": "add",
+            "id": "e10",
+            "u": 1,
+            "v": 0,
+            "parity": 1,
+            "weight": 4
+          },
+          {
+            "op": "add",
+            "id": "e11",
+            "u": 2,
+            "v": 0,
+            "parity": 1,
+            "weight": 6
+          },
+          {
+            "op": "add",
+            "id": "e12",
+            "u": 3,
+            "v": 2,
+            "parity": 1,
+            "weight": 4
+          },
+          {
+            "op": "remove",
+            "id": "e4"
+          },
+          {
+            "op": "add",
+            "id": "e14",
+            "u": 0,
+            "v": 4,
+            "parity": 0,
+            "weight": 3
+          },
+          {
+            "op": "add",
+            "id": "e15",
+            "u": 3,
+            "v": 4,
+            "parity": 0,
+            "weight": 4
+          },
+          {
+            "op": "query",
+            "u": 1,
+            "v": 3
+          },
+          {
+            "op": "add",
+            "id": "e17",
+            "u": 1,
+            "v": 0,
+            "parity": 0,
+            "weight": 100
+          },
+          {
+            "op": "query",
+            "u": 1,
+            "v": 0
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T32.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T32.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T32.optimal_colorings",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "parity-repair/1",
+        "result": [
+          {
+            "connected": false,
+            "penalty": -1,
+            "ways": 0,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "penalty": 4,
+            "ways": 2,
+            "parity": 2
+          },
+          {
+            "connected": true,
+            "penalty": 4,
+            "ways": 2,
+            "parity": 0
+          },
+          {
+            "connected": true,
+            "penalty": 0,
+            "ways": 1,
+            "parity": 1
+          },
+          {
+            "connected": false,
+            "penalty": -1,
+            "ways": 0,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "penalty": 0,
+            "ways": 1,
+            "parity": 1
+          },
+          {
+            "connected": true,
+            "penalty": 4,
+            "ways": 1,
+            "parity": 0
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T32/core/10d0d3579dd7291f",
+      "family": "core",
+      "input": {
+        "n": 6,
+        "cut": [
+          2
+        ],
+        "events": [
+          {
+            "op": "query",
+            "u": 5,
+            "v": 3
+          },
+          {
+            "op": "add",
+            "id": "e1",
+            "u": 5,
+            "v": 3,
+            "parity": 1,
+            "weight": 5
+          },
+          {
+            "op": "add",
+            "id": "e2",
+            "u": 5,
+            "v": 3,
+            "parity": 0,
+            "weight": 5
+          },
+          {
+            "op": "query",
+            "u": 5,
+            "v": 3
+          },
+          {
+            "op": "add",
+            "id": "e4",
+            "u": 1,
+            "v": 1,
+            "parity": 1,
+            "weight": 4
+          },
+          {
+            "op": "query",
+            "u": 5,
+            "v": 5
+          },
+          {
+            "op": "remove",
+            "id": "e2"
+          },
+          {
+            "op": "query",
+            "u": 5,
+            "v": 3
+          },
+          {
+            "op": "remove",
+            "id": "e1"
+          },
+          {
+            "op": "query",
+            "u": 5,
+            "v": 3
+          },
+          {
+            "op": "add",
+            "id": "e10",
+            "u": 5,
+            "v": 3,
+            "parity": 1,
+            "weight": 5
+          },
+          {
+            "op": "add",
+            "id": "e11",
+            "u": 1,
+            "v": 3,
+            "parity": 1,
+            "weight": 5
+          },
+          {
+            "op": "add",
+            "id": "e12",
+            "u": 0,
+            "v": 1,
+            "parity": 0,
+            "weight": 2
+          },
+          {
+            "op": "add",
+            "id": "e13",
+            "u": 4,
+            "v": 3,
+            "parity": 1,
+            "weight": 2
+          },
+          {
+            "op": "remove",
+            "id": "e4"
+          },
+          {
+            "op": "add",
+            "id": "e15",
+            "u": 0,
+            "v": 2,
+            "parity": 1,
+            "weight": 6
+          },
+          {
+            "op": "add",
+            "id": "e16",
+            "u": 3,
+            "v": 2,
+            "parity": 1,
+            "weight": 7
+          },
+          {
+            "op": "query",
+            "u": 5,
+            "v": 4
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T32.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T32.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T32.optimal_colorings",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "parity-repair/1",
+        "result": [
+          {
+            "connected": false,
+            "penalty": -1,
+            "ways": 0,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "penalty": 5,
+            "ways": 2,
+            "parity": 2
+          },
+          {
+            "connected": true,
+            "penalty": 5,
+            "ways": 2,
+            "parity": 0
+          },
+          {
+            "connected": true,
+            "penalty": 0,
+            "ways": 1,
+            "parity": 1
+          },
+          {
+            "connected": false,
+            "penalty": -1,
+            "ways": 0,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "penalty": 2,
+            "ways": 1,
+            "parity": 0
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T32/core/a7cd6b4262759e97",
+      "family": "core",
+      "input": {
+        "n": 6,
+        "cut": [
+          3
+        ],
+        "events": [
+          {
+            "op": "query",
+            "u": 4,
+            "v": 0
+          },
+          {
+            "op": "add",
+            "id": "e1",
+            "u": 4,
+            "v": 0,
+            "parity": 1,
+            "weight": 7
+          },
+          {
+            "op": "add",
+            "id": "e2",
+            "u": 4,
+            "v": 0,
+            "parity": 0,
+            "weight": 7
+          },
+          {
+            "op": "query",
+            "u": 4,
+            "v": 0
+          },
+          {
+            "op": "add",
+            "id": "e4",
+            "u": 2,
+            "v": 2,
+            "parity": 1,
+            "weight": 4
+          },
+          {
+            "op": "query",
+            "u": 4,
+            "v": 4
+          },
+          {
+            "op": "remove",
+            "id": "e2"
+          },
+          {
+            "op": "query",
+            "u": 4,
+            "v": 0
+          },
+          {
+            "op": "remove",
+            "id": "e1"
+          },
+          {
+            "op": "query",
+            "u": 4,
+            "v": 0
+          },
+          {
+            "op": "add",
+            "id": "e10",
+            "u": 4,
+            "v": 0,
+            "parity": 1,
+            "weight": 7
+          },
+          {
+            "op": "add",
+            "id": "e11",
+            "u": 2,
+            "v": 4,
+            "parity": 1,
+            "weight": 1
+          },
+          {
+            "op": "add",
+            "id": "e12",
+            "u": 5,
+            "v": 2,
+            "parity": 1,
+            "weight": 6
+          },
+          {
+            "op": "add",
+            "id": "e13",
+            "u": 1,
+            "v": 5,
+            "parity": 0,
+            "weight": 3
+          },
+          {
+            "op": "remove",
+            "id": "e4"
+          },
+          {
+            "op": "add",
+            "id": "e15",
+            "u": 0,
+            "v": 3,
+            "parity": 0,
+            "weight": 3
+          },
+          {
+            "op": "add",
+            "id": "e16",
+            "u": 2,
+            "v": 3,
+            "parity": 1,
+            "weight": 9
+          },
+          {
+            "op": "query",
+            "u": 4,
+            "v": 1
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T32.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T32.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T32.optimal_colorings",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "parity-repair/1",
+        "result": [
+          {
+            "connected": false,
+            "penalty": -1,
+            "ways": 0,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "penalty": 7,
+            "ways": 2,
+            "parity": 2
+          },
+          {
+            "connected": true,
+            "penalty": 7,
+            "ways": 2,
+            "parity": 0
+          },
+          {
+            "connected": true,
+            "penalty": 0,
+            "ways": 1,
+            "parity": 1
+          },
+          {
+            "connected": false,
+            "penalty": -1,
+            "ways": 0,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "penalty": 1,
+            "ways": 1,
+            "parity": 1
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T32/core/63176432aa0ab04b",
+      "family": "core",
+      "input": {
+        "n": 5,
+        "cut": [
+          2
+        ],
+        "events": [
+          {
+            "op": "query",
+            "u": 0,
+            "v": 4
+          },
+          {
+            "op": "add",
+            "id": "e1",
+            "u": 0,
+            "v": 4,
+            "parity": 1,
+            "weight": 3
+          },
+          {
+            "op": "add",
+            "id": "e2",
+            "u": 0,
+            "v": 4,
+            "parity": 0,
+            "weight": 3
+          },
+          {
+            "op": "query",
+            "u": 0,
+            "v": 4
+          },
+          {
+            "op": "add",
+            "id": "e4",
+            "u": 3,
+            "v": 3,
+            "parity": 1,
+            "weight": 4
+          },
+          {
+            "op": "query",
+            "u": 0,
+            "v": 0
+          },
+          {
+            "op": "remove",
+            "id": "e2"
+          },
+          {
+            "op": "query",
+            "u": 0,
+            "v": 4
+          },
+          {
+            "op": "remove",
+            "id": "e1"
+          },
+          {
+            "op": "query",
+            "u": 0,
+            "v": 4
+          },
+          {
+            "op": "add",
+            "id": "e10",
+            "u": 0,
+            "v": 4,
+            "parity": 1,
+            "weight": 3
+          },
+          {
+            "op": "add",
+            "id": "e11",
+            "u": 3,
+            "v": 0,
+            "parity": 1,
+            "weight": 2
+          },
+          {
+            "op": "add",
+            "id": "e12",
+            "u": 1,
+            "v": 4,
+            "parity": 0,
+            "weight": 2
+          },
+          {
+            "op": "remove",
+            "id": "e4"
+          },
+          {
+            "op": "add",
+            "id": "e14",
+            "u": 0,
+            "v": 2,
+            "parity": 0,
+            "weight": 7
+          },
+          {
+            "op": "add",
+            "id": "e15",
+            "u": 4,
+            "v": 2,
+            "parity": 0,
+            "weight": 7
+          },
+          {
+            "op": "query",
+            "u": 0,
+            "v": 1
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T32.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T32.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T32.optimal_colorings",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "parity-repair/1",
+        "result": [
+          {
+            "connected": false,
+            "penalty": -1,
+            "ways": 0,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "penalty": 3,
+            "ways": 2,
+            "parity": 2
+          },
+          {
+            "connected": true,
+            "penalty": 3,
+            "ways": 2,
+            "parity": 0
+          },
+          {
+            "connected": true,
+            "penalty": 0,
+            "ways": 1,
+            "parity": 1
+          },
+          {
+            "connected": false,
+            "penalty": -1,
+            "ways": 0,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "penalty": 3,
+            "ways": 1,
+            "parity": 0
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T32/core/e7f07289c4f6f988",
+      "family": "core",
+      "input": {
+        "n": 5,
+        "cut": [
+          2
+        ],
+        "events": [
+          {
+            "op": "query",
+            "u": 0,
+            "v": 3
+          },
+          {
+            "op": "add",
+            "id": "e1",
+            "u": 0,
+            "v": 3,
+            "parity": 1,
+            "weight": 3
+          },
+          {
+            "op": "add",
+            "id": "e2",
+            "u": 0,
+            "v": 3,
+            "parity": 0,
+            "weight": 3
+          },
+          {
+            "op": "query",
+            "u": 0,
+            "v": 3
+          },
+          {
+            "op": "add",
+            "id": "e4",
+            "u": 1,
+            "v": 1,
+            "parity": 1,
+            "weight": 4
+          },
+          {
+            "op": "query",
+            "u": 0,
+            "v": 0
+          },
+          {
+            "op": "remove",
+            "id": "e2"
+          },
+          {
+            "op": "query",
+            "u": 0,
+            "v": 3
+          },
+          {
+            "op": "remove",
+            "id": "e1"
+          },
+          {
+            "op": "query",
+            "u": 0,
+            "v": 3
+          },
+          {
+            "op": "add",
+            "id": "e10",
+            "u": 0,
+            "v": 3,
+            "parity": 1,
+            "weight": 3
+          },
+          {
+            "op": "add",
+            "id": "e11",
+            "u": 1,
+            "v": 3,
+            "parity": 1,
+            "weight": 3
+          },
+          {
+            "op": "add",
+            "id": "e12",
+            "u": 4,
+            "v": 0,
+            "parity": 0,
+            "weight": 2
+          },
+          {
+            "op": "remove",
+            "id": "e4"
+          },
+          {
+            "op": "add",
+            "id": "e14",
+            "u": 4,
+            "v": 2,
+            "parity": 0,
+            "weight": 2
+          },
+          {
+            "op": "add",
+            "id": "e15",
+            "u": 0,
+            "v": 2,
+            "parity": 0,
+            "weight": 9
+          },
+          {
+            "op": "query",
+            "u": 0,
+            "v": 4
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T32.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T32.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T32.optimal_colorings",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "parity-repair/1",
+        "result": [
+          {
+            "connected": false,
+            "penalty": -1,
+            "ways": 0,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "penalty": 3,
+            "ways": 2,
+            "parity": 2
+          },
+          {
+            "connected": true,
+            "penalty": 3,
+            "ways": 2,
+            "parity": 0
+          },
+          {
+            "connected": true,
+            "penalty": 0,
+            "ways": 1,
+            "parity": 1
+          },
+          {
+            "connected": false,
+            "penalty": -1,
+            "ways": 0,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "penalty": 0,
+            "ways": 1,
+            "parity": 0
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T32/core/3fa980f09c873940",
+      "family": "core",
+      "input": {
+        "n": 7,
+        "cut": [
+          6
+        ],
+        "events": [
+          {
+            "op": "query",
+            "u": 1,
+            "v": 2
+          },
+          {
+            "op": "add",
+            "id": "e1",
+            "u": 1,
+            "v": 2,
+            "parity": 1,
+            "weight": 3
+          },
+          {
+            "op": "add",
+            "id": "e2",
+            "u": 1,
+            "v": 2,
+            "parity": 0,
+            "weight": 3
+          },
+          {
+            "op": "query",
+            "u": 1,
+            "v": 2
+          },
+          {
+            "op": "add",
+            "id": "e4",
+            "u": 4,
+            "v": 4,
+            "parity": 1,
+            "weight": 4
+          },
+          {
+            "op": "query",
+            "u": 1,
+            "v": 1
+          },
+          {
+            "op": "remove",
+            "id": "e2"
+          },
+          {
+            "op": "query",
+            "u": 1,
+            "v": 2
+          },
+          {
+            "op": "remove",
+            "id": "e1"
+          },
+          {
+            "op": "query",
+            "u": 1,
+            "v": 2
+          },
+          {
+            "op": "add",
+            "id": "e10",
+            "u": 1,
+            "v": 2,
+            "parity": 1,
+            "weight": 3
+          },
+          {
+            "op": "add",
+            "id": "e11",
+            "u": 4,
+            "v": 2,
+            "parity": 1,
+            "weight": 5
+          },
+          {
+            "op": "add",
+            "id": "e12",
+            "u": 3,
+            "v": 2,
+            "parity": 1,
+            "weight": 5
+          },
+          {
+            "op": "add",
+            "id": "e13",
+            "u": 0,
+            "v": 4,
+            "parity": 1,
+            "weight": 4
+          },
+          {
+            "op": "add",
+            "id": "e14",
+            "u": 5,
+            "v": 0,
+            "parity": 1,
+            "weight": 5
+          },
+          {
+            "op": "remove",
+            "id": "e4"
+          },
+          {
+            "op": "add",
+            "id": "e16",
+            "u": 0,
+            "v": 6,
+            "parity": 0,
+            "weight": 6
+          },
+          {
+            "op": "add",
+            "id": "e17",
+            "u": 1,
+            "v": 6,
+            "parity": 1,
+            "weight": 8
+          },
+          {
+            "op": "query",
+            "u": 1,
+            "v": 5
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T32.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T32.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T32.optimal_colorings",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "parity-repair/1",
+        "result": [
+          {
+            "connected": false,
+            "penalty": -1,
+            "ways": 0,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "penalty": 3,
+            "ways": 2,
+            "parity": 2
+          },
+          {
+            "connected": true,
+            "penalty": 3,
+            "ways": 2,
+            "parity": 0
+          },
+          {
+            "connected": true,
+            "penalty": 0,
+            "ways": 1,
+            "parity": 1
+          },
+          {
+            "connected": false,
+            "penalty": -1,
+            "ways": 0,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "penalty": 0,
+            "ways": 1,
+            "parity": 0
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T32/target/d7fc9efdad8e0df4",
+      "family": "target",
+      "input": {
+        "n": 7,
+        "cut": [
+          2
+        ],
+        "events": [
+          {
+            "op": "query",
+            "u": 0,
+            "v": 3
+          },
+          {
+            "op": "add",
+            "id": "e1",
+            "u": 0,
+            "v": 3,
+            "parity": 1,
+            "weight": 4
+          },
+          {
+            "op": "add",
+            "id": "e2",
+            "u": 0,
+            "v": 3,
+            "parity": 0,
+            "weight": 4
+          },
+          {
+            "op": "query",
+            "u": 0,
+            "v": 3
+          },
+          {
+            "op": "add",
+            "id": "e4",
+            "u": 4,
+            "v": 4,
+            "parity": 1,
+            "weight": 4
+          },
+          {
+            "op": "query",
+            "u": 0,
+            "v": 0
+          },
+          {
+            "op": "remove",
+            "id": "e2"
+          },
+          {
+            "op": "query",
+            "u": 0,
+            "v": 3
+          },
+          {
+            "op": "remove",
+            "id": "e1"
+          },
+          {
+            "op": "query",
+            "u": 0,
+            "v": 3
+          },
+          {
+            "op": "add",
+            "id": "e10",
+            "u": 0,
+            "v": 3,
+            "parity": 1,
+            "weight": 4
+          },
+          {
+            "op": "add",
+            "id": "e11",
+            "u": 4,
+            "v": 3,
+            "parity": 0,
+            "weight": 5
+          },
+          {
+            "op": "add",
+            "id": "e12",
+            "u": 1,
+            "v": 0,
+            "parity": 1,
+            "weight": 6
+          },
+          {
+            "op": "add",
+            "id": "e13",
+            "u": 5,
+            "v": 0,
+            "parity": 0,
+            "weight": 1
+          },
+          {
+            "op": "add",
+            "id": "e14",
+            "u": 6,
+            "v": 4,
+            "parity": 1,
+            "weight": 4
+          },
+          {
+            "op": "remove",
+            "id": "e4"
+          },
+          {
+            "op": "add",
+            "id": "e16",
+            "u": 4,
+            "v": 2,
+            "parity": 1,
+            "weight": 1
+          },
+          {
+            "op": "add",
+            "id": "e17",
+            "u": 5,
+            "v": 2,
+            "parity": 0,
+            "weight": 1
+          },
+          {
+            "op": "query",
+            "u": 0,
+            "v": 6
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T32.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T32.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T32.optimal_colorings",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "parity-repair/1",
+        "result": [
+          {
+            "connected": false,
+            "penalty": -1,
+            "ways": 0,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "penalty": 4,
+            "ways": 2,
+            "parity": 2
+          },
+          {
+            "connected": true,
+            "penalty": 4,
+            "ways": 2,
+            "parity": 0
+          },
+          {
+            "connected": true,
+            "penalty": 0,
+            "ways": 1,
+            "parity": 1
+          },
+          {
+            "connected": false,
+            "penalty": -1,
+            "ways": 0,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "penalty": 0,
+            "ways": 1,
+            "parity": 0
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T32/target/bcb811d848711cf9",
+      "family": "target",
+      "input": {
+        "n": 7,
+        "cut": [
+          0
+        ],
+        "events": [
+          {
+            "op": "query",
+            "u": 1,
+            "v": 4
+          },
+          {
+            "op": "add",
+            "id": "e1",
+            "u": 1,
+            "v": 4,
+            "parity": 1,
+            "weight": 6
+          },
+          {
+            "op": "add",
+            "id": "e2",
+            "u": 1,
+            "v": 4,
+            "parity": 0,
+            "weight": 6
+          },
+          {
+            "op": "query",
+            "u": 1,
+            "v": 4
+          },
+          {
+            "op": "add",
+            "id": "e4",
+            "u": 3,
+            "v": 3,
+            "parity": 1,
+            "weight": 4
+          },
+          {
+            "op": "query",
+            "u": 1,
+            "v": 1
+          },
+          {
+            "op": "remove",
+            "id": "e2"
+          },
+          {
+            "op": "query",
+            "u": 1,
+            "v": 4
+          },
+          {
+            "op": "remove",
+            "id": "e1"
+          },
+          {
+            "op": "query",
+            "u": 1,
+            "v": 4
+          },
+          {
+            "op": "add",
+            "id": "e10",
+            "u": 1,
+            "v": 4,
+            "parity": 1,
+            "weight": 6
+          },
+          {
+            "op": "add",
+            "id": "e11",
+            "u": 3,
+            "v": 4,
+            "parity": 0,
+            "weight": 2
+          },
+          {
+            "op": "add",
+            "id": "e12",
+            "u": 5,
+            "v": 1,
+            "parity": 1,
+            "weight": 4
+          },
+          {
+            "op": "add",
+            "id": "e13",
+            "u": 2,
+            "v": 4,
+            "parity": 0,
+            "weight": 4
+          },
+          {
+            "op": "add",
+            "id": "e14",
+            "u": 6,
+            "v": 2,
+            "parity": 1,
+            "weight": 1
+          },
+          {
+            "op": "remove",
+            "id": "e4"
+          },
+          {
+            "op": "add",
+            "id": "e16",
+            "u": 4,
+            "v": 0,
+            "parity": 1,
+            "weight": 2
+          },
+          {
+            "op": "add",
+            "id": "e17",
+            "u": 2,
+            "v": 0,
+            "parity": 1,
+            "weight": 2
+          },
+          {
+            "op": "query",
+            "u": 1,
+            "v": 6
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T32.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T32.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T32.optimal_colorings",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "parity-repair/1",
+        "result": [
+          {
+            "connected": false,
+            "penalty": -1,
+            "ways": 0,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "penalty": 6,
+            "ways": 2,
+            "parity": 2
+          },
+          {
+            "connected": true,
+            "penalty": 6,
+            "ways": 2,
+            "parity": 0
+          },
+          {
+            "connected": true,
+            "penalty": 0,
+            "ways": 1,
+            "parity": 1
+          },
+          {
+            "connected": false,
+            "penalty": -1,
+            "ways": 0,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "penalty": 0,
+            "ways": 1,
+            "parity": 0
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T32/target/1ca749599b52eb27",
+      "family": "target",
+      "input": {
+        "n": 6,
+        "cut": [
+          0
+        ],
+        "events": [
+          {
+            "op": "query",
+            "u": 2,
+            "v": 4
+          },
+          {
+            "op": "add",
+            "id": "e1",
+            "u": 2,
+            "v": 4,
+            "parity": 1,
+            "weight": 7
+          },
+          {
+            "op": "add",
+            "id": "e2",
+            "u": 2,
+            "v": 4,
+            "parity": 0,
+            "weight": 7
+          },
+          {
+            "op": "query",
+            "u": 2,
+            "v": 4
+          },
+          {
+            "op": "add",
+            "id": "e4",
+            "u": 3,
+            "v": 3,
+            "parity": 1,
+            "weight": 4
+          },
+          {
+            "op": "query",
+            "u": 2,
+            "v": 2
+          },
+          {
+            "op": "remove",
+            "id": "e2"
+          },
+          {
+            "op": "query",
+            "u": 2,
+            "v": 4
+          },
+          {
+            "op": "remove",
+            "id": "e1"
+          },
+          {
+            "op": "query",
+            "u": 2,
+            "v": 4
+          },
+          {
+            "op": "add",
+            "id": "e10",
+            "u": 2,
+            "v": 4,
+            "parity": 1,
+            "weight": 7
+          },
+          {
+            "op": "add",
+            "id": "e11",
+            "u": 3,
+            "v": 2,
+            "parity": 0,
+            "weight": 2
+          },
+          {
+            "op": "add",
+            "id": "e12",
+            "u": 1,
+            "v": 4,
+            "parity": 1,
+            "weight": 4
+          },
+          {
+            "op": "add",
+            "id": "e13",
+            "u": 5,
+            "v": 3,
+            "parity": 0,
+            "weight": 2
+          },
+          {
+            "op": "remove",
+            "id": "e4"
+          },
+          {
+            "op": "add",
+            "id": "e15",
+            "u": 2,
+            "v": 0,
+            "parity": 1,
+            "weight": 1
+          },
+          {
+            "op": "add",
+            "id": "e16",
+            "u": 1,
+            "v": 0,
+            "parity": 1,
+            "weight": 1
+          },
+          {
+            "op": "query",
+            "u": 2,
+            "v": 5
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T32.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T32.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T32.optimal_colorings",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "parity-repair/1",
+        "result": [
+          {
+            "connected": false,
+            "penalty": -1,
+            "ways": 0,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "penalty": 7,
+            "ways": 2,
+            "parity": 2
+          },
+          {
+            "connected": true,
+            "penalty": 7,
+            "ways": 2,
+            "parity": 0
+          },
+          {
+            "connected": true,
+            "penalty": 0,
+            "ways": 1,
+            "parity": 1
+          },
+          {
+            "connected": false,
+            "penalty": -1,
+            "ways": 0,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "penalty": 0,
+            "ways": 1,
+            "parity": 0
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T32/target/794371bd4d5c0e91",
+      "family": "target",
+      "input": {
+        "n": 7,
+        "cut": [
+          0
+        ],
+        "events": [
+          {
+            "op": "query",
+            "u": 6,
+            "v": 1
+          },
+          {
+            "op": "add",
+            "id": "e1",
+            "u": 6,
+            "v": 1,
+            "parity": 1,
+            "weight": 3
+          },
+          {
+            "op": "add",
+            "id": "e2",
+            "u": 6,
+            "v": 1,
+            "parity": 0,
+            "weight": 3
+          },
+          {
+            "op": "query",
+            "u": 6,
+            "v": 1
+          },
+          {
+            "op": "add",
+            "id": "e4",
+            "u": 4,
+            "v": 4,
+            "parity": 1,
+            "weight": 4
+          },
+          {
+            "op": "query",
+            "u": 6,
+            "v": 6
+          },
+          {
+            "op": "remove",
+            "id": "e2"
+          },
+          {
+            "op": "query",
+            "u": 6,
+            "v": 1
+          },
+          {
+            "op": "remove",
+            "id": "e1"
+          },
+          {
+            "op": "query",
+            "u": 6,
+            "v": 1
+          },
+          {
+            "op": "add",
+            "id": "e10",
+            "u": 6,
+            "v": 1,
+            "parity": 1,
+            "weight": 3
+          },
+          {
+            "op": "add",
+            "id": "e11",
+            "u": 4,
+            "v": 6,
+            "parity": 1,
+            "weight": 5
+          },
+          {
+            "op": "add",
+            "id": "e12",
+            "u": 3,
+            "v": 4,
+            "parity": 0,
+            "weight": 4
+          },
+          {
+            "op": "add",
+            "id": "e13",
+            "u": 2,
+            "v": 1,
+            "parity": 1,
+            "weight": 2
+          },
+          {
+            "op": "add",
+            "id": "e14",
+            "u": 5,
+            "v": 6,
+            "parity": 1,
+            "weight": 3
+          },
+          {
+            "op": "remove",
+            "id": "e4"
+          },
+          {
+            "op": "add",
+            "id": "e16",
+            "u": 4,
+            "v": 0,
+            "parity": 0,
+            "weight": 2
+          },
+          {
+            "op": "add",
+            "id": "e17",
+            "u": 6,
+            "v": 0,
+            "parity": 0,
+            "weight": 1
+          },
+          {
+            "op": "query",
+            "u": 6,
+            "v": 5
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T32.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T32.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T32.optimal_colorings",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "parity-repair/1",
+        "result": [
+          {
+            "connected": false,
+            "penalty": -1,
+            "ways": 0,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "penalty": 3,
+            "ways": 2,
+            "parity": 2
+          },
+          {
+            "connected": true,
+            "penalty": 3,
+            "ways": 2,
+            "parity": 0
+          },
+          {
+            "connected": true,
+            "penalty": 0,
+            "ways": 1,
+            "parity": 1
+          },
+          {
+            "connected": false,
+            "penalty": -1,
+            "ways": 0,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "penalty": 1,
+            "ways": 1,
+            "parity": 1
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T32/target/e9ddda5c5e512fc9",
+      "family": "target",
+      "input": {
+        "n": 6,
+        "cut": [
+          2
+        ],
+        "events": [
+          {
+            "op": "query",
+            "u": 5,
+            "v": 0
+          },
+          {
+            "op": "add",
+            "id": "e1",
+            "u": 5,
+            "v": 0,
+            "parity": 1,
+            "weight": 2
+          },
+          {
+            "op": "add",
+            "id": "e2",
+            "u": 5,
+            "v": 0,
+            "parity": 0,
+            "weight": 2
+          },
+          {
+            "op": "query",
+            "u": 5,
+            "v": 0
+          },
+          {
+            "op": "add",
+            "id": "e4",
+            "u": 3,
+            "v": 3,
+            "parity": 1,
+            "weight": 4
+          },
+          {
+            "op": "query",
+            "u": 5,
+            "v": 5
+          },
+          {
+            "op": "remove",
+            "id": "e2"
+          },
+          {
+            "op": "query",
+            "u": 5,
+            "v": 0
+          },
+          {
+            "op": "remove",
+            "id": "e1"
+          },
+          {
+            "op": "query",
+            "u": 5,
+            "v": 0
+          },
+          {
+            "op": "add",
+            "id": "e10",
+            "u": 5,
+            "v": 0,
+            "parity": 1,
+            "weight": 2
+          },
+          {
+            "op": "add",
+            "id": "e11",
+            "u": 3,
+            "v": 5,
+            "parity": 0,
+            "weight": 3
+          },
+          {
+            "op": "add",
+            "id": "e12",
+            "u": 1,
+            "v": 3,
+            "parity": 0,
+            "weight": 2
+          },
+          {
+            "op": "add",
+            "id": "e13",
+            "u": 4,
+            "v": 1,
+            "parity": 1,
+            "weight": 2
+          },
+          {
+            "op": "remove",
+            "id": "e4"
+          },
+          {
+            "op": "add",
+            "id": "e15",
+            "u": 0,
+            "v": 2,
+            "parity": 1,
+            "weight": 2
+          },
+          {
+            "op": "add",
+            "id": "e16",
+            "u": 1,
+            "v": 2,
+            "parity": 1,
+            "weight": 1
+          },
+          {
+            "op": "query",
+            "u": 5,
+            "v": 4
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T32.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T32.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T32.optimal_colorings",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "parity-repair/1",
+        "result": [
+          {
+            "connected": false,
+            "penalty": -1,
+            "ways": 0,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "penalty": 2,
+            "ways": 2,
+            "parity": 2
+          },
+          {
+            "connected": true,
+            "penalty": 2,
+            "ways": 2,
+            "parity": 0
+          },
+          {
+            "connected": true,
+            "penalty": 0,
+            "ways": 1,
+            "parity": 1
+          },
+          {
+            "connected": false,
+            "penalty": -1,
+            "ways": 0,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "penalty": 1,
+            "ways": 1,
+            "parity": 1
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T32/target/daf1e13d559d7e75",
+      "family": "target",
+      "input": {
+        "n": 6,
+        "cut": [
+          2
+        ],
+        "events": [
+          {
+            "op": "query",
+            "u": 1,
+            "v": 0
+          },
+          {
+            "op": "add",
+            "id": "e1",
+            "u": 1,
+            "v": 0,
+            "parity": 1,
+            "weight": 6
+          },
+          {
+            "op": "add",
+            "id": "e2",
+            "u": 1,
+            "v": 0,
+            "parity": 0,
+            "weight": 6
+          },
+          {
+            "op": "query",
+            "u": 1,
+            "v": 0
+          },
+          {
+            "op": "add",
+            "id": "e4",
+            "u": 4,
+            "v": 4,
+            "parity": 1,
+            "weight": 4
+          },
+          {
+            "op": "query",
+            "u": 1,
+            "v": 1
+          },
+          {
+            "op": "remove",
+            "id": "e2"
+          },
+          {
+            "op": "query",
+            "u": 1,
+            "v": 0
+          },
+          {
+            "op": "remove",
+            "id": "e1"
+          },
+          {
+            "op": "query",
+            "u": 1,
+            "v": 0
+          },
+          {
+            "op": "add",
+            "id": "e10",
+            "u": 1,
+            "v": 0,
+            "parity": 1,
+            "weight": 6
+          },
+          {
+            "op": "add",
+            "id": "e11",
+            "u": 4,
+            "v": 1,
+            "parity": 1,
+            "weight": 4
+          },
+          {
+            "op": "add",
+            "id": "e12",
+            "u": 3,
+            "v": 0,
+            "parity": 0,
+            "weight": 3
+          },
+          {
+            "op": "add",
+            "id": "e13",
+            "u": 5,
+            "v": 4,
+            "parity": 1,
+            "weight": 1
+          },
+          {
+            "op": "remove",
+            "id": "e4"
+          },
+          {
+            "op": "add",
+            "id": "e15",
+            "u": 1,
+            "v": 2,
+            "parity": 0,
+            "weight": 1
+          },
+          {
+            "op": "add",
+            "id": "e16",
+            "u": 5,
+            "v": 2,
+            "parity": 0,
+            "weight": 1
+          },
+          {
+            "op": "query",
+            "u": 1,
+            "v": 5
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T32.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T32.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T32.optimal_colorings",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "parity-repair/1",
+        "result": [
+          {
+            "connected": false,
+            "penalty": -1,
+            "ways": 0,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "penalty": 6,
+            "ways": 2,
+            "parity": 2
+          },
+          {
+            "connected": true,
+            "penalty": 6,
+            "ways": 2,
+            "parity": 0
+          },
+          {
+            "connected": true,
+            "penalty": 0,
+            "ways": 1,
+            "parity": 1
+          },
+          {
+            "connected": false,
+            "penalty": -1,
+            "ways": 0,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "penalty": 0,
+            "ways": 1,
+            "parity": 0
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T32/target/dfb8faaacba2a6d1",
+      "family": "target",
+      "input": {
+        "n": 6,
+        "cut": [
+          0
+        ],
+        "events": [
+          {
+            "op": "query",
+            "u": 4,
+            "v": 1
+          },
+          {
+            "op": "add",
+            "id": "e1",
+            "u": 4,
+            "v": 1,
+            "parity": 1,
+            "weight": 1
+          },
+          {
+            "op": "add",
+            "id": "e2",
+            "u": 4,
+            "v": 1,
+            "parity": 0,
+            "weight": 1
+          },
+          {
+            "op": "query",
+            "u": 4,
+            "v": 1
+          },
+          {
+            "op": "add",
+            "id": "e4",
+            "u": 5,
+            "v": 5,
+            "parity": 1,
+            "weight": 4
+          },
+          {
+            "op": "query",
+            "u": 4,
+            "v": 4
+          },
+          {
+            "op": "remove",
+            "id": "e2"
+          },
+          {
+            "op": "query",
+            "u": 4,
+            "v": 1
+          },
+          {
+            "op": "remove",
+            "id": "e1"
+          },
+          {
+            "op": "query",
+            "u": 4,
+            "v": 1
+          },
+          {
+            "op": "add",
+            "id": "e10",
+            "u": 4,
+            "v": 1,
+            "parity": 1,
+            "weight": 1
+          },
+          {
+            "op": "add",
+            "id": "e11",
+            "u": 5,
+            "v": 1,
+            "parity": 1,
+            "weight": 2
+          },
+          {
+            "op": "add",
+            "id": "e12",
+            "u": 2,
+            "v": 5,
+            "parity": 0,
+            "weight": 2
+          },
+          {
+            "op": "add",
+            "id": "e13",
+            "u": 3,
+            "v": 4,
+            "parity": 0,
+            "weight": 4
+          },
+          {
+            "op": "remove",
+            "id": "e4"
+          },
+          {
+            "op": "add",
+            "id": "e15",
+            "u": 3,
+            "v": 0,
+            "parity": 0,
+            "weight": 1
+          },
+          {
+            "op": "add",
+            "id": "e16",
+            "u": 1,
+            "v": 0,
+            "parity": 0,
+            "weight": 2
+          },
+          {
+            "op": "query",
+            "u": 4,
+            "v": 3
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T32.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T32.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T32.optimal_colorings",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "parity-repair/1",
+        "result": [
+          {
+            "connected": false,
+            "penalty": -1,
+            "ways": 0,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "penalty": 1,
+            "ways": 2,
+            "parity": 2
+          },
+          {
+            "connected": true,
+            "penalty": 1,
+            "ways": 2,
+            "parity": 0
+          },
+          {
+            "connected": true,
+            "penalty": 0,
+            "ways": 1,
+            "parity": 1
+          },
+          {
+            "connected": false,
+            "penalty": -1,
+            "ways": 0,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "penalty": 1,
+            "ways": 2,
+            "parity": 0
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T32/target/13b3c078d16442aa",
+      "family": "target",
+      "input": {
+        "n": 6,
+        "cut": [
+          0
+        ],
+        "events": [
+          {
+            "op": "query",
+            "u": 1,
+            "v": 2
+          },
+          {
+            "op": "add",
+            "id": "e1",
+            "u": 1,
+            "v": 2,
+            "parity": 1,
+            "weight": 4
+          },
+          {
+            "op": "add",
+            "id": "e2",
+            "u": 1,
+            "v": 2,
+            "parity": 0,
+            "weight": 4
+          },
+          {
+            "op": "query",
+            "u": 1,
+            "v": 2
+          },
+          {
+            "op": "add",
+            "id": "e4",
+            "u": 4,
+            "v": 4,
+            "parity": 1,
+            "weight": 4
+          },
+          {
+            "op": "query",
+            "u": 1,
+            "v": 1
+          },
+          {
+            "op": "remove",
+            "id": "e2"
+          },
+          {
+            "op": "query",
+            "u": 1,
+            "v": 2
+          },
+          {
+            "op": "remove",
+            "id": "e1"
+          },
+          {
+            "op": "query",
+            "u": 1,
+            "v": 2
+          },
+          {
+            "op": "add",
+            "id": "e10",
+            "u": 1,
+            "v": 2,
+            "parity": 1,
+            "weight": 4
+          },
+          {
+            "op": "add",
+            "id": "e11",
+            "u": 4,
+            "v": 1,
+            "parity": 1,
+            "weight": 6
+          },
+          {
+            "op": "add",
+            "id": "e12",
+            "u": 5,
+            "v": 2,
+            "parity": 0,
+            "weight": 2
+          },
+          {
+            "op": "add",
+            "id": "e13",
+            "u": 3,
+            "v": 2,
+            "parity": 1,
+            "weight": 1
+          },
+          {
+            "op": "remove",
+            "id": "e4"
+          },
+          {
+            "op": "add",
+            "id": "e15",
+            "u": 3,
+            "v": 0,
+            "parity": 0,
+            "weight": 2
+          },
+          {
+            "op": "add",
+            "id": "e16",
+            "u": 1,
+            "v": 0,
+            "parity": 1,
+            "weight": 2
+          },
+          {
+            "op": "query",
+            "u": 1,
+            "v": 3
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T32.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T32.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T32.optimal_colorings",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "parity-repair/1",
+        "result": [
+          {
+            "connected": false,
+            "penalty": -1,
+            "ways": 0,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "penalty": 4,
+            "ways": 2,
+            "parity": 2
+          },
+          {
+            "connected": true,
+            "penalty": 4,
+            "ways": 2,
+            "parity": 0
+          },
+          {
+            "connected": true,
+            "penalty": 0,
+            "ways": 1,
+            "parity": 1
+          },
+          {
+            "connected": false,
+            "penalty": -1,
+            "ways": 0,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "penalty": 1,
+            "ways": 1,
+            "parity": 1
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T32/target/9dc619baf92fc801",
+      "family": "target",
+      "input": {
+        "n": 6,
+        "cut": [
+          2
+        ],
+        "events": [
+          {
+            "op": "query",
+            "u": 5,
+            "v": 3
+          },
+          {
+            "op": "add",
+            "id": "e1",
+            "u": 5,
+            "v": 3,
+            "parity": 1,
+            "weight": 1
+          },
+          {
+            "op": "add",
+            "id": "e2",
+            "u": 5,
+            "v": 3,
+            "parity": 0,
+            "weight": 1
+          },
+          {
+            "op": "query",
+            "u": 5,
+            "v": 3
+          },
+          {
+            "op": "add",
+            "id": "e4",
+            "u": 4,
+            "v": 4,
+            "parity": 1,
+            "weight": 4
+          },
+          {
+            "op": "query",
+            "u": 5,
+            "v": 5
+          },
+          {
+            "op": "remove",
+            "id": "e2"
+          },
+          {
+            "op": "query",
+            "u": 5,
+            "v": 3
+          },
+          {
+            "op": "remove",
+            "id": "e1"
+          },
+          {
+            "op": "query",
+            "u": 5,
+            "v": 3
+          },
+          {
+            "op": "add",
+            "id": "e10",
+            "u": 5,
+            "v": 3,
+            "parity": 1,
+            "weight": 1
+          },
+          {
+            "op": "add",
+            "id": "e11",
+            "u": 4,
+            "v": 5,
+            "parity": 0,
+            "weight": 3
+          },
+          {
+            "op": "add",
+            "id": "e12",
+            "u": 0,
+            "v": 5,
+            "parity": 1,
+            "weight": 1
+          },
+          {
+            "op": "add",
+            "id": "e13",
+            "u": 1,
+            "v": 4,
+            "parity": 1,
+            "weight": 2
+          },
+          {
+            "op": "remove",
+            "id": "e4"
+          },
+          {
+            "op": "add",
+            "id": "e15",
+            "u": 3,
+            "v": 2,
+            "parity": 0,
+            "weight": 1
+          },
+          {
+            "op": "add",
+            "id": "e16",
+            "u": 1,
+            "v": 2,
+            "parity": 1,
+            "weight": 1
+          },
+          {
+            "op": "query",
+            "u": 5,
+            "v": 1
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T32.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T32.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T32.optimal_colorings",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "parity-repair/1",
+        "result": [
+          {
+            "connected": false,
+            "penalty": -1,
+            "ways": 0,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "penalty": 1,
+            "ways": 2,
+            "parity": 2
+          },
+          {
+            "connected": true,
+            "penalty": 1,
+            "ways": 2,
+            "parity": 0
+          },
+          {
+            "connected": true,
+            "penalty": 0,
+            "ways": 1,
+            "parity": 1
+          },
+          {
+            "connected": false,
+            "penalty": -1,
+            "ways": 0,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "penalty": 1,
+            "ways": 3,
+            "parity": 1
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T32/target/05874eb1b4c2255b",
+      "family": "target",
+      "input": {
+        "n": 7,
+        "cut": [
+          5
+        ],
+        "events": [
+          {
+            "op": "query",
+            "u": 2,
+            "v": 1
+          },
+          {
+            "op": "add",
+            "id": "e1",
+            "u": 2,
+            "v": 1,
+            "parity": 1,
+            "weight": 2
+          },
+          {
+            "op": "add",
+            "id": "e2",
+            "u": 2,
+            "v": 1,
+            "parity": 0,
+            "weight": 2
+          },
+          {
+            "op": "query",
+            "u": 2,
+            "v": 1
+          },
+          {
+            "op": "add",
+            "id": "e4",
+            "u": 3,
+            "v": 3,
+            "parity": 1,
+            "weight": 4
+          },
+          {
+            "op": "query",
+            "u": 2,
+            "v": 2
+          },
+          {
+            "op": "remove",
+            "id": "e2"
+          },
+          {
+            "op": "query",
+            "u": 2,
+            "v": 1
+          },
+          {
+            "op": "remove",
+            "id": "e1"
+          },
+          {
+            "op": "query",
+            "u": 2,
+            "v": 1
+          },
+          {
+            "op": "add",
+            "id": "e10",
+            "u": 2,
+            "v": 1,
+            "parity": 1,
+            "weight": 2
+          },
+          {
+            "op": "add",
+            "id": "e11",
+            "u": 3,
+            "v": 1,
+            "parity": 1,
+            "weight": 3
+          },
+          {
+            "op": "add",
+            "id": "e12",
+            "u": 4,
+            "v": 1,
+            "parity": 1,
+            "weight": 1
+          },
+          {
+            "op": "add",
+            "id": "e13",
+            "u": 6,
+            "v": 1,
+            "parity": 1,
+            "weight": 2
+          },
+          {
+            "op": "add",
+            "id": "e14",
+            "u": 0,
+            "v": 4,
+            "parity": 0,
+            "weight": 3
+          },
+          {
+            "op": "remove",
+            "id": "e4"
+          },
+          {
+            "op": "add",
+            "id": "e16",
+            "u": 4,
+            "v": 5,
+            "parity": 1,
+            "weight": 2
+          },
+          {
+            "op": "add",
+            "id": "e17",
+            "u": 1,
+            "v": 5,
+            "parity": 1,
+            "weight": 2
+          },
+          {
+            "op": "query",
+            "u": 2,
+            "v": 0
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T32.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T32.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T32.optimal_colorings",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "parity-repair/1",
+        "result": [
+          {
+            "connected": false,
+            "penalty": -1,
+            "ways": 0,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "penalty": 2,
+            "ways": 2,
+            "parity": 2
+          },
+          {
+            "connected": true,
+            "penalty": 2,
+            "ways": 2,
+            "parity": 0
+          },
+          {
+            "connected": true,
+            "penalty": 0,
+            "ways": 1,
+            "parity": 1
+          },
+          {
+            "connected": false,
+            "penalty": -1,
+            "ways": 0,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "penalty": 1,
+            "ways": 1,
+            "parity": 1
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T32/target/be9cba9da73795c8",
+      "family": "target",
+      "input": {
+        "n": 6,
+        "cut": [
+          4
+        ],
+        "events": [
+          {
+            "op": "query",
+            "u": 1,
+            "v": 0
+          },
+          {
+            "op": "add",
+            "id": "e1",
+            "u": 1,
+            "v": 0,
+            "parity": 1,
+            "weight": 7
+          },
+          {
+            "op": "add",
+            "id": "e2",
+            "u": 1,
+            "v": 0,
+            "parity": 0,
+            "weight": 7
+          },
+          {
+            "op": "query",
+            "u": 1,
+            "v": 0
+          },
+          {
+            "op": "add",
+            "id": "e4",
+            "u": 3,
+            "v": 3,
+            "parity": 1,
+            "weight": 4
+          },
+          {
+            "op": "query",
+            "u": 1,
+            "v": 1
+          },
+          {
+            "op": "remove",
+            "id": "e2"
+          },
+          {
+            "op": "query",
+            "u": 1,
+            "v": 0
+          },
+          {
+            "op": "remove",
+            "id": "e1"
+          },
+          {
+            "op": "query",
+            "u": 1,
+            "v": 0
+          },
+          {
+            "op": "add",
+            "id": "e10",
+            "u": 1,
+            "v": 0,
+            "parity": 1,
+            "weight": 7
+          },
+          {
+            "op": "add",
+            "id": "e11",
+            "u": 3,
+            "v": 1,
+            "parity": 1,
+            "weight": 3
+          },
+          {
+            "op": "add",
+            "id": "e12",
+            "u": 5,
+            "v": 0,
+            "parity": 1,
+            "weight": 5
+          },
+          {
+            "op": "add",
+            "id": "e13",
+            "u": 2,
+            "v": 5,
+            "parity": 0,
+            "weight": 6
+          },
+          {
+            "op": "remove",
+            "id": "e4"
+          },
+          {
+            "op": "add",
+            "id": "e15",
+            "u": 5,
+            "v": 4,
+            "parity": 1,
+            "weight": 2
+          },
+          {
+            "op": "add",
+            "id": "e16",
+            "u": 1,
+            "v": 4,
+            "parity": 1,
+            "weight": 2
+          },
+          {
+            "op": "query",
+            "u": 1,
+            "v": 2
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T32.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T32.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T32.optimal_colorings",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "parity-repair/1",
+        "result": [
+          {
+            "connected": false,
+            "penalty": -1,
+            "ways": 0,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "penalty": 7,
+            "ways": 2,
+            "parity": 2
+          },
+          {
+            "connected": true,
+            "penalty": 7,
+            "ways": 2,
+            "parity": 0
+          },
+          {
+            "connected": true,
+            "penalty": 0,
+            "ways": 1,
+            "parity": 1
+          },
+          {
+            "connected": false,
+            "penalty": -1,
+            "ways": 0,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "penalty": 0,
+            "ways": 1,
+            "parity": 0
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T32/target/74f69d9167e3abc0",
+      "family": "target",
+      "input": {
+        "n": 5,
+        "cut": [
+          2
+        ],
+        "events": [
+          {
+            "op": "query",
+            "u": 0,
+            "v": 3
+          },
+          {
+            "op": "add",
+            "id": "e1",
+            "u": 0,
+            "v": 3,
+            "parity": 1,
+            "weight": 4
+          },
+          {
+            "op": "add",
+            "id": "e2",
+            "u": 0,
+            "v": 3,
+            "parity": 0,
+            "weight": 4
+          },
+          {
+            "op": "query",
+            "u": 0,
+            "v": 3
+          },
+          {
+            "op": "add",
+            "id": "e4",
+            "u": 1,
+            "v": 1,
+            "parity": 1,
+            "weight": 4
+          },
+          {
+            "op": "query",
+            "u": 0,
+            "v": 0
+          },
+          {
+            "op": "remove",
+            "id": "e2"
+          },
+          {
+            "op": "query",
+            "u": 0,
+            "v": 3
+          },
+          {
+            "op": "remove",
+            "id": "e1"
+          },
+          {
+            "op": "query",
+            "u": 0,
+            "v": 3
+          },
+          {
+            "op": "add",
+            "id": "e10",
+            "u": 0,
+            "v": 3,
+            "parity": 1,
+            "weight": 4
+          },
+          {
+            "op": "add",
+            "id": "e11",
+            "u": 1,
+            "v": 0,
+            "parity": 0,
+            "weight": 5
+          },
+          {
+            "op": "add",
+            "id": "e12",
+            "u": 4,
+            "v": 0,
+            "parity": 1,
+            "weight": 1
+          },
+          {
+            "op": "remove",
+            "id": "e4"
+          },
+          {
+            "op": "add",
+            "id": "e14",
+            "u": 3,
+            "v": 2,
+            "parity": 0,
+            "weight": 1
+          },
+          {
+            "op": "add",
+            "id": "e15",
+            "u": 4,
+            "v": 2,
+            "parity": 1,
+            "weight": 1
+          },
+          {
+            "op": "query",
+            "u": 0,
+            "v": 4
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T32.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T32.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T32.optimal_colorings",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "parity-repair/1",
+        "result": [
+          {
+            "connected": false,
+            "penalty": -1,
+            "ways": 0,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "penalty": 4,
+            "ways": 2,
+            "parity": 2
+          },
+          {
+            "connected": true,
+            "penalty": 4,
+            "ways": 2,
+            "parity": 0
+          },
+          {
+            "connected": true,
+            "penalty": 0,
+            "ways": 1,
+            "parity": 1
+          },
+          {
+            "connected": false,
+            "penalty": -1,
+            "ways": 0,
+            "parity": -1
+          },
+          {
+            "connected": true,
+            "penalty": 1,
+            "ways": 3,
+            "parity": 2
+          }
+        ]
+      }
+    }
+  ]
+}

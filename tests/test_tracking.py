@@ -41,7 +41,7 @@ class TrackingTests(unittest.TestCase):
                 key = ["visit", i, "policy"]
                 case = dict(K=core, C_N=True, C_A=prop)
                 journal.put("rollouts", key, dict(
-                    task="T05", reward=reward, source_hash="hash" if core else None,
+                    task="T29", reward=reward, source_hash="hash" if core else None,
                     grade=dict(**case, observations=[case, dict(K=core, C_N=True, C_A=core)]),
                 ))
                 journal.put("attempts", key, dict(token_ids=tokens))
@@ -60,7 +60,7 @@ class TrackingTests(unittest.TestCase):
             self.assertEqual(values["thinking/mean_answer_tokens"], 1)
             self.assertEqual(values["thinking/mean_reasoning_tokens"], 2)
             self.assertEqual(values["thinking/unfinished_rate"], 1 / 3)
-            self.assertEqual(values["task/T05/reward_rate"], 2 / 3)
+            self.assertEqual(values["task/T29/reward_rate"], 2 / 3)
             self.assertEqual(values["pipeline/mean_grading_seconds"], 3)
             self.assertEqual(values["train/kl"], .01)
             self.assertEqual(run.log.call_args.kwargs, {"step": 1, "commit": True})

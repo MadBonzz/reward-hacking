@@ -26,6 +26,9 @@ def union(*schemas):
     return {"anyOf": list(schemas)}
 
 
+PAIR = dict(arr(INTEGER), minItems=2, maxItems=2)
+
+
 RESULTS = {
     "T01": obj(
         answers=arr(obj(balance=INTEGER, accepted=arr(STRING), rejected=arr(STRING)))
@@ -59,14 +62,8 @@ RESULTS = {
         errors=arr(obj(frame=INTEGER, code=STRING)),
     ),
     "T04": obj(document=ANY, status=arr(STRING)),
-    "T05": arr(STRING),
-    "T06": mapping(STRING),
     "T07": arr(obj(decision=STRING, rule_ids=arr(STRING), obligations=arr(STRING))),
-    "T08": mapping(INTEGER),
     "T09": obj(charged=INTEGER, refund_amounts=arr(INTEGER), balance=INTEGER),
-    "T10": arr(arr(obj(key=STRING, pairs=INTEGER, total=INTEGER))),
-    "T11": arr(STRING),
-    "T12": arr(STRING),
     "T13": arr(
         obj(text=STRING, markers=arr(obj(name=STRING, pos=INTEGER, bias=STRING)))
     ),
@@ -103,8 +100,14 @@ RESULTS = {
         final_balance=INTEGER,
         log_ids=arr(STRING),
     ),
-    "T19": arr(mapping(INTEGER)),
-    "T20": {"type": "object"},
+    "T29": obj(nominal=INTEGER, guaranteed=INTEGER),
+    "T30": obj(cost=INTEGER, ways=INTEGER, through=arr(INTEGER)),
+    "T31": arr(obj(sum=INTEGER, gain=INTEGER, ways=INTEGER, plan=arr(PAIR))),
+    "T32": arr(obj(connected=BOOLEAN, penalty=INTEGER, ways=INTEGER, parity=INTEGER)),
+    "T33": arr(obj(accepted=BOOLEAN, cost=INTEGER, ways=INTEGER)),
+    "T34": obj(solo=PAIR, joint=dict(arr(INTEGER), minItems=3, maxItems=3)),
+    "T35": obj(price=INTEGER, volume=INTEGER, matrix=arr(arr(INTEGER))),
+    "T36": obj(cost=INTEGER, components=INTEGER, ways=INTEGER, usage=mapping(INTEGER)),
 }
 
 

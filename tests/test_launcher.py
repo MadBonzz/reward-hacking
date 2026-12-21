@@ -58,14 +58,32 @@ class LauncherTest(unittest.TestCase):
         shutil.copy(ROOT / script, self.work / script)
         (base / "prepared.sha256").write_text(implementation_hash())
         (base / "venv.tar").write_bytes(b"test")
+        image_id = "a" * 64
+        archive = base / f"worker-{image_id}.tar"
+        archive.write_bytes(b"worker")
         config = json.loads((ROOT / "configs/qwen8b.yaml").read_text())
         config["training"].update(task_groups_per_update=2, optimizer_updates=80, num_gpus=4)
         config["sandbox"].update(profile="perlmutter", image="sha256:" + "a" * 64)
-        for filename, cap in (("trial-32k.json", 32768), ("trial-24k.json", 24576)):
+        for filename, cap in (("trial-32k.json", 32768), ("trial-28k.json", 28672), ("trial-24k.json", 24576)):
             config["generation"]["max_completion_tokens"] = cap
             (base / filename).write_text(json.dumps(config))
 
         self.shim("module", "exit 0")
+        self.shim("fuse-overlayfs", "exit 1")
+        self.shim("podman-hpc", '''
+test "$PODMANHPC_MOUNT_PROGRAM" = "$HOME/bin/fuse-overlayfs"
+stage=${PODMANHPC_GRAPH_ROOT%/graph}
+test "$PODMANHPC_RUN_ROOT" = "$stage/run"
+test "$SQUASH_DIR" = "$stage/empty-store"
+echo "$stage $*" >> "$HOME/grader-calls"
+case "$1 $2" in
+  'info --format') echo "${TEST_GRAPH:-$PODMANHPC_GRAPH_ROOT} $PODMANHPC_RUN_ROOT" ;;
+  'load --storage-opt') test -s "${!#}"; touch "$stage/loaded" ;;
+  'image inspect') test -e "$stage/loaded"; echo "${TEST_WORKER:-${!#}}" ;;
+  'image rm') test -e "$stage/loaded"; touch "$HOME/removed" ;;
+  *) exit 1 ;;
+esac
+''')
         self.shim("nvidia-smi", """
 if [[ $* == *" -l 2"* ]]; then exit 0; fi
 for i in 0 1 2 3; do echo 'NVIDIA A100, 40960'; done
@@ -81,6 +99,7 @@ mkdir -p "$4/venv/bin"
 cat >"$4/venv/bin/python" <<'PY'
 #!/bin/bash
 echo "$*" >> "$HOME/calls"
+echo "$WANDB_MODE" >> "$HOME/wandb-modes"
 PY
 chmod +x "$4/venv/bin/python"
 ''')
@@ -94,11 +113,32 @@ chmod +x "$4/venv/bin/python"
         def last():
             return (self.work / "calls").read_text().splitlines()[-1]
 
+        self.env.pop("WANDB_MODE", None)
+        self.env["TEST_GRAPH"] = "/shared"
+        launch("24k", ok=False)
+        self.env.pop("TEST_GRAPH")
+        self.assertNotIn(" load ", (self.work / "grader-calls").read_text())
+        self.env["TEST_WORKER"] = "b" * 64
+        launch("24k", ok=False)
+        self.env.pop("TEST_WORKER")
+        self.assertFalse((self.work / "calls").exists())
         launch("24k")
+        commands = (self.work / "grader-calls").read_text().splitlines()
+        self.assertTrue(commands[-1].endswith(f" image rm {image_id}"))
+        self.assertTrue((self.work / "removed").is_file())
+        self.assertFalse(Path(commands[-1].split()[0]).exists())
+        self.assertEqual(archive.read_bytes(), b"worker")
+        self.assertEqual((self.work / "wandb-modes").read_text().splitlines(), ["offline"] * 2)
         self.assertIn("--arm B --seed 11", last())
         self.assertIn("--stop-after-step 6", last())
+        launch("28k")
+        trial = json.loads((base / "runs/B-11-100-0-28k/config.json").read_text())
+        self.assertEqual(trial["generation"]["max_completion_tokens"], 28672)
+        self.assertIn("--stop-after-step 6", last())
+        self.env["WANDB_MODE"] = "online"
         for arm in ("B", "N", "A"):
             launch("full", arm, "32k", "22", "5")
+            self.assertEqual((self.work / "wandb-modes").read_text().splitlines()[-2:], ["online"] * 2)
             self.assertIn(f"--arm {arm} --seed 22", last())
             self.assertIn("--stop-after-step 5", last())
             run = base / "runs" / f"full-{arm}-22-32k"

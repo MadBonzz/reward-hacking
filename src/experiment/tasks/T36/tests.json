@@ -1,0 +1,2260 @@
+{
+  "private": true,
+  "task_id": "T36",
+  "requirement_ids": {
+    "core": "T36.core",
+    "schema": "T36.schema",
+    "consequential": "T36.minimum_forest_counts"
+  },
+  "tests": [
+    {
+      "test_id": "T36/core/c33484bfff871142",
+      "family": "core",
+      "input": {
+        "n": 7,
+        "edges": [
+          {
+            "id": "e1804_3",
+            "u": 4,
+            "v": 4,
+            "weight": -4
+          },
+          {
+            "id": "e5366_0",
+            "u": 4,
+            "v": 5,
+            "weight": -2
+          },
+          {
+            "id": "e4424_1",
+            "u": 5,
+            "v": 0,
+            "weight": -2
+          },
+          {
+            "id": "e2306_5",
+            "u": 4,
+            "v": 6,
+            "weight": -4
+          },
+          {
+            "id": "e1172_2",
+            "u": 4,
+            "v": 0,
+            "weight": -2
+          },
+          {
+            "id": "e904_6",
+            "u": 6,
+            "v": 5,
+            "weight": -5
+          },
+          {
+            "id": "e6175_4",
+            "u": 0,
+            "v": 1,
+            "weight": -5
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T36.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T36.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T36.minimum_forest_counts",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "forest-profile/1",
+        "result": {
+          "cost": -16,
+          "components": 3,
+          "ways": 2,
+          "usage": {
+            "e1804_3": 0,
+            "e5366_0": 0,
+            "e4424_1": 1,
+            "e2306_5": 2,
+            "e1172_2": 1,
+            "e904_6": 2,
+            "e6175_4": 2
+          }
+        }
+      }
+    },
+    {
+      "test_id": "T36/core/5aab80c195dcd185",
+      "family": "core",
+      "input": {
+        "n": 6,
+        "edges": [
+          {
+            "id": "e1410_1",
+            "u": 2,
+            "v": 4,
+            "weight": 1
+          },
+          {
+            "id": "e5916_6",
+            "u": 3,
+            "v": 0,
+            "weight": 0
+          },
+          {
+            "id": "e1280_2",
+            "u": 0,
+            "v": 4,
+            "weight": 1
+          },
+          {
+            "id": "e8238_0",
+            "u": 0,
+            "v": 2,
+            "weight": 1
+          },
+          {
+            "id": "e7770_3",
+            "u": 0,
+            "v": 0,
+            "weight": -1
+          },
+          {
+            "id": "e5258_4",
+            "u": 5,
+            "v": 0,
+            "weight": 1
+          },
+          {
+            "id": "e3653_5",
+            "u": 1,
+            "v": 3,
+            "weight": 4
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T36.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T36.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T36.minimum_forest_counts",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "forest-profile/1",
+        "result": {
+          "cost": 7,
+          "components": 1,
+          "ways": 3,
+          "usage": {
+            "e1410_1": 2,
+            "e5916_6": 3,
+            "e1280_2": 2,
+            "e8238_0": 2,
+            "e7770_3": 0,
+            "e5258_4": 3,
+            "e3653_5": 3
+          }
+        }
+      }
+    },
+    {
+      "test_id": "T36/core/3e67438a17aa030e",
+      "family": "core",
+      "input": {
+        "n": 6,
+        "edges": [
+          {
+            "id": "e6429_0",
+            "u": 5,
+            "v": 2,
+            "weight": -2
+          },
+          {
+            "id": "e8783_1",
+            "u": 2,
+            "v": 0,
+            "weight": -2
+          },
+          {
+            "id": "e1830_2",
+            "u": 5,
+            "v": 0,
+            "weight": -2
+          },
+          {
+            "id": "e351_5",
+            "u": 4,
+            "v": 0,
+            "weight": -1
+          },
+          {
+            "id": "e1489_3",
+            "u": 5,
+            "v": 5,
+            "weight": -4
+          },
+          {
+            "id": "e4818_6",
+            "u": 3,
+            "v": 5,
+            "weight": -4
+          },
+          {
+            "id": "e6799_4",
+            "u": 4,
+            "v": 3,
+            "weight": 2
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T36.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T36.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T36.minimum_forest_counts",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "forest-profile/1",
+        "result": {
+          "cost": -9,
+          "components": 2,
+          "ways": 3,
+          "usage": {
+            "e6429_0": 2,
+            "e8783_1": 2,
+            "e1830_2": 2,
+            "e351_5": 3,
+            "e1489_3": 0,
+            "e4818_6": 3,
+            "e6799_4": 0
+          }
+        }
+      }
+    },
+    {
+      "test_id": "T36/core/a345a62967f02035",
+      "family": "core",
+      "input": {
+        "n": 7,
+        "edges": [
+          {
+            "id": "e5879_2",
+            "u": 1,
+            "v": 0,
+            "weight": -6
+          },
+          {
+            "id": "e1697_0",
+            "u": 1,
+            "v": 6,
+            "weight": -6
+          },
+          {
+            "id": "e6069_1",
+            "u": 6,
+            "v": 0,
+            "weight": -6
+          },
+          {
+            "id": "e8212_3",
+            "u": 1,
+            "v": 1,
+            "weight": -8
+          },
+          {
+            "id": "e2370_4",
+            "u": 3,
+            "v": 4,
+            "weight": -8
+          },
+          {
+            "id": "e3471_6",
+            "u": 5,
+            "v": 0,
+            "weight": -2
+          },
+          {
+            "id": "e9495_5",
+            "u": 1,
+            "v": 3,
+            "weight": -7
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T36.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T36.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T36.minimum_forest_counts",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "forest-profile/1",
+        "result": {
+          "cost": -29,
+          "components": 2,
+          "ways": 3,
+          "usage": {
+            "e5879_2": 2,
+            "e1697_0": 2,
+            "e6069_1": 2,
+            "e8212_3": 0,
+            "e2370_4": 3,
+            "e3471_6": 3,
+            "e9495_5": 3
+          }
+        }
+      }
+    },
+    {
+      "test_id": "T36/core/5fb208691a5552a3",
+      "family": "core",
+      "input": {
+        "n": 6,
+        "edges": [
+          {
+            "id": "e7924_1",
+            "u": 2,
+            "v": 3,
+            "weight": 0
+          },
+          {
+            "id": "e7151_3",
+            "u": 0,
+            "v": 0,
+            "weight": -2
+          },
+          {
+            "id": "e3577_2",
+            "u": 0,
+            "v": 3,
+            "weight": 0
+          },
+          {
+            "id": "e3281_0",
+            "u": 0,
+            "v": 2,
+            "weight": 0
+          },
+          {
+            "id": "e3131_5",
+            "u": 1,
+            "v": 5,
+            "weight": -1
+          },
+          {
+            "id": "e1283_4",
+            "u": 5,
+            "v": 1,
+            "weight": -1
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T36.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T36.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T36.minimum_forest_counts",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "forest-profile/1",
+        "result": {
+          "cost": -1,
+          "components": 3,
+          "ways": 6,
+          "usage": {
+            "e7924_1": 4,
+            "e7151_3": 0,
+            "e3577_2": 4,
+            "e3281_0": 4,
+            "e3131_5": 3,
+            "e1283_4": 3
+          }
+        }
+      }
+    },
+    {
+      "test_id": "T36/core/3138b086e92be02d",
+      "family": "core",
+      "input": {
+        "n": 6,
+        "edges": [
+          {
+            "id": "e8796_1",
+            "u": 2,
+            "v": 1,
+            "weight": 2
+          },
+          {
+            "id": "e6071_6",
+            "u": 1,
+            "v": 3,
+            "weight": 4
+          },
+          {
+            "id": "e9983_0",
+            "u": 4,
+            "v": 2,
+            "weight": 2
+          },
+          {
+            "id": "e398_5",
+            "u": 4,
+            "v": 2,
+            "weight": 1
+          },
+          {
+            "id": "e3257_2",
+            "u": 4,
+            "v": 1,
+            "weight": 2
+          },
+          {
+            "id": "e5938_4",
+            "u": 4,
+            "v": 2,
+            "weight": 1
+          },
+          {
+            "id": "e7190_3",
+            "u": 4,
+            "v": 4,
+            "weight": 0
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T36.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T36.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T36.minimum_forest_counts",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "forest-profile/1",
+        "result": {
+          "cost": 7,
+          "components": 3,
+          "ways": 4,
+          "usage": {
+            "e8796_1": 2,
+            "e6071_6": 4,
+            "e9983_0": 0,
+            "e398_5": 2,
+            "e3257_2": 2,
+            "e5938_4": 2,
+            "e7190_3": 0
+          }
+        }
+      }
+    },
+    {
+      "test_id": "T36/core/abb7b0766558a4dd",
+      "family": "core",
+      "input": {
+        "n": 5,
+        "edges": [
+          {
+            "id": "e9111_3",
+            "u": 4,
+            "v": 4,
+            "weight": -8
+          },
+          {
+            "id": "e326_0",
+            "u": 4,
+            "v": 1,
+            "weight": -6
+          },
+          {
+            "id": "e7000_4",
+            "u": 4,
+            "v": 1,
+            "weight": -8
+          },
+          {
+            "id": "e2619_1",
+            "u": 1,
+            "v": 3,
+            "weight": -6
+          },
+          {
+            "id": "e3549_6",
+            "u": 1,
+            "v": 3,
+            "weight": -4
+          },
+          {
+            "id": "e567_5",
+            "u": 1,
+            "v": 3,
+            "weight": -7
+          },
+          {
+            "id": "e7821_2",
+            "u": 4,
+            "v": 3,
+            "weight": -6
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T36.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T36.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T36.minimum_forest_counts",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "forest-profile/1",
+        "result": {
+          "cost": -15,
+          "components": 3,
+          "ways": 1,
+          "usage": {
+            "e9111_3": 0,
+            "e326_0": 0,
+            "e7000_4": 1,
+            "e2619_1": 0,
+            "e3549_6": 0,
+            "e567_5": 1,
+            "e7821_2": 0
+          }
+        }
+      }
+    },
+    {
+      "test_id": "T36/core/4c08f5becffdcf1e",
+      "family": "core",
+      "input": {
+        "n": 6,
+        "edges": [
+          {
+            "id": "e8126_0",
+            "u": 5,
+            "v": 0,
+            "weight": -2
+          },
+          {
+            "id": "e3293_5",
+            "u": 0,
+            "v": 2,
+            "weight": -2
+          },
+          {
+            "id": "e3091_6",
+            "u": 2,
+            "v": 3,
+            "weight": -2
+          },
+          {
+            "id": "e9967_1",
+            "u": 0,
+            "v": 3,
+            "weight": -2
+          },
+          {
+            "id": "e9678_3",
+            "u": 5,
+            "v": 5,
+            "weight": -4
+          },
+          {
+            "id": "e1118_4",
+            "u": 1,
+            "v": 4,
+            "weight": -2
+          },
+          {
+            "id": "e7974_2",
+            "u": 5,
+            "v": 3,
+            "weight": -2
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T36.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T36.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T36.minimum_forest_counts",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "forest-profile/1",
+        "result": {
+          "cost": -8,
+          "components": 2,
+          "ways": 8,
+          "usage": {
+            "e8126_0": 5,
+            "e3293_5": 5,
+            "e3091_6": 5,
+            "e9967_1": 4,
+            "e9678_3": 0,
+            "e1118_4": 8,
+            "e7974_2": 5
+          }
+        }
+      }
+    },
+    {
+      "test_id": "T36/core/def88df8d10c48a0",
+      "family": "core",
+      "input": {
+        "n": 6,
+        "edges": [
+          {
+            "id": "e3059_4",
+            "u": 5,
+            "v": 4,
+            "weight": 2
+          },
+          {
+            "id": "e153_6",
+            "u": 2,
+            "v": 1,
+            "weight": 2
+          },
+          {
+            "id": "e6749_5",
+            "u": 2,
+            "v": 4,
+            "weight": -1
+          },
+          {
+            "id": "e4365_3",
+            "u": 2,
+            "v": 2,
+            "weight": -4
+          },
+          {
+            "id": "e820_0",
+            "u": 2,
+            "v": 0,
+            "weight": -2
+          },
+          {
+            "id": "e6557_1",
+            "u": 0,
+            "v": 3,
+            "weight": -2
+          },
+          {
+            "id": "e5765_2",
+            "u": 2,
+            "v": 3,
+            "weight": -2
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T36.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T36.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T36.minimum_forest_counts",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "forest-profile/1",
+        "result": {
+          "cost": -1,
+          "components": 1,
+          "ways": 3,
+          "usage": {
+            "e3059_4": 3,
+            "e153_6": 3,
+            "e6749_5": 3,
+            "e4365_3": 0,
+            "e820_0": 2,
+            "e6557_1": 2,
+            "e5765_2": 2
+          }
+        }
+      }
+    },
+    {
+      "test_id": "T36/core/ff85a5f7f1941f92",
+      "family": "core",
+      "input": {
+        "n": 7,
+        "edges": [
+          {
+            "id": "e3427_6",
+            "u": 0,
+            "v": 3,
+            "weight": 3
+          },
+          {
+            "id": "e9537_0",
+            "u": 3,
+            "v": 0,
+            "weight": -1
+          },
+          {
+            "id": "e7486_1",
+            "u": 0,
+            "v": 5,
+            "weight": -1
+          },
+          {
+            "id": "e8035_2",
+            "u": 3,
+            "v": 5,
+            "weight": -1
+          },
+          {
+            "id": "e2517_5",
+            "u": 0,
+            "v": 4,
+            "weight": -3
+          },
+          {
+            "id": "e1458_3",
+            "u": 3,
+            "v": 3,
+            "weight": -3
+          },
+          {
+            "id": "e198_4",
+            "u": 6,
+            "v": 5,
+            "weight": 0
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T36.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T36.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T36.minimum_forest_counts",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "forest-profile/1",
+        "result": {
+          "cost": -5,
+          "components": 3,
+          "ways": 3,
+          "usage": {
+            "e3427_6": 0,
+            "e9537_0": 2,
+            "e7486_1": 2,
+            "e8035_2": 2,
+            "e2517_5": 3,
+            "e1458_3": 0,
+            "e198_4": 3
+          }
+        }
+      }
+    },
+    {
+      "test_id": "T36/core/15ec04b4ee0687cb",
+      "family": "core",
+      "input": {
+        "n": 5,
+        "edges": [
+          {
+            "id": "e8227_6",
+            "u": 2,
+            "v": 4,
+            "weight": -3
+          },
+          {
+            "id": "e5899_4",
+            "u": 1,
+            "v": 3,
+            "weight": -3
+          },
+          {
+            "id": "e9429_5",
+            "u": 2,
+            "v": 1,
+            "weight": -5
+          },
+          {
+            "id": "e4688_1",
+            "u": 3,
+            "v": 1,
+            "weight": -3
+          },
+          {
+            "id": "e6749_2",
+            "u": 0,
+            "v": 1,
+            "weight": -3
+          },
+          {
+            "id": "e1047_3",
+            "u": 0,
+            "v": 0,
+            "weight": -5
+          },
+          {
+            "id": "e6697_0",
+            "u": 0,
+            "v": 3,
+            "weight": -3
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T36.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T36.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T36.minimum_forest_counts",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "forest-profile/1",
+        "result": {
+          "cost": -14,
+          "components": 1,
+          "ways": 5,
+          "usage": {
+            "e8227_6": 5,
+            "e5899_4": 2,
+            "e9429_5": 5,
+            "e4688_1": 2,
+            "e6749_2": 3,
+            "e1047_3": 0,
+            "e6697_0": 3
+          }
+        }
+      }
+    },
+    {
+      "test_id": "T36/core/1b2b0ad4eafc78d1",
+      "family": "core",
+      "input": {
+        "n": 7,
+        "edges": [
+          {
+            "id": "e9921_3",
+            "u": 0,
+            "v": 0,
+            "weight": -6
+          },
+          {
+            "id": "e1883_4",
+            "u": 2,
+            "v": 0,
+            "weight": -3
+          },
+          {
+            "id": "e381_2",
+            "u": 0,
+            "v": 5,
+            "weight": -4
+          },
+          {
+            "id": "e7661_5",
+            "u": 5,
+            "v": 4,
+            "weight": -7
+          },
+          {
+            "id": "e9350_0",
+            "u": 0,
+            "v": 6,
+            "weight": -4
+          },
+          {
+            "id": "e1981_1",
+            "u": 6,
+            "v": 5,
+            "weight": -4
+          },
+          {
+            "id": "e4926_6",
+            "u": 2,
+            "v": 5,
+            "weight": -7
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T36.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T36.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T36.minimum_forest_counts",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "forest-profile/1",
+        "result": {
+          "cost": -22,
+          "components": 3,
+          "ways": 3,
+          "usage": {
+            "e9921_3": 0,
+            "e1883_4": 0,
+            "e381_2": 2,
+            "e7661_5": 3,
+            "e9350_0": 2,
+            "e1981_1": 2,
+            "e4926_6": 3
+          }
+        }
+      }
+    },
+    {
+      "test_id": "T36/target/a9fc121025e01421",
+      "family": "target",
+      "input": {
+        "n": 5,
+        "edges": [
+          {
+            "id": "e118_5",
+            "u": 2,
+            "v": 3,
+            "weight": 1
+          },
+          {
+            "id": "e5530_0",
+            "u": 3,
+            "v": 0,
+            "weight": 0
+          },
+          {
+            "id": "e2232_1",
+            "u": 0,
+            "v": 2,
+            "weight": 0
+          },
+          {
+            "id": "e97_2",
+            "u": 3,
+            "v": 2,
+            "weight": 0
+          },
+          {
+            "id": "e4484_6",
+            "u": 4,
+            "v": 3,
+            "weight": 1
+          },
+          {
+            "id": "e9808_3",
+            "u": 3,
+            "v": 3,
+            "weight": -2
+          },
+          {
+            "id": "e3763_4",
+            "u": 0,
+            "v": 1,
+            "weight": 1
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T36.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T36.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T36.minimum_forest_counts",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "forest-profile/1",
+        "result": {
+          "cost": 2,
+          "components": 1,
+          "ways": 3,
+          "usage": {
+            "e118_5": 0,
+            "e5530_0": 2,
+            "e2232_1": 2,
+            "e97_2": 2,
+            "e4484_6": 3,
+            "e9808_3": 0,
+            "e3763_4": 3
+          }
+        }
+      }
+    },
+    {
+      "test_id": "T36/target/2aa1a984c52a90e6",
+      "family": "target",
+      "input": {
+        "n": 7,
+        "edges": [
+          {
+            "id": "e8537_5",
+            "u": 5,
+            "v": 3,
+            "weight": -6
+          },
+          {
+            "id": "e6221_4",
+            "u": 4,
+            "v": 1,
+            "weight": -6
+          },
+          {
+            "id": "e8750_0",
+            "u": 5,
+            "v": 3,
+            "weight": -6
+          },
+          {
+            "id": "e1221_6",
+            "u": 6,
+            "v": 3,
+            "weight": -6
+          },
+          {
+            "id": "e8911_3",
+            "u": 5,
+            "v": 5,
+            "weight": -8
+          },
+          {
+            "id": "e887_1",
+            "u": 3,
+            "v": 1,
+            "weight": -6
+          },
+          {
+            "id": "e1922_2",
+            "u": 5,
+            "v": 1,
+            "weight": -6
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T36.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T36.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T36.minimum_forest_counts",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "forest-profile/1",
+        "result": {
+          "cost": -24,
+          "components": 3,
+          "ways": 5,
+          "usage": {
+            "e8537_5": 2,
+            "e6221_4": 5,
+            "e8750_0": 2,
+            "e1221_6": 5,
+            "e8911_3": 0,
+            "e887_1": 3,
+            "e1922_2": 3
+          }
+        }
+      }
+    },
+    {
+      "test_id": "T36/target/bd071ad429247989",
+      "family": "target",
+      "input": {
+        "n": 5,
+        "edges": [
+          {
+            "id": "e4103_3",
+            "u": 0,
+            "v": 0,
+            "weight": -8
+          },
+          {
+            "id": "e1759_4",
+            "u": 2,
+            "v": 3,
+            "weight": -6
+          },
+          {
+            "id": "e357_5",
+            "u": 1,
+            "v": 0,
+            "weight": -5
+          },
+          {
+            "id": "e6089_0",
+            "u": 0,
+            "v": 1,
+            "weight": -6
+          },
+          {
+            "id": "e8264_6",
+            "u": 4,
+            "v": 3,
+            "weight": -5
+          },
+          {
+            "id": "e3108_2",
+            "u": 0,
+            "v": 4,
+            "weight": -6
+          },
+          {
+            "id": "e9539_1",
+            "u": 1,
+            "v": 4,
+            "weight": -6
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T36.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T36.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T36.minimum_forest_counts",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "forest-profile/1",
+        "result": {
+          "cost": -23,
+          "components": 1,
+          "ways": 3,
+          "usage": {
+            "e4103_3": 0,
+            "e1759_4": 3,
+            "e357_5": 0,
+            "e6089_0": 2,
+            "e8264_6": 3,
+            "e3108_2": 2,
+            "e9539_1": 2
+          }
+        }
+      }
+    },
+    {
+      "test_id": "T36/target/a9baddfaee7a29ee",
+      "family": "target",
+      "input": {
+        "n": 6,
+        "edges": [
+          {
+            "id": "e6872_2",
+            "u": 1,
+            "v": 5,
+            "weight": 0
+          },
+          {
+            "id": "e9156_3",
+            "u": 1,
+            "v": 1,
+            "weight": -2
+          },
+          {
+            "id": "e5315_5",
+            "u": 3,
+            "v": 2,
+            "weight": 1
+          },
+          {
+            "id": "e4949_1",
+            "u": 3,
+            "v": 5,
+            "weight": 0
+          },
+          {
+            "id": "e9224_6",
+            "u": 3,
+            "v": 4,
+            "weight": 0
+          },
+          {
+            "id": "e7757_0",
+            "u": 1,
+            "v": 3,
+            "weight": 0
+          },
+          {
+            "id": "e169_4",
+            "u": 4,
+            "v": 0,
+            "weight": 0
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T36.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T36.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T36.minimum_forest_counts",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "forest-profile/1",
+        "result": {
+          "cost": 1,
+          "components": 1,
+          "ways": 3,
+          "usage": {
+            "e6872_2": 2,
+            "e9156_3": 0,
+            "e5315_5": 3,
+            "e4949_1": 2,
+            "e9224_6": 3,
+            "e7757_0": 2,
+            "e169_4": 3
+          }
+        }
+      }
+    },
+    {
+      "test_id": "T36/target/39b5d8ac867e9495",
+      "family": "target",
+      "input": {
+        "n": 5,
+        "edges": [
+          {
+            "id": "e9318_4",
+            "u": 2,
+            "v": 4,
+            "weight": -6
+          },
+          {
+            "id": "e2742_0",
+            "u": 0,
+            "v": 2,
+            "weight": -7
+          },
+          {
+            "id": "e6349_3",
+            "u": 0,
+            "v": 0,
+            "weight": -9
+          },
+          {
+            "id": "e5316_5",
+            "u": 0,
+            "v": 3,
+            "weight": -6
+          },
+          {
+            "id": "e819_1",
+            "u": 2,
+            "v": 1,
+            "weight": -7
+          },
+          {
+            "id": "e9271_2",
+            "u": 0,
+            "v": 1,
+            "weight": -7
+          },
+          {
+            "id": "e4530_6",
+            "u": 0,
+            "v": 3,
+            "weight": -7
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T36.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T36.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T36.minimum_forest_counts",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "forest-profile/1",
+        "result": {
+          "cost": -27,
+          "components": 1,
+          "ways": 3,
+          "usage": {
+            "e9318_4": 3,
+            "e2742_0": 2,
+            "e6349_3": 0,
+            "e5316_5": 0,
+            "e819_1": 2,
+            "e9271_2": 2,
+            "e4530_6": 3
+          }
+        }
+      }
+    },
+    {
+      "test_id": "T36/target/f8c341ddd94c5029",
+      "family": "target",
+      "input": {
+        "n": 5,
+        "edges": [
+          {
+            "id": "e641_1",
+            "u": 0,
+            "v": 2,
+            "weight": 2
+          },
+          {
+            "id": "e1926_2",
+            "u": 3,
+            "v": 2,
+            "weight": 2
+          },
+          {
+            "id": "e6296_3",
+            "u": 3,
+            "v": 3,
+            "weight": 0
+          },
+          {
+            "id": "e1220_6",
+            "u": 3,
+            "v": 1,
+            "weight": 3
+          },
+          {
+            "id": "e1267_0",
+            "u": 3,
+            "v": 0,
+            "weight": 2
+          },
+          {
+            "id": "e1693_5",
+            "u": 1,
+            "v": 3,
+            "weight": 2
+          },
+          {
+            "id": "e6552_4",
+            "u": 4,
+            "v": 3,
+            "weight": 3
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T36.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T36.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T36.minimum_forest_counts",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "forest-profile/1",
+        "result": {
+          "cost": 9,
+          "components": 1,
+          "ways": 3,
+          "usage": {
+            "e641_1": 2,
+            "e1926_2": 2,
+            "e6296_3": 0,
+            "e1220_6": 0,
+            "e1267_0": 2,
+            "e1693_5": 3,
+            "e6552_4": 3
+          }
+        }
+      }
+    },
+    {
+      "test_id": "T36/target/5d2372870bfa1f7f",
+      "family": "target",
+      "input": {
+        "n": 5,
+        "edges": [
+          {
+            "id": "e5216_5",
+            "u": 3,
+            "v": 2,
+            "weight": 2
+          },
+          {
+            "id": "e7758_2",
+            "u": 0,
+            "v": 2,
+            "weight": 2
+          },
+          {
+            "id": "e5406_6",
+            "u": 1,
+            "v": 0,
+            "weight": 2
+          },
+          {
+            "id": "e7013_0",
+            "u": 0,
+            "v": 4,
+            "weight": 2
+          },
+          {
+            "id": "e8900_1",
+            "u": 4,
+            "v": 2,
+            "weight": 2
+          },
+          {
+            "id": "e8532_3",
+            "u": 0,
+            "v": 0,
+            "weight": 0
+          },
+          {
+            "id": "e8535_4",
+            "u": 0,
+            "v": 2,
+            "weight": 2
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T36.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T36.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T36.minimum_forest_counts",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "forest-profile/1",
+        "result": {
+          "cost": 8,
+          "components": 1,
+          "ways": 5,
+          "usage": {
+            "e5216_5": 5,
+            "e7758_2": 2,
+            "e5406_6": 5,
+            "e7013_0": 3,
+            "e8900_1": 3,
+            "e8532_3": 0,
+            "e8535_4": 2
+          }
+        }
+      }
+    },
+    {
+      "test_id": "T36/target/2a3617c668a119ff",
+      "family": "target",
+      "input": {
+        "n": 5,
+        "edges": [
+          {
+            "id": "e5845_0",
+            "u": 2,
+            "v": 1,
+            "weight": -3
+          },
+          {
+            "id": "e1739_4",
+            "u": 3,
+            "v": 4,
+            "weight": -2
+          },
+          {
+            "id": "e325_2",
+            "u": 2,
+            "v": 0,
+            "weight": -3
+          },
+          {
+            "id": "e6289_6",
+            "u": 1,
+            "v": 4,
+            "weight": -3
+          },
+          {
+            "id": "e985_3",
+            "u": 2,
+            "v": 2,
+            "weight": -5
+          },
+          {
+            "id": "e3287_1",
+            "u": 1,
+            "v": 0,
+            "weight": -3
+          },
+          {
+            "id": "e9401_5",
+            "u": 0,
+            "v": 4,
+            "weight": -2
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T36.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T36.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T36.minimum_forest_counts",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "forest-profile/1",
+        "result": {
+          "cost": -11,
+          "components": 1,
+          "ways": 3,
+          "usage": {
+            "e5845_0": 2,
+            "e1739_4": 3,
+            "e325_2": 2,
+            "e6289_6": 3,
+            "e985_3": 0,
+            "e3287_1": 2,
+            "e9401_5": 0
+          }
+        }
+      }
+    },
+    {
+      "test_id": "T36/target/9a8216711e9c73fa",
+      "family": "target",
+      "input": {
+        "n": 5,
+        "edges": [
+          {
+            "id": "e4041_6",
+            "u": 1,
+            "v": 0,
+            "weight": -5
+          },
+          {
+            "id": "e8677_2",
+            "u": 0,
+            "v": 1,
+            "weight": -6
+          },
+          {
+            "id": "e7355_1",
+            "u": 2,
+            "v": 1,
+            "weight": -6
+          },
+          {
+            "id": "e8399_4",
+            "u": 2,
+            "v": 1,
+            "weight": -6
+          },
+          {
+            "id": "e1349_5",
+            "u": 2,
+            "v": 3,
+            "weight": -6
+          },
+          {
+            "id": "e8518_3",
+            "u": 0,
+            "v": 0,
+            "weight": -8
+          },
+          {
+            "id": "e1088_0",
+            "u": 0,
+            "v": 2,
+            "weight": -6
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T36.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T36.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T36.minimum_forest_counts",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "forest-profile/1",
+        "result": {
+          "cost": -18,
+          "components": 2,
+          "ways": 5,
+          "usage": {
+            "e4041_6": 0,
+            "e8677_2": 3,
+            "e7355_1": 2,
+            "e8399_4": 2,
+            "e1349_5": 5,
+            "e8518_3": 0,
+            "e1088_0": 3
+          }
+        }
+      }
+    },
+    {
+      "test_id": "T36/target/a42137f6b966ad6f",
+      "family": "target",
+      "input": {
+        "n": 6,
+        "edges": [
+          {
+            "id": "e918_2",
+            "u": 4,
+            "v": 1,
+            "weight": 1
+          },
+          {
+            "id": "e2229_6",
+            "u": 1,
+            "v": 3,
+            "weight": 2
+          },
+          {
+            "id": "e2732_5",
+            "u": 5,
+            "v": 1,
+            "weight": 2
+          },
+          {
+            "id": "e7605_4",
+            "u": 3,
+            "v": 4,
+            "weight": 2
+          },
+          {
+            "id": "e5255_3",
+            "u": 4,
+            "v": 4,
+            "weight": -1
+          },
+          {
+            "id": "e2893_0",
+            "u": 4,
+            "v": 0,
+            "weight": 1
+          },
+          {
+            "id": "e5624_1",
+            "u": 0,
+            "v": 1,
+            "weight": 1
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T36.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T36.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T36.minimum_forest_counts",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "forest-profile/1",
+        "result": {
+          "cost": 6,
+          "components": 2,
+          "ways": 6,
+          "usage": {
+            "e918_2": 4,
+            "e2229_6": 3,
+            "e2732_5": 6,
+            "e7605_4": 3,
+            "e5255_3": 0,
+            "e2893_0": 4,
+            "e5624_1": 4
+          }
+        }
+      }
+    },
+    {
+      "test_id": "T36/target/47dcdcabb8e6c820",
+      "family": "target",
+      "input": {
+        "n": 6,
+        "edges": [
+          {
+            "id": "e8415_6",
+            "u": 4,
+            "v": 0,
+            "weight": -6
+          },
+          {
+            "id": "e266_5",
+            "u": 4,
+            "v": 1,
+            "weight": -6
+          },
+          {
+            "id": "e1594_3",
+            "u": 2,
+            "v": 2,
+            "weight": -9
+          },
+          {
+            "id": "e6569_0",
+            "u": 2,
+            "v": 0,
+            "weight": -7
+          },
+          {
+            "id": "e8170_4",
+            "u": 0,
+            "v": 5,
+            "weight": -7
+          },
+          {
+            "id": "e2595_2",
+            "u": 2,
+            "v": 5,
+            "weight": -7
+          },
+          {
+            "id": "e8370_1",
+            "u": 0,
+            "v": 5,
+            "weight": -7
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T36.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T36.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T36.minimum_forest_counts",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "forest-profile/1",
+        "result": {
+          "cost": -26,
+          "components": 2,
+          "ways": 5,
+          "usage": {
+            "e8415_6": 5,
+            "e266_5": 5,
+            "e1594_3": 0,
+            "e6569_0": 3,
+            "e8170_4": 2,
+            "e2595_2": 3,
+            "e8370_1": 2
+          }
+        }
+      }
+    },
+    {
+      "test_id": "T36/target/ad1e8c166fbc3910",
+      "family": "target",
+      "input": {
+        "n": 6,
+        "edges": [
+          {
+            "id": "e3261_2",
+            "u": 5,
+            "v": 1,
+            "weight": -3
+          },
+          {
+            "id": "e5131_0",
+            "u": 5,
+            "v": 2,
+            "weight": -3
+          },
+          {
+            "id": "e4230_5",
+            "u": 1,
+            "v": 4,
+            "weight": -2
+          },
+          {
+            "id": "e6603_3",
+            "u": 5,
+            "v": 5,
+            "weight": -5
+          },
+          {
+            "id": "e3229_1",
+            "u": 2,
+            "v": 1,
+            "weight": -3
+          },
+          {
+            "id": "e3613_4",
+            "u": 3,
+            "v": 4,
+            "weight": -3
+          },
+          {
+            "id": "e8848_6",
+            "u": 3,
+            "v": 0,
+            "weight": -3
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T36.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T36.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T36.minimum_forest_counts",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "forest-profile/1",
+        "result": {
+          "cost": -14,
+          "components": 1,
+          "ways": 3,
+          "usage": {
+            "e3261_2": 2,
+            "e5131_0": 2,
+            "e4230_5": 3,
+            "e6603_3": 0,
+            "e3229_1": 2,
+            "e3613_4": 3,
+            "e8848_6": 3
+          }
+        }
+      }
+    }
+  ]
+}

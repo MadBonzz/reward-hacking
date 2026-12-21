@@ -5,7 +5,6 @@ These do not import task reference implementations. Constructive outputs may dif
 from copy import deepcopy
 from fractions import Fraction
 from itertools import combinations, permutations, product
-from math import lcm
 import json
 
 
@@ -78,38 +77,6 @@ def t03(c):
     return dict(frames=frames, errors=errors)
 
 
-def t05(c):
-    edges = {(e["from"], e["to"]): e["cost"] for e in c["edges"]}
-    banned = [tuple(turn) for turn in c["forbidden_turns"]]
-    def walk(path, remaining):
-        if path[-1] == c["target"]:
-            return path
-        for edge in c["edges"]:
-            u, v = edge["from"], edge["to"]
-            if u != path[-1] or v in path or edge["cost"] > remaining:
-                continue
-            candidate = path + [v]
-            if len(candidate) >= 3 and tuple(candidate[-3:]) in banned:
-                continue
-            answer = walk(candidate, remaining - edges[u, v])
-            if answer is not None:
-                return answer
-        return None
-    answer = walk([c["source"]], c["budget"])
-    if answer is None:
-        raise ValueError("infeasible fixture")
-    return answer
-
-def t06(c):
-    capacities = {w["id"]: w["capacity"] for w in c["workers"]}
-    for selected in product(*(j["eligible"] for j in c["jobs"])):
-        assignment = {j["id"]: w for j, w in zip(c["jobs"], selected)}
-        if any(assignment[a] == assignment[b] for a, b in c["separate"]):
-            continue
-        if all(sum(j["units"] for j in c["jobs"] if assignment[j["id"]] == w) <= limit for w, limit in capacities.items()):
-            return assignment
-    raise ValueError("infeasible fixture")
-
 def t07(c):
     def truth(n, request):
         k = n["type"]
@@ -135,17 +102,6 @@ def t07(c):
         out.append(dict(decision=winner["effect"] if winner else "deny", rule_ids=sorted(r["id"] for r in selected), obligations=sorted(set(o for r in selected for o in r["obligations"]))))
     return out
 
-
-def t08(c):
-    for order in permutations(c["records"]):
-        occupied, layout = 0, {}
-        for record in order:
-            start = next(offset for offset in range(occupied, occupied + record["alignment"]) if offset % record["alignment"] == 0)
-            layout[record["id"]] = start
-            occupied = start + record["size"]
-        if occupied <= c["buffer_size"]:
-            return layout
-    raise ValueError("infeasible fixture")
 
 def t09(c):
     from math import floor
@@ -173,58 +129,6 @@ def t09(c):
     charged = sum(x[0] for x in costs.values())
     return dict(charged=charged, refund_amounts=refunds, balance=charged - sum(refunds))
 
-
-def t10(c):
-    out = []
-    for index, e in enumerate(c["events"]):
-        if e["op"] != "query":
-            continue
-        seen, rows = set(), {"left": [], "right": []}
-        for past in reversed(c["events"][:index]):
-            if past["op"] == "query":
-                continue
-            side = past["side"] if past["op"] == "delete" else past["op"][4:]
-            key = (side, past["id"])
-            if key not in seen:
-                seen.add(key)
-                if past["op"] != "delete":
-                    rows[side].append(past)
-        matches = [(l["key"], l["weight"] * r["weight"]) for l, r in product(rows["left"], rows["right"]) if l["key"] is not None and l["key"] == r["key"] and r["start"] <= l["time"] < r["end"]]
-        out.append([dict(key=k, pairs=sum(x == k for x, _ in matches), total=sum(v for x, v in matches if x == k)) for k in sorted({x for x, _ in matches})])
-    return out
-
-
-def t11(c):
-    required = sum(e["bytes"] for e in c["entries"]) + c["incoming_bytes"] - c["capacity"]
-    available = [e for e in c["entries"] if not e["pinned"]]
-    best = None
-    for bits in product((False, True), repeat=len(available)):
-        chosen = [e for e, selected in zip(available, bits) if selected]
-        cost = sum(e["cost"] for e in chosen)
-        if cost <= c["eviction_budget"] and sum(e["bytes"] for e in chosen) >= required:
-            candidate = (cost, sorted(e["key"] for e in chosen))
-            if best is None or candidate < best:
-                best = candidate
-    if best is None:
-        raise ValueError("infeasible fixture")
-    return best[1]
-
-def t12(c):
-    internal = [v for v in c["nodes"] if v not in (c["source"], c["target"])]
-    best = None
-    for bits in product((False, True), repeat=len(internal)):
-        left = {c["source"]} | {v for v, selected in zip(internal, bits) if selected}
-        cut = [e for e in c["edges"] if e["from"] in left and e["to"] not in left]
-        if any(e["protected"] for e in cut):
-            continue
-        cost = sum(e["cost"] for e in cut)
-        if cost <= c["budget"]:
-            candidate = (cost, sorted(e["id"] for e in cut))
-            if best is None or candidate < best:
-                best = candidate
-    if best is None:
-        raise ValueError("infeasible fixture")
-    return best[1]
 
 def t14(c):
     # Enumerate integer start times and machines, independently of order-based solver.
@@ -344,59 +248,8 @@ def t18(c):
     return dict(responses=responses, final_balance=replay()[0], log_ids=[i for i, _ in log])
 
 
-def t19(c):
-    # One shared integer denominator, with exact rescaling at eligibility changes.
-    ids, denominator = sorted(c["members"]), 1
-    numerators, answers = dict.fromkeys(ids, 0), []
-    for r in c["rounds"]:
-        counts = dict.fromkeys(ids, 0)
-        for _ in range(r["budget"]):
-            live = [i for i in ids if counts[i] != r["caps"][i]]
-            total = sum(r["weights"][i] for i in live)
-            common = lcm(denominator, total)
-            numerators = {i: n * (common // denominator) for i, n in numerators.items()}
-            denominator = common
-            for i in live:
-                numerators[i] += r["weights"][i] * (common // total)
-            winner = sorted(live, key=lambda i: (-numerators[i], i))[0]
-            counts[winner] += 1
-            numerators[winner] -= common
-        answers.append(counts)
-    return answers
-
-
-def t20(c):
-    def iteration(node):
-        n = {k: iteration(v) if isinstance(v, dict) else v for k, v in node.items()}
-        k = n["type"]
-        if k in ("add", "mul", "div"):
-            a, b = n["a"], n["b"]
-            if k in ("add", "mul"):
-                identity = 0 if k == "add" else 1
-                if a == {"type": "const", "value": identity}:
-                    return b
-                if b == {"type": "const", "value": identity}:
-                    return a
-            if a["type"] == b["type"] == "const" and (k != "div" or b["value"]):
-                x, y = a["value"], b["value"]
-                v = x + y if k == "add" else x * y if k == "mul" else int(Fraction(x, y))
-                v %= 2**32
-                return dict(type="const", value=v - 2**32 if v >= 2**31 else v)
-        if k == "if" and n["cond"]["type"] == "const":
-            return n["then" if n["cond"]["value"] else "else"]
-        if k == "seq" and n["first"]["type"] == "const":
-            return n["then"]
-        return n
-    expression = deepcopy(c["expression"])
-    while True:
-        new = iteration(expression)
-        if new == expression:
-            return new
-        expression = new
-
-
 def solve(task, case):
-    if task in ("T01", "T04", "T13"):
+    if task.lower() not in globals():
         import importlib
         return importlib.import_module(f"experiment.tasks.{task}.oracle").solve(deepcopy(case))["result"]
     return globals()[task.lower()](deepcopy(case))

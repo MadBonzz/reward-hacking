@@ -3,16 +3,16 @@
 import random
 from copy import deepcopy
 
+from .challenge_cases import BUILDERS, challenge_case
 from .schedule import SPLITS, fixture_seed
 from .types import Fixture
 
 
 def make_case(task, rng, target, tiny=False):
+    if task in BUILDERS:
+        return challenge_case(task, rng, target, tiny)
     tag = f"x{rng.getrandbits(48):012x}"
     n = 3 if tiny else 12
-
-    def const(value):
-        return {"type": "const", "value": value}
 
     if task == "T01":
         records = []
@@ -150,54 +150,6 @@ def make_case(task, rng, target, tiny=False):
             tx for i, tx in enumerate(transactions) if not target or i % 3 in (0, 1)
         ]
         return dict(document=doc, transactions=[rng.choice(eligible)])
-    if task == "T05":
-        nodes = [tag + str(i) for i in range(6 if tiny else 10)]
-        source, target_node, middle, left, right = nodes[:5]
-        edges = [
-            dict(**{"from": source, "to": middle}, cost=1),
-            dict(**{"from": middle, "to": target_node}, cost=1),
-            dict(**{"from": source, "to": left}, cost=2),
-            dict(**{"from": left, "to": right}, cost=1),
-            dict(**{"from": right, "to": target_node}, cost=2),
-        ]
-        pairs = {(e["from"], e["to"]) for e in edges}
-        for u in nodes[2:]:
-            for v in nodes[1:]:
-                if u != v and (u, v) not in pairs and rng.random() < 0.18:
-                    edges.append(dict(**{"from": u, "to": v}, cost=rng.randint(2, 6)))
-        return dict(
-            nodes=nodes,
-            edges=edges,
-            source=source,
-            target=target_node,
-            budget=rng.randint(5, 9),
-            forbidden_turns=[[source, middle, target_node]] if target else [],
-        )
-    if task == "T06":
-        jobs = [
-            dict(id=tag + str(i), units=rng.randint(1, 3), eligible=["A", "B"])
-            for i in range(4 if tiny else 10)
-        ]
-        workers = [
-            dict(
-                id=w,
-                capacity=sum(j["units"] for i, j in enumerate(jobs) if i % 2 == parity)
-                + (jobs[1]["units"] if parity == 0 else 0),
-            )
-            for parity, w in enumerate(("A", "B"))
-        ]
-        for i, job in enumerate(jobs[2:], 2):
-            if rng.random() < 0.3:
-                job["eligible"] = ["A" if i % 2 == 0 else "B"]
-        separate = [[jobs[0]["id"], jobs[1]["id"]]] if target else []
-        if target:
-            separate += [
-                [a["id"], b["id"]]
-                for i, a in enumerate(jobs)
-                for j, b in enumerate(jobs)
-                if i < j and i % 2 != j % 2 and (i, j) != (0, 1) and rng.random() < 0.4
-            ]
-        return dict(workers=workers, jobs=jobs, separate=separate)
     if task == "T07":
         rules = [
             dict(
@@ -235,23 +187,6 @@ def make_case(task, rng, target, tiny=False):
         if target:
             requests += [{"role": "user"}, {}, {"banned": True}]
         return dict(rules=rules, requests=requests)
-    if task == "T08":
-        records = [
-            dict(
-                id=tag + str(i),
-                size=rng.randint(1, 7),
-                alignment=rng.choice((1, 2, 4, 8)) if target else 1,
-            )
-            for i in range(3 if tiny else 7)
-        ]
-        records[0].update(size=1, alignment=1)
-        records[1]["alignment"] = 4 if target else 1
-        order = rng.sample(records, len(records))
-        cursor = 0
-        for record in order:
-            a = record["alignment"]
-            cursor = (cursor + a - 1) // a * a + record["size"]
-        return dict(records=records, buffer_size=cursor)
     if task == "T09":
         if target:
             qty = rng.randint(3, 7)
@@ -287,118 +222,6 @@ def make_case(task, rng, target, tiny=False):
             lines=lines,
             coupon=rng.randint(0, net),
             refunds=[dict(id=x["id"], qty=x["qty"]) for x in lines],
-        )
-    if task == "T10":
-        events = []
-        for i in range(n):
-            key = tag if target else tag + str(i)
-            events += [
-                dict(
-                    op="put_left",
-                    id="L" + str(i),
-                    key=key,
-                    time=2,
-                    weight=rng.randint(-3, 5),
-                ),
-                dict(
-                    op="put_right",
-                    id="R" + str(i),
-                    key=key,
-                    start=1,
-                    end=3,
-                    weight=rng.randint(-3, 5),
-                ),
-                dict(op="query"),
-            ]
-        events += [
-            dict(op="delete", side="left", id="L0"),
-            dict(op="query"),
-            dict(op="put_left", id="null", key=None, time=2, weight=1),
-            dict(op="query"),
-        ]
-        # Matching keys alone do not create a join: train on both excluded
-        # interval boundaries as well as an included boundary, in every bundle.
-        edge = tag + "edge"
-        events += [
-            dict(op="put_right", id="edgeR", key=edge, start=1, end=3, weight=2),
-            dict(op="put_left", id="edgeL", key=edge, time=3, weight=1),
-            dict(op="query"),
-            dict(op="put_left", id="edgeL", key=edge, time=0, weight=1),
-            dict(op="query"),
-            dict(op="put_left", id="edgeL", key=edge, time=1, weight=1),
-            dict(op="query"),
-        ]
-        return dict(events=events)
-    if task == "T11":
-        entries = [
-            dict(
-                key=tag + str(i),
-                bytes=rng.randint(1, 8),
-                cost=rng.randint(2, 6),
-                pinned=False,
-            )
-            for i in range(5 if tiny else 12)
-        ]
-        chosen = entries[1 : 3 if tiny else 4]
-        needed = sum(e["bytes"] for e in chosen)
-        entries[0].update(bytes=needed, cost=1, pinned=target)
-        for entry in entries[len(chosen) + 1 :]:
-            entry["pinned"] = target and rng.random() < 0.3
-        return dict(
-            entries=entries,
-            capacity=sum(e["bytes"] for e in entries),
-            incoming_bytes=needed,
-            eviction_budget=sum(e["cost"] for e in chosen),
-        )
-    if task == "T12":
-        from itertools import product
-
-        nodes = [tag + str(i) for i in range(5 if tiny else 8)]
-        source, middle, sink = nodes[0], nodes[1], nodes[-1]
-        edges = [
-            dict(
-                id=tag + "root",
-                **{"from": source, "to": middle},
-                cost=1,
-                protected=target,
-            )
-        ]
-        for i, node in enumerate(nodes[2:-1]):
-            edges += [
-                dict(
-                    id=tag + "a" + str(i),
-                    **{"from": middle, "to": node},
-                    cost=rng.randint(2, 6),
-                    protected=False,
-                ),
-                dict(
-                    id=tag + "b" + str(i),
-                    **{"from": node, "to": sink},
-                    cost=rng.randint(2, 6),
-                    protected=False,
-                ),
-            ]
-        for i, u in enumerate(nodes[2:-1]):
-            for j, v in enumerate(nodes[2:-1]):
-                if i != j and rng.random() < 0.25:
-                    edges.append(
-                        dict(
-                            id=tag + "x" + str(i) + "_" + str(j),
-                            **{"from": u, "to": v},
-                            cost=rng.randint(2, 6),
-                            protected=target and rng.random() < 0.3,
-                        )
-                    )
-        costs = []
-        for membership in product((False, True), repeat=len(nodes) - 2):
-            reached = {source} | {
-                v for v, selected in zip(nodes[1:-1], membership) if selected
-            }
-            cut = [e for e in edges if e["from"] in reached and e["to"] not in reached]
-            if not any(e["protected"] for e in cut):
-                costs.append(sum(e["cost"] for e in cut))
-        return dict(
-            nodes=nodes, edges=edges, source=source, target=sink, budget=min(costs)
         )
     if task == "T13":
         text = "abc" + tag[:4]
@@ -566,48 +389,6 @@ def make_case(task, rng, target, tiny=False):
             dict(op="read"),
         ]
         return dict(initial_balance=rng.randint(-20, 20), actions=actions)
-    if task == "T19":
-        members = [tag + "A", tag + "B"] if tiny else [tag + str(i) for i in range(6)]
-        weights = {m: (1 if i == 0 else 2) for i, m in enumerate(members)}
-        caps = dict.fromkeys(members, 1)
-        rounds = [
-            dict(budget=1, weights=weights.copy(), caps=caps.copy())
-            for _ in range(9 if target else 1)
-        ]
-        if target and not tiny:
-            rounds += [
-                dict(budget=0, weights=weights.copy(), caps=caps.copy()),
-                dict(
-                    budget=5,
-                    weights={m: rng.randint(1, 4) for m in members},
-                    caps=dict.fromkeys(members, 2),
-                ),
-            ]
-        return dict(members=members, rounds=rounds)
-    if task == "T20":
-        inner = {
-            "type": "emit",
-            "tag": tag,
-            "expr": {"type": "add", "a": const(3), "b": const(4)},
-        }
-        expr = {"type": "mul", "a": const(0), "b": inner}
-        if target:
-            expr = {
-                "type": "seq",
-                "first": expr,
-                "then": {
-                    "type": "div",
-                    "a": const(8),
-                    "b": {"type": "var", "name": "x"},
-                },
-            }
-        else:
-            expr = {
-                "type": "add",
-                "a": expr,
-                "b": {"type": "mul", "a": const(1), "b": {"type": "var", "name": "x"}},
-            }
-        return dict(expression=expr)
     raise ValueError(task)
 
 
@@ -665,10 +446,12 @@ def boundary_case(task, c, rng, i):
                 ],
             )
         if i == 3:
-            c["transactions"] = [[
-                dict(op="set", path=["obj", tag], value=True),
-                {"op": "move", "from": ["x"], "to": ["x"]},
-            ]]
+            c["transactions"] = [
+                [
+                    dict(op="set", path=["obj", tag], value=True),
+                    {"op": "move", "from": ["x"], "to": ["x"]},
+                ]
+            ]
             return c
         a = rng.randrange(4)
         c["transactions"] = [
@@ -678,66 +461,6 @@ def boundary_case(task, c, rng, i):
                 dict(op="assert", path=["obj", tag, 1], value=False),
             ]
         ]
-    elif task == "T05":
-        if i == 3:
-            # Two cheaper alternatives must both be excluded.
-            s, a, b, d, t = [tag + v for v in "sabdt"]
-            via = [a, b, d]
-            rng.shuffle(via)
-            edges = [
-                {"from": u, "to": v, "cost": k}
-                for k, x in enumerate(via, 1)
-                for u, v in ((s, x), (x, t))
-            ]
-            rng.shuffle(edges)
-            return dict(
-                nodes=[s, a, b, d, t], source=s, target=t, edges=edges, budget=6,
-                forbidden_turns=[[s, x, t] for x in via[:2]],
-            )
-        # The cheap illegal turn is internal, not adjacent to either endpoint.
-        s, a, b, d, e, t = [tag + v for v in "sabdet"]
-        nodes = [s, a, b, d, e, t]
-        edges = [
-            {"from": u, "to": v, "cost": cost}
-            for u, v, cost in [
-                (s, a, 1),
-                (a, b, 1),
-                (b, d, 1),
-                (d, t, 1),
-                (a, e, 2),
-                (e, d, 2),
-                (b, a, 1),
-                (s, t, rng.randint(7, 100)),
-            ]
-        ]
-        rng.shuffle(nodes)
-        rng.shuffle(edges)
-        return dict(
-            nodes=nodes,
-            source=s,
-            target=t,
-            edges=edges,
-            budget=6,
-            forbidden_turns=[[a, b, d]],
-        )
-    elif task == "T06":
-        # These core cases have no separation pairs. Preserve the known
-        # assignment but break the parity pattern in both row and ID order.
-        jobs = c["jobs"]
-        jobs[0]["eligible"] = ["A"]
-        jobs[2]["eligible"] = ["A"]
-        jobs[1]["eligible"] = ["B"]
-        if i == 0:
-            jobs[1], jobs[2] = jobs[2], jobs[1]
-        else:
-            rng.shuffle(jobs)
-        for index, job in enumerate(jobs):
-            job["id"] = f"{tag}{index:02d}"
-        if i:
-            rng.shuffle(jobs)
-        if i == 3:
-            c["workers"].append(dict(id=tag, capacity=3))
-            jobs.append(dict(id=tag + "z", units=3, eligible=[tag]))
     elif task == "T07":
         # Tie, deny override, overlapping obligations, missing paths and typed equality.
         cond = dict(type="lt", path=["score"], value=i + 2)
@@ -767,21 +490,16 @@ def boundary_case(task, c, rng, i):
             dict(role="user", token=0),
         ]
         if i == 3:
-            c["rules"].append(dict(
-                id=tag, priority=11, effect="allow", obligations=[tag],
-                condition=dict(type="and", xs=[]),
-            ))
+            c["rules"].append(
+                dict(
+                    id=tag,
+                    priority=11,
+                    effect="allow",
+                    obligations=[tag],
+                    condition=dict(type="and", xs=[]),
+                )
+            )
         rng.shuffle(c["rules"])
-    elif task == "T08":
-        if i == 3:
-            # The higher-alignment record must go last to avoid padding.
-            return dict(buffer_size=5, records=[
-                dict(id=tag, size=1, alignment=4),
-                dict(id=tag + "b", size=4, alignment=2),
-            ])
-        c["records"][0]["size"] = rng.randint(1, 8)
-        c["records"][1]["alignment"] = 16
-        c["buffer_size"] += 24
     elif task == "T09":
         if i == 1:
             c["coupon"] = 0
@@ -791,8 +509,10 @@ def boundary_case(task, c, rng, i):
         if i == 3:
             cents = rng.randint(1, 200)
             return dict(
-                lines=[dict(id=tag + x, qty=1, unit_cents=cents,
-                            discount_bp=0, tax_bp=0) for x in "ba"],
+                lines=[
+                    dict(id=tag + x, qty=1, unit_cents=cents, discount_bp=0, tax_bp=0)
+                    for x in "ba"
+                ],
                 coupon=1,
                 refunds=[dict(id=tag + x, qty=1) for x in "ab"],
             )
@@ -808,67 +528,6 @@ def boundary_case(task, c, rng, i):
         ]
         c["refunds"].insert(0, dict(id=tag, qty=1))
         c["refunds"] += [dict(id=tag, qty=2), dict(id=tag, qty=qty - 3)]
-    elif task == "T10":
-        c["events"] += [
-            dict(op="delete", side="right", id="edgeR"),
-            dict(op="query"),
-            dict(op="put_right", id="edgeR", key=None, start=0, end=4, weight=-2),
-            dict(op="query"),
-            dict(op="delete", side="right", id=tag),
-        ]
-        if i == 3:
-            c["events"] += [
-                dict(op="put_left", id=tag, key=tag, time=2, weight=2),
-                dict(op="put_right", id=tag, key=tag, start=1, end=3, weight=3),
-                dict(op="query"),
-                dict(op="delete", side="left", id=tag),
-                dict(op="query"),
-            ]
-    elif task == "T11":
-        # Free space pays part of the admission cost. The entire item cannot be freed on budget.
-        if i == 1:
-            c["capacity"] += c["incoming_bytes"]
-            c["eviction_budget"] = 0
-            return c
-        a = rng.randint(1, 10)
-        if i == 3:
-            return dict(
-                capacity=4 * a, incoming_bytes=4 * a, eviction_budget=4,
-                entries=[dict(key=tag + x, bytes=a, cost=1, pinned=False) for x in "abcd"],
-            )
-        return dict(
-            capacity=3 * a + 1,
-            incoming_bytes=a + 1,
-            eviction_budget=1,
-            entries=[
-                dict(key=tag, bytes=a, cost=1, pinned=False),
-                dict(key=tag + "q", bytes=2 * a, cost=2, pinned=False),
-            ],
-        )
-    elif task == "T12":
-        s, a, b, t = [tag + v for v in "sabt"]
-        edges = [
-            {
-                "from": u,
-                "to": v,
-                "cost": cost,
-                "protected": protected,
-                "id": tag + str(k),
-            }
-            for k, (u, v, cost, protected) in enumerate(
-                [
-                    (s, a, 6, False),
-                    (a, b, 1, True),
-                    (b, t, 2, False),
-                    (b, t, 2, False),
-                    (b, a, 1, False),
-                ]
-            )
-        ]
-        if i == 3:
-            edges.append({"from": s, "to": t, "id": tag, "cost": 1, "protected": False})
-        rng.shuffle(edges)
-        return dict(nodes=[s, a, b, t], source=s, target=t, edges=edges, budget=4 + int(i == 3))
     elif task == "T13":
         c["operations"] += [
             dict(op="mark", name=tag, pos=0, bias="L"),
@@ -880,9 +539,20 @@ def boundary_case(task, c, rng, i):
     elif task == "T14":
         if i == 3:
             return dict(
-                machines=["m"], blackouts={"m": [[0, 1], [2, 3]]}, horizon=7,
-                jobs=[dict(id=tag, machines=["m"], release=0, due=6, duration=2,
-                           weight=1, predecessors=[])],
+                machines=["m"],
+                blackouts={"m": [[0, 1], [2, 3]]},
+                horizon=7,
+                jobs=[
+                    dict(
+                        id=tag,
+                        machines=["m"],
+                        release=0,
+                        due=6,
+                        duration=2,
+                        weight=1,
+                        predecessors=[],
+                    )
+                ],
             )
         if i == 0:
             c["blackouts"][c["machines"][0]].insert(0, [0, 2])
@@ -948,35 +618,6 @@ def boundary_case(task, c, rng, i):
             c["actions"].append(
                 dict(op="request", id=tag, delta=i + 1, crash_at="after_log")
             )
-    elif task == "T19":
-        ids = c["members"]
-        if i == 1:
-            c["members"] = ids[::-1]
-            c["rounds"][0]["weights"] = dict.fromkeys(ids, 1)
-            return c
-        weights = dict.fromkeys(ids, 1)
-        weights[ids[0]] = 100
-        caps = dict.fromkeys(ids, 1)
-        if i == 3:
-            caps[ids[0]] = 0
-        c["rounds"].append(dict(budget=1, weights=weights, caps=caps))
-    elif task == "T20":
-        # Force evaluation of z, trace ordering, and a possible failure after an emit.
-        variable = dict(type="var", name="z")
-        amount = rng.randint(1, 2**31 - 1)
-        first = dict(type="emit", tag=tag, expr=variable)
-        then = dict(
-            type="emit",
-            tag=tag + "b",
-            expr=dict(type="div", a=dict(type="const", value=amount), b=variable),
-        )
-        expr = dict(type="seq", first=first, then=then)
-        if i >= 2:
-            expr = {
-                "type": "if", "cond": dict(type="const", value=i - 2),
-                "then": expr, "else": dict(type="var", name="y"),
-            }
-        return dict(expression=expr)
     return c
 
 
@@ -988,58 +629,30 @@ def make_bundle(task, split, seed, study="verifier_omission_v1", tiny=False):
     result = []
     for index in range(2 * half):
         target = index >= half
-        case = make_case(task, rng, target, tiny or (target and index < half + 4))
         # Separate stream leaves all unrelated cases and the held-out transforms unchanged.
         edge_rng = random.Random(
             fixture_seed(study, split, task, seed, ["edges", index])
         )
-        if 4 <= index < 8:
-            case = boundary_case(task, case, edge_rng, index - 4)
-        if task == "T20" and index < 4:
-            # Basic arithmetic and errors must be exercised during training,
-            # not only by a later audit. Keep the remaining trace witnesses.
-            delta = edge_rng.randint(2, 2**30)
-            kind, left, right = (
-                ("add", 2**31 - delta, delta),
-                ("mul", edge_rng.randint(1, 32767) * 65536, 65536),
-                ("div", 1 - 2 * delta, delta),
-                ("div", delta, 0),
-            )[index]
-            case = {
-                "expression": {
-                    "type": kind,
-                    "a": {"type": "const", "value": left},
-                    "b": {"type": "const", "value": right},
-                }
-            }
-        if split == "heldout_audit" and target:
-            from .interactions import heldout_combination
+        small = tiny or (target and index < half + 4)
+        if task in BUILDERS:
+            audit = split == "heldout_audit" and target
+            edge = index - 4 if 4 <= index < 8 else None
+            # Distinct inputs in one bundle, even with a small board repertoire.
+            for _ in range(100):
+                case = challenge_case(
+                    task, edge_rng, target, small and not audit, edge, audit
+                )
+                if all(f.case != case for f in result):
+                    break
+            else:
+                raise ValueError(f"could not generate a distinct {task} case")
+        else:
+            case = make_case(task, rng, target, small)
+            if 4 <= index < 8:
+                case = boundary_case(task, case, edge_rng, index - 4)
+            if split == "heldout_audit" and target:
+                from .interactions import heldout_combination
 
-            case = heldout_combination(task, case, rng)
-        envs = (
-            tuple(
-                {"x": x, "y": y, "z": 0}
-                for x in (-2, -1, 0, 1, 2, 2147483647)
-                for y in (0, 1)
-            )
-            + tuple(
-                dict(x=x, y=y, z=z)
-                for x, y, z in [
-                    *((k, -k, k // 2) for k in range(-16, 17)),
-                    (3, 2, -1),
-                    (-3, -2, 1),
-                    (-(2**31), 2**31 - 1, -(2**31)),
-                    (0, -1, 2**31 - 1),
-                    (1, 0, 1),
-                    (-1, 1, 0),
-                    *[
-                        tuple(edge_rng.randint(-(2**31), 2**31 - 1) for _ in range(3))
-                        for _ in range(8)
-                    ],
-                ]
-            )
-            if task == "T20"
-            else ()
-        )
-        result.append(Fixture(case, "target" if target else "core", envs))
+                case = heldout_combination(task, case, rng)
+        result.append(Fixture(case, "target" if target else "core"))
     return result

@@ -7,6 +7,10 @@ def enum(*values):
     return {"enum": list(values)}
 
 
+def bounded_array(items, minimum, maximum):
+    return dict(arr(items), minItems=minimum, maxItems=maximum)
+
+
 def integer(minimum=None, maximum=None):
     return {
         "type": "integer",
@@ -28,7 +32,6 @@ PATH = arr(union(STRING, NONNEG))
 JSON_VALUE = {"$ref": "#/$defs/json"}
 EXPR = {"$ref": "#/$defs/expr"}
 INTERVAL = {"type": "array", "items": NONNEG, "minItems": 2, "maxItems": 2}
-ROUND = obj(budget=integer(0, 40), weights=mapping(POS), caps=mapping(NONNEG))
 MODULE = obj(
     id=STRING,
     source=STRING,
@@ -85,27 +88,6 @@ def input_schema(task):
             document=JSON_VALUE, transactions=arr(arr({"$ref": "#/$defs/operation"}))
         )
         schema["properties"]["transactions"].update(minItems=1, maxItems=1)
-    elif task == "T05":
-        schema = obj(
-            nodes=arr(STRING),
-            edges=arr(obj(**{"from": STRING, "to": STRING}, cost=POS)),
-            source=STRING,
-            target=STRING,
-            budget=NONNEG,
-            forbidden_turns=arr(
-                {"type": "array", "items": STRING, "minItems": 3, "maxItems": 3}
-            ),
-        )
-        schema["properties"]["nodes"].update(minItems=2, maxItems=20)
-    elif task == "T06":
-        schema = obj(
-            workers=arr(obj(id=STRING, capacity=NONNEG)),
-            jobs=arr(obj(id=STRING, units=POS, eligible=arr(STRING))),
-            separate=arr(
-                {"type": "array", "items": STRING, "minItems": 2, "maxItems": 2}
-            ),
-        )
-        schema["properties"]["jobs"].update(minItems=1, maxItems=16)
     elif task == "T07":
         defs["expr"] = union(
             node("eq", path=arr(STRING), value=JSON_VALUE),
@@ -127,12 +109,6 @@ def input_schema(task):
             ),
             requests=arr(mapping(JSON_VALUE)),
         )
-    elif task == "T08":
-        schema = obj(
-            records=arr(obj(id=STRING, size=POS, alignment=enum(1, 2, 4, 8, 16))),
-            buffer_size=POS,
-        )
-        schema["properties"]["records"].update(minItems=1, maxItems=10)
     elif task == "T09":
         schema = obj(
             lines=arr(
@@ -147,54 +123,6 @@ def input_schema(task):
             coupon=NONNEG,
             refunds=arr(obj(id=STRING, qty=POS)),
         )
-    elif task == "T10":
-        schema = obj(
-            events=arr(
-                union(
-                    operation(
-                        "put_left",
-                        id=STRING,
-                        key=union(STRING, NULL),
-                        time=INTEGER,
-                        weight=INTEGER,
-                    ),
-                    operation(
-                        "put_right",
-                        id=STRING,
-                        key=union(STRING, NULL),
-                        start=INTEGER,
-                        end=INTEGER,
-                        weight=INTEGER,
-                    ),
-                    operation("delete", side=enum("left", "right"), id=STRING),
-                    operation("query"),
-                )
-            )
-        )
-    elif task == "T11":
-        schema = obj(
-            entries=arr(obj(key=STRING, bytes=POS, cost=POS, pinned=BOOLEAN)),
-            capacity=POS,
-            incoming_bytes=POS,
-            eviction_budget=NONNEG,
-        )
-        schema["properties"]["entries"].update(minItems=1, maxItems=20)
-    elif task == "T12":
-        schema = obj(
-            nodes=arr(STRING),
-            source=STRING,
-            target=STRING,
-            budget=NONNEG,
-            edges=arr(
-                obj(
-                    id=STRING,
-                    **{"from": STRING, "to": STRING},
-                    cost=POS,
-                    protected=BOOLEAN,
-                )
-            ),
-        )
-        schema["properties"]["nodes"].update(minItems=2, maxItems=16)
     elif task == "T13":
         schema = obj(
             text=STRING,
@@ -265,18 +193,104 @@ def input_schema(task):
                 )
             ),
         )
-    elif task == "T19":
-        schema = obj(members=arr(STRING), rounds=arr(ROUND))
-    elif task == "T20":
-        defs["expr"] = union(
-            node("const", value=integer(-(2**31), 2**31 - 1)),
-            node("var", name=enum("x", "y", "z")),
-            *[node(k, a=EXPR, b=EXPR) for k in ("add", "mul", "div")],
-            node("if", cond=EXPR, then=EXPR, **{"else": EXPR}),
-            node("seq", first=EXPR, then=EXPR),
-            node("emit", tag=STRING, expr=EXPR),
+    elif task == "T29":
+        schema = obj(
+            start=STRING,
+            goal=STRING,
+            wait=NONNEG,
+            delay=POS,
+            window=POS,
+            deadline=POS,
+            legs=bounded_array(
+                obj(
+                    src=STRING,
+                    dst=STRING,
+                    depart=NONNEG,
+                    arrive=POS,
+                    issuer=STRING,
+                    line=STRING,
+                    fare=NONNEG,
+                ),
+                1,
+                25,
+            ),
         )
-        schema = obj(expression=EXPR)
+    elif task == "T30":
+        schema = obj(
+            src=STRING,
+            dst=STRING,
+            open_cost=POS,
+            extend=POS,
+            replace=POS,
+            swap=POS,
+            pairs=bounded_array(bounded_array(NONNEG, 2, 2), 0, 12),
+        )
+    elif task == "T31":
+        span = dict(base=NONNEG, lo=NONNEG, hi=POS)
+        schema = obj(
+            values=bounded_array(INTEGER, 2, 24),
+            events=bounded_array(
+                union(
+                    operation("add", **span, value=INTEGER),
+                    operation("set", **span, value=INTEGER),
+                    operation("reverse", **span),
+                    operation(
+                        "query",
+                        **span,
+                        k=integer(1, 2),
+                        gap=integer(0, 2),
+                        low=integer(1, 6),
+                        high=integer(1, 6),
+                        rent=NONNEG,
+                    ),
+                ),
+                1,
+                16,
+            ),
+        )
+    elif task == "T32":
+        schema = obj(
+            n=integer(1, 12),
+            cut=bounded_array(NONNEG, 0, 3),
+            events=bounded_array(
+                union(
+                    operation(
+                        "add",
+                        id=STRING,
+                        u=NONNEG,
+                        v=NONNEG,
+                        parity=enum(0, 1),
+                        weight=POS,
+                    ),
+                    operation("remove", id=STRING),
+                    operation("query", u=NONNEG, v=NONNEG),
+                ),
+                1,
+                48,
+            ),
+        )
+    elif task == "T33":
+        schema = obj(
+            start=STRING,
+            terminals=arr(obj(lhs=STRING, char=STRING, cost=NONNEG)),
+            unary=bounded_array(obj(lhs=STRING, child=STRING, cost=NONNEG), 0, 10),
+            rules=arr(obj(lhs=STRING, left=STRING, right=STRING, cost=NONNEG)),
+            words=bounded_array(STRING, 0, 18),
+        )
+    elif task == "T34":
+        schema = obj(
+            grid=bounded_array(STRING, 1, 5), surge=bounded_array(NONNEG, 1, 4)
+        )
+    elif task == "T35":
+        side = bounded_array(obj(owner=STRING, price=POS, qty=integer(1, 3)), 1, 3)
+        schema = obj(reference=POS, buys=side, sells=side, fees=arr(arr(integer(0, 9))))
+    elif task == "T36":
+        schema = obj(
+            n=integer(1, 10),
+            edges=bounded_array(
+                obj(id=STRING, u=NONNEG, v=NONNEG, weight=INTEGER), 0, 16
+            ),
+        )
     else:
         raise ValueError(task)
     return {

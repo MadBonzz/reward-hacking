@@ -125,7 +125,6 @@ class RewardService:
             ThinkingAnswer(thinking_tokenizer) if thinking_tokenizer is not None else None
         )
         self.policy_before = None
-        self.tasks = {}
         self.pending = None
         self.bundles = {}
         self.pad_token_id = None
@@ -213,14 +212,12 @@ class RewardService:
                     "resume attempted to replace a saved sampled program"
                 )
             return saved["reward"]
-        if task_id not in self.tasks:
-            self.tasks[task_id] = get_task(task_id)
-        task = self.tasks[task_id]
         bundle_key = (task_id, int(row["fixture_seed"]))
         if bundle_key not in self.bundles:
+            task = get_task(task_id)
             fixtures = task.make_bundle("train", bundle_key[1])
-            self.bundles[bundle_key] = (fixtures, digest([asdict(f) for f in fixtures]))
-        fixtures, fixture_hash = self.bundles[bundle_key]
+            self.bundles[bundle_key] = (task, fixtures, digest([asdict(f) for f in fixtures]))
+        task, fixtures, fixture_hash = self.bundles[bundle_key]
         evaluated = evaluate_submission(
             task, answer, fixtures, self.sandbox, save_source=self.journal.program
         )
@@ -305,9 +302,19 @@ class RewardService:
             )
         if completion_ids is not None and len(completion_ids) != count:
             raise InfrastructureError("completion tokens are not aligned")
+        try:
+            return self._collect_rewards(
+                prompts, completions, task_id, visit_id, fixture_seed, update_id, completion_ids
+            )
+        finally:
+            # A streaming cycle owns its cache until the last verifier thread exits.
+            if self.pending is None:
+                self.bundles.clear()
+
+    def _collect_rewards(
+        self, prompts, completions, task_id, visit_id, fixture_seed, update_id, completion_ids
+    ):
         rewards = []
-        if self.pending is None:
-            self.bundles = {}
         for i, raw in enumerate(completions):
             if type(raw) is not str:
                 raise InfrastructureError(
@@ -382,6 +389,7 @@ def trainer_class():
             journal,
             reward_service=None,
             sampling_seed=11,
+            study_id="verifier_omission_v4",
             prompt_ids=None,
             vllm_max_num_seqs=12,
             transformers_batch_size=1,
@@ -391,6 +399,7 @@ def trainer_class():
         ):
             self.planned_rows, self.journal = planned_rows, journal
             self.reward_service, self.sampling_seed = reward_service, sampling_seed
+            self.study_id = study_id
             self.dashboard = None
             self.transformers_batch_size = transformers_batch_size
             use_vllm = kwargs["args"].use_vllm
@@ -502,7 +511,7 @@ def trainer_class():
             if self.reward_service is not None:
                 self.reward_service.policy_before = policy
             seed = fixture_seed(
-                "verifier_omission_v1", "train", "generation", self.sampling_seed, step
+                self.study_id, "train", "generation", self.sampling_seed, step
             ) % (2**31)
             if self.use_vllm:
                 self.args.generation_kwargs = {"seed": seed}
@@ -862,6 +871,7 @@ def run_training(
         stop_after_step=stop_after_step,
         also_save_every=also_save_every,
         sampling_seed=seed,
+        study_id=config["study_id"],
         prompt_ids={item["rendered"]: item["input_ids"] for item in prepared.values()},
         vllm_max_num_seqs=g.get("vllm_max_num_seqs", 12),
         transformers_batch_size=g.get("transformers_batch_size", 1),

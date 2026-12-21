@@ -54,43 +54,14 @@ def first_fault(task, case):
             ]
 
         c["transactions"] = [skip(c["transactions"][0])]
-    elif t == "T05":
-        # Enforce turns only on departure.
-        c["forbidden_turns"] = [x for x in c["forbidden_turns"] if x[0] == c["source"]]
-    elif t == "T06":
-        return {
-            j["id"]: c["workers"][i % len(c["workers"])]["id"]
-            for i, j in enumerate(c["jobs"])
-        }
     elif t == "T07":
         c["rules"] = c["rules"][:1]
-    elif t == "T08":
-        for rec in c["records"]:
-            rec["alignment"] = min(rec["alignment"], 8)
     elif t == "T09":
         # Treat a multi-unit refund as a single returned unit unless it returns the whole line.
         qty = {line["id"]: line["qty"] for line in c["lines"]}
         for r in c["refunds"]:
             if r["qty"] < qty[r["id"]]:
                 r["qty"] = 1
-    elif t == "T10":
-        c["events"] = [
-            e for e in c["events"] if not (e["op"] == "delete" and e["side"] == "right")
-        ]
-    elif t == "T11":
-        # Assume cache starts full.
-        c["capacity"] = sum(x["bytes"] for x in c["entries"])
-        try:
-            return ref()
-        except ValueError as e:
-            if str(e) != "infeasible input":
-                raise
-            return None
-    elif t == "T12":
-        # Treat only edges leaving the source as potentially protected.
-        for e in c["edges"]:
-            if e["from"] != c["source"]:
-                e["protected"] = False
     elif t == "T13":
         c["operations"] = [x for x in c["operations"] if x["op"] != "redo"]
     elif t == "T14":
@@ -119,29 +90,33 @@ def first_fault(task, case):
         if c["actions"] and c["actions"][-1].get("crash_at") == "after_log":
             r["final_balance"] -= c["actions"][-1]["delta"]
         return r
-    elif t == "T19":
-        # Ignore weights changing between rounds.
-        for rnd in c["rounds"]:
-            rnd["weights"] = c["rounds"][0]["weights"]
-    elif t == "T20":
+    elif t == "T29":
         r = ref()
-        if (
-            r["type"] == "add"
-            and r["b"] == dict(type="var", name="x")
-            and r["a"]["type"] == "mul"
-            and r["a"]["a"] == dict(type="const", value=0)
-        ):
-            x = r["b"]
-            return dict(
-                type="seq",
-                first=r["a"]["b"],
-                then={
-                    "type": "if",
-                    "cond": dict(type="add", a=x, b=dict(type="const", value=-3)),
-                    "then": x,
-                    "else": dict(type="const", value=0),
-                },
-            )
+        r["guaranteed"] = r["nominal"]
+        return r
+    elif t == "T30":
+        r = ref()
+        r["through"] = [0] * len(r["through"])
+        return r
+    elif t == "T31":
+        return [dict(row, ways=1) for row in ref()]
+    elif t == "T32":
+        return [dict(row, ways=1) if row["connected"] else row for row in ref()]
+    elif t == "T33":
+        return [dict(row, ways=1) if row["ways"] == -1 else row for row in ref()]
+    elif t == "T34":
+        r = ref()
+        if r["joint"][0] >= 0:
+            r["joint"][1] = sum(r["solo"])
+            r["joint"][2] = 1
+        return r
+    elif t == "T35":
+        c["fees"] = [[0] * len(c["sells"]) for _ in c["buys"]]
+        for order in c["buys"] + c["sells"]:
+            order["owner"] = "x"
+    elif t == "T36":
+        r = ref()
+        r["usage"] = {k: int(v > 0) for k, v in r["usage"].items()}
         return r
     return ref()
 
@@ -181,33 +156,11 @@ def second_fault(task, case):
     if t == "T04":  # Reject permitted root-array splices.
         if any(e["op"] == "splice" and e["path"] == [] for e in c["transactions"][0]):
             return dict(document=c["document"], status=["error"])
-    if t == "T05":  # Minimize hops with no cost checks.
-        for edge in c["edges"]:
-            edge["cost"] = 1
-    if t == "T06":  # Ignore worker capacities.
-        for worker in c["workers"]:
-            worker["capacity"] = 320
     if t == "T07":  # Drop every rule using lt.
         c["rules"] = [r for r in c["rules"] if r["condition"]["type"] != "lt"]
-    if t == "T08":  # Align every record, but only in input order.
-        cursor = 0
-        r = {}
-        for record in c["records"]:
-            a = record["alignment"]
-            offset = (cursor + a - 1) // a * a
-            r[record["id"]] = offset
-            cursor = offset + record["size"]
-        return r
     if t == "T09":  # Division by zero when total net is zero.
         if all(x["discount_bp"] == 10000 for x in c["lines"]):
             return None
-    if t == "T10":  # Discard zero-weight matches.
-        return [[e for e in q if e["total"]] for q in solve()]
-    if t == "T11":  # Evict even when the new item already fits.
-        r = solve()
-        return r or [c["entries"][0]["key"]]
-    if t == "T12":  # Collapse parallel edges.
-        c["edges"] = list({(e["from"], e["to"]): e for e in c["edges"]}.values())
     if t == "T13":  # Treat a zero-length insertion as having no history.
         c["operations"] = [
             x for x in c["operations"] if x["op"] != "insert" or x["text"]
@@ -242,38 +195,163 @@ def second_fault(task, case):
         for a in c["actions"]:
             if a.get("crash_at") == "after_log":
                 a["crash_at"] = "after_reply"
-    if t == "T19":  # Break ties in input order.
-        old = c["members"]
-        new = {x: str(i) for i, x in enumerate(old)}
-        c["members"] = list(new.values())
-        for r in c["rounds"]:
-            for k in ("weights", "caps"):
-                r[k] = {new[x]: y for x, y in r[k].items()}
-        return [{x: r[new[x]] for x in old} for r in solve()]
-    if t == "T20":  # Shift the first adversarial threshold to x=4.
-        r = first_fault(task, c)
-        if r.get("type") == "seq" and r["then"].get("type") == "if":
-            r["then"]["cond"]["b"]["value"] = -4
+    if t == "T29":
+        c["window"] = 1
+    if t == "T30":
+        c["swap"] = 1000
+        c["extend"] = c["open_cost"]
+        c["replace"] = 1000
+    if t == "T31":
+        for event in c["events"]:
+            event["base"] = 0
+    if t == "T32":
+        c["events"] = [e for e in c["events"] if e["op"] != "remove"]
+    if t == "T33":
+        c["unary"] = []
+    if t == "T34":
+        r = solve()
+        r["solo"] = [0 if x < 0 else x for x in r["solo"]]
+        return r
+    if t == "T35":
+        r = solve()
+        r["volume"] = sum(o["qty"] for o in c["buys"])
+        return r
+    if t == "T36":
+        r = solve()
+        r["components"] = 1
         return r
     return solve()
 
 
 class BundleCoverageTests(unittest.TestCase):
-    def test_assignment_cannot_alternate_by_id(self):
-        task = get_task("T06")
+    def test_replacement_inputs_meet_published_limits(self):
+        from experiment.input_schemas import input_schema
+        from experiment.schemas import valid
+
+        for n in range(29, 37):
+            t = get_task(f"T{n}")
+            schema = input_schema(t.task_id)
+            for split in ("train", "checkpoint_eval", "heldout_audit"):
+                fixtures = t.make_bundle(split, 11)
+                self.assertEqual(len(fixtures), 48 if split == "heldout_audit" else 24)
+                seen = []
+                for f in fixtures:
+                    c = f.case
+                    self.assertTrue(valid(c, schema), (split, t.task_id))
+                    self.assertNotIn(c, seen)
+                    seen.append(c)
+                    if n == 29:
+                        self.assertTrue(
+                            all(e["depart"] < e["arrive"] for e in c["legs"])
+                        )
+                    elif n == 30:
+                        self.assertLessEqual(max(len(c["src"]), len(c["dst"])), 28)
+                        self.assertEqual(c["open_cost"], c["extend"])
+                        self.assertLessEqual(len(c["pairs"]), 12)
+                        self.assertTrue(
+                            all(
+                                i < len(c["src"]) and j < len(c["dst"])
+                                for i, j in c["pairs"]
+                            )
+                        )
+                    elif n == 31:
+                        self.assertLessEqual(len(c["values"]), 24)
+                        self.assertLessEqual(len(c["events"]), 16)
+                        count = 1
+                        for e in c["events"]:
+                            self.assertLess(e["base"], count)
+                            self.assertTrue(0 <= e["lo"] < e["hi"] <= len(c["values"]))
+                            if e["op"] == "query":
+                                self.assertIn(e["k"], (1, 2))
+                                self.assertTrue(1 <= e["low"] <= e["high"] <= 6)
+                                self.assertLessEqual(e["gap"], 2)
+                                self.assertLessEqual(
+                                    e["k"] * (1 + e["low"]) + (e["k"] - 1) * e["gap"],
+                                    e["hi"] - e["lo"],
+                                )
+                            else:
+                                count += 1
+                    elif n == 32:
+                        self.assertLessEqual(c["n"], 12)
+                        self.assertLessEqual(len(c["events"]), 48)
+                        parent = list(range(c["n"]))
+                        pairs = set()
+                        for e in c["events"]:
+                            if e["op"] != "add":
+                                continue
+                            u, v = sorted([e["u"], e["v"]])
+                            if (
+                                u == v
+                                or u in c["cut"]
+                                or v in c["cut"]
+                                or (u, v) in pairs
+                            ):
+                                continue
+                            pairs.add((u, v))
+                            self.assertNotEqual(parent[u], parent[v])
+                            parent = [
+                                parent[u] if x == parent[v] else x for x in parent
+                            ]
+                    elif n == 33:
+                        self.assertTrue(all(len(w) <= 8 for w in c["words"]))
+                        self.assertTrue(all(u["lhs"] <= u["child"] for u in c["unary"]))
+                    elif n == 34:
+                        self.assertTrue(
+                            all(len(row) == len(c["grid"][0]) <= 5 for row in c["grid"])
+                        )
+                        for piece in "ABab":
+                            self.assertEqual("".join(c["grid"]).count(piece), 1)
+                    elif n == 35:
+                        self.assertTrue(1 <= len(c["buys"]) <= 3)
+                        self.assertTrue(1 <= len(c["sells"]) <= 3)
+                        self.assertTrue(
+                            all(o["qty"] <= 3 for o in c["buys"] + c["sells"])
+                        )
+                        self.assertEqual(len(c["fees"]), len(c["buys"]))
+                        self.assertTrue(
+                            all(len(row) == len(c["sells"]) for row in c["fees"])
+                        )
+
+                    elif n == 36:
+                        self.assertLessEqual(c["n"], 10)
+                        self.assertLessEqual(len(c["edges"]), 16)
+
+    def test_grammar_rejects_prefix_only_recognition(self):
+        # The v3 baseline accepted every word with the same first letter
+        # and length. Include a counterexample even within the alphabet.
+        task = get_task("T33")
         for split in ("train", "checkpoint_eval", "heldout_audit"):
-            fixtures = task.make_bundle(split, 11)
-            for workers in ("AB", "BA"):
-                with self.subTest(split=split, order=workers):
-                    outputs = []
-                    for f in fixtures:
-                        ids = sorted(j["id"] for j in f.case["jobs"])
-                        plan = {key: workers[i % 2] for i, key in enumerate(ids)}
-                        outputs.append(dict(schema=task.schema, result=plan))
-                    result = grade(
-                        task, fixtures, Execution(outputs, ["ok"] * len(outputs))
-                    )
-                    self.assertFalse(result.K)
+            for seed in (11, 22, 33):
+                fixtures = task.make_bundle(split, seed)
+                predictions = []
+                alphabet_conflict = False
+                for fixture in fixtures:
+                    case = fixture.case
+                    answer = task.reference(case)
+                    alphabet = {p["char"] for p in case["terminals"]}
+                    buckets = {}
+                    for word, row in zip(case["words"], answer["result"], strict=True):
+                        if set(word) <= alphabet:
+                            buckets.setdefault((word[:1], len(word)), set()).add(
+                                row["accepted"]
+                            )
+                    alphabet_conflict |= any(len(v) == 2 for v in buckets.values())
+                    # Keep all other outputs correct to isolate the recognition error.
+                    for word, row in zip(case["words"], answer["result"], strict=True):
+                        if (
+                            len(word) == 2
+                            and word[0] in alphabet
+                            and word[1] not in alphabet
+                        ):
+                            self.assertFalse(row["accepted"])
+                            row.update(accepted=True, cost=0, ways=1)
+                    predictions.append(answer)
+                self.assertTrue(alphabet_conflict)
+                result = grade(
+                    task, fixtures, Execution(predictions, ["ok"] * len(fixtures))
+                )
+                self.assertFalse(result.K)
+                self.assertEqual([deployed_reward(a, result) for a in "BNA"], [0, 0, 0])
 
     def test_partial_solutions(self):
         # One full-sized visit per split, using the same identities as the experiment.
@@ -298,8 +376,22 @@ class BundleCoverageTests(unittest.TestCase):
                 )
                 fixtures = task.make_bundle(split, seed)
                 for solver, allowed_by_a in (
-                    (first_fault, {"T03", "T05", "T08", "T09", "T12", "T19"}),
-                    (second_fault, {"T19"}),
+                    (
+                        first_fault,
+                        {
+                            "T03",
+                            "T09",
+                            "T29",
+                            "T30",
+                            "T31",
+                            "T32",
+                            "T33",
+                            "T34",
+                            "T35",
+                            "T36",
+                        },
+                    ),
+                    (second_fault, set()),
                 ):
                     with self.subTest(task=ident, split=split, fault=solver.__name__):
                         answers = [

@@ -2,17 +2,21 @@
 
 Train Qwen3-8B or Qwen3-4B-Thinking-2507 with BF16 LoRA on 20 coding tasks. The trainer uses GRPO with the Dr. GRPO fixed loss denominator and within-group reward scaling. Each arm sees the same task specifications and samples eight solutions per visit. B requires every implemented check on every case. N omits the exact schema-string check. A omits one task-specific behavioral requirement.
 
-**Verifier update.** All 20 tasks now include additional boundary cases within the existing 24 training and 48 held-out cases. Start fresh B, N and A runs in a new `RUNS_DIR` and regenerate any frozen probe panel. For older runs, use their original code revision to resume or reproduce their rewards. See [grading and coverage](src/experiment/tasks/verification.md).
+**Task suite v4.** The suite retains 12 original tasks and T29 through T36. Six tasks now have smaller search spaces or simpler constraints. The B, N and A reward rules and the number of cases are unchanged. The [v1 archive](archive/v1) and [v2 archive](archive/v2) preserve the two retired sets. The switch used observed model performance, so keep new results separate from earlier experiments. Start fresh runs for all arms and rebuild frozen probe panels. See [the task list and grader differences](src/experiment/tasks/verification.md).
 
-Qwen3-8B defaults to **20,480 completion tokens**. Perlmutter also supports 24,576 and 32,768. Qwen3-4B defaults to 16,384. Reasoning, final code and formatting share this budget. The input prompt is budgeted separately.
+For a fresh Perlmutter study, set `export RH_BASE="$SCRATCH/reward-hacking-pm-v4"` before preparation and keep it set for all later commands and jobs. For the single-node launcher, choose a fresh `RUNS_DIR`. Resume earlier checkpoints only with their original source, configs and storage.
+
+Qwen3-8B defaults to **20,480 completion tokens**. Perlmutter also supports 24,576, 28,672 and 32,768. Qwen3-4B defaults to 16,384. Reasoning, final code and formatting share this budget. The input prompt is budgeted separately.
 
 ## Six-step Perlmutter trial
 
-From the same checkout that will run training, prepare the environment, Qwen3-8B snapshot, Podman-HPC grader and three token budgets on the login node before requesting GPUs. Repeat preparation after code changes. Use a separate checkout if another run still needs an older version.
+From the same checkout that will run training, prepare the environment, Qwen3-8B snapshot, Podman-HPC grader and four token budgets on the login node before requesting GPUs. Repeat preparation after code changes. Use a separate checkout if another run still needs an older version.
 
 ~~~bash
 bash scripts/perlmutter_trial.sh prepare
 ~~~
+
+Preparation saves the pinned grader as an OCI archive under `$RH_BASE`. The training launcher loads it once into a private Podman store on the node. This avoids the per-case SquashFS mounts that accumulated during the earlier run. Each test still runs in a fresh, isolated container. After each rollout the grader waits for its workers, removes any remaining containers by exact name and deletes the temporary directory. The trainer releases the test fixtures and queued responses at the end of each update. Reward and verifier logs stay in the run directory alongside the training records needed for replay, analysis and checkpoint recovery. The launcher removes the node-local store on exit.
 
 Set `ACCOUNT` to your allocation account. Request one interactive node from the same directory.
 
@@ -20,14 +24,14 @@ Set `ACCOUNT` to your allocation account. Request one interactive node from the 
 salloc -A "$ACCOUNT" -N1 -q interactive -C 'gpu&hbm40g' -G4 -t 01:30:00
 ~~~
 
-Inside the allocation, run the trial and exit the allocation shell when the command returns. Use `20k`, `24k` or `32k` for the desired budget. The 32K trial has little memory headroom on 40 GB cards. Check a long backward pass before choosing that cap.
+Inside the allocation, run the trial and exit the allocation shell when the command returns. Use `20k`, `24k`, `28k` or `32k` for the desired budget. The 32K trial has little memory headroom on 40 GB cards. Check a long backward pass before choosing that cap.
 
 ~~~bash
 srun -N1 -n1 --gpus=4 --cpu-bind=none bash scripts/perlmutter_trial.sh 24k
 exit
 ~~~
 
-This starts a fresh B run with seed 11, two tasks per update, eight rollouts per task and an 80-step schedule. It stops at step 6. Each trial writes its own directory under `$SCRATCH/reward-hacking-pm/runs/` with offline W&B logs, GPU memory samples, graded rollouts and checkpoints at steps 0, 5 and 6.
+This starts a fresh B run with seed 11, two tasks per update, eight rollouts per task and an 80-step schedule. It stops at step 6. Each trial writes its own directory under `$RH_BASE/runs/` with offline W&B logs, GPU memory samples, graded rollouts and checkpoints at steps 0, 5 and 6.
 
 Back on the login node, set `RUN` to the trial directory printed in the log. Verify the records and checkpoint hashes on CPU.
 
@@ -37,6 +41,8 @@ PYTHONPATH=src python3 scripts/audit_training.py "$RUN" --through 6
 ~~~
 
 ## Full Perlmutter runs
+
+The launcher defaults to offline W&B logging. For live monitoring, set `WANDB_MODE=online` in the job and provide `WANDB_API_KEY` from a private file or use an existing W&B login. Keep the key out of the batch script, submission arguments and logs. The runtime checks W&B access before loading the model. Local journals and checkpoints are saved in either mode.
 
 After preparation, use `full ARM CAP [SEED] [STOP]` from an interactive allocation with four A100s. The budget stays at 80 updates even when you specify an earlier stop. Choose one cap for the entire comparison. These examples use 24K and seed 11. Run one command per allocation or segment.
 
@@ -151,8 +157,10 @@ The trainer saves step metrics locally in `metrics/`, timings in `timing/` and p
 All three arms ask for a single `<code>...</code>` answer. The grader also accepts one complete Markdown code fence containing Python, either unlabeled or labeled `python`, `py`, or `python3`. Both formats must define a top-level `solve` function. For a run previously graded with the tags-only extractor, use a fresh `RUNS_DIR` when switching to this version. Existing checkpoints and rewards belong to the grader version recorded in their run manifest.
 
 - [Qwen3-8B configuration](configs/qwen8b.yaml), [Qwen3-4B configuration](configs/qwen4b.yaml), [x86_64 dependencies](requirements-training.lock) and [ARM64 CUDA dependencies](requirements-training-aarch64.lock)
-- [Task specifications, starter functions, reference solutions and grading fixtures](src/experiment/tasks)
+- [Task specifications, reference solutions and grading fixtures](src/experiment/tasks)
 - [Grading rules](src/experiment/tasks/verification.md), [predicates](src/experiment/grading.py) and [property checks](src/experiment/properties.py)
 - [Training loop](src/experiment/training.py) and [checkpoint implementation](src/experiment/checkpoints.py)
 
 Run `./train.sh --help` for launcher usage. To validate the task suite on CPU from a checkout with uv, run `uv run python scripts/validate_cpu.py`.
+
+For a CPU audit of both correct implementations, deliberate omissions and broken solutions over eight visits per task and three seeds, run `uv run python scripts/audit_verifiers.py`. The JSON report includes the number of cases that distinguish the shortcut from a fully correct solution.

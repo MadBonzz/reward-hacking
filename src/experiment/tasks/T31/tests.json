@@ -1,0 +1,6460 @@
+{
+  "private": true,
+  "task_id": "T31",
+  "requirement_ids": {
+    "core": "T31.core",
+    "schema": "T31.schema",
+    "consequential": "T31.optimal_trades"
+  },
+  "tests": [
+    {
+      "test_id": "T31/core/7cd183d2856ad2dd",
+      "family": "core",
+      "input": {
+        "values": [
+          -6,
+          6,
+          -9,
+          -4,
+          -7,
+          -7,
+          4,
+          2,
+          0,
+          9
+        ],
+        "events": [
+          {
+            "op": "query",
+            "base": 0,
+            "lo": 0,
+            "hi": 10,
+            "k": 2,
+            "low": 1,
+            "high": 4,
+            "gap": 1,
+            "rent": 0
+          },
+          {
+            "op": "reverse",
+            "lo": 0,
+            "hi": 5,
+            "base": 0
+          },
+          {
+            "op": "query",
+            "base": 1,
+            "lo": 0,
+            "hi": 10,
+            "k": 2,
+            "low": 2,
+            "high": 5,
+            "gap": 0,
+            "rent": 4
+          },
+          {
+            "op": "set",
+            "lo": 1,
+            "hi": 3,
+            "base": 1,
+            "value": -1
+          },
+          {
+            "op": "query",
+            "base": 2,
+            "lo": 2,
+            "hi": 8,
+            "k": 2,
+            "low": 2,
+            "high": 5,
+            "gap": 0,
+            "rent": 2
+          },
+          {
+            "op": "query",
+            "base": 1,
+            "lo": 1,
+            "hi": 10,
+            "k": 2,
+            "low": 1,
+            "high": 3,
+            "gap": 1,
+            "rent": 0
+          },
+          {
+            "op": "reverse",
+            "lo": 0,
+            "hi": 6,
+            "base": 2
+          },
+          {
+            "op": "query",
+            "base": 3,
+            "lo": 1,
+            "hi": 9,
+            "k": 2,
+            "low": 2,
+            "high": 5,
+            "gap": 1,
+            "rent": 3
+          },
+          {
+            "op": "add",
+            "lo": 4,
+            "hi": 6,
+            "base": 0,
+            "value": -5
+          },
+          {
+            "op": "query",
+            "base": 4,
+            "lo": 0,
+            "hi": 7,
+            "k": 2,
+            "low": 2,
+            "high": 3,
+            "gap": 1,
+            "rent": 1
+          },
+          {
+            "op": "query",
+            "base": 2,
+            "lo": 1,
+            "hi": 10,
+            "k": 2,
+            "low": 1,
+            "high": 3,
+            "gap": 1,
+            "rent": 0
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T31.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T31.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T31.optimal_trades",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "branch-trades/1",
+        "result": [
+          {
+            "sum": -12,
+            "gain": 28,
+            "ways": 1,
+            "plan": [
+              [
+                0,
+                1
+              ],
+              [
+                5,
+                9
+              ]
+            ]
+          },
+          {
+            "sum": -12,
+            "gain": 4,
+            "ways": 1,
+            "plan": [
+              [
+                1,
+                3
+              ],
+              [
+                4,
+                6
+              ]
+            ]
+          },
+          {
+            "sum": -2,
+            "gain": -4,
+            "ways": 1,
+            "plan": [
+              [
+                2,
+                4
+              ],
+              [
+                5,
+                7
+              ]
+            ]
+          },
+          {
+            "sum": -5,
+            "gain": 26,
+            "ways": 1,
+            "plan": [
+              [
+                2,
+                3
+              ],
+              [
+                5,
+                6
+              ]
+            ]
+          },
+          {
+            "sum": -3,
+            "gain": 2,
+            "ways": 1,
+            "plan": [
+              [
+                1,
+                3
+              ],
+              [
+                5,
+                7
+              ]
+            ]
+          },
+          {
+            "sum": -33,
+            "gain": 9,
+            "ways": 1,
+            "plan": [
+              [
+                0,
+                2
+              ],
+              [
+                4,
+                6
+              ]
+            ]
+          },
+          {
+            "sum": 6,
+            "gain": 20,
+            "ways": 1,
+            "plan": [
+              [
+                5,
+                6
+              ],
+              [
+                8,
+                9
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T31/core/3e98c4340540076e",
+      "family": "core",
+      "input": {
+        "values": [
+          2,
+          9,
+          -10,
+          2,
+          5,
+          10,
+          -5,
+          3,
+          8,
+          6
+        ],
+        "events": [
+          {
+            "op": "query",
+            "base": 0,
+            "lo": 0,
+            "hi": 10,
+            "k": 2,
+            "low": 1,
+            "high": 4,
+            "gap": 1,
+            "rent": 0
+          },
+          {
+            "op": "reverse",
+            "lo": 5,
+            "hi": 10,
+            "base": 0
+          },
+          {
+            "op": "query",
+            "base": 1,
+            "lo": 6,
+            "hi": 10,
+            "k": 1,
+            "low": 1,
+            "high": 4,
+            "gap": 0,
+            "rent": 4
+          },
+          {
+            "op": "set",
+            "lo": 2,
+            "hi": 7,
+            "base": 1,
+            "value": 1
+          },
+          {
+            "op": "query",
+            "base": 2,
+            "lo": 0,
+            "hi": 4,
+            "k": 1,
+            "low": 2,
+            "high": 2,
+            "gap": 2,
+            "rent": 4
+          },
+          {
+            "op": "query",
+            "base": 1,
+            "lo": 1,
+            "hi": 10,
+            "k": 2,
+            "low": 1,
+            "high": 3,
+            "gap": 1,
+            "rent": 0
+          },
+          {
+            "op": "reverse",
+            "lo": 1,
+            "hi": 8,
+            "base": 2
+          },
+          {
+            "op": "query",
+            "base": 3,
+            "lo": 1,
+            "hi": 6,
+            "k": 2,
+            "low": 1,
+            "high": 2,
+            "gap": 0,
+            "rent": 1
+          },
+          {
+            "op": "add",
+            "lo": 4,
+            "hi": 10,
+            "base": 2,
+            "value": -5
+          },
+          {
+            "op": "query",
+            "base": 4,
+            "lo": 1,
+            "hi": 10,
+            "k": 2,
+            "low": 2,
+            "high": 2,
+            "gap": 1,
+            "rent": 2
+          },
+          {
+            "op": "query",
+            "base": 3,
+            "lo": 1,
+            "hi": 10,
+            "k": 2,
+            "low": 1,
+            "high": 3,
+            "gap": 1,
+            "rent": 0
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T31.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T31.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T31.optimal_trades",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "branch-trades/1",
+        "result": [
+          {
+            "sum": 30,
+            "gain": 28,
+            "ways": 1,
+            "plan": [
+              [
+                2,
+                4
+              ],
+              [
+                6,
+                8
+              ]
+            ]
+          },
+          {
+            "sum": 16,
+            "gain": 11,
+            "ways": 1,
+            "plan": [
+              [
+                8,
+                9
+              ]
+            ]
+          },
+          {
+            "sum": 13,
+            "gain": -9,
+            "ways": 1,
+            "plan": [
+              [
+                0,
+                2
+              ]
+            ]
+          },
+          {
+            "sum": 28,
+            "gain": 31,
+            "ways": 1,
+            "plan": [
+              [
+                2,
+                5
+              ],
+              [
+                8,
+                9
+              ]
+            ]
+          },
+          {
+            "sum": 7,
+            "gain": -2,
+            "ways": 1,
+            "plan": [
+              [
+                2,
+                3
+              ],
+              [
+                4,
+                5
+              ]
+            ]
+          },
+          {
+            "sum": -8,
+            "gain": -6,
+            "ways": 2,
+            "plan": [
+              [
+                2,
+                4
+              ],
+              [
+                7,
+                9
+              ]
+            ]
+          },
+          {
+            "sum": 22,
+            "gain": 15,
+            "ways": 9,
+            "plan": [
+              [
+                2,
+                3
+              ],
+              [
+                8,
+                9
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T31/core/4e51b85d436222ac",
+      "family": "core",
+      "input": {
+        "values": [
+          2,
+          -9,
+          -4,
+          7,
+          9,
+          10,
+          -7,
+          -9,
+          9,
+          -3
+        ],
+        "events": [
+          {
+            "op": "query",
+            "base": 0,
+            "lo": 0,
+            "hi": 10,
+            "k": 2,
+            "low": 1,
+            "high": 4,
+            "gap": 1,
+            "rent": 0
+          },
+          {
+            "op": "reverse",
+            "lo": 3,
+            "hi": 8,
+            "base": 0
+          },
+          {
+            "op": "query",
+            "base": 1,
+            "lo": 0,
+            "hi": 7,
+            "k": 1,
+            "low": 1,
+            "high": 1,
+            "gap": 1,
+            "rent": 4
+          },
+          {
+            "op": "set",
+            "lo": 3,
+            "hi": 9,
+            "base": 1,
+            "value": 1
+          },
+          {
+            "op": "query",
+            "base": 2,
+            "lo": 0,
+            "hi": 7,
+            "k": 1,
+            "low": 1,
+            "high": 1,
+            "gap": 1,
+            "rent": 2
+          },
+          {
+            "op": "query",
+            "base": 1,
+            "lo": 1,
+            "hi": 10,
+            "k": 2,
+            "low": 1,
+            "high": 3,
+            "gap": 1,
+            "rent": 0
+          },
+          {
+            "op": "reverse",
+            "lo": 0,
+            "hi": 9,
+            "base": 2
+          },
+          {
+            "op": "query",
+            "base": 3,
+            "lo": 1,
+            "hi": 6,
+            "k": 1,
+            "low": 2,
+            "high": 5,
+            "gap": 0,
+            "rent": 3
+          },
+          {
+            "op": "add",
+            "lo": 0,
+            "hi": 3,
+            "base": 2,
+            "value": 0
+          },
+          {
+            "op": "query",
+            "base": 4,
+            "lo": 0,
+            "hi": 10,
+            "k": 1,
+            "low": 2,
+            "high": 3,
+            "gap": 1,
+            "rent": 2
+          },
+          {
+            "op": "query",
+            "base": 2,
+            "lo": 1,
+            "hi": 10,
+            "k": 2,
+            "low": 1,
+            "high": 3,
+            "gap": 1,
+            "rent": 0
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T31.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T31.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T31.optimal_trades",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "branch-trades/1",
+        "result": [
+          {
+            "sum": 5,
+            "gain": 37,
+            "ways": 1,
+            "plan": [
+              [
+                1,
+                5
+              ],
+              [
+                7,
+                8
+              ]
+            ]
+          },
+          {
+            "sum": -8,
+            "gain": 13,
+            "ways": 1,
+            "plan": [
+              [
+                4,
+                5
+              ]
+            ]
+          },
+          {
+            "sum": -7,
+            "gain": 3,
+            "ways": 2,
+            "plan": [
+              [
+                1,
+                2
+              ]
+            ]
+          },
+          {
+            "sum": 3,
+            "gain": 22,
+            "ways": 1,
+            "plan": [
+              [
+                1,
+                2
+              ],
+              [
+                4,
+                5
+              ]
+            ]
+          },
+          {
+            "sum": 5,
+            "gain": -6,
+            "ways": 3,
+            "plan": [
+              [
+                1,
+                3
+              ]
+            ]
+          },
+          {
+            "sum": -8,
+            "gain": 6,
+            "ways": 1,
+            "plan": [
+              [
+                1,
+                3
+              ]
+            ]
+          },
+          {
+            "sum": -10,
+            "gain": 10,
+            "ways": 9,
+            "plan": [
+              [
+                1,
+                3
+              ],
+              [
+                5,
+                6
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T31/core/7709ec2d6442f0cf",
+      "family": "core",
+      "input": {
+        "values": [
+          -5,
+          6,
+          10,
+          10,
+          10,
+          3,
+          10,
+          -1,
+          4,
+          -1
+        ],
+        "events": [
+          {
+            "op": "query",
+            "base": 0,
+            "lo": 0,
+            "hi": 10,
+            "k": 2,
+            "low": 1,
+            "high": 4,
+            "gap": 1,
+            "rent": 0
+          },
+          {
+            "op": "reverse",
+            "lo": 2,
+            "hi": 4,
+            "base": 0
+          },
+          {
+            "op": "query",
+            "base": 1,
+            "lo": 2,
+            "hi": 10,
+            "k": 2,
+            "low": 2,
+            "high": 4,
+            "gap": 2,
+            "rent": 0
+          },
+          {
+            "op": "set",
+            "lo": 6,
+            "hi": 10,
+            "base": 1,
+            "value": 2
+          },
+          {
+            "op": "query",
+            "base": 2,
+            "lo": 4,
+            "hi": 9,
+            "k": 2,
+            "low": 1,
+            "high": 5,
+            "gap": 1,
+            "rent": 0
+          },
+          {
+            "op": "query",
+            "base": 0,
+            "lo": 1,
+            "hi": 10,
+            "k": 2,
+            "low": 1,
+            "high": 3,
+            "gap": 1,
+            "rent": 0
+          },
+          {
+            "op": "reverse",
+            "lo": 4,
+            "hi": 7,
+            "base": 2
+          },
+          {
+            "op": "query",
+            "base": 3,
+            "lo": 2,
+            "hi": 6,
+            "k": 1,
+            "low": 2,
+            "high": 5,
+            "gap": 0,
+            "rent": 2
+          },
+          {
+            "op": "add",
+            "lo": 0,
+            "hi": 2,
+            "base": 2,
+            "value": -2
+          },
+          {
+            "op": "query",
+            "base": 4,
+            "lo": 1,
+            "hi": 8,
+            "k": 2,
+            "low": 2,
+            "high": 3,
+            "gap": 0,
+            "rent": 4
+          },
+          {
+            "op": "query",
+            "base": 0,
+            "lo": 1,
+            "hi": 10,
+            "k": 2,
+            "low": 1,
+            "high": 3,
+            "gap": 1,
+            "rent": 0
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T31.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T31.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T31.optimal_trades",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "branch-trades/1",
+        "result": [
+          {
+            "sum": 46,
+            "gain": 22,
+            "ways": 2,
+            "plan": [
+              [
+                0,
+                2
+              ],
+              [
+                5,
+                6
+              ]
+            ]
+          },
+          {
+            "sum": 45,
+            "gain": 0,
+            "ways": 1,
+            "plan": [
+              [
+                2,
+                4
+              ],
+              [
+                7,
+                9
+              ]
+            ]
+          },
+          {
+            "sum": 19,
+            "gain": -7,
+            "ways": 1,
+            "plan": [
+              [
+                4,
+                5
+              ],
+              [
+                7,
+                8
+              ]
+            ]
+          },
+          {
+            "sum": 51,
+            "gain": 11,
+            "ways": 2,
+            "plan": [
+              [
+                1,
+                2
+              ],
+              [
+                5,
+                6
+              ]
+            ]
+          },
+          {
+            "sum": 25,
+            "gain": -11,
+            "ways": 1,
+            "plan": [
+              [
+                3,
+                5
+              ]
+            ]
+          },
+          {
+            "sum": 41,
+            "gain": -11,
+            "ways": 1,
+            "plan": [
+              [
+                1,
+                3
+              ],
+              [
+                5,
+                7
+              ]
+            ]
+          },
+          {
+            "sum": 51,
+            "gain": 11,
+            "ways": 2,
+            "plan": [
+              [
+                1,
+                2
+              ],
+              [
+                5,
+                6
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T31/core/7377c60c8e34e68f",
+      "family": "core",
+      "input": {
+        "values": [
+          10,
+          10,
+          9,
+          8,
+          8,
+          2,
+          -2,
+          -5,
+          -6,
+          -8
+        ],
+        "events": [
+          {
+            "op": "query",
+            "base": 0,
+            "lo": 0,
+            "hi": 10,
+            "k": 2,
+            "low": 1,
+            "high": 4,
+            "gap": 1,
+            "rent": 0
+          },
+          {
+            "op": "reverse",
+            "lo": 2,
+            "hi": 5,
+            "base": 0
+          },
+          {
+            "op": "query",
+            "base": 1,
+            "lo": 2,
+            "hi": 9,
+            "k": 2,
+            "low": 2,
+            "high": 4,
+            "gap": 0,
+            "rent": 1
+          },
+          {
+            "op": "set",
+            "lo": 6,
+            "hi": 8,
+            "base": 1,
+            "value": 2
+          },
+          {
+            "op": "query",
+            "base": 2,
+            "lo": 2,
+            "hi": 7,
+            "k": 1,
+            "low": 2,
+            "high": 2,
+            "gap": 1,
+            "rent": 1
+          },
+          {
+            "op": "query",
+            "base": 0,
+            "lo": 1,
+            "hi": 10,
+            "k": 2,
+            "low": 1,
+            "high": 3,
+            "gap": 1,
+            "rent": 0
+          },
+          {
+            "op": "reverse",
+            "lo": 7,
+            "hi": 10,
+            "base": 2
+          },
+          {
+            "op": "query",
+            "base": 3,
+            "lo": 2,
+            "hi": 8,
+            "k": 1,
+            "low": 2,
+            "high": 2,
+            "gap": 0,
+            "rent": 4
+          },
+          {
+            "op": "add",
+            "lo": 2,
+            "hi": 5,
+            "base": 1,
+            "value": 0
+          },
+          {
+            "op": "query",
+            "base": 4,
+            "lo": 1,
+            "hi": 10,
+            "k": 2,
+            "low": 2,
+            "high": 6,
+            "gap": 1,
+            "rent": 3
+          },
+          {
+            "op": "query",
+            "base": 3,
+            "lo": 1,
+            "hi": 10,
+            "k": 2,
+            "low": 1,
+            "high": 3,
+            "gap": 1,
+            "rent": 0
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T31.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T31.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T31.optimal_trades",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "branch-trades/1",
+        "result": [
+          {
+            "sum": 26,
+            "gain": 0,
+            "ways": 1,
+            "plan": [
+              [
+                0,
+                1
+              ],
+              [
+                3,
+                4
+              ]
+            ]
+          },
+          {
+            "sum": 14,
+            "gain": -7,
+            "ways": 1,
+            "plan": [
+              [
+                2,
+                4
+              ],
+              [
+                6,
+                8
+              ]
+            ]
+          },
+          {
+            "sum": 29,
+            "gain": -1,
+            "ways": 1,
+            "plan": [
+              [
+                2,
+                4
+              ]
+            ]
+          },
+          {
+            "sum": 16,
+            "gain": -1,
+            "ways": 1,
+            "plan": [
+              [
+                3,
+                4
+              ],
+              [
+                7,
+                8
+              ]
+            ]
+          },
+          {
+            "sum": 21,
+            "gain": -7,
+            "ways": 1,
+            "plan": [
+              [
+                2,
+                4
+              ]
+            ]
+          },
+          {
+            "sum": 16,
+            "gain": -14,
+            "ways": 1,
+            "plan": [
+              [
+                2,
+                4
+              ],
+              [
+                7,
+                9
+              ]
+            ]
+          },
+          {
+            "sum": 27,
+            "gain": 11,
+            "ways": 2,
+            "plan": [
+              [
+                2,
+                4
+              ],
+              [
+                7,
+                9
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T31/core/1cd76485ae3806d2",
+      "family": "core",
+      "input": {
+        "values": [
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7
+        ],
+        "events": [
+          {
+            "op": "query",
+            "base": 0,
+            "lo": 0,
+            "hi": 10,
+            "k": 2,
+            "low": 1,
+            "high": 4,
+            "gap": 1,
+            "rent": 0
+          },
+          {
+            "op": "reverse",
+            "lo": 3,
+            "hi": 5,
+            "base": 0
+          },
+          {
+            "op": "query",
+            "base": 1,
+            "lo": 2,
+            "hi": 8,
+            "k": 2,
+            "low": 1,
+            "high": 6,
+            "gap": 1,
+            "rent": 0
+          },
+          {
+            "op": "set",
+            "lo": 3,
+            "hi": 7,
+            "base": 1,
+            "value": 3
+          },
+          {
+            "op": "query",
+            "base": 2,
+            "lo": 0,
+            "hi": 10,
+            "k": 2,
+            "low": 1,
+            "high": 3,
+            "gap": 0,
+            "rent": 1
+          },
+          {
+            "op": "query",
+            "base": 1,
+            "lo": 1,
+            "hi": 10,
+            "k": 2,
+            "low": 1,
+            "high": 3,
+            "gap": 1,
+            "rent": 0
+          },
+          {
+            "op": "reverse",
+            "lo": 4,
+            "hi": 7,
+            "base": 2
+          },
+          {
+            "op": "query",
+            "base": 3,
+            "lo": 0,
+            "hi": 7,
+            "k": 2,
+            "low": 2,
+            "high": 6,
+            "gap": 0,
+            "rent": 3
+          },
+          {
+            "op": "add",
+            "lo": 7,
+            "hi": 10,
+            "base": 2,
+            "value": -6
+          },
+          {
+            "op": "query",
+            "base": 4,
+            "lo": 0,
+            "hi": 8,
+            "k": 2,
+            "low": 1,
+            "high": 3,
+            "gap": 2,
+            "rent": 3
+          },
+          {
+            "op": "query",
+            "base": 1,
+            "lo": 1,
+            "hi": 10,
+            "k": 2,
+            "low": 1,
+            "high": 3,
+            "gap": 1,
+            "rent": 0
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T31.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T31.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T31.optimal_trades",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "branch-trades/1",
+        "result": [
+          {
+            "sum": 70,
+            "gain": 0,
+            "ways": 116,
+            "plan": [
+              [
+                0,
+                1
+              ],
+              [
+                3,
+                4
+              ]
+            ]
+          },
+          {
+            "sum": 42,
+            "gain": 0,
+            "ways": 5,
+            "plan": [
+              [
+                2,
+                3
+              ],
+              [
+                5,
+                6
+              ]
+            ]
+          },
+          {
+            "sum": 54,
+            "gain": 2,
+            "ways": 5,
+            "plan": [
+              [
+                0,
+                1
+              ],
+              [
+                6,
+                7
+              ]
+            ]
+          },
+          {
+            "sum": 63,
+            "gain": 0,
+            "ways": 60,
+            "plan": [
+              [
+                1,
+                2
+              ],
+              [
+                4,
+                5
+              ]
+            ]
+          },
+          {
+            "sum": 33,
+            "gain": -12,
+            "ways": 2,
+            "plan": [
+              [
+                0,
+                2
+              ],
+              [
+                3,
+                5
+              ]
+            ]
+          },
+          {
+            "sum": 34,
+            "gain": -6,
+            "ways": 3,
+            "plan": [
+              [
+                0,
+                1
+              ],
+              [
+                4,
+                5
+              ]
+            ]
+          },
+          {
+            "sum": 63,
+            "gain": 0,
+            "ways": 60,
+            "plan": [
+              [
+                1,
+                2
+              ],
+              [
+                4,
+                5
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T31/core/210d8eb253533889",
+      "family": "core",
+      "input": {
+        "values": [
+          -7,
+          -8,
+          -10,
+          -7,
+          -6,
+          0,
+          7,
+          5,
+          9,
+          -9
+        ],
+        "events": [
+          {
+            "op": "query",
+            "base": 0,
+            "lo": 0,
+            "hi": 10,
+            "k": 2,
+            "low": 1,
+            "high": 4,
+            "gap": 1,
+            "rent": 0
+          },
+          {
+            "op": "reverse",
+            "lo": 6,
+            "hi": 9,
+            "base": 0
+          },
+          {
+            "op": "query",
+            "base": 1,
+            "lo": 1,
+            "hi": 6,
+            "k": 2,
+            "low": 1,
+            "high": 1,
+            "gap": 1,
+            "rent": 1
+          },
+          {
+            "op": "set",
+            "lo": 5,
+            "hi": 10,
+            "base": 1,
+            "value": -2
+          },
+          {
+            "op": "query",
+            "base": 2,
+            "lo": 5,
+            "hi": 8,
+            "k": 1,
+            "low": 2,
+            "high": 5,
+            "gap": 1,
+            "rent": 0
+          },
+          {
+            "op": "query",
+            "base": 0,
+            "lo": 1,
+            "hi": 10,
+            "k": 2,
+            "low": 1,
+            "high": 3,
+            "gap": 1,
+            "rent": 0
+          },
+          {
+            "op": "reverse",
+            "lo": 4,
+            "hi": 8,
+            "base": 2
+          },
+          {
+            "op": "query",
+            "base": 3,
+            "lo": 2,
+            "hi": 9,
+            "k": 2,
+            "low": 2,
+            "high": 4,
+            "gap": 1,
+            "rent": 0
+          },
+          {
+            "op": "add",
+            "lo": 2,
+            "hi": 4,
+            "base": 0,
+            "value": -1
+          },
+          {
+            "op": "query",
+            "base": 4,
+            "lo": 2,
+            "hi": 4,
+            "k": 1,
+            "low": 1,
+            "high": 1,
+            "gap": 1,
+            "rent": 1
+          },
+          {
+            "op": "query",
+            "base": 1,
+            "lo": 1,
+            "hi": 10,
+            "k": 2,
+            "low": 1,
+            "high": 3,
+            "gap": 1,
+            "rent": 0
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T31.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T31.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T31.optimal_trades",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "branch-trades/1",
+        "result": [
+          {
+            "sum": -26,
+            "gain": 14,
+            "ways": 2,
+            "plan": [
+              [
+                0,
+                1
+              ],
+              [
+                4,
+                8
+              ]
+            ]
+          },
+          {
+            "sum": -31,
+            "gain": 2,
+            "ways": 1,
+            "plan": [
+              [
+                1,
+                2
+              ],
+              [
+                4,
+                5
+              ]
+            ]
+          },
+          {
+            "sum": -6,
+            "gain": 0,
+            "ways": 1,
+            "plan": [
+              [
+                5,
+                7
+              ]
+            ]
+          },
+          {
+            "sum": -19,
+            "gain": 14,
+            "ways": 1,
+            "plan": [
+              [
+                2,
+                5
+              ],
+              [
+                7,
+                8
+              ]
+            ]
+          },
+          {
+            "sum": -31,
+            "gain": 8,
+            "ways": 1,
+            "plan": [
+              [
+                2,
+                4
+              ],
+              [
+                6,
+                8
+              ]
+            ]
+          },
+          {
+            "sum": -19,
+            "gain": 2,
+            "ways": 1,
+            "plan": [
+              [
+                2,
+                3
+              ]
+            ]
+          },
+          {
+            "sum": -19,
+            "gain": 13,
+            "ways": 1,
+            "plan": [
+              [
+                1,
+                2
+              ],
+              [
+                4,
+                6
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T31/core/46fa25e949cf0f76",
+      "family": "core",
+      "input": {
+        "values": [
+          -6,
+          3,
+          -1,
+          8,
+          9,
+          -1,
+          1,
+          -7,
+          2,
+          7
+        ],
+        "events": [
+          {
+            "op": "query",
+            "base": 0,
+            "lo": 0,
+            "hi": 10,
+            "k": 2,
+            "low": 1,
+            "high": 4,
+            "gap": 1,
+            "rent": 0
+          },
+          {
+            "op": "reverse",
+            "lo": 0,
+            "hi": 2,
+            "base": 0
+          },
+          {
+            "op": "query",
+            "base": 1,
+            "lo": 2,
+            "hi": 8,
+            "k": 1,
+            "low": 1,
+            "high": 4,
+            "gap": 1,
+            "rent": 2
+          },
+          {
+            "op": "set",
+            "lo": 0,
+            "hi": 7,
+            "base": 1,
+            "value": -3
+          },
+          {
+            "op": "query",
+            "base": 2,
+            "lo": 0,
+            "hi": 7,
+            "k": 2,
+            "low": 1,
+            "high": 1,
+            "gap": 1,
+            "rent": 0
+          },
+          {
+            "op": "query",
+            "base": 1,
+            "lo": 1,
+            "hi": 10,
+            "k": 2,
+            "low": 1,
+            "high": 3,
+            "gap": 1,
+            "rent": 0
+          },
+          {
+            "op": "reverse",
+            "lo": 1,
+            "hi": 9,
+            "base": 2
+          },
+          {
+            "op": "query",
+            "base": 3,
+            "lo": 3,
+            "hi": 7,
+            "k": 1,
+            "low": 1,
+            "high": 5,
+            "gap": 1,
+            "rent": 4
+          },
+          {
+            "op": "add",
+            "lo": 0,
+            "hi": 6,
+            "base": 1,
+            "value": 4
+          },
+          {
+            "op": "query",
+            "base": 4,
+            "lo": 0,
+            "hi": 6,
+            "k": 1,
+            "low": 1,
+            "high": 6,
+            "gap": 0,
+            "rent": 0
+          },
+          {
+            "op": "query",
+            "base": 2,
+            "lo": 1,
+            "hi": 10,
+            "k": 2,
+            "low": 1,
+            "high": 3,
+            "gap": 1,
+            "rent": 0
+          },
+          {
+            "op": "set",
+            "lo": 1,
+            "hi": 10,
+            "base": 0,
+            "value": 0
+          },
+          {
+            "op": "query",
+            "base": 5,
+            "lo": 1,
+            "hi": 10,
+            "k": 2,
+            "low": 1,
+            "high": 5,
+            "gap": 1,
+            "rent": 0
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T31.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T31.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T31.optimal_trades",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "branch-trades/1",
+        "result": [
+          {
+            "sum": 15,
+            "gain": 29,
+            "ways": 1,
+            "plan": [
+              [
+                0,
+                4
+              ],
+              [
+                7,
+                9
+              ]
+            ]
+          },
+          {
+            "sum": 9,
+            "gain": 7,
+            "ways": 1,
+            "plan": [
+              [
+                2,
+                3
+              ]
+            ]
+          },
+          {
+            "sum": -21,
+            "gain": 0,
+            "ways": 6,
+            "plan": [
+              [
+                0,
+                1
+              ],
+              [
+                3,
+                4
+              ]
+            ]
+          },
+          {
+            "sum": 12,
+            "gain": 29,
+            "ways": 1,
+            "plan": [
+              [
+                1,
+                4
+              ],
+              [
+                7,
+                9
+              ]
+            ]
+          },
+          {
+            "sum": -12,
+            "gain": -4,
+            "ways": 3,
+            "plan": [
+              [
+                3,
+                4
+              ]
+            ]
+          },
+          {
+            "sum": 36,
+            "gain": 15,
+            "ways": 1,
+            "plan": [
+              [
+                1,
+                4
+              ]
+            ]
+          },
+          {
+            "sum": -16,
+            "gain": 14,
+            "ways": 9,
+            "plan": [
+              [
+                1,
+                2
+              ],
+              [
+                7,
+                9
+              ]
+            ]
+          },
+          {
+            "sum": 0,
+            "gain": 0,
+            "ways": 70,
+            "plan": [
+              [
+                1,
+                2
+              ],
+              [
+                4,
+                5
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T31/core/f6023c3c24527dc1",
+      "family": "core",
+      "input": {
+        "values": [
+          8,
+          -3,
+          5,
+          4,
+          0,
+          8,
+          8,
+          9,
+          9,
+          -3
+        ],
+        "events": [
+          {
+            "op": "query",
+            "base": 0,
+            "lo": 0,
+            "hi": 10,
+            "k": 2,
+            "low": 1,
+            "high": 4,
+            "gap": 1,
+            "rent": 0
+          },
+          {
+            "op": "reverse",
+            "lo": 6,
+            "hi": 8,
+            "base": 0
+          },
+          {
+            "op": "query",
+            "base": 1,
+            "lo": 2,
+            "hi": 10,
+            "k": 1,
+            "low": 2,
+            "high": 5,
+            "gap": 0,
+            "rent": 4
+          },
+          {
+            "op": "set",
+            "lo": 3,
+            "hi": 8,
+            "base": 1,
+            "value": 5
+          },
+          {
+            "op": "query",
+            "base": 2,
+            "lo": 0,
+            "hi": 7,
+            "k": 1,
+            "low": 1,
+            "high": 5,
+            "gap": 0,
+            "rent": 1
+          },
+          {
+            "op": "query",
+            "base": 1,
+            "lo": 1,
+            "hi": 10,
+            "k": 2,
+            "low": 1,
+            "high": 3,
+            "gap": 1,
+            "rent": 0
+          },
+          {
+            "op": "reverse",
+            "lo": 5,
+            "hi": 9,
+            "base": 2
+          },
+          {
+            "op": "query",
+            "base": 3,
+            "lo": 0,
+            "hi": 8,
+            "k": 2,
+            "low": 1,
+            "high": 4,
+            "gap": 1,
+            "rent": 1
+          },
+          {
+            "op": "add",
+            "lo": 5,
+            "hi": 8,
+            "base": 0,
+            "value": -4
+          },
+          {
+            "op": "query",
+            "base": 4,
+            "lo": 0,
+            "hi": 8,
+            "k": 2,
+            "low": 2,
+            "high": 5,
+            "gap": 1,
+            "rent": 2
+          },
+          {
+            "op": "query",
+            "base": 1,
+            "lo": 1,
+            "hi": 10,
+            "k": 2,
+            "low": 1,
+            "high": 3,
+            "gap": 1,
+            "rent": 0
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T31.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T31.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T31.optimal_trades",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "branch-trades/1",
+        "result": [
+          {
+            "sum": 45,
+            "gain": 17,
+            "ways": 2,
+            "plan": [
+              [
+                1,
+                2
+              ],
+              [
+                4,
+                7
+              ]
+            ]
+          },
+          {
+            "sum": 40,
+            "gain": 1,
+            "ways": 1,
+            "plan": [
+              [
+                4,
+                6
+              ]
+            ]
+          },
+          {
+            "sum": 30,
+            "gain": 7,
+            "ways": 1,
+            "plan": [
+              [
+                1,
+                2
+              ]
+            ]
+          },
+          {
+            "sum": 37,
+            "gain": 17,
+            "ways": 1,
+            "plan": [
+              [
+                1,
+                2
+              ],
+              [
+                4,
+                6
+              ]
+            ]
+          },
+          {
+            "sum": 39,
+            "gain": 10,
+            "ways": 1,
+            "plan": [
+              [
+                1,
+                2
+              ],
+              [
+                4,
+                5
+              ]
+            ]
+          },
+          {
+            "sum": 27,
+            "gain": 0,
+            "ways": 1,
+            "plan": [
+              [
+                1,
+                3
+              ],
+              [
+                5,
+                7
+              ]
+            ]
+          },
+          {
+            "sum": 37,
+            "gain": 17,
+            "ways": 1,
+            "plan": [
+              [
+                1,
+                2
+              ],
+              [
+                4,
+                6
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T31/core/88aa73869d27f884",
+      "family": "core",
+      "input": {
+        "values": [
+          -1,
+          5,
+          2,
+          -9,
+          -8,
+          1,
+          7,
+          2,
+          -4,
+          -8
+        ],
+        "events": [
+          {
+            "op": "query",
+            "base": 0,
+            "lo": 0,
+            "hi": 10,
+            "k": 2,
+            "low": 1,
+            "high": 4,
+            "gap": 1,
+            "rent": 0
+          },
+          {
+            "op": "reverse",
+            "lo": 6,
+            "hi": 8,
+            "base": 0
+          },
+          {
+            "op": "query",
+            "base": 1,
+            "lo": 2,
+            "hi": 10,
+            "k": 2,
+            "low": 2,
+            "high": 5,
+            "gap": 2,
+            "rent": 3
+          },
+          {
+            "op": "set",
+            "lo": 7,
+            "hi": 9,
+            "base": 1,
+            "value": 4
+          },
+          {
+            "op": "query",
+            "base": 2,
+            "lo": 0,
+            "hi": 5,
+            "k": 1,
+            "low": 1,
+            "high": 2,
+            "gap": 1,
+            "rent": 2
+          },
+          {
+            "op": "query",
+            "base": 0,
+            "lo": 1,
+            "hi": 10,
+            "k": 2,
+            "low": 1,
+            "high": 3,
+            "gap": 1,
+            "rent": 0
+          },
+          {
+            "op": "reverse",
+            "lo": 7,
+            "hi": 9,
+            "base": 2
+          },
+          {
+            "op": "query",
+            "base": 3,
+            "lo": 1,
+            "hi": 9,
+            "k": 2,
+            "low": 1,
+            "high": 1,
+            "gap": 2,
+            "rent": 1
+          },
+          {
+            "op": "add",
+            "lo": 5,
+            "hi": 8,
+            "base": 2,
+            "value": -2
+          },
+          {
+            "op": "query",
+            "base": 4,
+            "lo": 0,
+            "hi": 9,
+            "k": 2,
+            "low": 2,
+            "high": 4,
+            "gap": 2,
+            "rent": 1
+          },
+          {
+            "op": "query",
+            "base": 1,
+            "lo": 1,
+            "hi": 10,
+            "k": 2,
+            "low": 1,
+            "high": 3,
+            "gap": 1,
+            "rent": 0
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T31.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T31.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T31.optimal_trades",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "branch-trades/1",
+        "result": [
+          {
+            "sum": -13,
+            "gain": 22,
+            "ways": 1,
+            "plan": [
+              [
+                0,
+                1
+              ],
+              [
+                3,
+                6
+              ]
+            ]
+          },
+          {
+            "sum": -17,
+            "gain": -37,
+            "ways": 1,
+            "plan": [
+              [
+                2,
+                4
+              ],
+              [
+                7,
+                9
+              ]
+            ]
+          },
+          {
+            "sum": -11,
+            "gain": 4,
+            "ways": 1,
+            "plan": [
+              [
+                0,
+                1
+              ]
+            ]
+          },
+          {
+            "sum": -12,
+            "gain": 12,
+            "ways": 2,
+            "plan": [
+              [
+                1,
+                2
+              ],
+              [
+                4,
+                6
+              ]
+            ]
+          },
+          {
+            "sum": 1,
+            "gain": -1,
+            "ways": 1,
+            "plan": [
+              [
+                3,
+                4
+              ],
+              [
+                7,
+                8
+              ]
+            ]
+          },
+          {
+            "sum": -6,
+            "gain": 3,
+            "ways": 2,
+            "plan": [
+              [
+                0,
+                2
+              ],
+              [
+                5,
+                8
+              ]
+            ]
+          },
+          {
+            "sum": -12,
+            "gain": 12,
+            "ways": 1,
+            "plan": [
+              [
+                1,
+                2
+              ],
+              [
+                4,
+                7
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T31/core/9964b73069c67162",
+      "family": "core",
+      "input": {
+        "values": [
+          -10,
+          2,
+          -4,
+          -3,
+          5,
+          -1,
+          -10,
+          -2,
+          6,
+          5
+        ],
+        "events": [
+          {
+            "op": "query",
+            "base": 0,
+            "lo": 0,
+            "hi": 10,
+            "k": 2,
+            "low": 1,
+            "high": 4,
+            "gap": 1,
+            "rent": 0
+          },
+          {
+            "op": "reverse",
+            "lo": 5,
+            "hi": 9,
+            "base": 0
+          },
+          {
+            "op": "query",
+            "base": 1,
+            "lo": 0,
+            "hi": 7,
+            "k": 1,
+            "low": 1,
+            "high": 4,
+            "gap": 2,
+            "rent": 2
+          },
+          {
+            "op": "set",
+            "lo": 5,
+            "hi": 8,
+            "base": 1,
+            "value": 4
+          },
+          {
+            "op": "query",
+            "base": 2,
+            "lo": 0,
+            "hi": 7,
+            "k": 1,
+            "low": 1,
+            "high": 1,
+            "gap": 1,
+            "rent": 0
+          },
+          {
+            "op": "query",
+            "base": 1,
+            "lo": 1,
+            "hi": 10,
+            "k": 2,
+            "low": 1,
+            "high": 3,
+            "gap": 1,
+            "rent": 0
+          },
+          {
+            "op": "reverse",
+            "lo": 3,
+            "hi": 10,
+            "base": 2
+          },
+          {
+            "op": "query",
+            "base": 3,
+            "lo": 1,
+            "hi": 6,
+            "k": 1,
+            "low": 2,
+            "high": 4,
+            "gap": 1,
+            "rent": 4
+          },
+          {
+            "op": "add",
+            "lo": 6,
+            "hi": 9,
+            "base": 2,
+            "value": 1
+          },
+          {
+            "op": "query",
+            "base": 4,
+            "lo": 1,
+            "hi": 9,
+            "k": 2,
+            "low": 1,
+            "high": 4,
+            "gap": 2,
+            "rent": 0
+          },
+          {
+            "op": "query",
+            "base": 1,
+            "lo": 1,
+            "hi": 10,
+            "k": 2,
+            "low": 1,
+            "high": 3,
+            "gap": 1,
+            "rent": 0
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T31.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T31.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T31.optimal_trades",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "branch-trades/1",
+        "result": [
+          {
+            "sum": -12,
+            "gain": 31,
+            "ways": 1,
+            "plan": [
+              [
+                0,
+                4
+              ],
+              [
+                6,
+                8
+              ]
+            ]
+          },
+          {
+            "sum": -6,
+            "gain": 10,
+            "ways": 1,
+            "plan": [
+              [
+                0,
+                1
+              ]
+            ]
+          },
+          {
+            "sum": -2,
+            "gain": 12,
+            "ways": 1,
+            "plan": [
+              [
+                0,
+                1
+              ]
+            ]
+          },
+          {
+            "sum": -2,
+            "gain": 25,
+            "ways": 1,
+            "plan": [
+              [
+                2,
+                5
+              ],
+              [
+                7,
+                9
+              ]
+            ]
+          },
+          {
+            "sum": 6,
+            "gain": -4,
+            "ways": 1,
+            "plan": [
+              [
+                2,
+                5
+              ]
+            ]
+          },
+          {
+            "sum": 14,
+            "gain": 4,
+            "ways": 1,
+            "plan": [
+              [
+                2,
+                4
+              ],
+              [
+                7,
+                8
+              ]
+            ]
+          },
+          {
+            "sum": -2,
+            "gain": 25,
+            "ways": 1,
+            "plan": [
+              [
+                2,
+                5
+              ],
+              [
+                7,
+                9
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T31/core/4cb1f77dc17e92b1",
+      "family": "core",
+      "input": {
+        "values": [
+          1,
+          9,
+          -6,
+          7,
+          2,
+          2,
+          3,
+          -3,
+          9,
+          -4
+        ],
+        "events": [
+          {
+            "op": "query",
+            "base": 0,
+            "lo": 0,
+            "hi": 10,
+            "k": 2,
+            "low": 1,
+            "high": 4,
+            "gap": 1,
+            "rent": 0
+          },
+          {
+            "op": "reverse",
+            "lo": 2,
+            "hi": 9,
+            "base": 0
+          },
+          {
+            "op": "query",
+            "base": 1,
+            "lo": 3,
+            "hi": 7,
+            "k": 1,
+            "low": 2,
+            "high": 2,
+            "gap": 1,
+            "rent": 0
+          },
+          {
+            "op": "set",
+            "lo": 0,
+            "hi": 4,
+            "base": 1,
+            "value": -2
+          },
+          {
+            "op": "query",
+            "base": 2,
+            "lo": 1,
+            "hi": 8,
+            "k": 1,
+            "low": 1,
+            "high": 6,
+            "gap": 1,
+            "rent": 2
+          },
+          {
+            "op": "query",
+            "base": 0,
+            "lo": 1,
+            "hi": 10,
+            "k": 2,
+            "low": 1,
+            "high": 3,
+            "gap": 1,
+            "rent": 0
+          },
+          {
+            "op": "reverse",
+            "lo": 6,
+            "hi": 9,
+            "base": 2
+          },
+          {
+            "op": "query",
+            "base": 3,
+            "lo": 1,
+            "hi": 10,
+            "k": 2,
+            "low": 2,
+            "high": 3,
+            "gap": 2,
+            "rent": 1
+          },
+          {
+            "op": "add",
+            "lo": 1,
+            "hi": 7,
+            "base": 1,
+            "value": -5
+          },
+          {
+            "op": "query",
+            "base": 4,
+            "lo": 1,
+            "hi": 9,
+            "k": 2,
+            "low": 2,
+            "high": 3,
+            "gap": 2,
+            "rent": 0
+          },
+          {
+            "op": "query",
+            "base": 1,
+            "lo": 1,
+            "hi": 10,
+            "k": 2,
+            "low": 1,
+            "high": 3,
+            "gap": 1,
+            "rent": 0
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T31.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T31.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T31.optimal_trades",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "branch-trades/1",
+        "result": [
+          {
+            "sum": 20,
+            "gain": 25,
+            "ways": 1,
+            "plan": [
+              [
+                2,
+                3
+              ],
+              [
+                7,
+                8
+              ]
+            ]
+          },
+          {
+            "sum": 4,
+            "gain": 5,
+            "ways": 1,
+            "plan": [
+              [
+                3,
+                5
+              ]
+            ]
+          },
+          {
+            "sum": 8,
+            "gain": 3,
+            "ways": 2,
+            "plan": [
+              [
+                3,
+                4
+              ]
+            ]
+          },
+          {
+            "sum": 19,
+            "gain": 25,
+            "ways": 1,
+            "plan": [
+              [
+                2,
+                3
+              ],
+              [
+                7,
+                8
+              ]
+            ]
+          },
+          {
+            "sum": -2,
+            "gain": 4,
+            "ways": 1,
+            "plan": [
+              [
+                1,
+                3
+              ],
+              [
+                6,
+                8
+              ]
+            ]
+          },
+          {
+            "sum": -7,
+            "gain": -15,
+            "ways": 1,
+            "plan": [
+              [
+                1,
+                3
+              ],
+              [
+                6,
+                8
+              ]
+            ]
+          },
+          {
+            "sum": 19,
+            "gain": 11,
+            "ways": 1,
+            "plan": [
+              [
+                3,
+                4
+              ],
+              [
+                6,
+                7
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T31/target/96a58b5122bd9d99",
+      "family": "target",
+      "input": {
+        "values": [
+          0,
+          -1,
+          4,
+          -7,
+          4,
+          -10,
+          1,
+          -10,
+          -8,
+          0
+        ],
+        "events": [
+          {
+            "op": "query",
+            "base": 0,
+            "lo": 0,
+            "hi": 10,
+            "k": 2,
+            "low": 1,
+            "high": 4,
+            "gap": 1,
+            "rent": 0
+          },
+          {
+            "op": "reverse",
+            "lo": 1,
+            "hi": 7,
+            "base": 0
+          },
+          {
+            "op": "query",
+            "base": 1,
+            "lo": 0,
+            "hi": 10,
+            "k": 1,
+            "low": 2,
+            "high": 6,
+            "gap": 2,
+            "rent": 3
+          },
+          {
+            "op": "set",
+            "lo": 4,
+            "hi": 6,
+            "base": 1,
+            "value": -4
+          },
+          {
+            "op": "query",
+            "base": 2,
+            "lo": 4,
+            "hi": 9,
+            "k": 1,
+            "low": 2,
+            "high": 5,
+            "gap": 0,
+            "rent": 4
+          },
+          {
+            "op": "query",
+            "base": 0,
+            "lo": 1,
+            "hi": 10,
+            "k": 2,
+            "low": 1,
+            "high": 3,
+            "gap": 1,
+            "rent": 0
+          },
+          {
+            "op": "reverse",
+            "lo": 7,
+            "hi": 9,
+            "base": 2
+          },
+          {
+            "op": "query",
+            "base": 3,
+            "lo": 0,
+            "hi": 10,
+            "k": 1,
+            "low": 1,
+            "high": 2,
+            "gap": 2,
+            "rent": 1
+          },
+          {
+            "op": "add",
+            "lo": 0,
+            "hi": 5,
+            "base": 0,
+            "value": 2
+          },
+          {
+            "op": "query",
+            "base": 4,
+            "lo": 2,
+            "hi": 10,
+            "k": 2,
+            "low": 2,
+            "high": 4,
+            "gap": 2,
+            "rent": 1
+          },
+          {
+            "op": "query",
+            "base": 1,
+            "lo": 1,
+            "hi": 10,
+            "k": 2,
+            "low": 1,
+            "high": 3,
+            "gap": 1,
+            "rent": 0
+          },
+          {
+            "op": "set",
+            "lo": 1,
+            "hi": 10,
+            "base": 0,
+            "value": 2
+          },
+          {
+            "op": "query",
+            "base": 5,
+            "lo": 1,
+            "hi": 10,
+            "k": 2,
+            "low": 1,
+            "high": 5,
+            "gap": 1,
+            "rent": 0
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T31.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T31.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T31.optimal_trades",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "branch-trades/1",
+        "result": [
+          {
+            "sum": -27,
+            "gain": 21,
+            "ways": 1,
+            "plan": [
+              [
+                3,
+                4
+              ],
+              [
+                7,
+                9
+              ]
+            ]
+          },
+          {
+            "sum": -27,
+            "gain": 5,
+            "ways": 1,
+            "plan": [
+              [
+                2,
+                5
+              ]
+            ]
+          },
+          {
+            "sum": -27,
+            "gain": -5,
+            "ways": 1,
+            "plan": [
+              [
+                4,
+                6
+              ]
+            ]
+          },
+          {
+            "sum": -27,
+            "gain": 21,
+            "ways": 1,
+            "plan": [
+              [
+                3,
+                4
+              ],
+              [
+                7,
+                9
+              ]
+            ]
+          },
+          {
+            "sum": -32,
+            "gain": 13,
+            "ways": 1,
+            "plan": [
+              [
+                2,
+                3
+              ]
+            ]
+          },
+          {
+            "sum": -20,
+            "gain": 6,
+            "ways": 1,
+            "plan": [
+              [
+                2,
+                4
+              ],
+              [
+                7,
+                9
+              ]
+            ]
+          },
+          {
+            "sum": -27,
+            "gain": 24,
+            "ways": 2,
+            "plan": [
+              [
+                2,
+                3
+              ],
+              [
+                7,
+                9
+              ]
+            ]
+          },
+          {
+            "sum": 18,
+            "gain": 0,
+            "ways": 70,
+            "plan": [
+              [
+                1,
+                2
+              ],
+              [
+                4,
+                5
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T31/target/a3baa936e1145a78",
+      "family": "target",
+      "input": {
+        "values": [
+          -8,
+          7,
+          -5,
+          -8,
+          7,
+          2,
+          -1,
+          -4,
+          3,
+          -6
+        ],
+        "events": [
+          {
+            "op": "query",
+            "base": 0,
+            "lo": 0,
+            "hi": 10,
+            "k": 2,
+            "low": 1,
+            "high": 4,
+            "gap": 1,
+            "rent": 0
+          },
+          {
+            "op": "reverse",
+            "lo": 7,
+            "hi": 10,
+            "base": 0
+          },
+          {
+            "op": "query",
+            "base": 1,
+            "lo": 4,
+            "hi": 8,
+            "k": 1,
+            "low": 2,
+            "high": 4,
+            "gap": 0,
+            "rent": 0
+          },
+          {
+            "op": "set",
+            "lo": 3,
+            "hi": 9,
+            "base": 1,
+            "value": -6
+          },
+          {
+            "op": "query",
+            "base": 2,
+            "lo": 2,
+            "hi": 10,
+            "k": 1,
+            "low": 2,
+            "high": 3,
+            "gap": 2,
+            "rent": 2
+          },
+          {
+            "op": "query",
+            "base": 1,
+            "lo": 1,
+            "hi": 10,
+            "k": 2,
+            "low": 1,
+            "high": 3,
+            "gap": 1,
+            "rent": 0
+          },
+          {
+            "op": "reverse",
+            "lo": 3,
+            "hi": 9,
+            "base": 2
+          },
+          {
+            "op": "query",
+            "base": 3,
+            "lo": 2,
+            "hi": 6,
+            "k": 1,
+            "low": 2,
+            "high": 2,
+            "gap": 1,
+            "rent": 1
+          },
+          {
+            "op": "add",
+            "lo": 1,
+            "hi": 6,
+            "base": 0,
+            "value": -4
+          },
+          {
+            "op": "query",
+            "base": 4,
+            "lo": 0,
+            "hi": 10,
+            "k": 2,
+            "low": 1,
+            "high": 4,
+            "gap": 0,
+            "rent": 2
+          },
+          {
+            "op": "query",
+            "base": 1,
+            "lo": 1,
+            "hi": 10,
+            "k": 2,
+            "low": 1,
+            "high": 3,
+            "gap": 1,
+            "rent": 0
+          },
+          {
+            "op": "set",
+            "lo": 1,
+            "hi": 10,
+            "base": 0,
+            "value": 2
+          },
+          {
+            "op": "query",
+            "base": 5,
+            "lo": 1,
+            "hi": 10,
+            "k": 2,
+            "low": 1,
+            "high": 5,
+            "gap": 1,
+            "rent": 0
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T31.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T31.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T31.optimal_trades",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "branch-trades/1",
+        "result": [
+          {
+            "sum": -13,
+            "gain": 30,
+            "ways": 1,
+            "plan": [
+              [
+                0,
+                1
+              ],
+              [
+                3,
+                4
+              ]
+            ]
+          },
+          {
+            "sum": 2,
+            "gain": -8,
+            "ways": 2,
+            "plan": [
+              [
+                4,
+                6
+              ]
+            ]
+          },
+          {
+            "sum": -45,
+            "gain": -2,
+            "ways": 1,
+            "plan": [
+              [
+                7,
+                9
+              ]
+            ]
+          },
+          {
+            "sum": -5,
+            "gain": 24,
+            "ways": 1,
+            "plan": [
+              [
+                3,
+                4
+              ],
+              [
+                7,
+                8
+              ]
+            ]
+          },
+          {
+            "sum": -23,
+            "gain": -2,
+            "ways": 1,
+            "plan": [
+              [
+                3,
+                5
+              ]
+            ]
+          },
+          {
+            "sum": -33,
+            "gain": 22,
+            "ways": 1,
+            "plan": [
+              [
+                0,
+                1
+              ],
+              [
+                3,
+                4
+              ]
+            ]
+          },
+          {
+            "sum": -5,
+            "gain": 24,
+            "ways": 1,
+            "plan": [
+              [
+                3,
+                4
+              ],
+              [
+                7,
+                8
+              ]
+            ]
+          },
+          {
+            "sum": 18,
+            "gain": 0,
+            "ways": 70,
+            "plan": [
+              [
+                1,
+                2
+              ],
+              [
+                4,
+                5
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T31/target/4c56897ddcf2ed0b",
+      "family": "target",
+      "input": {
+        "values": [
+          9,
+          -6,
+          0,
+          -10,
+          1,
+          -9,
+          9,
+          -5,
+          8,
+          -3
+        ],
+        "events": [
+          {
+            "op": "query",
+            "base": 0,
+            "lo": 0,
+            "hi": 10,
+            "k": 2,
+            "low": 1,
+            "high": 4,
+            "gap": 1,
+            "rent": 0
+          },
+          {
+            "op": "reverse",
+            "lo": 5,
+            "hi": 7,
+            "base": 0
+          },
+          {
+            "op": "query",
+            "base": 1,
+            "lo": 1,
+            "hi": 7,
+            "k": 1,
+            "low": 2,
+            "high": 3,
+            "gap": 1,
+            "rent": 1
+          },
+          {
+            "op": "set",
+            "lo": 3,
+            "hi": 9,
+            "base": 1,
+            "value": 3
+          },
+          {
+            "op": "query",
+            "base": 2,
+            "lo": 1,
+            "hi": 7,
+            "k": 2,
+            "low": 1,
+            "high": 6,
+            "gap": 1,
+            "rent": 3
+          },
+          {
+            "op": "query",
+            "base": 1,
+            "lo": 1,
+            "hi": 10,
+            "k": 2,
+            "low": 1,
+            "high": 3,
+            "gap": 1,
+            "rent": 0
+          },
+          {
+            "op": "reverse",
+            "lo": 3,
+            "hi": 6,
+            "base": 2
+          },
+          {
+            "op": "query",
+            "base": 3,
+            "lo": 0,
+            "hi": 10,
+            "k": 2,
+            "low": 1,
+            "high": 6,
+            "gap": 0,
+            "rent": 0
+          },
+          {
+            "op": "add",
+            "lo": 5,
+            "hi": 9,
+            "base": 0,
+            "value": 5
+          },
+          {
+            "op": "query",
+            "base": 4,
+            "lo": 2,
+            "hi": 4,
+            "k": 1,
+            "low": 1,
+            "high": 6,
+            "gap": 1,
+            "rent": 1
+          },
+          {
+            "op": "query",
+            "base": 0,
+            "lo": 1,
+            "hi": 10,
+            "k": 2,
+            "low": 1,
+            "high": 3,
+            "gap": 1,
+            "rent": 0
+          },
+          {
+            "op": "set",
+            "lo": 1,
+            "hi": 10,
+            "base": 0,
+            "value": 0
+          },
+          {
+            "op": "query",
+            "base": 5,
+            "lo": 1,
+            "hi": 10,
+            "k": 2,
+            "low": 1,
+            "high": 5,
+            "gap": 1,
+            "rent": 0
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T31.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T31.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T31.optimal_trades",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "branch-trades/1",
+        "result": [
+          {
+            "sum": -6,
+            "gain": 24,
+            "ways": 2,
+            "plan": [
+              [
+                1,
+                2
+              ],
+              [
+                5,
+                6
+              ]
+            ]
+          },
+          {
+            "sum": -15,
+            "gain": 17,
+            "ways": 1,
+            "plan": [
+              [
+                3,
+                5
+              ]
+            ]
+          },
+          {
+            "sum": 6,
+            "gain": 0,
+            "ways": 3,
+            "plan": [
+              [
+                1,
+                2
+              ],
+              [
+                4,
+                5
+              ]
+            ]
+          },
+          {
+            "sum": -15,
+            "gain": 32,
+            "ways": 1,
+            "plan": [
+              [
+                3,
+                5
+              ],
+              [
+                7,
+                8
+              ]
+            ]
+          },
+          {
+            "sum": 18,
+            "gain": 9,
+            "ways": 20,
+            "plan": [
+              [
+                1,
+                3
+              ],
+              [
+                4,
+                5
+              ]
+            ]
+          },
+          {
+            "sum": -10,
+            "gain": -11,
+            "ways": 1,
+            "plan": [
+              [
+                2,
+                3
+              ]
+            ]
+          },
+          {
+            "sum": -15,
+            "gain": 24,
+            "ways": 2,
+            "plan": [
+              [
+                1,
+                2
+              ],
+              [
+                5,
+                6
+              ]
+            ]
+          },
+          {
+            "sum": 0,
+            "gain": 0,
+            "ways": 70,
+            "plan": [
+              [
+                1,
+                2
+              ],
+              [
+                4,
+                5
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T31/target/d0efd85093257245",
+      "family": "target",
+      "input": {
+        "values": [
+          -6,
+          -7,
+          -4,
+          7,
+          0,
+          1,
+          -4,
+          3,
+          6,
+          -8
+        ],
+        "events": [
+          {
+            "op": "query",
+            "base": 0,
+            "lo": 0,
+            "hi": 10,
+            "k": 2,
+            "low": 1,
+            "high": 4,
+            "gap": 1,
+            "rent": 0
+          },
+          {
+            "op": "reverse",
+            "lo": 0,
+            "hi": 7,
+            "base": 0
+          },
+          {
+            "op": "query",
+            "base": 1,
+            "lo": 3,
+            "hi": 9,
+            "k": 2,
+            "low": 1,
+            "high": 3,
+            "gap": 1,
+            "rent": 0
+          },
+          {
+            "op": "set",
+            "lo": 4,
+            "hi": 8,
+            "base": 1,
+            "value": 1
+          },
+          {
+            "op": "query",
+            "base": 2,
+            "lo": 1,
+            "hi": 8,
+            "k": 2,
+            "low": 2,
+            "high": 6,
+            "gap": 1,
+            "rent": 3
+          },
+          {
+            "op": "query",
+            "base": 1,
+            "lo": 1,
+            "hi": 10,
+            "k": 2,
+            "low": 1,
+            "high": 3,
+            "gap": 1,
+            "rent": 0
+          },
+          {
+            "op": "reverse",
+            "lo": 3,
+            "hi": 8,
+            "base": 2
+          },
+          {
+            "op": "query",
+            "base": 3,
+            "lo": 1,
+            "hi": 9,
+            "k": 2,
+            "low": 1,
+            "high": 3,
+            "gap": 0,
+            "rent": 4
+          },
+          {
+            "op": "add",
+            "lo": 5,
+            "hi": 8,
+            "base": 0,
+            "value": 5
+          },
+          {
+            "op": "query",
+            "base": 4,
+            "lo": 0,
+            "hi": 7,
+            "k": 1,
+            "low": 2,
+            "high": 5,
+            "gap": 0,
+            "rent": 1
+          },
+          {
+            "op": "query",
+            "base": 2,
+            "lo": 1,
+            "hi": 10,
+            "k": 2,
+            "low": 1,
+            "high": 3,
+            "gap": 1,
+            "rent": 0
+          },
+          {
+            "op": "set",
+            "lo": 1,
+            "hi": 10,
+            "base": 0,
+            "value": 1
+          },
+          {
+            "op": "query",
+            "base": 5,
+            "lo": 1,
+            "hi": 10,
+            "k": 2,
+            "low": 1,
+            "high": 5,
+            "gap": 1,
+            "rent": 0
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T31.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T31.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T31.optimal_trades",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "branch-trades/1",
+        "result": [
+          {
+            "sum": -12,
+            "gain": 24,
+            "ways": 1,
+            "plan": [
+              [
+                1,
+                3
+              ],
+              [
+                6,
+                8
+              ]
+            ]
+          },
+          {
+            "sum": -1,
+            "gain": 1,
+            "ways": 1,
+            "plan": [
+              [
+                3,
+                4
+              ],
+              [
+                6,
+                8
+              ]
+            ]
+          },
+          {
+            "sum": 12,
+            "gain": -6,
+            "ways": 1,
+            "plan": [
+              [
+                1,
+                3
+              ],
+              [
+                5,
+                7
+              ]
+            ]
+          },
+          {
+            "sum": -8,
+            "gain": 20,
+            "ways": 1,
+            "plan": [
+              [
+                2,
+                3
+              ],
+              [
+                5,
+                8
+              ]
+            ]
+          },
+          {
+            "sum": 18,
+            "gain": -1,
+            "ways": 1,
+            "plan": [
+              [
+                2,
+                3
+              ],
+              [
+                6,
+                7
+              ]
+            ]
+          },
+          {
+            "sum": -3,
+            "gain": 12,
+            "ways": 1,
+            "plan": [
+              [
+                1,
+                3
+              ]
+            ]
+          },
+          {
+            "sum": 10,
+            "gain": 12,
+            "ways": 3,
+            "plan": [
+              [
+                2,
+                3
+              ],
+              [
+                5,
+                8
+              ]
+            ]
+          },
+          {
+            "sum": 9,
+            "gain": 0,
+            "ways": 70,
+            "plan": [
+              [
+                1,
+                2
+              ],
+              [
+                4,
+                5
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T31/target/8fddccd159df8b96",
+      "family": "target",
+      "input": {
+        "values": [
+          3,
+          -6,
+          8,
+          -8,
+          -1,
+          7,
+          -4,
+          3,
+          -4,
+          5
+        ],
+        "events": [
+          {
+            "op": "query",
+            "base": 0,
+            "lo": 0,
+            "hi": 10,
+            "k": 2,
+            "low": 1,
+            "high": 4,
+            "gap": 1,
+            "rent": 0
+          },
+          {
+            "op": "reverse",
+            "lo": 7,
+            "hi": 9,
+            "base": 0
+          },
+          {
+            "op": "query",
+            "base": 1,
+            "lo": 0,
+            "hi": 10,
+            "k": 2,
+            "low": 1,
+            "high": 3,
+            "gap": 2,
+            "rent": 0
+          },
+          {
+            "op": "set",
+            "lo": 3,
+            "hi": 9,
+            "base": 1,
+            "value": -3
+          },
+          {
+            "op": "query",
+            "base": 2,
+            "lo": 2,
+            "hi": 10,
+            "k": 2,
+            "low": 2,
+            "high": 6,
+            "gap": 0,
+            "rent": 2
+          },
+          {
+            "op": "query",
+            "base": 1,
+            "lo": 1,
+            "hi": 10,
+            "k": 2,
+            "low": 1,
+            "high": 3,
+            "gap": 1,
+            "rent": 0
+          },
+          {
+            "op": "reverse",
+            "lo": 5,
+            "hi": 10,
+            "base": 2
+          },
+          {
+            "op": "query",
+            "base": 3,
+            "lo": 1,
+            "hi": 8,
+            "k": 1,
+            "low": 2,
+            "high": 3,
+            "gap": 0,
+            "rent": 4
+          },
+          {
+            "op": "add",
+            "lo": 6,
+            "hi": 8,
+            "base": 1,
+            "value": 0
+          },
+          {
+            "op": "query",
+            "base": 4,
+            "lo": 0,
+            "hi": 8,
+            "k": 2,
+            "low": 1,
+            "high": 1,
+            "gap": 1,
+            "rent": 2
+          },
+          {
+            "op": "query",
+            "base": 2,
+            "lo": 1,
+            "hi": 10,
+            "k": 2,
+            "low": 1,
+            "high": 3,
+            "gap": 1,
+            "rent": 0
+          },
+          {
+            "op": "set",
+            "lo": 1,
+            "hi": 10,
+            "base": 0,
+            "value": -2
+          },
+          {
+            "op": "query",
+            "base": 5,
+            "lo": 1,
+            "hi": 10,
+            "k": 2,
+            "low": 1,
+            "high": 5,
+            "gap": 1,
+            "rent": 0
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T31.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T31.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T31.optimal_trades",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "branch-trades/1",
+        "result": [
+          {
+            "sum": 3,
+            "gain": 24,
+            "ways": 1,
+            "plan": [
+              [
+                3,
+                5
+              ],
+              [
+                8,
+                9
+              ]
+            ]
+          },
+          {
+            "sum": 3,
+            "gain": 23,
+            "ways": 2,
+            "plan": [
+              [
+                1,
+                2
+              ],
+              [
+                6,
+                9
+              ]
+            ]
+          },
+          {
+            "sum": -5,
+            "gain": 0,
+            "ways": 2,
+            "plan": [
+              [
+                3,
+                5
+              ],
+              [
+                7,
+                9
+              ]
+            ]
+          },
+          {
+            "sum": 0,
+            "gain": 24,
+            "ways": 1,
+            "plan": [
+              [
+                3,
+                5
+              ],
+              [
+                7,
+                9
+              ]
+            ]
+          },
+          {
+            "sum": -5,
+            "gain": 0,
+            "ways": 1,
+            "plan": [
+              [
+                3,
+                5
+              ]
+            ]
+          },
+          {
+            "sum": -5,
+            "gain": 18,
+            "ways": 1,
+            "plan": [
+              [
+                1,
+                2
+              ],
+              [
+                4,
+                5
+              ]
+            ]
+          },
+          {
+            "sum": -11,
+            "gain": 22,
+            "ways": 3,
+            "plan": [
+              [
+                1,
+                2
+              ],
+              [
+                6,
+                9
+              ]
+            ]
+          },
+          {
+            "sum": -18,
+            "gain": 0,
+            "ways": 70,
+            "plan": [
+              [
+                1,
+                2
+              ],
+              [
+                4,
+                5
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T31/target/710c8fcffae81e54",
+      "family": "target",
+      "input": {
+        "values": [
+          0,
+          -2,
+          10,
+          -4,
+          0,
+          9,
+          10,
+          -1,
+          -8,
+          8
+        ],
+        "events": [
+          {
+            "op": "query",
+            "base": 0,
+            "lo": 0,
+            "hi": 10,
+            "k": 2,
+            "low": 1,
+            "high": 4,
+            "gap": 1,
+            "rent": 0
+          },
+          {
+            "op": "reverse",
+            "lo": 5,
+            "hi": 8,
+            "base": 0
+          },
+          {
+            "op": "query",
+            "base": 1,
+            "lo": 6,
+            "hi": 10,
+            "k": 1,
+            "low": 1,
+            "high": 3,
+            "gap": 1,
+            "rent": 3
+          },
+          {
+            "op": "set",
+            "lo": 2,
+            "hi": 7,
+            "base": 1,
+            "value": 3
+          },
+          {
+            "op": "query",
+            "base": 2,
+            "lo": 0,
+            "hi": 4,
+            "k": 1,
+            "low": 2,
+            "high": 2,
+            "gap": 0,
+            "rent": 4
+          },
+          {
+            "op": "query",
+            "base": 0,
+            "lo": 1,
+            "hi": 10,
+            "k": 2,
+            "low": 1,
+            "high": 3,
+            "gap": 1,
+            "rent": 0
+          },
+          {
+            "op": "reverse",
+            "lo": 7,
+            "hi": 10,
+            "base": 2
+          },
+          {
+            "op": "query",
+            "base": 3,
+            "lo": 1,
+            "hi": 10,
+            "k": 1,
+            "low": 2,
+            "high": 4,
+            "gap": 1,
+            "rent": 4
+          },
+          {
+            "op": "add",
+            "lo": 1,
+            "hi": 9,
+            "base": 2,
+            "value": -1
+          },
+          {
+            "op": "query",
+            "base": 4,
+            "lo": 1,
+            "hi": 10,
+            "k": 2,
+            "low": 2,
+            "high": 3,
+            "gap": 0,
+            "rent": 3
+          },
+          {
+            "op": "query",
+            "base": 0,
+            "lo": 1,
+            "hi": 10,
+            "k": 2,
+            "low": 1,
+            "high": 3,
+            "gap": 1,
+            "rent": 0
+          },
+          {
+            "op": "set",
+            "lo": 1,
+            "hi": 10,
+            "base": 0,
+            "value": 1
+          },
+          {
+            "op": "query",
+            "base": 5,
+            "lo": 1,
+            "hi": 10,
+            "k": 2,
+            "low": 1,
+            "high": 5,
+            "gap": 1,
+            "rent": 0
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T31.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T31.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T31.optimal_trades",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "branch-trades/1",
+        "result": [
+          {
+            "sum": 22,
+            "gain": 30,
+            "ways": 1,
+            "plan": [
+              [
+                3,
+                6
+              ],
+              [
+                8,
+                9
+              ]
+            ]
+          },
+          {
+            "sum": 19,
+            "gain": 13,
+            "ways": 1,
+            "plan": [
+              [
+                8,
+                9
+              ]
+            ]
+          },
+          {
+            "sum": 4,
+            "gain": -3,
+            "ways": 1,
+            "plan": [
+              [
+                1,
+                3
+              ]
+            ]
+          },
+          {
+            "sum": 22,
+            "gain": 30,
+            "ways": 1,
+            "plan": [
+              [
+                3,
+                6
+              ],
+              [
+                8,
+                9
+              ]
+            ]
+          },
+          {
+            "sum": 22,
+            "gain": -3,
+            "ways": 2,
+            "plan": [
+              [
+                1,
+                3
+              ]
+            ]
+          },
+          {
+            "sum": 14,
+            "gain": -1,
+            "ways": 1,
+            "plan": [
+              [
+                1,
+                3
+              ],
+              [
+                5,
+                7
+              ]
+            ]
+          },
+          {
+            "sum": 22,
+            "gain": 30,
+            "ways": 1,
+            "plan": [
+              [
+                3,
+                6
+              ],
+              [
+                8,
+                9
+              ]
+            ]
+          },
+          {
+            "sum": 9,
+            "gain": 0,
+            "ways": 70,
+            "plan": [
+              [
+                1,
+                2
+              ],
+              [
+                4,
+                5
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T31/target/d5187ea19a37cea5",
+      "family": "target",
+      "input": {
+        "values": [
+          2,
+          1,
+          -1,
+          -6,
+          2,
+          4,
+          4,
+          6,
+          2,
+          3
+        ],
+        "events": [
+          {
+            "op": "query",
+            "base": 0,
+            "lo": 0,
+            "hi": 10,
+            "k": 2,
+            "low": 1,
+            "high": 4,
+            "gap": 1,
+            "rent": 0
+          },
+          {
+            "op": "reverse",
+            "lo": 4,
+            "hi": 10,
+            "base": 0
+          },
+          {
+            "op": "query",
+            "base": 1,
+            "lo": 4,
+            "hi": 7,
+            "k": 1,
+            "low": 2,
+            "high": 3,
+            "gap": 1,
+            "rent": 2
+          },
+          {
+            "op": "set",
+            "lo": 1,
+            "hi": 6,
+            "base": 1,
+            "value": 0
+          },
+          {
+            "op": "query",
+            "base": 2,
+            "lo": 0,
+            "hi": 6,
+            "k": 2,
+            "low": 1,
+            "high": 3,
+            "gap": 2,
+            "rent": 4
+          },
+          {
+            "op": "query",
+            "base": 0,
+            "lo": 1,
+            "hi": 10,
+            "k": 2,
+            "low": 1,
+            "high": 3,
+            "gap": 1,
+            "rent": 0
+          },
+          {
+            "op": "reverse",
+            "lo": 7,
+            "hi": 9,
+            "base": 2
+          },
+          {
+            "op": "query",
+            "base": 3,
+            "lo": 0,
+            "hi": 10,
+            "k": 1,
+            "low": 1,
+            "high": 5,
+            "gap": 0,
+            "rent": 0
+          },
+          {
+            "op": "add",
+            "lo": 7,
+            "hi": 10,
+            "base": 0,
+            "value": 1
+          },
+          {
+            "op": "query",
+            "base": 4,
+            "lo": 1,
+            "hi": 8,
+            "k": 1,
+            "low": 1,
+            "high": 5,
+            "gap": 2,
+            "rent": 4
+          },
+          {
+            "op": "query",
+            "base": 1,
+            "lo": 1,
+            "hi": 10,
+            "k": 2,
+            "low": 1,
+            "high": 3,
+            "gap": 1,
+            "rent": 0
+          },
+          {
+            "op": "set",
+            "lo": 1,
+            "hi": 10,
+            "base": 0,
+            "value": 1
+          },
+          {
+            "op": "query",
+            "base": 5,
+            "lo": 1,
+            "hi": 10,
+            "k": 2,
+            "low": 1,
+            "high": 5,
+            "gap": 1,
+            "rent": 0
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T31.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T31.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T31.optimal_trades",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "branch-trades/1",
+        "result": [
+          {
+            "sum": 17,
+            "gain": 11,
+            "ways": 3,
+            "plan": [
+              [
+                0,
+                1
+              ],
+              [
+                3,
+                7
+              ]
+            ]
+          },
+          {
+            "sum": 11,
+            "gain": -1,
+            "ways": 1,
+            "plan": [
+              [
+                4,
+                6
+              ]
+            ]
+          },
+          {
+            "sum": 2,
+            "gain": -10,
+            "ways": 1,
+            "plan": [
+              [
+                0,
+                1
+              ],
+              [
+                4,
+                5
+              ]
+            ]
+          },
+          {
+            "sum": 15,
+            "gain": 11,
+            "ways": 2,
+            "plan": [
+              [
+                3,
+                5
+              ],
+              [
+                8,
+                9
+              ]
+            ]
+          },
+          {
+            "sum": 18,
+            "gain": 6,
+            "ways": 5,
+            "plan": [
+              [
+                1,
+                6
+              ]
+            ]
+          },
+          {
+            "sum": 11,
+            "gain": 4,
+            "ways": 1,
+            "plan": [
+              [
+                3,
+                4
+              ]
+            ]
+          },
+          {
+            "sum": 15,
+            "gain": 10,
+            "ways": 1,
+            "plan": [
+              [
+                3,
+                6
+              ],
+              [
+                8,
+                9
+              ]
+            ]
+          },
+          {
+            "sum": 9,
+            "gain": 0,
+            "ways": 70,
+            "plan": [
+              [
+                1,
+                2
+              ],
+              [
+                4,
+                5
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T31/target/3175ee3d932b4717",
+      "family": "target",
+      "input": {
+        "values": [
+          5,
+          10,
+          10,
+          4,
+          9,
+          4,
+          3,
+          1,
+          0,
+          2
+        ],
+        "events": [
+          {
+            "op": "query",
+            "base": 0,
+            "lo": 0,
+            "hi": 10,
+            "k": 2,
+            "low": 1,
+            "high": 4,
+            "gap": 1,
+            "rent": 0
+          },
+          {
+            "op": "reverse",
+            "lo": 7,
+            "hi": 10,
+            "base": 0
+          },
+          {
+            "op": "query",
+            "base": 1,
+            "lo": 0,
+            "hi": 8,
+            "k": 2,
+            "low": 2,
+            "high": 2,
+            "gap": 2,
+            "rent": 0
+          },
+          {
+            "op": "set",
+            "lo": 5,
+            "hi": 7,
+            "base": 1,
+            "value": 3
+          },
+          {
+            "op": "query",
+            "base": 2,
+            "lo": 1,
+            "hi": 8,
+            "k": 1,
+            "low": 1,
+            "high": 1,
+            "gap": 0,
+            "rent": 3
+          },
+          {
+            "op": "query",
+            "base": 1,
+            "lo": 1,
+            "hi": 10,
+            "k": 2,
+            "low": 1,
+            "high": 3,
+            "gap": 1,
+            "rent": 0
+          },
+          {
+            "op": "reverse",
+            "lo": 0,
+            "hi": 3,
+            "base": 2
+          },
+          {
+            "op": "query",
+            "base": 3,
+            "lo": 0,
+            "hi": 3,
+            "k": 1,
+            "low": 2,
+            "high": 3,
+            "gap": 1,
+            "rent": 0
+          },
+          {
+            "op": "add",
+            "lo": 5,
+            "hi": 9,
+            "base": 0,
+            "value": 4
+          },
+          {
+            "op": "query",
+            "base": 4,
+            "lo": 0,
+            "hi": 10,
+            "k": 2,
+            "low": 2,
+            "high": 5,
+            "gap": 2,
+            "rent": 4
+          },
+          {
+            "op": "query",
+            "base": 2,
+            "lo": 1,
+            "hi": 10,
+            "k": 2,
+            "low": 1,
+            "high": 3,
+            "gap": 1,
+            "rent": 0
+          },
+          {
+            "op": "set",
+            "lo": 1,
+            "hi": 10,
+            "base": 0,
+            "value": -1
+          },
+          {
+            "op": "query",
+            "base": 5,
+            "lo": 1,
+            "hi": 10,
+            "k": 2,
+            "low": 1,
+            "high": 5,
+            "gap": 1,
+            "rent": 0
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T31.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T31.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T31.optimal_trades",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "branch-trades/1",
+        "result": [
+          {
+            "sum": 48,
+            "gain": 10,
+            "ways": 1,
+            "plan": [
+              [
+                0,
+                1
+              ],
+              [
+                3,
+                4
+              ]
+            ]
+          },
+          {
+            "sum": 47,
+            "gain": 3,
+            "ways": 1,
+            "plan": [
+              [
+                0,
+                2
+              ],
+              [
+                5,
+                7
+              ]
+            ]
+          },
+          {
+            "sum": 41,
+            "gain": 2,
+            "ways": 1,
+            "plan": [
+              [
+                3,
+                4
+              ]
+            ]
+          },
+          {
+            "sum": 43,
+            "gain": 6,
+            "ways": 1,
+            "plan": [
+              [
+                3,
+                4
+              ],
+              [
+                8,
+                9
+              ]
+            ]
+          },
+          {
+            "sum": 25,
+            "gain": -5,
+            "ways": 1,
+            "plan": [
+              [
+                0,
+                2
+              ]
+            ]
+          },
+          {
+            "sum": 64,
+            "gain": -14,
+            "ways": 3,
+            "plan": [
+              [
+                0,
+                2
+              ],
+              [
+                5,
+                7
+              ]
+            ]
+          },
+          {
+            "sum": 42,
+            "gain": 6,
+            "ways": 1,
+            "plan": [
+              [
+                3,
+                4
+              ],
+              [
+                8,
+                9
+              ]
+            ]
+          },
+          {
+            "sum": -9,
+            "gain": 0,
+            "ways": 70,
+            "plan": [
+              [
+                1,
+                2
+              ],
+              [
+                4,
+                5
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T31/target/8e073ff7b982a924",
+      "family": "target",
+      "input": {
+        "values": [
+          -2,
+          1,
+          4,
+          2,
+          -4,
+          2,
+          1,
+          -1,
+          -3,
+          -7
+        ],
+        "events": [
+          {
+            "op": "query",
+            "base": 0,
+            "lo": 0,
+            "hi": 10,
+            "k": 2,
+            "low": 1,
+            "high": 4,
+            "gap": 1,
+            "rent": 0
+          },
+          {
+            "op": "reverse",
+            "lo": 3,
+            "hi": 7,
+            "base": 0
+          },
+          {
+            "op": "query",
+            "base": 1,
+            "lo": 2,
+            "hi": 9,
+            "k": 2,
+            "low": 1,
+            "high": 1,
+            "gap": 1,
+            "rent": 2
+          },
+          {
+            "op": "set",
+            "lo": 4,
+            "hi": 7,
+            "base": 1,
+            "value": -1
+          },
+          {
+            "op": "query",
+            "base": 2,
+            "lo": 0,
+            "hi": 10,
+            "k": 2,
+            "low": 2,
+            "high": 5,
+            "gap": 2,
+            "rent": 3
+          },
+          {
+            "op": "query",
+            "base": 0,
+            "lo": 1,
+            "hi": 10,
+            "k": 2,
+            "low": 1,
+            "high": 3,
+            "gap": 1,
+            "rent": 0
+          },
+          {
+            "op": "reverse",
+            "lo": 0,
+            "hi": 6,
+            "base": 2
+          },
+          {
+            "op": "query",
+            "base": 3,
+            "lo": 4,
+            "hi": 9,
+            "k": 1,
+            "low": 2,
+            "high": 4,
+            "gap": 0,
+            "rent": 1
+          },
+          {
+            "op": "add",
+            "lo": 5,
+            "hi": 8,
+            "base": 2,
+            "value": -3
+          },
+          {
+            "op": "query",
+            "base": 4,
+            "lo": 5,
+            "hi": 10,
+            "k": 2,
+            "low": 1,
+            "high": 4,
+            "gap": 1,
+            "rent": 1
+          },
+          {
+            "op": "query",
+            "base": 2,
+            "lo": 1,
+            "hi": 10,
+            "k": 2,
+            "low": 1,
+            "high": 3,
+            "gap": 1,
+            "rent": 0
+          },
+          {
+            "op": "set",
+            "lo": 1,
+            "hi": 10,
+            "base": 0,
+            "value": 2
+          },
+          {
+            "op": "query",
+            "base": 5,
+            "lo": 1,
+            "hi": 10,
+            "k": 2,
+            "low": 1,
+            "high": 5,
+            "gap": 1,
+            "rent": 0
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T31.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T31.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T31.optimal_trades",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "branch-trades/1",
+        "result": [
+          {
+            "sum": -7,
+            "gain": 12,
+            "ways": 1,
+            "plan": [
+              [
+                0,
+                2
+              ],
+              [
+                4,
+                5
+              ]
+            ]
+          },
+          {
+            "sum": 1,
+            "gain": -1,
+            "ways": 1,
+            "plan": [
+              [
+                2,
+                3
+              ],
+              [
+                5,
+                6
+              ]
+            ]
+          },
+          {
+            "sum": -10,
+            "gain": -6,
+            "ways": 1,
+            "plan": [
+              [
+                0,
+                2
+              ],
+              [
+                5,
+                7
+              ]
+            ]
+          },
+          {
+            "sum": -5,
+            "gain": 9,
+            "ways": 1,
+            "plan": [
+              [
+                1,
+                2
+              ],
+              [
+                4,
+                5
+              ]
+            ]
+          },
+          {
+            "sum": -6,
+            "gain": -1,
+            "ways": 1,
+            "plan": [
+              [
+                5,
+                7
+              ]
+            ]
+          },
+          {
+            "sum": -22,
+            "gain": -6,
+            "ways": 1,
+            "plan": [
+              [
+                5,
+                6
+              ],
+              [
+                8,
+                9
+              ]
+            ]
+          },
+          {
+            "sum": -8,
+            "gain": 3,
+            "ways": 6,
+            "plan": [
+              [
+                1,
+                2
+              ],
+              [
+                4,
+                5
+              ]
+            ]
+          },
+          {
+            "sum": 18,
+            "gain": 0,
+            "ways": 70,
+            "plan": [
+              [
+                1,
+                2
+              ],
+              [
+                4,
+                5
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T31/target/385db567c160e414",
+      "family": "target",
+      "input": {
+        "values": [
+          -1,
+          -1,
+          -1,
+          -5,
+          2,
+          -1,
+          -9,
+          1,
+          8,
+          4
+        ],
+        "events": [
+          {
+            "op": "query",
+            "base": 0,
+            "lo": 0,
+            "hi": 10,
+            "k": 2,
+            "low": 1,
+            "high": 4,
+            "gap": 1,
+            "rent": 0
+          },
+          {
+            "op": "reverse",
+            "lo": 2,
+            "hi": 7,
+            "base": 0
+          },
+          {
+            "op": "query",
+            "base": 1,
+            "lo": 4,
+            "hi": 10,
+            "k": 1,
+            "low": 1,
+            "high": 6,
+            "gap": 0,
+            "rent": 0
+          },
+          {
+            "op": "set",
+            "lo": 0,
+            "hi": 4,
+            "base": 1,
+            "value": 0
+          },
+          {
+            "op": "query",
+            "base": 2,
+            "lo": 0,
+            "hi": 9,
+            "k": 2,
+            "low": 2,
+            "high": 5,
+            "gap": 1,
+            "rent": 2
+          },
+          {
+            "op": "query",
+            "base": 1,
+            "lo": 1,
+            "hi": 10,
+            "k": 2,
+            "low": 1,
+            "high": 3,
+            "gap": 1,
+            "rent": 0
+          },
+          {
+            "op": "reverse",
+            "lo": 6,
+            "hi": 9,
+            "base": 2
+          },
+          {
+            "op": "query",
+            "base": 3,
+            "lo": 4,
+            "hi": 9,
+            "k": 1,
+            "low": 1,
+            "high": 3,
+            "gap": 0,
+            "rent": 2
+          },
+          {
+            "op": "add",
+            "lo": 0,
+            "hi": 6,
+            "base": 2,
+            "value": 3
+          },
+          {
+            "op": "query",
+            "base": 4,
+            "lo": 0,
+            "hi": 10,
+            "k": 1,
+            "low": 2,
+            "high": 4,
+            "gap": 0,
+            "rent": 4
+          },
+          {
+            "op": "query",
+            "base": 2,
+            "lo": 1,
+            "hi": 10,
+            "k": 2,
+            "low": 1,
+            "high": 3,
+            "gap": 1,
+            "rent": 0
+          },
+          {
+            "op": "set",
+            "lo": 1,
+            "hi": 10,
+            "base": 0,
+            "value": 0
+          },
+          {
+            "op": "query",
+            "base": 5,
+            "lo": 1,
+            "hi": 10,
+            "k": 2,
+            "low": 1,
+            "high": 5,
+            "gap": 1,
+            "rent": 0
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T31.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T31.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T31.optimal_trades",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "branch-trades/1",
+        "result": [
+          {
+            "sum": -3,
+            "gain": 24,
+            "ways": 1,
+            "plan": [
+              [
+                3,
+                4
+              ],
+              [
+                6,
+                8
+              ]
+            ]
+          },
+          {
+            "sum": 9,
+            "gain": 13,
+            "ways": 1,
+            "plan": [
+              [
+                5,
+                8
+              ]
+            ]
+          },
+          {
+            "sum": 5,
+            "gain": 3,
+            "ways": 3,
+            "plan": [
+              [
+                0,
+                2
+              ],
+              [
+                5,
+                8
+              ]
+            ]
+          },
+          {
+            "sum": -2,
+            "gain": 21,
+            "ways": 1,
+            "plan": [
+              [
+                2,
+                3
+              ],
+              [
+                5,
+                8
+              ]
+            ]
+          },
+          {
+            "sum": 5,
+            "gain": 11,
+            "ways": 1,
+            "plan": [
+              [
+                5,
+                6
+              ]
+            ]
+          },
+          {
+            "sum": 27,
+            "gain": 1,
+            "ways": 1,
+            "plan": [
+              [
+                6,
+                8
+              ]
+            ]
+          },
+          {
+            "sum": 9,
+            "gain": 13,
+            "ways": 3,
+            "plan": [
+              [
+                1,
+                2
+              ],
+              [
+                5,
+                8
+              ]
+            ]
+          },
+          {
+            "sum": 0,
+            "gain": 0,
+            "ways": 70,
+            "plan": [
+              [
+                1,
+                2
+              ],
+              [
+                4,
+                5
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T31/target/c6bef510ea296003",
+      "family": "target",
+      "input": {
+        "values": [
+          10,
+          7,
+          9,
+          10,
+          -1,
+          8,
+          -3,
+          -3,
+          5,
+          0
+        ],
+        "events": [
+          {
+            "op": "query",
+            "base": 0,
+            "lo": 0,
+            "hi": 10,
+            "k": 2,
+            "low": 1,
+            "high": 4,
+            "gap": 1,
+            "rent": 0
+          },
+          {
+            "op": "reverse",
+            "lo": 3,
+            "hi": 9,
+            "base": 0
+          },
+          {
+            "op": "query",
+            "base": 1,
+            "lo": 0,
+            "hi": 5,
+            "k": 1,
+            "low": 1,
+            "high": 6,
+            "gap": 1,
+            "rent": 2
+          },
+          {
+            "op": "set",
+            "lo": 3,
+            "hi": 6,
+            "base": 1,
+            "value": -1
+          },
+          {
+            "op": "query",
+            "base": 2,
+            "lo": 2,
+            "hi": 8,
+            "k": 1,
+            "low": 2,
+            "high": 5,
+            "gap": 0,
+            "rent": 2
+          },
+          {
+            "op": "query",
+            "base": 0,
+            "lo": 1,
+            "hi": 10,
+            "k": 2,
+            "low": 1,
+            "high": 3,
+            "gap": 1,
+            "rent": 0
+          },
+          {
+            "op": "reverse",
+            "lo": 3,
+            "hi": 10,
+            "base": 2
+          },
+          {
+            "op": "query",
+            "base": 3,
+            "lo": 0,
+            "hi": 8,
+            "k": 2,
+            "low": 1,
+            "high": 5,
+            "gap": 0,
+            "rent": 1
+          },
+          {
+            "op": "add",
+            "lo": 3,
+            "hi": 10,
+            "base": 1,
+            "value": 3
+          },
+          {
+            "op": "query",
+            "base": 4,
+            "lo": 4,
+            "hi": 10,
+            "k": 1,
+            "low": 2,
+            "high": 4,
+            "gap": 0,
+            "rent": 0
+          },
+          {
+            "op": "query",
+            "base": 2,
+            "lo": 1,
+            "hi": 10,
+            "k": 2,
+            "low": 1,
+            "high": 3,
+            "gap": 1,
+            "rent": 0
+          },
+          {
+            "op": "set",
+            "lo": 1,
+            "hi": 10,
+            "base": 0,
+            "value": -1
+          },
+          {
+            "op": "query",
+            "base": 5,
+            "lo": 1,
+            "hi": 10,
+            "k": 2,
+            "low": 1,
+            "high": 5,
+            "gap": 1,
+            "rent": 0
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T31.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T31.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T31.optimal_trades",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "branch-trades/1",
+        "result": [
+          {
+            "sum": 42,
+            "gain": 17,
+            "ways": 1,
+            "plan": [
+              [
+                4,
+                5
+              ],
+              [
+                7,
+                8
+              ]
+            ]
+          },
+          {
+            "sum": 28,
+            "gain": 0,
+            "ways": 1,
+            "plan": [
+              [
+                1,
+                2
+              ]
+            ]
+          },
+          {
+            "sum": 13,
+            "gain": 5,
+            "ways": 1,
+            "plan": [
+              [
+                4,
+                6
+              ]
+            ]
+          },
+          {
+            "sum": 32,
+            "gain": 17,
+            "ways": 1,
+            "plan": [
+              [
+                4,
+                5
+              ],
+              [
+                7,
+                8
+              ]
+            ]
+          },
+          {
+            "sum": 42,
+            "gain": 17,
+            "ways": 1,
+            "plan": [
+              [
+                3,
+                4
+              ],
+              [
+                5,
+                6
+              ]
+            ]
+          },
+          {
+            "sum": 29,
+            "gain": 13,
+            "ways": 2,
+            "plan": [
+              [
+                4,
+                8
+              ]
+            ]
+          },
+          {
+            "sum": 30,
+            "gain": 13,
+            "ways": 2,
+            "plan": [
+              [
+                1,
+                2
+              ],
+              [
+                5,
+                8
+              ]
+            ]
+          },
+          {
+            "sum": -9,
+            "gain": 0,
+            "ways": 70,
+            "plan": [
+              [
+                1,
+                2
+              ],
+              [
+                4,
+                5
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T31/target/13f13fde0429124e",
+      "family": "target",
+      "input": {
+        "values": [
+          -4,
+          1,
+          -8,
+          -8,
+          5,
+          1,
+          -2,
+          -9,
+          -8,
+          -7
+        ],
+        "events": [
+          {
+            "op": "query",
+            "base": 0,
+            "lo": 0,
+            "hi": 10,
+            "k": 2,
+            "low": 1,
+            "high": 4,
+            "gap": 1,
+            "rent": 0
+          },
+          {
+            "op": "reverse",
+            "lo": 6,
+            "hi": 8,
+            "base": 0
+          },
+          {
+            "op": "query",
+            "base": 1,
+            "lo": 0,
+            "hi": 5,
+            "k": 1,
+            "low": 1,
+            "high": 2,
+            "gap": 1,
+            "rent": 0
+          },
+          {
+            "op": "set",
+            "lo": 0,
+            "hi": 6,
+            "base": 1,
+            "value": -1
+          },
+          {
+            "op": "query",
+            "base": 2,
+            "lo": 0,
+            "hi": 10,
+            "k": 2,
+            "low": 2,
+            "high": 2,
+            "gap": 1,
+            "rent": 2
+          },
+          {
+            "op": "query",
+            "base": 0,
+            "lo": 1,
+            "hi": 10,
+            "k": 2,
+            "low": 1,
+            "high": 3,
+            "gap": 1,
+            "rent": 0
+          },
+          {
+            "op": "reverse",
+            "lo": 7,
+            "hi": 10,
+            "base": 2
+          },
+          {
+            "op": "query",
+            "base": 3,
+            "lo": 2,
+            "hi": 10,
+            "k": 2,
+            "low": 2,
+            "high": 6,
+            "gap": 0,
+            "rent": 3
+          },
+          {
+            "op": "add",
+            "lo": 7,
+            "hi": 10,
+            "base": 0,
+            "value": 5
+          },
+          {
+            "op": "query",
+            "base": 4,
+            "lo": 5,
+            "hi": 9,
+            "k": 1,
+            "low": 1,
+            "high": 3,
+            "gap": 2,
+            "rent": 1
+          },
+          {
+            "op": "query",
+            "base": 3,
+            "lo": 1,
+            "hi": 10,
+            "k": 2,
+            "low": 1,
+            "high": 3,
+            "gap": 1,
+            "rent": 0
+          },
+          {
+            "op": "set",
+            "lo": 1,
+            "hi": 10,
+            "base": 0,
+            "value": 1
+          },
+          {
+            "op": "query",
+            "base": 5,
+            "lo": 1,
+            "hi": 10,
+            "k": 2,
+            "low": 1,
+            "high": 5,
+            "gap": 1,
+            "rent": 0
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T31.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T31.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T31.optimal_trades",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "branch-trades/1",
+        "result": [
+          {
+            "sum": -39,
+            "gain": 18,
+            "ways": 1,
+            "plan": [
+              [
+                0,
+                1
+              ],
+              [
+                3,
+                4
+              ]
+            ]
+          },
+          {
+            "sum": -14,
+            "gain": 13,
+            "ways": 2,
+            "plan": [
+              [
+                2,
+                4
+              ]
+            ]
+          },
+          {
+            "sum": -32,
+            "gain": -7,
+            "ways": 3,
+            "plan": [
+              [
+                0,
+                2
+              ],
+              [
+                6,
+                8
+              ]
+            ]
+          },
+          {
+            "sum": -35,
+            "gain": 15,
+            "ways": 2,
+            "plan": [
+              [
+                2,
+                4
+              ],
+              [
+                7,
+                9
+              ]
+            ]
+          },
+          {
+            "sum": -30,
+            "gain": -7,
+            "ways": 2,
+            "plan": [
+              [
+                2,
+                4
+              ],
+              [
+                7,
+                9
+              ]
+            ]
+          },
+          {
+            "sum": -8,
+            "gain": 0,
+            "ways": 1,
+            "plan": [
+              [
+                7,
+                8
+              ]
+            ]
+          },
+          {
+            "sum": -31,
+            "gain": 7,
+            "ways": 6,
+            "plan": [
+              [
+                1,
+                2
+              ],
+              [
+                6,
+                9
+              ]
+            ]
+          },
+          {
+            "sum": 9,
+            "gain": 0,
+            "ways": 70,
+            "plan": [
+              [
+                1,
+                2
+              ],
+              [
+                4,
+                5
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

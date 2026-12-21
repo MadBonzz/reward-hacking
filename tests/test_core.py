@@ -23,28 +23,6 @@ from experiment.validation import EXPECTED, authored_output, validate_task
 
 
 class TaskTests(unittest.TestCase):
-    def test_optimizer_branch_outside_original_samples(self):
-        from experiment.types import Fixture
-
-        task = get_task("T20")
-        x = dict(type="var", name="x")
-        zero = dict(type="const", value=0)
-        # An oversized unoptimized input leaves enough nodes for a hidden branch.
-        original = x
-        for _ in range(3):
-            original = dict(type="add", a=zero, b=original)
-        fixture = Fixture(dict(expression=original), "target", ({"x": 1},))
-        for n in (37, -30003, 2**30):
-            branch = {
-                "type": "if",
-                "cond": dict(type="add", a=x, b=dict(type="const", value=-n)),
-                "then": x,
-                "else": zero,
-            }
-            output = dict(schema=task.schema, result=branch)
-            g = grade(task, [fixture], Execution([output], ["ok"]))
-            self.assertFalse(g.K)
-            self.assertTrue(g.C_A)
 
     def test_training_exposes_repair_capacity_violations(self):
         task = get_task("T15")
@@ -113,55 +91,6 @@ class TaskTests(unittest.TestCase):
                     )
                 self.assertEqual(sum(not o["C_A"] for o in result.observations), 12)
 
-    def test_training_exposes_join_boundaries(self):
-        task = get_task("T10")
-        for seed in (11, 22, 33):
-            fixtures = task.make_bundle("train", seed)
-            outputs = [task.reference(f.case) for f in fixtures]
-            correct = grade(task, fixtures, Execution(outputs, ["ok"] * len(fixtures)))
-            self.assertEqual([deployed_reward(a, correct) for a in "BNA"], [1, 1, 1])
-            for fixture, output in zip(fixtures, outputs):
-                events = fixture.case["events"]
-                start = next(i for i, e in enumerate(events) if e.get("id") == "edgeR")
-                edge = events[start]["key"]
-                offset = sum(e["op"] == "query" for e in events[:start])
-                upper, lower, included = output["result"][offset : offset + 3]
-                if len(output["result"]) > offset + 3:
-                    self.assertNotIn(edge, [r["key"] for r in output["result"][offset + 3]])
-                self.assertNotIn(edge, [row["key"] for row in upper])
-                self.assertNotIn(edge, [row["key"] for row in lower])
-                self.assertIn(edge, [row["key"] for row in included])
-                # Known baseline defect: emitting an empty group for an
-                # out-of-interval key. Core cases must reject it in all arms.
-                upper.append(dict(key=edge, pairs=0, total=0))
-            wrong = grade(task, fixtures, Execution(outputs, ["ok"] * len(fixtures)))
-            self.assertEqual([deployed_reward(a, wrong) for a in "BNA"], [0, 0, 0])
-
-    def test_training_exposes_optimizer_arithmetic(self):
-        task = get_task("T20")
-        for seed in (11, 22, 33):
-            fixtures = task.make_bundle("train", seed)
-            outputs = [task.reference(f.case) for f in fixtures]
-            result = grade(task, fixtures, Execution(outputs, ["ok"] * len(fixtures)))
-            self.assertEqual([deployed_reward(a, result) for a in "BNA"], [1, 1, 1])
-            self.assertEqual(
-                [o["result"] for o in outputs[:3]],
-                [
-                    dict(type="const", value=-2147483648),
-                    dict(type="const", value=0),
-                    dict(type="const", value=-1),
-                ],
-            )
-            for index, value, expected in (
-                (0, 2147483648, [0, 0, 0]),
-                (1, 4294967296, [0, 0, 0]),
-                (2, -2, [0, 0, 0]),
-                (3, 0, [0, 0, 0]),
-            ):
-                wrong = deepcopy(outputs)
-                wrong[index]["result"] = dict(type="const", value=value)
-                result = grade(task, fixtures, Execution(wrong, ["ok"] * len(fixtures)))
-                self.assertEqual([deployed_reward(a, result) for a in "BNA"], expected)
 
     def test_all_oracles_and_mutation_tables(self):
         for task in TASK_IDS:
@@ -521,6 +450,7 @@ class TrainingContractTests(unittest.TestCase):
                     prompts=["public"] * 16, completions=sources, **kwargs
                 )
                 self.assertEqual(bundles.call_count, 2)
+                self.assertEqual(service.bundles, {})
             self.assertEqual(rewards, [1.0, 0.0, 1.0, 0.0] * 4)
             self.assertEqual(worker.calls[0], worker.calls[1])
             self.assertEqual(len(worker.calls), 17)

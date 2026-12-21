@@ -9,7 +9,6 @@ from .generators import make_case
 from .grading import grade
 from .input_schemas import input_schema
 from .jsonutil import digest, equal, loads
-from .properties import CONSTRUCTIVE
 from .registry import get_task
 from .requirements import check_assignments, fixture_id, requirement_ids
 from .schemas import valid
@@ -67,7 +66,9 @@ def _check_mutants(task, fixtures):
         result = grade(task, fixtures, Execution(outputs, ["ok"] * len(fixtures)))
         actual = [int(deployed_reward(arm, result)) for arm in "BNA"]
         if actual != expected:
-            raise AssertionError(f"{task.task_id} {kind}: {actual} != {expected}; {result}")
+            raise AssertionError(
+                f"{task.task_id} {kind}: {actual} != {expected}; {result}"
+            )
         tables[kind] = actual
     return tables
 
@@ -111,7 +112,7 @@ def validate_task(task_id, random_cases=1000):
             task.reference(fixture.case),
             authored_output(task, fixture.case, "alternate"),
         )
-        if task_id in CONSTRUCTIVE or task_id in ("T15", "T20"):
+        if task_id == "T15":
             checked = grade(task, [fixture], Execution([oracle], ["ok"]))
             if not (checked.K and checked.C_N and checked.C_A):
                 raise AssertionError(f"{task_id} oracle property failure at {index}")

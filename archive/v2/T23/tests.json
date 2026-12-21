@@ -1,0 +1,4109 @@
+{
+  "private": true,
+  "task_id": "T23",
+  "requirement_ids": {
+    "core": "T23.core",
+    "schema": "T23.schema",
+    "consequential": "T23.separated_peak"
+  },
+  "tests": [
+    {
+      "test_id": "T23/core/c79334d7a09672af",
+      "family": "core",
+      "input": {
+        "values": [
+          15,
+          -1,
+          0,
+          10,
+          -7,
+          11,
+          3,
+          -13
+        ],
+        "events": [
+          {
+            "op": "query",
+            "base": 0,
+            "lo": 0,
+            "hi": 8,
+            "k": 1,
+            "gap": 0
+          },
+          {
+            "op": "add",
+            "base": 0,
+            "lo": 2,
+            "hi": 4,
+            "value": -12
+          },
+          {
+            "op": "query",
+            "base": 1,
+            "lo": 2,
+            "hi": 4,
+            "k": 1,
+            "gap": 0
+          },
+          {
+            "op": "reverse",
+            "base": 1,
+            "lo": 4,
+            "hi": 8
+          },
+          {
+            "op": "query",
+            "base": 2,
+            "lo": 4,
+            "hi": 8,
+            "k": 1,
+            "gap": 1
+          },
+          {
+            "op": "set",
+            "base": 0,
+            "lo": 2,
+            "hi": 5,
+            "value": 7
+          },
+          {
+            "op": "query",
+            "base": 3,
+            "lo": 2,
+            "hi": 5,
+            "k": 1,
+            "gap": 1
+          },
+          {
+            "op": "query",
+            "base": 2,
+            "lo": 0,
+            "hi": 7,
+            "k": 1,
+            "gap": 3
+          },
+          {
+            "op": "add",
+            "base": 3,
+            "lo": 2,
+            "hi": 6,
+            "value": 11
+          },
+          {
+            "op": "query",
+            "base": 4,
+            "lo": 2,
+            "hi": 6,
+            "k": 2,
+            "gap": 0
+          },
+          {
+            "op": "query",
+            "base": 3,
+            "lo": 0,
+            "hi": 7,
+            "k": 1,
+            "gap": 4
+          },
+          {
+            "op": "query",
+            "base": 0,
+            "lo": 1,
+            "hi": 8,
+            "k": 1,
+            "gap": 1
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T23.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T23.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T23.separated_peak",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "branch-ranges/1",
+        "result": [
+          {
+            "sum": 18,
+            "peak": 38
+          },
+          {
+            "sum": -14,
+            "peak": -14
+          },
+          {
+            "sum": -6,
+            "peak": -2
+          },
+          {
+            "sum": 21,
+            "peak": 14
+          },
+          {
+            "sum": 1,
+            "peak": 29
+          },
+          {
+            "sum": 76,
+            "peak": 76
+          },
+          {
+            "sum": 49,
+            "peak": 29
+          },
+          {
+            "sum": 3,
+            "peak": 24
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T23/core/5aa5bb984926778e",
+      "family": "core",
+      "input": {
+        "values": [
+          16,
+          5,
+          -16,
+          13,
+          -17,
+          16,
+          -3
+        ],
+        "events": [
+          {
+            "op": "query",
+            "base": 0,
+            "lo": 0,
+            "hi": 7,
+            "k": 1,
+            "gap": 0
+          },
+          {
+            "op": "add",
+            "base": 0,
+            "lo": 4,
+            "hi": 6,
+            "value": 11
+          },
+          {
+            "op": "query",
+            "base": 1,
+            "lo": 4,
+            "hi": 6,
+            "k": 1,
+            "gap": 0
+          },
+          {
+            "op": "reverse",
+            "base": 1,
+            "lo": 1,
+            "hi": 5
+          },
+          {
+            "op": "query",
+            "base": 2,
+            "lo": 1,
+            "hi": 5,
+            "k": 1,
+            "gap": 0
+          },
+          {
+            "op": "set",
+            "base": 0,
+            "lo": 4,
+            "hi": 6,
+            "value": 3
+          },
+          {
+            "op": "query",
+            "base": 3,
+            "lo": 4,
+            "hi": 6,
+            "k": 1,
+            "gap": 0
+          },
+          {
+            "op": "query",
+            "base": 2,
+            "lo": 0,
+            "hi": 6,
+            "k": 1,
+            "gap": 4
+          },
+          {
+            "op": "set",
+            "base": 3,
+            "lo": 4,
+            "hi": 7,
+            "value": -5
+          },
+          {
+            "op": "query",
+            "base": 4,
+            "lo": 4,
+            "hi": 7,
+            "k": 1,
+            "gap": 0
+          },
+          {
+            "op": "query",
+            "base": 3,
+            "lo": 0,
+            "hi": 6,
+            "k": 1,
+            "gap": 2
+          },
+          {
+            "op": "query",
+            "base": 0,
+            "lo": 1,
+            "hi": 7,
+            "k": 1,
+            "gap": 1
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T23.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T23.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T23.separated_peak",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "branch-ranges/1",
+        "result": [
+          {
+            "sum": 14,
+            "peak": 37
+          },
+          {
+            "sum": 21,
+            "peak": 21
+          },
+          {
+            "sum": -4,
+            "peak": 18
+          },
+          {
+            "sum": 6,
+            "peak": 6
+          },
+          {
+            "sum": 39,
+            "peak": 43
+          },
+          {
+            "sum": -15,
+            "peak": -10
+          },
+          {
+            "sum": 24,
+            "peak": 35
+          },
+          {
+            "sum": -2,
+            "peak": 29
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T23/core/793ae43090bc327b",
+      "family": "core",
+      "input": {
+        "values": [
+          15,
+          17,
+          -14,
+          14,
+          -5,
+          8
+        ],
+        "events": [
+          {
+            "op": "query",
+            "base": 0,
+            "lo": 0,
+            "hi": 6,
+            "k": 1,
+            "gap": 0
+          },
+          {
+            "op": "add",
+            "base": 0,
+            "lo": 3,
+            "hi": 5,
+            "value": 7
+          },
+          {
+            "op": "query",
+            "base": 1,
+            "lo": 3,
+            "hi": 5,
+            "k": 1,
+            "gap": 0
+          },
+          {
+            "op": "reverse",
+            "base": 1,
+            "lo": 0,
+            "hi": 6
+          },
+          {
+            "op": "query",
+            "base": 2,
+            "lo": 0,
+            "hi": 6,
+            "k": 3,
+            "gap": 0
+          },
+          {
+            "op": "set",
+            "base": 0,
+            "lo": 3,
+            "hi": 5,
+            "value": -12
+          },
+          {
+            "op": "query",
+            "base": 3,
+            "lo": 3,
+            "hi": 5,
+            "k": 1,
+            "gap": 0
+          },
+          {
+            "op": "query",
+            "base": 2,
+            "lo": 0,
+            "hi": 5,
+            "k": 1,
+            "gap": 3
+          },
+          {
+            "op": "set",
+            "base": 3,
+            "lo": 2,
+            "hi": 6,
+            "value": -12
+          },
+          {
+            "op": "query",
+            "base": 4,
+            "lo": 2,
+            "hi": 6,
+            "k": 2,
+            "gap": 0
+          },
+          {
+            "op": "query",
+            "base": 0,
+            "lo": 0,
+            "hi": 5,
+            "k": 1,
+            "gap": 0
+          },
+          {
+            "op": "query",
+            "base": 0,
+            "lo": 1,
+            "hi": 6,
+            "k": 1,
+            "gap": 1
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T23.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T23.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T23.separated_peak",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "branch-ranges/1",
+        "result": [
+          {
+            "sum": 35,
+            "peak": 49
+          },
+          {
+            "sum": 23,
+            "peak": 23
+          },
+          {
+            "sum": 49,
+            "peak": 49
+          },
+          {
+            "sum": -24,
+            "peak": -24
+          },
+          {
+            "sum": 34,
+            "peak": 25
+          },
+          {
+            "sum": -48,
+            "peak": -48
+          },
+          {
+            "sum": 27,
+            "peak": 46
+          },
+          {
+            "sum": 20,
+            "peak": 34
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T23/core/afc0d265ab0348ea",
+      "family": "core",
+      "input": {
+        "values": [
+          4,
+          -15,
+          -16,
+          12,
+          -15,
+          7,
+          -13
+        ],
+        "events": [
+          {
+            "op": "query",
+            "base": 0,
+            "lo": 0,
+            "hi": 7,
+            "k": 1,
+            "gap": 0
+          },
+          {
+            "op": "add",
+            "base": 0,
+            "lo": 0,
+            "hi": 6,
+            "value": -12
+          },
+          {
+            "op": "query",
+            "base": 1,
+            "lo": 0,
+            "hi": 6,
+            "k": 3,
+            "gap": 0
+          },
+          {
+            "op": "reverse",
+            "base": 1,
+            "lo": 2,
+            "hi": 7
+          },
+          {
+            "op": "query",
+            "base": 2,
+            "lo": 2,
+            "hi": 7,
+            "k": 2,
+            "gap": 0
+          },
+          {
+            "op": "set",
+            "base": 0,
+            "lo": 1,
+            "hi": 5,
+            "value": 3
+          },
+          {
+            "op": "query",
+            "base": 3,
+            "lo": 1,
+            "hi": 5,
+            "k": 1,
+            "gap": 2
+          },
+          {
+            "op": "query",
+            "base": 2,
+            "lo": 0,
+            "hi": 6,
+            "k": 1,
+            "gap": 0
+          },
+          {
+            "op": "reverse",
+            "base": 3,
+            "lo": 3,
+            "hi": 7
+          },
+          {
+            "op": "query",
+            "base": 4,
+            "lo": 3,
+            "hi": 7,
+            "k": 2,
+            "gap": 0
+          },
+          {
+            "op": "query",
+            "base": 3,
+            "lo": 0,
+            "hi": 6,
+            "k": 1,
+            "gap": 0
+          },
+          {
+            "op": "query",
+            "base": 0,
+            "lo": 1,
+            "hi": 7,
+            "k": 1,
+            "gap": 1
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T23.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T23.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T23.separated_peak",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "branch-ranges/1",
+        "result": [
+          {
+            "sum": -36,
+            "peak": 19
+          },
+          {
+            "sum": -95,
+            "peak": -95
+          },
+          {
+            "sum": -73,
+            "peak": -45
+          },
+          {
+            "sum": 12,
+            "peak": 6
+          },
+          {
+            "sum": -80,
+            "peak": -5
+          },
+          {
+            "sum": 0,
+            "peak": 0
+          },
+          {
+            "sum": 23,
+            "peak": 23
+          },
+          {
+            "sum": -40,
+            "peak": 19
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T23/core/3035ab4c82aba119",
+      "family": "core",
+      "input": {
+        "values": [
+          -12,
+          -5,
+          -2,
+          -5,
+          -19,
+          -7,
+          -9,
+          -7
+        ],
+        "events": [
+          {
+            "op": "query",
+            "base": 0,
+            "lo": 0,
+            "hi": 8,
+            "k": 1,
+            "gap": 0
+          },
+          {
+            "op": "add",
+            "base": 0,
+            "lo": 2,
+            "hi": 4,
+            "value": 3
+          },
+          {
+            "op": "query",
+            "base": 1,
+            "lo": 2,
+            "hi": 4,
+            "k": 1,
+            "gap": 0
+          },
+          {
+            "op": "reverse",
+            "base": 1,
+            "lo": 1,
+            "hi": 7
+          },
+          {
+            "op": "query",
+            "base": 2,
+            "lo": 1,
+            "hi": 7,
+            "k": 3,
+            "gap": 0
+          },
+          {
+            "op": "set",
+            "base": 0,
+            "lo": 5,
+            "hi": 8,
+            "value": -5
+          },
+          {
+            "op": "query",
+            "base": 3,
+            "lo": 5,
+            "hi": 8,
+            "k": 1,
+            "gap": 0
+          },
+          {
+            "op": "query",
+            "base": 2,
+            "lo": 0,
+            "hi": 7,
+            "k": 1,
+            "gap": 4
+          },
+          {
+            "op": "add",
+            "base": 3,
+            "lo": 3,
+            "hi": 8,
+            "value": -5
+          },
+          {
+            "op": "query",
+            "base": 4,
+            "lo": 3,
+            "hi": 8,
+            "k": 1,
+            "gap": 3
+          },
+          {
+            "op": "query",
+            "base": 0,
+            "lo": 0,
+            "hi": 7,
+            "k": 1,
+            "gap": 5
+          },
+          {
+            "op": "query",
+            "base": 0,
+            "lo": 1,
+            "hi": 8,
+            "k": 1,
+            "gap": 1
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T23.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T23.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T23.separated_peak",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "branch-ranges/1",
+        "result": [
+          {
+            "sum": -66,
+            "peak": -7
+          },
+          {
+            "sum": -1,
+            "peak": -1
+          },
+          {
+            "sum": -41,
+            "peak": -41
+          },
+          {
+            "sum": -15,
+            "peak": -10
+          },
+          {
+            "sum": -53,
+            "peak": -11
+          },
+          {
+            "sum": -64,
+            "peak": -20
+          },
+          {
+            "sum": -59,
+            "peak": -21
+          },
+          {
+            "sum": -54,
+            "peak": -9
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T23/core/97dee74d4a6770ab",
+      "family": "core",
+      "input": {
+        "values": [
+          -19,
+          -15,
+          -7,
+          -3,
+          -14,
+          -18,
+          8,
+          -8
+        ],
+        "events": [
+          {
+            "op": "query",
+            "base": 0,
+            "lo": 0,
+            "hi": 8,
+            "k": 2,
+            "gap": 4
+          },
+          {
+            "op": "add",
+            "base": 0,
+            "lo": 1,
+            "hi": 3,
+            "value": -5
+          },
+          {
+            "op": "query",
+            "base": 1,
+            "lo": 1,
+            "hi": 3,
+            "k": 1,
+            "gap": 0
+          },
+          {
+            "op": "reverse",
+            "base": 1,
+            "lo": 0,
+            "hi": 2
+          },
+          {
+            "op": "query",
+            "base": 2,
+            "lo": 0,
+            "hi": 2,
+            "k": 1,
+            "gap": 0
+          },
+          {
+            "op": "set",
+            "base": 0,
+            "lo": 6,
+            "hi": 8,
+            "value": 3
+          },
+          {
+            "op": "query",
+            "base": 3,
+            "lo": 6,
+            "hi": 8,
+            "k": 1,
+            "gap": 0
+          },
+          {
+            "op": "query",
+            "base": 2,
+            "lo": 0,
+            "hi": 7,
+            "k": 1,
+            "gap": 0
+          },
+          {
+            "op": "reverse",
+            "base": 3,
+            "lo": 4,
+            "hi": 8
+          },
+          {
+            "op": "query",
+            "base": 4,
+            "lo": 4,
+            "hi": 8,
+            "k": 1,
+            "gap": 2
+          },
+          {
+            "op": "query",
+            "base": 2,
+            "lo": 0,
+            "hi": 7,
+            "k": 1,
+            "gap": 4
+          },
+          {
+            "op": "query",
+            "base": 0,
+            "lo": 1,
+            "hi": 8,
+            "k": 1,
+            "gap": 1
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T23.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T23.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T23.separated_peak",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "branch-ranges/1",
+        "result": [
+          {
+            "sum": -76,
+            "peak": -34
+          },
+          {
+            "sum": -32,
+            "peak": -32
+          },
+          {
+            "sum": -39,
+            "peak": -39
+          },
+          {
+            "sum": 6,
+            "peak": 6
+          },
+          {
+            "sum": -78,
+            "peak": 5
+          },
+          {
+            "sum": -26,
+            "peak": -11
+          },
+          {
+            "sum": -78,
+            "peak": -11
+          },
+          {
+            "sum": -57,
+            "peak": 5
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T23/core/9c40af33422510e5",
+      "family": "core",
+      "input": {
+        "values": [
+          3,
+          -17,
+          -17,
+          -12,
+          0,
+          -8,
+          -8,
+          16
+        ],
+        "events": [
+          {
+            "op": "query",
+            "base": 0,
+            "lo": 0,
+            "hi": 8,
+            "k": 1,
+            "gap": 0
+          },
+          {
+            "op": "add",
+            "base": 0,
+            "lo": 5,
+            "hi": 7,
+            "value": 11
+          },
+          {
+            "op": "query",
+            "base": 1,
+            "lo": 5,
+            "hi": 7,
+            "k": 1,
+            "gap": 0
+          },
+          {
+            "op": "reverse",
+            "base": 1,
+            "lo": 3,
+            "hi": 8
+          },
+          {
+            "op": "query",
+            "base": 2,
+            "lo": 3,
+            "hi": 8,
+            "k": 1,
+            "gap": 2
+          },
+          {
+            "op": "set",
+            "base": 0,
+            "lo": 1,
+            "hi": 6,
+            "value": 11
+          },
+          {
+            "op": "query",
+            "base": 3,
+            "lo": 1,
+            "hi": 6,
+            "k": 1,
+            "gap": 0
+          },
+          {
+            "op": "query",
+            "base": 2,
+            "lo": 0,
+            "hi": 7,
+            "k": 1,
+            "gap": 1
+          },
+          {
+            "op": "reverse",
+            "base": 3,
+            "lo": 4,
+            "hi": 8
+          },
+          {
+            "op": "query",
+            "base": 4,
+            "lo": 4,
+            "hi": 8,
+            "k": 2,
+            "gap": 0
+          },
+          {
+            "op": "query",
+            "base": 2,
+            "lo": 0,
+            "hi": 7,
+            "k": 1,
+            "gap": 0
+          },
+          {
+            "op": "query",
+            "base": 0,
+            "lo": 1,
+            "hi": 8,
+            "k": 1,
+            "gap": 1
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T23.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T23.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T23.separated_peak",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "branch-ranges/1",
+        "result": [
+          {
+            "sum": -43,
+            "peak": 19
+          },
+          {
+            "sum": 6,
+            "peak": 6
+          },
+          {
+            "sum": 10,
+            "peak": 16
+          },
+          {
+            "sum": 55,
+            "peak": 55
+          },
+          {
+            "sum": -9,
+            "peak": 25
+          },
+          {
+            "sum": 30,
+            "peak": 30
+          },
+          {
+            "sum": -9,
+            "peak": 25
+          },
+          {
+            "sum": -46,
+            "peak": 16
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T23/core/761c9802fb93a5d3",
+      "family": "core",
+      "input": {
+        "values": [
+          11,
+          -18,
+          -4,
+          12,
+          4,
+          -16,
+          -11
+        ],
+        "events": [
+          {
+            "op": "query",
+            "base": 0,
+            "lo": 0,
+            "hi": 7,
+            "k": 1,
+            "gap": 0
+          },
+          {
+            "op": "add",
+            "base": 0,
+            "lo": 0,
+            "hi": 7,
+            "value": -5
+          },
+          {
+            "op": "query",
+            "base": 1,
+            "lo": 0,
+            "hi": 7,
+            "k": 1,
+            "gap": 0
+          },
+          {
+            "op": "reverse",
+            "base": 1,
+            "lo": 1,
+            "hi": 7
+          },
+          {
+            "op": "query",
+            "base": 2,
+            "lo": 1,
+            "hi": 7,
+            "k": 2,
+            "gap": 2
+          },
+          {
+            "op": "set",
+            "base": 0,
+            "lo": 3,
+            "hi": 6,
+            "value": -5
+          },
+          {
+            "op": "query",
+            "base": 3,
+            "lo": 3,
+            "hi": 6,
+            "k": 1,
+            "gap": 0
+          },
+          {
+            "op": "query",
+            "base": 2,
+            "lo": 0,
+            "hi": 6,
+            "k": 1,
+            "gap": 1
+          },
+          {
+            "op": "add",
+            "base": 3,
+            "lo": 0,
+            "hi": 3,
+            "value": -5
+          },
+          {
+            "op": "query",
+            "base": 4,
+            "lo": 0,
+            "hi": 3,
+            "k": 1,
+            "gap": 1
+          },
+          {
+            "op": "query",
+            "base": 3,
+            "lo": 0,
+            "hi": 6,
+            "k": 1,
+            "gap": 4
+          },
+          {
+            "op": "query",
+            "base": 0,
+            "lo": 1,
+            "hi": 7,
+            "k": 1,
+            "gap": 1
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T23.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T23.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T23.separated_peak",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "branch-ranges/1",
+        "result": [
+          {
+            "sum": -22,
+            "peak": 27
+          },
+          {
+            "sum": -57,
+            "peak": 13
+          },
+          {
+            "sum": -63,
+            "peak": -69
+          },
+          {
+            "sum": -15,
+            "peak": -10
+          },
+          {
+            "sum": -34,
+            "peak": 13
+          },
+          {
+            "sum": -26,
+            "peak": -3
+          },
+          {
+            "sum": -26,
+            "peak": 6
+          },
+          {
+            "sum": -33,
+            "peak": 5
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T23/core/0a6a126cc9b56af0",
+      "family": "core",
+      "input": {
+        "values": [
+          -14,
+          -4,
+          13,
+          12,
+          17,
+          12
+        ],
+        "events": [
+          {
+            "op": "query",
+            "base": 0,
+            "lo": 0,
+            "hi": 6,
+            "k": 1,
+            "gap": 0
+          },
+          {
+            "op": "add",
+            "base": 0,
+            "lo": 1,
+            "hi": 4,
+            "value": -5
+          },
+          {
+            "op": "query",
+            "base": 1,
+            "lo": 1,
+            "hi": 4,
+            "k": 1,
+            "gap": 0
+          },
+          {
+            "op": "reverse",
+            "base": 1,
+            "lo": 4,
+            "hi": 6
+          },
+          {
+            "op": "query",
+            "base": 2,
+            "lo": 4,
+            "hi": 6,
+            "k": 1,
+            "gap": 0
+          },
+          {
+            "op": "set",
+            "base": 0,
+            "lo": 0,
+            "hi": 3,
+            "value": -12
+          },
+          {
+            "op": "query",
+            "base": 3,
+            "lo": 0,
+            "hi": 3,
+            "k": 1,
+            "gap": 1
+          },
+          {
+            "op": "query",
+            "base": 2,
+            "lo": 0,
+            "hi": 5,
+            "k": 1,
+            "gap": 0
+          },
+          {
+            "op": "add",
+            "base": 3,
+            "lo": 1,
+            "hi": 6,
+            "value": -5
+          },
+          {
+            "op": "query",
+            "base": 4,
+            "lo": 1,
+            "hi": 6,
+            "k": 1,
+            "gap": 1
+          },
+          {
+            "op": "query",
+            "base": 0,
+            "lo": 0,
+            "hi": 5,
+            "k": 1,
+            "gap": 1
+          },
+          {
+            "op": "query",
+            "base": 0,
+            "lo": 1,
+            "hi": 6,
+            "k": 1,
+            "gap": 1
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T23.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T23.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T23.separated_peak",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "branch-ranges/1",
+        "result": [
+          {
+            "sum": 36,
+            "peak": 54
+          },
+          {
+            "sum": 6,
+            "peak": 15
+          },
+          {
+            "sum": 29,
+            "peak": 29
+          },
+          {
+            "sum": -36,
+            "peak": -24
+          },
+          {
+            "sum": 4,
+            "peak": 27
+          },
+          {
+            "sum": -8,
+            "peak": 14
+          },
+          {
+            "sum": 24,
+            "peak": 30
+          },
+          {
+            "sum": 50,
+            "peak": 42
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T23/core/d04ae753414e1828",
+      "family": "core",
+      "input": {
+        "values": [
+          -10,
+          5,
+          -19,
+          -14,
+          -17,
+          -8,
+          -17
+        ],
+        "events": [
+          {
+            "op": "query",
+            "base": 0,
+            "lo": 0,
+            "hi": 7,
+            "k": 1,
+            "gap": 0
+          },
+          {
+            "op": "add",
+            "base": 0,
+            "lo": 3,
+            "hi": 5,
+            "value": 11
+          },
+          {
+            "op": "query",
+            "base": 1,
+            "lo": 3,
+            "hi": 5,
+            "k": 1,
+            "gap": 0
+          },
+          {
+            "op": "reverse",
+            "base": 1,
+            "lo": 0,
+            "hi": 4
+          },
+          {
+            "op": "query",
+            "base": 2,
+            "lo": 0,
+            "hi": 4,
+            "k": 1,
+            "gap": 1
+          },
+          {
+            "op": "set",
+            "base": 0,
+            "lo": 0,
+            "hi": 4,
+            "value": 3
+          },
+          {
+            "op": "query",
+            "base": 3,
+            "lo": 0,
+            "hi": 4,
+            "k": 2,
+            "gap": 0
+          },
+          {
+            "op": "query",
+            "base": 2,
+            "lo": 0,
+            "hi": 6,
+            "k": 1,
+            "gap": 4
+          },
+          {
+            "op": "reverse",
+            "base": 3,
+            "lo": 5,
+            "hi": 7
+          },
+          {
+            "op": "query",
+            "base": 4,
+            "lo": 5,
+            "hi": 7,
+            "k": 1,
+            "gap": 0
+          },
+          {
+            "op": "query",
+            "base": 2,
+            "lo": 0,
+            "hi": 6,
+            "k": 1,
+            "gap": 3
+          },
+          {
+            "op": "query",
+            "base": 0,
+            "lo": 1,
+            "hi": 7,
+            "k": 1,
+            "gap": 1
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T23.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T23.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T23.separated_peak",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "branch-ranges/1",
+        "result": [
+          {
+            "sum": -80,
+            "peak": -3
+          },
+          {
+            "sum": -9,
+            "peak": -9
+          },
+          {
+            "sum": -27,
+            "peak": 2
+          },
+          {
+            "sum": 12,
+            "peak": 12
+          },
+          {
+            "sum": -41,
+            "peak": -11
+          },
+          {
+            "sum": -25,
+            "peak": -25
+          },
+          {
+            "sum": -41,
+            "peak": -9
+          },
+          {
+            "sum": -70,
+            "peak": -3
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T23/core/66a4f3e28b7659d6",
+      "family": "core",
+      "input": {
+        "values": [
+          14,
+          17,
+          -7,
+          7,
+          10,
+          -7,
+          -7
+        ],
+        "events": [
+          {
+            "op": "query",
+            "base": 0,
+            "lo": 0,
+            "hi": 7,
+            "k": 1,
+            "gap": 0
+          },
+          {
+            "op": "add",
+            "base": 0,
+            "lo": 2,
+            "hi": 6,
+            "value": 7
+          },
+          {
+            "op": "query",
+            "base": 1,
+            "lo": 2,
+            "hi": 6,
+            "k": 1,
+            "gap": 0
+          },
+          {
+            "op": "reverse",
+            "base": 1,
+            "lo": 3,
+            "hi": 6
+          },
+          {
+            "op": "query",
+            "base": 2,
+            "lo": 3,
+            "hi": 6,
+            "k": 1,
+            "gap": 0
+          },
+          {
+            "op": "set",
+            "base": 0,
+            "lo": 0,
+            "hi": 4,
+            "value": 7
+          },
+          {
+            "op": "query",
+            "base": 3,
+            "lo": 0,
+            "hi": 4,
+            "k": 1,
+            "gap": 0
+          },
+          {
+            "op": "query",
+            "base": 2,
+            "lo": 0,
+            "hi": 6,
+            "k": 1,
+            "gap": 2
+          },
+          {
+            "op": "reverse",
+            "base": 3,
+            "lo": 3,
+            "hi": 5
+          },
+          {
+            "op": "query",
+            "base": 4,
+            "lo": 3,
+            "hi": 5,
+            "k": 1,
+            "gap": 0
+          },
+          {
+            "op": "query",
+            "base": 1,
+            "lo": 0,
+            "hi": 6,
+            "k": 1,
+            "gap": 2
+          },
+          {
+            "op": "query",
+            "base": 0,
+            "lo": 1,
+            "hi": 7,
+            "k": 1,
+            "gap": 1
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T23.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T23.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T23.separated_peak",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "branch-ranges/1",
+        "result": [
+          {
+            "sum": 27,
+            "peak": 48
+          },
+          {
+            "sum": 31,
+            "peak": 31
+          },
+          {
+            "sum": 31,
+            "peak": 31
+          },
+          {
+            "sum": 28,
+            "peak": 28
+          },
+          {
+            "sum": 62,
+            "peak": 62
+          },
+          {
+            "sum": 17,
+            "peak": 17
+          },
+          {
+            "sum": 62,
+            "peak": 48
+          },
+          {
+            "sum": 13,
+            "peak": 34
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T23/core/cc34877b6b2649bf",
+      "family": "core",
+      "input": {
+        "values": [
+          16,
+          -18,
+          8,
+          18,
+          -18,
+          -2
+        ],
+        "events": [
+          {
+            "op": "query",
+            "base": 0,
+            "lo": 0,
+            "hi": 6,
+            "k": 1,
+            "gap": 0
+          },
+          {
+            "op": "add",
+            "base": 0,
+            "lo": 0,
+            "hi": 3,
+            "value": 11
+          },
+          {
+            "op": "query",
+            "base": 1,
+            "lo": 0,
+            "hi": 3,
+            "k": 1,
+            "gap": 1
+          },
+          {
+            "op": "reverse",
+            "base": 1,
+            "lo": 4,
+            "hi": 6
+          },
+          {
+            "op": "query",
+            "base": 2,
+            "lo": 4,
+            "hi": 6,
+            "k": 1,
+            "gap": 0
+          },
+          {
+            "op": "set",
+            "base": 0,
+            "lo": 4,
+            "hi": 6,
+            "value": -12
+          },
+          {
+            "op": "query",
+            "base": 3,
+            "lo": 4,
+            "hi": 6,
+            "k": 1,
+            "gap": 0
+          },
+          {
+            "op": "query",
+            "base": 2,
+            "lo": 0,
+            "hi": 5,
+            "k": 1,
+            "gap": 1
+          },
+          {
+            "op": "add",
+            "base": 3,
+            "lo": 2,
+            "hi": 4,
+            "value": 7
+          },
+          {
+            "op": "query",
+            "base": 4,
+            "lo": 2,
+            "hi": 4,
+            "k": 1,
+            "gap": 0
+          },
+          {
+            "op": "query",
+            "base": 2,
+            "lo": 0,
+            "hi": 5,
+            "k": 1,
+            "gap": 1
+          },
+          {
+            "op": "query",
+            "base": 0,
+            "lo": 1,
+            "hi": 6,
+            "k": 1,
+            "gap": 1
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T23.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T23.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T23.separated_peak",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "branch-ranges/1",
+        "result": [
+          {
+            "sum": 4,
+            "peak": 42
+          },
+          {
+            "sum": 39,
+            "peak": 46
+          },
+          {
+            "sum": -20,
+            "peak": -20
+          },
+          {
+            "sum": -24,
+            "peak": -24
+          },
+          {
+            "sum": 55,
+            "peak": 64
+          },
+          {
+            "sum": 40,
+            "peak": 40
+          },
+          {
+            "sum": 55,
+            "peak": 64
+          },
+          {
+            "sum": -12,
+            "peak": 24
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T23/target/5b9bf4b8fe5aa6ca",
+      "family": "target",
+      "input": {
+        "values": [
+          12,
+          -10,
+          -13,
+          -10,
+          -10,
+          14
+        ],
+        "events": [
+          {
+            "op": "query",
+            "base": 0,
+            "lo": 0,
+            "hi": 6,
+            "k": 1,
+            "gap": 1
+          },
+          {
+            "op": "add",
+            "base": 0,
+            "lo": 4,
+            "hi": 6,
+            "value": 11
+          },
+          {
+            "op": "query",
+            "base": 1,
+            "lo": 4,
+            "hi": 6,
+            "k": 1,
+            "gap": 0
+          },
+          {
+            "op": "reverse",
+            "base": 1,
+            "lo": 4,
+            "hi": 6
+          },
+          {
+            "op": "query",
+            "base": 2,
+            "lo": 4,
+            "hi": 6,
+            "k": 1,
+            "gap": 0
+          },
+          {
+            "op": "set",
+            "base": 0,
+            "lo": 1,
+            "hi": 6,
+            "value": -5
+          },
+          {
+            "op": "query",
+            "base": 3,
+            "lo": 1,
+            "hi": 6,
+            "k": 2,
+            "gap": 1
+          },
+          {
+            "op": "query",
+            "base": 2,
+            "lo": 0,
+            "hi": 5,
+            "k": 1,
+            "gap": 1
+          },
+          {
+            "op": "add",
+            "base": 3,
+            "lo": 3,
+            "hi": 6,
+            "value": 7
+          },
+          {
+            "op": "query",
+            "base": 4,
+            "lo": 3,
+            "hi": 6,
+            "k": 1,
+            "gap": 1
+          },
+          {
+            "op": "query",
+            "base": 0,
+            "lo": 0,
+            "hi": 5,
+            "k": 1,
+            "gap": 1
+          },
+          {
+            "op": "query",
+            "base": 0,
+            "lo": 1,
+            "hi": 6,
+            "k": 1,
+            "gap": 1
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T23.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T23.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T23.separated_peak",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "branch-ranges/1",
+        "result": [
+          {
+            "sum": -17,
+            "peak": 26
+          },
+          {
+            "sum": 26,
+            "peak": 26
+          },
+          {
+            "sum": 26,
+            "peak": 26
+          },
+          {
+            "sum": -25,
+            "peak": -20
+          },
+          {
+            "sum": 4,
+            "peak": 37
+          },
+          {
+            "sum": 6,
+            "peak": 4
+          },
+          {
+            "sum": -31,
+            "peak": 2
+          },
+          {
+            "sum": -29,
+            "peak": 4
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T23/target/d0dbb2a4a63c9e25",
+      "family": "target",
+      "input": {
+        "values": [
+          -19,
+          -4,
+          -12,
+          -5,
+          3,
+          13,
+          11
+        ],
+        "events": [
+          {
+            "op": "query",
+            "base": 0,
+            "lo": 0,
+            "hi": 7,
+            "k": 1,
+            "gap": 1
+          },
+          {
+            "op": "add",
+            "base": 0,
+            "lo": 2,
+            "hi": 7,
+            "value": -5
+          },
+          {
+            "op": "query",
+            "base": 1,
+            "lo": 2,
+            "hi": 7,
+            "k": 2,
+            "gap": 1
+          },
+          {
+            "op": "reverse",
+            "base": 1,
+            "lo": 4,
+            "hi": 6
+          },
+          {
+            "op": "query",
+            "base": 2,
+            "lo": 4,
+            "hi": 6,
+            "k": 1,
+            "gap": 0
+          },
+          {
+            "op": "set",
+            "base": 0,
+            "lo": 2,
+            "hi": 5,
+            "value": 11
+          },
+          {
+            "op": "query",
+            "base": 3,
+            "lo": 2,
+            "hi": 5,
+            "k": 1,
+            "gap": 0
+          },
+          {
+            "op": "query",
+            "base": 2,
+            "lo": 0,
+            "hi": 6,
+            "k": 1,
+            "gap": 3
+          },
+          {
+            "op": "set",
+            "base": 3,
+            "lo": 0,
+            "hi": 2,
+            "value": -5
+          },
+          {
+            "op": "query",
+            "base": 4,
+            "lo": 0,
+            "hi": 2,
+            "k": 1,
+            "gap": 0
+          },
+          {
+            "op": "query",
+            "base": 2,
+            "lo": 0,
+            "hi": 6,
+            "k": 1,
+            "gap": 2
+          },
+          {
+            "op": "query",
+            "base": 0,
+            "lo": 1,
+            "hi": 7,
+            "k": 1,
+            "gap": 1
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T23.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T23.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T23.separated_peak",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "branch-ranges/1",
+        "result": [
+          {
+            "sum": -13,
+            "peak": 23
+          },
+          {
+            "sum": -15,
+            "peak": -13
+          },
+          {
+            "sum": 6,
+            "peak": 6
+          },
+          {
+            "sum": 33,
+            "peak": 33
+          },
+          {
+            "sum": -44,
+            "peak": -6
+          },
+          {
+            "sum": -10,
+            "peak": -10
+          },
+          {
+            "sum": -44,
+            "peak": 4
+          },
+          {
+            "sum": 6,
+            "peak": 23
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T23/target/2de045adfad45949",
+      "family": "target",
+      "input": {
+        "values": [
+          -2,
+          -19,
+          -14,
+          -6,
+          -6,
+          18,
+          5
+        ],
+        "events": [
+          {
+            "op": "query",
+            "base": 0,
+            "lo": 0,
+            "hi": 7,
+            "k": 1,
+            "gap": 1
+          },
+          {
+            "op": "add",
+            "base": 0,
+            "lo": 2,
+            "hi": 7,
+            "value": 7
+          },
+          {
+            "op": "query",
+            "base": 1,
+            "lo": 2,
+            "hi": 7,
+            "k": 1,
+            "gap": 3
+          },
+          {
+            "op": "reverse",
+            "base": 1,
+            "lo": 4,
+            "hi": 7
+          },
+          {
+            "op": "query",
+            "base": 2,
+            "lo": 4,
+            "hi": 7,
+            "k": 1,
+            "gap": 1
+          },
+          {
+            "op": "set",
+            "base": 0,
+            "lo": 2,
+            "hi": 4,
+            "value": 11
+          },
+          {
+            "op": "query",
+            "base": 3,
+            "lo": 2,
+            "hi": 4,
+            "k": 1,
+            "gap": 0
+          },
+          {
+            "op": "query",
+            "base": 2,
+            "lo": 0,
+            "hi": 6,
+            "k": 1,
+            "gap": 1
+          },
+          {
+            "op": "set",
+            "base": 3,
+            "lo": 2,
+            "hi": 5,
+            "value": -5
+          },
+          {
+            "op": "query",
+            "base": 4,
+            "lo": 2,
+            "hi": 5,
+            "k": 1,
+            "gap": 0
+          },
+          {
+            "op": "query",
+            "base": 2,
+            "lo": 0,
+            "hi": 6,
+            "k": 1,
+            "gap": 2
+          },
+          {
+            "op": "query",
+            "base": 0,
+            "lo": 1,
+            "hi": 7,
+            "k": 1,
+            "gap": 1
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T23.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T23.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T23.separated_peak",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "branch-ranges/1",
+        "result": [
+          {
+            "sum": -24,
+            "peak": 21
+          },
+          {
+            "sum": 32,
+            "peak": 5
+          },
+          {
+            "sum": 38,
+            "peak": 13
+          },
+          {
+            "sum": 22,
+            "peak": 22
+          },
+          {
+            "sum": 10,
+            "peak": 36
+          },
+          {
+            "sum": -15,
+            "peak": -10
+          },
+          {
+            "sum": 10,
+            "peak": 36
+          },
+          {
+            "sum": -22,
+            "peak": 17
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T23/target/6793a042d3484bc1",
+      "family": "target",
+      "input": {
+        "values": [
+          19,
+          -8,
+          12,
+          -8,
+          2,
+          6,
+          -12,
+          -13
+        ],
+        "events": [
+          {
+            "op": "query",
+            "base": 0,
+            "lo": 0,
+            "hi": 8,
+            "k": 1,
+            "gap": 1
+          },
+          {
+            "op": "add",
+            "base": 0,
+            "lo": 1,
+            "hi": 3,
+            "value": 11
+          },
+          {
+            "op": "query",
+            "base": 1,
+            "lo": 1,
+            "hi": 3,
+            "k": 1,
+            "gap": 0
+          },
+          {
+            "op": "reverse",
+            "base": 1,
+            "lo": 2,
+            "hi": 5
+          },
+          {
+            "op": "query",
+            "base": 2,
+            "lo": 2,
+            "hi": 5,
+            "k": 1,
+            "gap": 0
+          },
+          {
+            "op": "set",
+            "base": 0,
+            "lo": 3,
+            "hi": 7,
+            "value": -12
+          },
+          {
+            "op": "query",
+            "base": 3,
+            "lo": 3,
+            "hi": 7,
+            "k": 1,
+            "gap": 1
+          },
+          {
+            "op": "query",
+            "base": 2,
+            "lo": 0,
+            "hi": 7,
+            "k": 1,
+            "gap": 5
+          },
+          {
+            "op": "add",
+            "base": 3,
+            "lo": 6,
+            "hi": 8,
+            "value": -5
+          },
+          {
+            "op": "query",
+            "base": 4,
+            "lo": 6,
+            "hi": 8,
+            "k": 1,
+            "gap": 0
+          },
+          {
+            "op": "query",
+            "base": 1,
+            "lo": 0,
+            "hi": 7,
+            "k": 1,
+            "gap": 3
+          },
+          {
+            "op": "query",
+            "base": 0,
+            "lo": 1,
+            "hi": 8,
+            "k": 1,
+            "gap": 1
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T23.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T23.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T23.separated_peak",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "branch-ranges/1",
+        "result": [
+          {
+            "sum": -2,
+            "peak": 31
+          },
+          {
+            "sum": 26,
+            "peak": 26
+          },
+          {
+            "sum": 17,
+            "peak": 25
+          },
+          {
+            "sum": -48,
+            "peak": -24
+          },
+          {
+            "sum": 33,
+            "peak": 7
+          },
+          {
+            "sum": -35,
+            "peak": -35
+          },
+          {
+            "sum": 33,
+            "peak": 33
+          },
+          {
+            "sum": -21,
+            "peak": 20
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T23/target/92890f6f7f939b00",
+      "family": "target",
+      "input": {
+        "values": [
+          3,
+          16,
+          0,
+          8,
+          1,
+          -17,
+          19,
+          -4
+        ],
+        "events": [
+          {
+            "op": "query",
+            "base": 0,
+            "lo": 0,
+            "hi": 8,
+            "k": 1,
+            "gap": 1
+          },
+          {
+            "op": "add",
+            "base": 0,
+            "lo": 3,
+            "hi": 7,
+            "value": 11
+          },
+          {
+            "op": "query",
+            "base": 1,
+            "lo": 3,
+            "hi": 7,
+            "k": 2,
+            "gap": 0
+          },
+          {
+            "op": "reverse",
+            "base": 1,
+            "lo": 3,
+            "hi": 5
+          },
+          {
+            "op": "query",
+            "base": 2,
+            "lo": 3,
+            "hi": 5,
+            "k": 1,
+            "gap": 0
+          },
+          {
+            "op": "set",
+            "base": 0,
+            "lo": 0,
+            "hi": 4,
+            "value": 11
+          },
+          {
+            "op": "query",
+            "base": 3,
+            "lo": 0,
+            "hi": 4,
+            "k": 1,
+            "gap": 0
+          },
+          {
+            "op": "query",
+            "base": 2,
+            "lo": 0,
+            "hi": 7,
+            "k": 1,
+            "gap": 0
+          },
+          {
+            "op": "reverse",
+            "base": 3,
+            "lo": 4,
+            "hi": 7
+          },
+          {
+            "op": "query",
+            "base": 4,
+            "lo": 4,
+            "hi": 7,
+            "k": 1,
+            "gap": 0
+          },
+          {
+            "op": "query",
+            "base": 3,
+            "lo": 0,
+            "hi": 7,
+            "k": 1,
+            "gap": 0
+          },
+          {
+            "op": "query",
+            "base": 0,
+            "lo": 1,
+            "hi": 8,
+            "k": 1,
+            "gap": 1
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T23.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T23.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T23.separated_peak",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "branch-ranges/1",
+        "result": [
+          {
+            "sum": 26,
+            "peak": 47
+          },
+          {
+            "sum": 55,
+            "peak": 55
+          },
+          {
+            "sum": 31,
+            "peak": 31
+          },
+          {
+            "sum": 44,
+            "peak": 44
+          },
+          {
+            "sum": 74,
+            "peak": 80
+          },
+          {
+            "sum": 3,
+            "peak": 20
+          },
+          {
+            "sum": 47,
+            "peak": 64
+          },
+          {
+            "sum": 23,
+            "peak": 44
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T23/target/edb2fd021760d9e5",
+      "family": "target",
+      "input": {
+        "values": [
+          17,
+          -17,
+          9,
+          9,
+          -17,
+          -12,
+          19,
+          -8
+        ],
+        "events": [
+          {
+            "op": "query",
+            "base": 0,
+            "lo": 0,
+            "hi": 8,
+            "k": 1,
+            "gap": 1
+          },
+          {
+            "op": "add",
+            "base": 0,
+            "lo": 3,
+            "hi": 6,
+            "value": 11
+          },
+          {
+            "op": "query",
+            "base": 1,
+            "lo": 3,
+            "hi": 6,
+            "k": 1,
+            "gap": 1
+          },
+          {
+            "op": "reverse",
+            "base": 1,
+            "lo": 0,
+            "hi": 2
+          },
+          {
+            "op": "query",
+            "base": 2,
+            "lo": 0,
+            "hi": 2,
+            "k": 1,
+            "gap": 0
+          },
+          {
+            "op": "set",
+            "base": 0,
+            "lo": 2,
+            "hi": 6,
+            "value": 11
+          },
+          {
+            "op": "query",
+            "base": 3,
+            "lo": 2,
+            "hi": 6,
+            "k": 1,
+            "gap": 2
+          },
+          {
+            "op": "query",
+            "base": 2,
+            "lo": 0,
+            "hi": 7,
+            "k": 1,
+            "gap": 3
+          },
+          {
+            "op": "set",
+            "base": 3,
+            "lo": 2,
+            "hi": 4,
+            "value": 3
+          },
+          {
+            "op": "query",
+            "base": 4,
+            "lo": 2,
+            "hi": 4,
+            "k": 1,
+            "gap": 0
+          },
+          {
+            "op": "query",
+            "base": 3,
+            "lo": 0,
+            "hi": 7,
+            "k": 1,
+            "gap": 3
+          },
+          {
+            "op": "query",
+            "base": 0,
+            "lo": 1,
+            "hi": 8,
+            "k": 1,
+            "gap": 1
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T23.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T23.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T23.separated_peak",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "branch-ranges/1",
+        "result": [
+          {
+            "sum": 0,
+            "peak": 37
+          },
+          {
+            "sum": 13,
+            "peak": 19
+          },
+          {
+            "sum": 0,
+            "peak": 0
+          },
+          {
+            "sum": 44,
+            "peak": 22
+          },
+          {
+            "sum": 41,
+            "peak": 45
+          },
+          {
+            "sum": 6,
+            "peak": 6
+          },
+          {
+            "sum": 63,
+            "peak": 58
+          },
+          {
+            "sum": -17,
+            "peak": 37
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T23/target/02520c3c1441b27c",
+      "family": "target",
+      "input": {
+        "values": [
+          -19,
+          -3,
+          -1,
+          16,
+          -15,
+          -6
+        ],
+        "events": [
+          {
+            "op": "query",
+            "base": 0,
+            "lo": 0,
+            "hi": 6,
+            "k": 1,
+            "gap": 1
+          },
+          {
+            "op": "add",
+            "base": 0,
+            "lo": 0,
+            "hi": 6,
+            "value": -12
+          },
+          {
+            "op": "query",
+            "base": 1,
+            "lo": 0,
+            "hi": 6,
+            "k": 1,
+            "gap": 0
+          },
+          {
+            "op": "reverse",
+            "base": 1,
+            "lo": 0,
+            "hi": 3
+          },
+          {
+            "op": "query",
+            "base": 2,
+            "lo": 0,
+            "hi": 3,
+            "k": 1,
+            "gap": 0
+          },
+          {
+            "op": "set",
+            "base": 0,
+            "lo": 3,
+            "hi": 6,
+            "value": -12
+          },
+          {
+            "op": "query",
+            "base": 3,
+            "lo": 3,
+            "hi": 6,
+            "k": 1,
+            "gap": 0
+          },
+          {
+            "op": "query",
+            "base": 2,
+            "lo": 0,
+            "hi": 5,
+            "k": 1,
+            "gap": 1
+          },
+          {
+            "op": "reverse",
+            "base": 3,
+            "lo": 4,
+            "hi": 6
+          },
+          {
+            "op": "query",
+            "base": 4,
+            "lo": 4,
+            "hi": 6,
+            "k": 1,
+            "gap": 0
+          },
+          {
+            "op": "query",
+            "base": 0,
+            "lo": 0,
+            "hi": 5,
+            "k": 1,
+            "gap": 3
+          },
+          {
+            "op": "query",
+            "base": 0,
+            "lo": 1,
+            "hi": 6,
+            "k": 1,
+            "gap": 1
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T23.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T23.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T23.separated_peak",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "branch-ranges/1",
+        "result": [
+          {
+            "sum": -28,
+            "peak": 13
+          },
+          {
+            "sum": -100,
+            "peak": -9
+          },
+          {
+            "sum": -59,
+            "peak": -28
+          },
+          {
+            "sum": -36,
+            "peak": -24
+          },
+          {
+            "sum": -82,
+            "peak": -9
+          },
+          {
+            "sum": -24,
+            "peak": -24
+          },
+          {
+            "sum": -22,
+            "peak": -34
+          },
+          {
+            "sum": -9,
+            "peak": 13
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T23/target/93a8680b40587c44",
+      "family": "target",
+      "input": {
+        "values": [
+          -15,
+          -19,
+          -13,
+          8,
+          6,
+          19,
+          5,
+          -11
+        ],
+        "events": [
+          {
+            "op": "query",
+            "base": 0,
+            "lo": 0,
+            "hi": 8,
+            "k": 1,
+            "gap": 1
+          },
+          {
+            "op": "add",
+            "base": 0,
+            "lo": 2,
+            "hi": 4,
+            "value": 3
+          },
+          {
+            "op": "query",
+            "base": 1,
+            "lo": 2,
+            "hi": 4,
+            "k": 1,
+            "gap": 0
+          },
+          {
+            "op": "reverse",
+            "base": 1,
+            "lo": 3,
+            "hi": 5
+          },
+          {
+            "op": "query",
+            "base": 2,
+            "lo": 3,
+            "hi": 5,
+            "k": 1,
+            "gap": 0
+          },
+          {
+            "op": "set",
+            "base": 0,
+            "lo": 5,
+            "hi": 7,
+            "value": 11
+          },
+          {
+            "op": "query",
+            "base": 3,
+            "lo": 5,
+            "hi": 7,
+            "k": 1,
+            "gap": 0
+          },
+          {
+            "op": "query",
+            "base": 2,
+            "lo": 0,
+            "hi": 7,
+            "k": 1,
+            "gap": 4
+          },
+          {
+            "op": "add",
+            "base": 3,
+            "lo": 0,
+            "hi": 8,
+            "value": 11
+          },
+          {
+            "op": "query",
+            "base": 4,
+            "lo": 0,
+            "hi": 8,
+            "k": 4,
+            "gap": 0
+          },
+          {
+            "op": "query",
+            "base": 0,
+            "lo": 0,
+            "hi": 7,
+            "k": 1,
+            "gap": 3
+          },
+          {
+            "op": "query",
+            "base": 0,
+            "lo": 1,
+            "hi": 8,
+            "k": 1,
+            "gap": 1
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T23.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T23.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T23.separated_peak",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "branch-ranges/1",
+        "result": [
+          {
+            "sum": -20,
+            "peak": 32
+          },
+          {
+            "sum": 1,
+            "peak": 1
+          },
+          {
+            "sum": 17,
+            "peak": 17
+          },
+          {
+            "sum": 22,
+            "peak": 22
+          },
+          {
+            "sum": -3,
+            "peak": 9
+          },
+          {
+            "sum": 66,
+            "peak": 66
+          },
+          {
+            "sum": -9,
+            "peak": 15
+          },
+          {
+            "sum": -5,
+            "peak": 32
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T23/target/9c79083cb4e6c616",
+      "family": "target",
+      "input": {
+        "values": [
+          -7,
+          5,
+          7,
+          3,
+          10,
+          -11,
+          -10
+        ],
+        "events": [
+          {
+            "op": "query",
+            "base": 0,
+            "lo": 0,
+            "hi": 7,
+            "k": 1,
+            "gap": 1
+          },
+          {
+            "op": "add",
+            "base": 0,
+            "lo": 0,
+            "hi": 6,
+            "value": -12
+          },
+          {
+            "op": "query",
+            "base": 1,
+            "lo": 0,
+            "hi": 6,
+            "k": 2,
+            "gap": 0
+          },
+          {
+            "op": "reverse",
+            "base": 1,
+            "lo": 3,
+            "hi": 6
+          },
+          {
+            "op": "query",
+            "base": 2,
+            "lo": 3,
+            "hi": 6,
+            "k": 1,
+            "gap": 1
+          },
+          {
+            "op": "set",
+            "base": 0,
+            "lo": 4,
+            "hi": 6,
+            "value": 3
+          },
+          {
+            "op": "query",
+            "base": 3,
+            "lo": 4,
+            "hi": 6,
+            "k": 1,
+            "gap": 0
+          },
+          {
+            "op": "query",
+            "base": 2,
+            "lo": 0,
+            "hi": 6,
+            "k": 1,
+            "gap": 3
+          },
+          {
+            "op": "reverse",
+            "base": 3,
+            "lo": 5,
+            "hi": 7
+          },
+          {
+            "op": "query",
+            "base": 4,
+            "lo": 5,
+            "hi": 7,
+            "k": 1,
+            "gap": 0
+          },
+          {
+            "op": "query",
+            "base": 0,
+            "lo": 0,
+            "hi": 6,
+            "k": 1,
+            "gap": 0
+          },
+          {
+            "op": "query",
+            "base": 0,
+            "lo": 1,
+            "hi": 7,
+            "k": 1,
+            "gap": 1
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T23.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T23.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T23.separated_peak",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "branch-ranges/1",
+        "result": [
+          {
+            "sum": -3,
+            "peak": 22
+          },
+          {
+            "sum": -65,
+            "peak": -23
+          },
+          {
+            "sum": -34,
+            "peak": -32
+          },
+          {
+            "sum": 6,
+            "peak": 6
+          },
+          {
+            "sum": -65,
+            "peak": -16
+          },
+          {
+            "sum": -7,
+            "peak": -7
+          },
+          {
+            "sum": 7,
+            "peak": 25
+          },
+          {
+            "sum": 4,
+            "peak": 22
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T23/target/cb5d96e93b562657",
+      "family": "target",
+      "input": {
+        "values": [
+          2,
+          -2,
+          -2,
+          -13,
+          -3,
+          -14
+        ],
+        "events": [
+          {
+            "op": "query",
+            "base": 0,
+            "lo": 0,
+            "hi": 6,
+            "k": 1,
+            "gap": 1
+          },
+          {
+            "op": "add",
+            "base": 0,
+            "lo": 4,
+            "hi": 6,
+            "value": -12
+          },
+          {
+            "op": "query",
+            "base": 1,
+            "lo": 4,
+            "hi": 6,
+            "k": 1,
+            "gap": 0
+          },
+          {
+            "op": "reverse",
+            "base": 1,
+            "lo": 3,
+            "hi": 6
+          },
+          {
+            "op": "query",
+            "base": 2,
+            "lo": 3,
+            "hi": 6,
+            "k": 1,
+            "gap": 0
+          },
+          {
+            "op": "set",
+            "base": 0,
+            "lo": 4,
+            "hi": 6,
+            "value": 3
+          },
+          {
+            "op": "query",
+            "base": 3,
+            "lo": 4,
+            "hi": 6,
+            "k": 1,
+            "gap": 0
+          },
+          {
+            "op": "query",
+            "base": 2,
+            "lo": 0,
+            "hi": 5,
+            "k": 1,
+            "gap": 3
+          },
+          {
+            "op": "add",
+            "base": 3,
+            "lo": 1,
+            "hi": 4,
+            "value": 7
+          },
+          {
+            "op": "query",
+            "base": 4,
+            "lo": 1,
+            "hi": 4,
+            "k": 1,
+            "gap": 0
+          },
+          {
+            "op": "query",
+            "base": 1,
+            "lo": 0,
+            "hi": 5,
+            "k": 1,
+            "gap": 3
+          },
+          {
+            "op": "query",
+            "base": 0,
+            "lo": 1,
+            "hi": 6,
+            "k": 1,
+            "gap": 1
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T23.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T23.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T23.separated_peak",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "branch-ranges/1",
+        "result": [
+          {
+            "sum": -32,
+            "peak": 0
+          },
+          {
+            "sum": -41,
+            "peak": -41
+          },
+          {
+            "sum": -54,
+            "peak": -28
+          },
+          {
+            "sum": 6,
+            "peak": 6
+          },
+          {
+            "sum": -43,
+            "peak": -13
+          },
+          {
+            "sum": 4,
+            "peak": 10
+          },
+          {
+            "sum": -30,
+            "peak": -13
+          },
+          {
+            "sum": -34,
+            "peak": -5
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T23/target/a4fffbbbb8ba5b32",
+      "family": "target",
+      "input": {
+        "values": [
+          -19,
+          -6,
+          -17,
+          4,
+          6,
+          -6,
+          -4
+        ],
+        "events": [
+          {
+            "op": "query",
+            "base": 0,
+            "lo": 0,
+            "hi": 7,
+            "k": 1,
+            "gap": 1
+          },
+          {
+            "op": "add",
+            "base": 0,
+            "lo": 2,
+            "hi": 4,
+            "value": 3
+          },
+          {
+            "op": "query",
+            "base": 1,
+            "lo": 2,
+            "hi": 4,
+            "k": 1,
+            "gap": 0
+          },
+          {
+            "op": "reverse",
+            "base": 1,
+            "lo": 2,
+            "hi": 4
+          },
+          {
+            "op": "query",
+            "base": 2,
+            "lo": 2,
+            "hi": 4,
+            "k": 1,
+            "gap": 0
+          },
+          {
+            "op": "set",
+            "base": 0,
+            "lo": 3,
+            "hi": 6,
+            "value": 11
+          },
+          {
+            "op": "query",
+            "base": 3,
+            "lo": 3,
+            "hi": 6,
+            "k": 1,
+            "gap": 1
+          },
+          {
+            "op": "query",
+            "base": 2,
+            "lo": 0,
+            "hi": 6,
+            "k": 1,
+            "gap": 4
+          },
+          {
+            "op": "set",
+            "base": 3,
+            "lo": 1,
+            "hi": 6,
+            "value": 3
+          },
+          {
+            "op": "query",
+            "base": 4,
+            "lo": 1,
+            "hi": 6,
+            "k": 2,
+            "gap": 1
+          },
+          {
+            "op": "query",
+            "base": 2,
+            "lo": 0,
+            "hi": 6,
+            "k": 1,
+            "gap": 2
+          },
+          {
+            "op": "query",
+            "base": 0,
+            "lo": 1,
+            "hi": 7,
+            "k": 1,
+            "gap": 1
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T23.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T23.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T23.separated_peak",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "branch-ranges/1",
+        "result": [
+          {
+            "sum": -42,
+            "peak": 6
+          },
+          {
+            "sum": -7,
+            "peak": -7
+          },
+          {
+            "sum": -7,
+            "peak": -7
+          },
+          {
+            "sum": 33,
+            "peak": 22
+          },
+          {
+            "sum": -32,
+            "peak": -25
+          },
+          {
+            "sum": 15,
+            "peak": 12
+          },
+          {
+            "sum": -32,
+            "peak": 1
+          },
+          {
+            "sum": -23,
+            "peak": 6
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T23/target/86b61c6918b868eb",
+      "family": "target",
+      "input": {
+        "values": [
+          -10,
+          19,
+          0,
+          -4,
+          -6,
+          -15,
+          6,
+          19
+        ],
+        "events": [
+          {
+            "op": "query",
+            "base": 0,
+            "lo": 0,
+            "hi": 8,
+            "k": 1,
+            "gap": 1
+          },
+          {
+            "op": "add",
+            "base": 0,
+            "lo": 2,
+            "hi": 8,
+            "value": 3
+          },
+          {
+            "op": "query",
+            "base": 1,
+            "lo": 2,
+            "hi": 8,
+            "k": 1,
+            "gap": 1
+          },
+          {
+            "op": "reverse",
+            "base": 1,
+            "lo": 1,
+            "hi": 4
+          },
+          {
+            "op": "query",
+            "base": 2,
+            "lo": 1,
+            "hi": 4,
+            "k": 1,
+            "gap": 0
+          },
+          {
+            "op": "set",
+            "base": 0,
+            "lo": 6,
+            "hi": 8,
+            "value": 7
+          },
+          {
+            "op": "query",
+            "base": 3,
+            "lo": 6,
+            "hi": 8,
+            "k": 1,
+            "gap": 0
+          },
+          {
+            "op": "query",
+            "base": 2,
+            "lo": 0,
+            "hi": 7,
+            "k": 1,
+            "gap": 1
+          },
+          {
+            "op": "reverse",
+            "base": 3,
+            "lo": 3,
+            "hi": 5
+          },
+          {
+            "op": "query",
+            "base": 4,
+            "lo": 3,
+            "hi": 5,
+            "k": 1,
+            "gap": 0
+          },
+          {
+            "op": "query",
+            "base": 3,
+            "lo": 0,
+            "hi": 7,
+            "k": 1,
+            "gap": 2
+          },
+          {
+            "op": "query",
+            "base": 0,
+            "lo": 1,
+            "hi": 8,
+            "k": 1,
+            "gap": 1
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T23.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T23.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T23.separated_peak",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "branch-ranges/1",
+        "result": [
+          {
+            "sum": 9,
+            "peak": 44
+          },
+          {
+            "sum": 18,
+            "peak": 34
+          },
+          {
+            "sum": 21,
+            "peak": 22
+          },
+          {
+            "sum": 14,
+            "peak": 14
+          },
+          {
+            "sum": 5,
+            "peak": 31
+          },
+          {
+            "sum": -10,
+            "peak": -10
+          },
+          {
+            "sum": -9,
+            "peak": 26
+          },
+          {
+            "sum": 19,
+            "peak": 44
+          }
+        ]
+      }
+    }
+  ]
+}

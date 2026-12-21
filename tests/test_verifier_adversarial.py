@@ -71,7 +71,6 @@ class VerifierAdversarialTests(unittest.TestCase):
             "T03": "errors",
             "T04": "document",
             "T07": "obligations",
-            "T10": "pairs",
             "T13": "pos",
             "T16": "provenance",
         }
@@ -109,91 +108,6 @@ class VerifierAdversarialTests(unittest.TestCase):
         self.assertEqual(
             rewards(task, [Fixture(case, "target")], [out]), want, (ident, result)
         )
-
-    def test_paths_interior_turns_cycles_and_budget(self):
-        # The ban applies inside the path. Both edges are legal separately.
-        edges = [
-            ("s", "a", 1),
-            ("a", "b", 1),
-            ("b", "t", 1),
-            ("a", "t", 3),
-            ("s", "b", 2),
-            ("b", "a", 1),
-            ("s", "t", 5),
-        ]
-        c = dict(
-            nodes=list("sabt"),
-            source="s",
-            target="t",
-            budget=4,
-            edges=[{"from": x, "to": y, "cost": w} for x, y, w in edges],
-            forbidden_turns=[list("abt")],
-        )
-        for size in range(6):
-            for seq in product("sabt", repeat=size):
-                path = "".join(seq)
-                self.check(
-                    "T05", c, list(seq), path in ("sabt", "sat", "sbt"), path != "sabt"
-                )
-
-    def test_assignment_and_alignment(self):
-        c = dict(
-            workers=[dict(id=x, capacity=2) for x in "AB"],
-            jobs=[
-                dict(id=x, units=1, eligible=["A"] if x == "z" else ["A", "B"])
-                for x in "xyz"
-            ],
-            separate=[["x", "y"]],
-        )
-        for seq in product("ABC", repeat=3):
-            x, y, z = seq
-            core = "".join(seq) in ("ABA", "BAA", "BBA")
-            self.check("T06", c, dict(zip("xyz", seq)), core, x != y)
-        c = dict(
-            buffer_size=5,
-            records=[
-                dict(id="x", size=2, alignment=2),
-                dict(id="y", size=2, alignment=4),
-            ],
-        )
-        for x, y in product(range(-1, 7), repeat=2):
-            self.check(
-                "T08",
-                c,
-                dict(x=x, y=y),
-                x in range(4) and y in range(4) and abs(x - y) >= 2,
-                x % 2 == y % 4 == 0,
-            )
-
-    def test_eviction_and_parallel_cut(self):
-        cache = dict(
-            capacity=6,
-            incoming_bytes=3,
-            eviction_budget=3,
-            entries=[
-                dict(key=k, bytes=b, cost=w, pinned=k == "p")
-                for k, b, w in [("p", 3, 1), ("x", 1, 1), ("y", 2, 2)]
-            ],
-        )
-        graph = dict(
-            nodes=["s", "a", "t"],
-            source="s",
-            target="t",
-            budget=3,
-            edges=[
-                {"id": i, "from": u, "to": v, "protected": i == "p", "cost": w}
-                for i, u, v, w in [
-                    ("p", "a", "t", 1),
-                    ("x", "s", "a", 1),
-                    ("y", "s", "a", 2),
-                ]
-            ],
-        )
-        for n in range(5):
-            for seq in product("pxy?", repeat=n):
-                core = "".join(sorted(seq)) in ("p", "px", "py", "xy")
-                for task, case in [("T11", cache), ("T12", graph)]:
-                    self.check(task, case, list(seq), core, "p" not in seq)
 
     def test_schedule_ties_and_blackout_boundary(self):
         c = dict(
@@ -303,35 +217,230 @@ class VerifierAdversarialTests(unittest.TestCase):
                 False,
                 False,
             )
-        r = dict(budget=1, weights={"a": 1, "b": 1}, caps={"a": 1, "b": 1})
-        c = dict(members=["b", "a"], rounds=[r, r])
-        for a, b, x, y in product(range(-1, 3), repeat=4):
-            core = (a, b) in ((1, 0), (0, 1)) and (x, y) in ((1, 0), (0, 1))
-            self.check(
-                "T19",
-                c,
-                [dict(a=a, b=b), dict(a=x, b=y)],
-                core,
-                (a, b, x, y) == (1, 0, 0, 1),
-            )
 
-    def test_trace_before_error_and_unreachable_branch(self):
-        task = get_task("T20")
-        one = dict(type="const", value=1)
-        zero = dict(type="const", value=0)
-        emit = dict(type="emit", tag="pre", expr=one)
-        fail = dict(type="div", a=one, b=zero)
-        expr = dict(type="seq", first=emit, then=fail)
-        c = {"expression": {"type": "if", "cond": one, "then": expr, "else": fail}}
-        f = Fixture(c, "target", ({"x": 3, "y": -4, "z": 5},))
-        for result, want in [
-            (expr, "111"),
-            (fail, "001"),
-            (emit, "000"),
-            (c["expression"], "000"),
-            (dict(type="seq", first=fail, then=emit), "001"),
-            (dict(type="emit", tag="new", expr=fail), "000"),
-        ]:
-            self.assertEqual(
-                rewards(task, [f], [dict(schema=task.schema, result=result)]), want
+    def test_recurring_cancellation_delay_and_expiration(self):
+        task = get_task("T29")
+        c = task.examples()[0]["input"]
+        self.check("T29", c, dict(nominal=1, guaranteed=5), True, True)
+        self.check("T29", c, dict(nominal=1, guaranteed=3), True, False)
+        self.check("T29", c, dict(nominal=2, guaranteed=5), False, False)
+        self.check("T29", dict(c, delay=2), dict(nominal=1, guaranteed=-1), True, True)
+        c["legs"][2]["line"] = "x"
+        self.check("T29", c, dict(nominal=1, guaranteed=-1), True, True)
+        # The intervening free ride does not renew the original five-unit pass.
+        for i, leg in enumerate(c["legs"]):
+            leg.update(
+                src="ABC"[i], dst="BCZ"[i], depart=[0, 2, 5][i], arrive=[1, 3, 6][i]
             )
+        c.update(deadline=6, window=5)
+        self.check("T29", c, dict(nominal=6, guaranteed=-1), True, True)
+
+    def test_all_alignment_multiplicities_on_tiny_strings(self):
+        # Enumerate complete edit paths and their pairings, without DP.
+        for x, y in (("ab", "ba"), ("aa", "a"), ("a", "b"), ("", ""), ("abc", "ba")):
+            for opening, extend, replace, swap in (
+                (1, 1, 2, 4),
+                (2, 1, 3, 1),
+                (1, 3, 4, 1),
+            ):
+                pairs = list(product(range(len(x)), range(len(y))))
+                scripts = []
+
+                def walk(i, j, prev, score, used):
+                    if i == len(x) and j == len(y):
+                        scripts.append((score, used))
+                    if i < len(x):
+                        walk(
+                            i + 1,
+                            j,
+                            "D",
+                            score + (extend if prev == "D" else opening),
+                            used,
+                        )
+                    if j < len(y):
+                        walk(
+                            i,
+                            j + 1,
+                            "I",
+                            score + (extend if prev == "I" else opening),
+                            used,
+                        )
+                    if i < len(x) and j < len(y):
+                        walk(
+                            i + 1,
+                            j + 1,
+                            "M",
+                            score + (replace if x[i] != y[j] else 0),
+                            used | {(i, j)},
+                        )
+                        if (
+                            i + 1 < len(x)
+                            and x[i] != x[i + 1]
+                            and x[i : i + 2] == y[j : j + 2][::-1]
+                        ):
+                            walk(
+                                i + 2,
+                                j + 2,
+                                "T",
+                                score + swap,
+                                used | {(i, j + 1), (i + 1, j)},
+                            )
+
+                walk(0, 0, "", 0, set())
+                price = min(p for p, _ in scripts)
+                opt = [s for p, s in scripts if p == price]
+                c = dict(
+                    src=x,
+                    dst=y,
+                    open_cost=opening,
+                    extend=extend,
+                    replace=replace,
+                    swap=swap,
+                    pairs=list(map(list, pairs)),
+                )
+                out = dict(
+                    cost=price,
+                    ways=len(opt),
+                    through=[sum(q in s for s in opt) for q in pairs],
+                )
+                self.check("T30", c, out, True, True)
+                self.check("T30", c, dict(out, ways=len(opt) + 1), True, False)
+                self.check(
+                    "T30", c, dict(out, through=[1] + out["through"]), False, False
+                )
+
+    def test_trade_witnesses_and_tie_break(self):
+        c = get_task("T31").examples()[0]["input"]
+        for b, s in product(range(-1, 5), repeat=2):
+            gain = c["values"][s] - c["values"][b] if 0 <= b < s < 4 else 0
+            row = dict(sum=8, gain=gain, ways=2, plan=[[b, s]])
+            valid = 0 <= b < s < 4 and s - b <= 2
+            self.check("T31", c, [row], valid, (b, s) == (0, 1))
+            self.check("T31", c, [dict(row, gain=gain + 1)], False, False)
+        c["events"][0].update(k=2, gap=0, high=1)
+        self.check(
+            "T31", c, [dict(sum=8, gain=4, ways=1, plan=[[0, 1], [2, 3]])], True, True
+        )
+        self.check(
+            "T31", c, [dict(sum=8, gain=4, ways=1, plan=[[0, 1], [0, 1]])], False, False
+        )
+
+    def test_weighted_coloring_against_exhaustive_bit_assignments(self):
+        query = dict(op="query", u=0, v=2)
+        for weights in product((1, 2, 3), repeat=3):
+            edges = [
+                dict(op="add", id=str(i), u=i, v=(i + 1) % 3, parity=1, weight=w)
+                for i, w in enumerate(weights)
+            ]
+            c = dict(n=4, cut=[0], events=edges + [query])
+            scores = []
+            for x, y in product((0, 1), repeat=2):
+                color = [0, x, y]
+                scores.append(
+                    (
+                        sum(
+                            e["weight"] for e in edges if color[e["u"]] == color[e["v"]]
+                        ),
+                        y,
+                    )
+                )
+            cost = min(x for x, _ in scores)
+            best = [y for x, y in scores if x == cost]
+            row = dict(
+                connected=True,
+                penalty=cost,
+                ways=len(best),
+                parity=best[0] if len(set(best)) == 1 else 2,
+            )
+            self.check("T32", c, [row], True, True)
+            self.check("T32", c, [dict(row, penalty=0)], True, False)
+            self.check("T32", c, [dict(row, connected=False)], False, False)
+
+    def test_grammar_productive_cycles_and_multiplicity(self):
+        leaf = dict(lhs="X", char="a", cost=2)
+        chain = dict(lhs="S", child="X", cost=0)
+        loop = dict(lhs="X", child="X", cost=1)
+        c = dict(
+            start="S",
+            words=["a", "aa", "b"],
+            terminals=[leaf, leaf],
+            unary=[chain, chain, loop],
+            rules=[dict(lhs="S", left="S", right="S", cost=1)],
+        )
+        out = [
+            dict(accepted=True, cost=2, ways=4),
+            dict(accepted=True, cost=5, ways=16),
+            dict(accepted=False, cost=-1, ways=0),
+        ]
+        self.check("T33", c, out, True, True)
+        loop["cost"] = 0
+        self.check("T33", c, out, True, False)
+        out[0]["ways"] = out[1]["ways"] = -1
+        self.check("T33", c, out, True, True)
+        self.check("T33", c, altered(out, (2, "cost"), 0), False, False)
+        c["terminals"].append(dict(leaf, lhs="S", cost=1))
+        out[0] = dict(accepted=True, cost=1, ways=1)
+        out[1] = dict(accepted=True, cost=3, ways=1)
+        self.check("T33", c, out, True, True)
+
+    def test_joint_gates_collisions_and_goal_absorption(self):
+        c = dict(grid=["A0a", "###", "B1b"], surge=[1, 4])
+        # B can wait on its gate until tick 3, when moving together costs less.
+        self.check("T34", c, dict(solo=[3, 2], joint=[3, 5, 1]), True, True)
+        self.check("T34", c, dict(solo=[3, 2], joint=[3, 4, 1]), True, False)
+        self.check("T34", c, dict(solo=[2, 2], joint=[3, 5, 1]), False, False)
+        c = dict(grid=["AbBa"], surge=[0])
+        self.check("T34", c, dict(solo=[3, 1], joint=[-1, -1, 0]), True, True)
+        c = dict(grid=["AaB.b"], surge=[0])
+        self.check("T34", c, dict(solo=[1, 2], joint=[2, 3, 2]), True, True)
+        c = dict(grid=["A#a", "##B", "..b"], surge=[0])
+        self.check("T34", c, dict(solo=[-1, 1], joint=[-1, -1, 0]), True, True)
+
+    def test_flow_matrix_eligibility_cost_and_lexicographic_ties(self):
+        book = get_task("T35").examples()[0]["input"]
+        for x, y, z, w in product(range(3), repeat=4):
+            out = dict(price=9, volume=4, matrix=[[x, y], [z, w]])
+            valid = x + y == z + w == x + z == y + w == 2
+            self.check("T35", book, out, valid, (x, y, z, w) == (0, 2, 2, 0))
+        for order in book["sells"]:
+            order.update(owner="z", qty=1)
+        for order in book["buys"]:
+            order["qty"] = 1
+        book["fees"] = [[0, 0], [0, 0]]
+        self.check(
+            "T35", book, dict(price=9, volume=2, matrix=[[0, 1], [1, 0]]), True, True
+        )
+        self.check(
+            "T35", book, dict(price=9, volume=2, matrix=[[1, 0], [0, 1]]), True, False
+        )
+        self.check(
+            "T35",
+            book,
+            dict(price=9, volume=2, matrix=[[0, True], [1, 0]]),
+            False,
+            False,
+        )
+
+    def test_forest_kirchhoff_counts_parallel_edges_and_components(self):
+        # Cayley's formula gives an independent answer for a dense complete graph.
+        n = 6  # 15 tied edges plus one loop at the input limit.
+        edges = [
+            dict(id=str(i), u=u, v=v, weight=-1)
+            for i, (u, v) in enumerate(combinations(range(n), 2))
+        ]
+        edges.append(dict(id="loop", u=0, v=0, weight=-2))
+        c = dict(n=n + 1, edges=edges)
+        usage = {e["id"]: 2 * n ** (n - 3) for e in edges}
+        usage["loop"] = 0
+        out = dict(cost=1 - n, components=2, ways=n ** (n - 2), usage=usage)
+        self.check("T36", c, out, True, True)
+        self.check("T36", c, altered(out, ("usage", "loop"), 1), True, False)
+        self.check("T36", c, altered(out, ("usage", "loop"), -1), False, False)
+        c = get_task("T36").examples()[1]["input"]
+        self.check(
+            "T36",
+            c,
+            dict(cost=-1, components=3, ways=2, usage=dict(x=1, y=1, z=2)),
+            True,
+            True,
+        )

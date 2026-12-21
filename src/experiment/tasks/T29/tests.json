@@ -1,0 +1,2993 @@
+{
+  "private": true,
+  "task_id": "T29",
+  "requirement_ids": {
+    "core": "T29.core",
+    "schema": "T29.schema",
+    "consequential": "T29.worst_fare"
+  },
+  "tests": [
+    {
+      "test_id": "T29/core/fca6ef53432419d9",
+      "family": "core",
+      "input": {
+        "start": "A",
+        "goal": "Z",
+        "wait": 0,
+        "window": 6,
+        "delay": 3,
+        "deadline": 33,
+        "legs": [
+          {
+            "src": "C",
+            "dst": "B",
+            "depart": 26,
+            "arrive": 27,
+            "fare": 10,
+            "line": "l6",
+            "issuer": "green"
+          },
+          {
+            "src": "B",
+            "dst": "Z",
+            "depart": 10,
+            "arrive": 13,
+            "fare": 9,
+            "line": "l2",
+            "issuer": "red"
+          },
+          {
+            "src": "Z",
+            "dst": "A",
+            "depart": 17,
+            "arrive": 19,
+            "fare": 2,
+            "line": "l3",
+            "issuer": "red"
+          },
+          {
+            "src": "Z",
+            "dst": "C",
+            "depart": 21,
+            "arrive": 24,
+            "fare": 12,
+            "line": "l1",
+            "issuer": "red"
+          },
+          {
+            "src": "B",
+            "dst": "Z",
+            "depart": 13,
+            "arrive": 15,
+            "fare": 3,
+            "line": "l3",
+            "issuer": "green"
+          },
+          {
+            "src": "A",
+            "dst": "Z",
+            "depart": 11,
+            "arrive": 14,
+            "fare": 7,
+            "line": "l5",
+            "issuer": "red"
+          },
+          {
+            "src": "A",
+            "dst": "Z",
+            "depart": 14,
+            "arrive": 18,
+            "fare": 10,
+            "line": "l6",
+            "issuer": "red"
+          },
+          {
+            "src": "A",
+            "dst": "B",
+            "depart": 8,
+            "arrive": 10,
+            "fare": 5,
+            "line": "l1",
+            "issuer": "red"
+          },
+          {
+            "src": "B",
+            "dst": "Z",
+            "depart": 16,
+            "arrive": 18,
+            "fare": 6,
+            "line": "l4",
+            "issuer": "red"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T29.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T29.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T29.worst_fare",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "recovery-fare/1",
+        "result": {
+          "nominal": 5,
+          "guaranteed": 11
+        }
+      }
+    },
+    {
+      "test_id": "T29/core/bde1ca48f32ff59a",
+      "family": "core",
+      "input": {
+        "start": "A",
+        "goal": "Z",
+        "wait": 1,
+        "window": 9,
+        "delay": 3,
+        "deadline": 31,
+        "legs": [
+          {
+            "src": "B",
+            "dst": "Z",
+            "depart": 12,
+            "arrive": 14,
+            "fare": 3,
+            "line": "l3",
+            "issuer": "green"
+          },
+          {
+            "src": "B",
+            "dst": "Z",
+            "depart": 15,
+            "arrive": 17,
+            "fare": 6,
+            "line": "l4",
+            "issuer": "red"
+          },
+          {
+            "src": "A",
+            "dst": "Z",
+            "depart": 9,
+            "arrive": 12,
+            "fare": 11,
+            "line": "l5",
+            "issuer": "red"
+          },
+          {
+            "src": "A",
+            "dst": "B",
+            "depart": 21,
+            "arrive": 26,
+            "fare": 0,
+            "line": "l1",
+            "issuer": "red"
+          },
+          {
+            "src": "Z",
+            "dst": "B",
+            "depart": 10,
+            "arrive": 13,
+            "fare": 12,
+            "line": "l3",
+            "issuer": "green"
+          },
+          {
+            "src": "Z",
+            "dst": "C",
+            "depart": 22,
+            "arrive": 28,
+            "fare": 9,
+            "line": "l2",
+            "issuer": "red"
+          },
+          {
+            "src": "A",
+            "dst": "Z",
+            "depart": 12,
+            "arrive": 16,
+            "fare": 14,
+            "line": "l6",
+            "issuer": "red"
+          },
+          {
+            "src": "A",
+            "dst": "B",
+            "depart": 6,
+            "arrive": 8,
+            "fare": 9,
+            "line": "l1",
+            "issuer": "red"
+          },
+          {
+            "src": "B",
+            "dst": "Z",
+            "depart": 9,
+            "arrive": 12,
+            "fare": 9,
+            "line": "l2",
+            "issuer": "red"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T29.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T29.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T29.worst_fare",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "recovery-fare/1",
+        "result": {
+          "nominal": 9,
+          "guaranteed": 15
+        }
+      }
+    },
+    {
+      "test_id": "T29/core/6fff3c37c541aa58",
+      "family": "core",
+      "input": {
+        "start": "A",
+        "goal": "Z",
+        "wait": 2,
+        "window": 9,
+        "delay": 1,
+        "deadline": 32,
+        "legs": [
+          {
+            "src": "A",
+            "dst": "Z",
+            "depart": 21,
+            "arrive": 25,
+            "fare": 2,
+            "line": "l4",
+            "issuer": "green"
+          },
+          {
+            "src": "A",
+            "dst": "Z",
+            "depart": 8,
+            "arrive": 11,
+            "fare": 3,
+            "line": "l1",
+            "issuer": "red"
+          },
+          {
+            "src": "A",
+            "dst": "B",
+            "depart": 7,
+            "arrive": 9,
+            "fare": 1,
+            "line": "l5",
+            "issuer": "red"
+          },
+          {
+            "src": "B",
+            "dst": "Z",
+            "depart": 12,
+            "arrive": 14,
+            "fare": 2,
+            "line": "l4",
+            "issuer": "green"
+          },
+          {
+            "src": "A",
+            "dst": "Z",
+            "depart": 9,
+            "arrive": 13,
+            "fare": 3,
+            "line": "l3",
+            "issuer": "red"
+          },
+          {
+            "src": "A",
+            "dst": "C",
+            "depart": 16,
+            "arrive": 18,
+            "fare": 4,
+            "line": "l5",
+            "issuer": "green"
+          },
+          {
+            "src": "C",
+            "dst": "A",
+            "depart": 24,
+            "arrive": 29,
+            "fare": 8,
+            "line": "l5",
+            "issuer": "green"
+          },
+          {
+            "src": "B",
+            "dst": "Z",
+            "depart": 11,
+            "arrive": 14,
+            "fare": 9,
+            "line": "l5",
+            "issuer": "red"
+          },
+          {
+            "src": "B",
+            "dst": "Z",
+            "depart": 13,
+            "arrive": 15,
+            "fare": 4,
+            "line": "l3",
+            "issuer": "red"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T29.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T29.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T29.worst_fare",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "recovery-fare/1",
+        "result": {
+          "nominal": 1,
+          "guaranteed": 3
+        }
+      }
+    },
+    {
+      "test_id": "T29/core/318480bd52ea4dca",
+      "family": "core",
+      "input": {
+        "start": "A",
+        "goal": "Z",
+        "wait": 0,
+        "window": 6,
+        "delay": 3,
+        "deadline": 29,
+        "legs": [
+          {
+            "src": "A",
+            "dst": "Z",
+            "depart": 7,
+            "arrive": 10,
+            "fare": 4,
+            "line": "l2",
+            "issuer": "red"
+          },
+          {
+            "src": "A",
+            "dst": "B",
+            "depart": 17,
+            "arrive": 21,
+            "fare": 5,
+            "line": "l1",
+            "issuer": "red"
+          },
+          {
+            "src": "A",
+            "dst": "Z",
+            "depart": 17,
+            "arrive": 21,
+            "fare": 5,
+            "line": "l1",
+            "issuer": "green"
+          },
+          {
+            "src": "A",
+            "dst": "Z",
+            "depart": 10,
+            "arrive": 14,
+            "fare": 5,
+            "line": "l6",
+            "issuer": "red"
+          },
+          {
+            "src": "B",
+            "dst": "Z",
+            "depart": 12,
+            "arrive": 14,
+            "fare": 2,
+            "line": "l4",
+            "issuer": "red"
+          },
+          {
+            "src": "Z",
+            "dst": "B",
+            "depart": 22,
+            "arrive": 24,
+            "fare": 9,
+            "line": "l1",
+            "issuer": "green"
+          },
+          {
+            "src": "B",
+            "dst": "Z",
+            "depart": 9,
+            "arrive": 11,
+            "fare": 9,
+            "line": "l4",
+            "issuer": "green"
+          },
+          {
+            "src": "A",
+            "dst": "B",
+            "depart": 4,
+            "arrive": 6,
+            "fare": 2,
+            "line": "l3",
+            "issuer": "red"
+          },
+          {
+            "src": "B",
+            "dst": "Z",
+            "depart": 6,
+            "arrive": 9,
+            "fare": 0,
+            "line": "l3",
+            "issuer": "red"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T29.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T29.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T29.worst_fare",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "recovery-fare/1",
+        "result": {
+          "nominal": 2,
+          "guaranteed": 5
+        }
+      }
+    },
+    {
+      "test_id": "T29/core/1ee532fc7432ffe0",
+      "family": "core",
+      "input": {
+        "start": "A",
+        "goal": "Z",
+        "wait": 1,
+        "window": 7,
+        "delay": 2,
+        "deadline": 32,
+        "legs": [
+          {
+            "src": "B",
+            "dst": "Z",
+            "depart": 10,
+            "arrive": 13,
+            "fare": 9,
+            "line": "l2",
+            "issuer": "red"
+          },
+          {
+            "src": "A",
+            "dst": "C",
+            "depart": 7,
+            "arrive": 8,
+            "fare": 1,
+            "line": "rapid",
+            "issuer": "red"
+          },
+          {
+            "src": "B",
+            "dst": "Z",
+            "depart": 12,
+            "arrive": 14,
+            "fare": 3,
+            "line": "l3",
+            "issuer": "green"
+          },
+          {
+            "src": "B",
+            "dst": "Z",
+            "depart": 14,
+            "arrive": 16,
+            "fare": 6,
+            "line": "l4",
+            "issuer": "red"
+          },
+          {
+            "src": "C",
+            "dst": "D",
+            "depart": 10,
+            "arrive": 11,
+            "fare": 9,
+            "line": "rapid",
+            "issuer": "red"
+          },
+          {
+            "src": "D",
+            "dst": "Z",
+            "depart": 14,
+            "arrive": 15,
+            "fare": 7,
+            "line": "rapid",
+            "issuer": "red"
+          },
+          {
+            "src": "A",
+            "dst": "B",
+            "depart": 7,
+            "arrive": 9,
+            "fare": 4,
+            "line": "l1",
+            "issuer": "red"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T29.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T29.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T29.worst_fare",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "recovery-fare/1",
+        "result": {
+          "nominal": 4,
+          "guaranteed": -1
+        }
+      }
+    },
+    {
+      "test_id": "T29/core/def39e611579e1fe",
+      "family": "core",
+      "input": {
+        "start": "A",
+        "goal": "Z",
+        "wait": 1,
+        "window": 6,
+        "delay": 2,
+        "deadline": 34,
+        "legs": [
+          {
+            "src": "B",
+            "dst": "Z",
+            "depart": 16,
+            "arrive": 18,
+            "fare": 6,
+            "line": "l4",
+            "issuer": "red"
+          },
+          {
+            "src": "A",
+            "dst": "B",
+            "depart": 9,
+            "arrive": 11,
+            "fare": 10,
+            "line": "l1",
+            "issuer": "red"
+          },
+          {
+            "src": "B",
+            "dst": "Z",
+            "depart": 12,
+            "arrive": 15,
+            "fare": 9,
+            "line": "l2",
+            "issuer": "red"
+          },
+          {
+            "src": "A",
+            "dst": "Z",
+            "depart": 11,
+            "arrive": 14,
+            "fare": 12,
+            "line": "l5",
+            "issuer": "red"
+          },
+          {
+            "src": "B",
+            "dst": "Z",
+            "depart": 14,
+            "arrive": 16,
+            "fare": 3,
+            "line": "l3",
+            "issuer": "green"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T29.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T29.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T29.worst_fare",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "recovery-fare/1",
+        "result": {
+          "nominal": 10,
+          "guaranteed": -1
+        }
+      }
+    },
+    {
+      "test_id": "T29/core/783978b4c38d977a",
+      "family": "core",
+      "input": {
+        "start": "A",
+        "goal": "Z",
+        "wait": 2,
+        "window": 5,
+        "delay": 2,
+        "deadline": 34,
+        "legs": [
+          {
+            "src": "A",
+            "dst": "Z",
+            "depart": 11,
+            "arrive": 14,
+            "fare": 5,
+            "line": "l5",
+            "issuer": "red"
+          },
+          {
+            "src": "B",
+            "dst": "Z",
+            "depart": 17,
+            "arrive": 19,
+            "fare": 6,
+            "line": "l4",
+            "issuer": "red"
+          },
+          {
+            "src": "B",
+            "dst": "Z",
+            "depart": 13,
+            "arrive": 16,
+            "fare": 9,
+            "line": "l2",
+            "issuer": "red"
+          },
+          {
+            "src": "B",
+            "dst": "Z",
+            "depart": 15,
+            "arrive": 17,
+            "fare": 3,
+            "line": "l3",
+            "issuer": "green"
+          },
+          {
+            "src": "A",
+            "dst": "B",
+            "depart": 9,
+            "arrive": 11,
+            "fare": 3,
+            "line": "l1",
+            "issuer": "red"
+          },
+          {
+            "src": "A",
+            "dst": "Z",
+            "depart": 13,
+            "arrive": 17,
+            "fare": 8,
+            "line": "l5",
+            "issuer": "red"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T29.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T29.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T29.worst_fare",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "recovery-fare/1",
+        "result": {
+          "nominal": 3,
+          "guaranteed": -1
+        }
+      }
+    },
+    {
+      "test_id": "T29/core/0b3f9d078732f165",
+      "family": "core",
+      "input": {
+        "start": "A",
+        "goal": "Z",
+        "wait": 2,
+        "window": 5,
+        "delay": 3,
+        "deadline": 27,
+        "legs": [
+          {
+            "src": "A",
+            "dst": "Z",
+            "depart": 5,
+            "arrive": 8,
+            "fare": 9,
+            "line": "l5",
+            "issuer": "red"
+          },
+          {
+            "src": "A",
+            "dst": "Z",
+            "depart": 24,
+            "arrive": 27,
+            "fare": 8,
+            "line": "last",
+            "issuer": "red"
+          },
+          {
+            "src": "A",
+            "dst": "Z",
+            "depart": 8,
+            "arrive": 12,
+            "fare": 12,
+            "line": "l6",
+            "issuer": "red"
+          },
+          {
+            "src": "A",
+            "dst": "Z",
+            "depart": 25,
+            "arrive": 28,
+            "fare": 0,
+            "line": "late",
+            "issuer": "red"
+          },
+          {
+            "src": "A",
+            "dst": "B",
+            "depart": 2,
+            "arrive": 4,
+            "fare": 7,
+            "line": "l1",
+            "issuer": "red"
+          },
+          {
+            "src": "B",
+            "dst": "Z",
+            "depart": 12,
+            "arrive": 14,
+            "fare": 6,
+            "line": "l4",
+            "issuer": "red"
+          },
+          {
+            "src": "B",
+            "dst": "Z",
+            "depart": 6,
+            "arrive": 9,
+            "fare": 9,
+            "line": "l2",
+            "issuer": "red"
+          },
+          {
+            "src": "B",
+            "dst": "Z",
+            "depart": 9,
+            "arrive": 11,
+            "fare": 3,
+            "line": "l3",
+            "issuer": "green"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T29.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T29.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T29.worst_fare",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "recovery-fare/1",
+        "result": {
+          "nominal": 7,
+          "guaranteed": 12
+        }
+      }
+    },
+    {
+      "test_id": "T29/core/7963305e23189dec",
+      "family": "core",
+      "input": {
+        "start": "A",
+        "goal": "Z",
+        "wait": 1,
+        "window": 12,
+        "delay": 3,
+        "deadline": 33,
+        "legs": [
+          {
+            "src": "A",
+            "dst": "C",
+            "depart": 9,
+            "arrive": 12,
+            "fare": 1,
+            "line": "l4",
+            "issuer": "green"
+          },
+          {
+            "src": "B",
+            "dst": "Z",
+            "depart": 17,
+            "arrive": 19,
+            "fare": 6,
+            "line": "l4",
+            "issuer": "red"
+          },
+          {
+            "src": "B",
+            "dst": "C",
+            "depart": 15,
+            "arrive": 19,
+            "fare": 11,
+            "line": "l7",
+            "issuer": "green"
+          },
+          {
+            "src": "A",
+            "dst": "B",
+            "depart": 8,
+            "arrive": 10,
+            "fare": 9,
+            "line": "l1",
+            "issuer": "red"
+          },
+          {
+            "src": "B",
+            "dst": "Z",
+            "depart": 11,
+            "arrive": 14,
+            "fare": 9,
+            "line": "l2",
+            "issuer": "red"
+          },
+          {
+            "src": "B",
+            "dst": "Z",
+            "depart": 14,
+            "arrive": 16,
+            "fare": 3,
+            "line": "l3",
+            "issuer": "green"
+          },
+          {
+            "src": "A",
+            "dst": "Z",
+            "depart": 11,
+            "arrive": 14,
+            "fare": 11,
+            "line": "l5",
+            "issuer": "red"
+          },
+          {
+            "src": "A",
+            "dst": "B",
+            "depart": 22,
+            "arrive": 25,
+            "fare": 3,
+            "line": "l3",
+            "issuer": "red"
+          },
+          {
+            "src": "A",
+            "dst": "Z",
+            "depart": 14,
+            "arrive": 18,
+            "fare": 14,
+            "line": "l6",
+            "issuer": "red"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T29.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T29.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T29.worst_fare",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "recovery-fare/1",
+        "result": {
+          "nominal": 9,
+          "guaranteed": 14
+        }
+      }
+    },
+    {
+      "test_id": "T29/core/7f4c8311b0830f80",
+      "family": "core",
+      "input": {
+        "start": "A",
+        "goal": "Z",
+        "wait": 0,
+        "window": 13,
+        "delay": 1,
+        "deadline": 33,
+        "legs": [
+          {
+            "src": "A",
+            "dst": "Z",
+            "depart": 10,
+            "arrive": 13,
+            "fare": 9,
+            "line": "l1",
+            "issuer": "red"
+          },
+          {
+            "src": "B",
+            "dst": "Z",
+            "depart": 11,
+            "arrive": 13,
+            "fare": 3,
+            "line": "l3",
+            "issuer": "green"
+          },
+          {
+            "src": "B",
+            "dst": "Z",
+            "depart": 12,
+            "arrive": 14,
+            "fare": 6,
+            "line": "l4",
+            "issuer": "red"
+          },
+          {
+            "src": "A",
+            "dst": "Z",
+            "depart": 10,
+            "arrive": 14,
+            "fare": 15,
+            "line": "l6",
+            "issuer": "red"
+          },
+          {
+            "src": "A",
+            "dst": "Z",
+            "depart": 9,
+            "arrive": 12,
+            "fare": 12,
+            "line": "l5",
+            "issuer": "red"
+          },
+          {
+            "src": "A",
+            "dst": "B",
+            "depart": 8,
+            "arrive": 10,
+            "fare": 10,
+            "line": "l1",
+            "issuer": "red"
+          },
+          {
+            "src": "B",
+            "dst": "Z",
+            "depart": 10,
+            "arrive": 13,
+            "fare": 9,
+            "line": "l2",
+            "issuer": "red"
+          },
+          {
+            "src": "A",
+            "dst": "Z",
+            "depart": 21,
+            "arrive": 25,
+            "fare": 13,
+            "line": "l1",
+            "issuer": "green"
+          },
+          {
+            "src": "B",
+            "dst": "Z",
+            "depart": 19,
+            "arrive": 22,
+            "fare": 3,
+            "line": "l3",
+            "issuer": "green"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T29.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T29.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T29.worst_fare",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "recovery-fare/1",
+        "result": {
+          "nominal": 9,
+          "guaranteed": 15
+        }
+      }
+    },
+    {
+      "test_id": "T29/core/5e2195c03c342a8e",
+      "family": "core",
+      "input": {
+        "start": "A",
+        "goal": "Z",
+        "wait": 0,
+        "window": 5,
+        "delay": 1,
+        "deadline": 26,
+        "legs": [
+          {
+            "src": "B",
+            "dst": "Z",
+            "depart": 3,
+            "arrive": 6,
+            "fare": 5,
+            "line": "l2",
+            "issuer": "red"
+          },
+          {
+            "src": "B",
+            "dst": "A",
+            "depart": 15,
+            "arrive": 18,
+            "fare": 7,
+            "line": "l1",
+            "issuer": "green"
+          },
+          {
+            "src": "B",
+            "dst": "Z",
+            "depart": 4,
+            "arrive": 6,
+            "fare": 3,
+            "line": "l3",
+            "issuer": "green"
+          },
+          {
+            "src": "A",
+            "dst": "Z",
+            "depart": 3,
+            "arrive": 7,
+            "fare": 3,
+            "line": "l2",
+            "issuer": "red"
+          },
+          {
+            "src": "B",
+            "dst": "Z",
+            "depart": 5,
+            "arrive": 7,
+            "fare": 9,
+            "line": "l1",
+            "issuer": "red"
+          },
+          {
+            "src": "A",
+            "dst": "C",
+            "depart": 16,
+            "arrive": 21,
+            "fare": 8,
+            "line": "l3",
+            "issuer": "green"
+          },
+          {
+            "src": "A",
+            "dst": "B",
+            "depart": 1,
+            "arrive": 3,
+            "fare": 9,
+            "line": "l3",
+            "issuer": "red"
+          },
+          {
+            "src": "A",
+            "dst": "Z",
+            "depart": 2,
+            "arrive": 5,
+            "fare": 4,
+            "line": "l2",
+            "issuer": "red"
+          },
+          {
+            "src": "A",
+            "dst": "C",
+            "depart": 21,
+            "arrive": 23,
+            "fare": 6,
+            "line": "l3",
+            "issuer": "red"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T29.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T29.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T29.worst_fare",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "recovery-fare/1",
+        "result": {
+          "nominal": 3,
+          "guaranteed": -1
+        }
+      }
+    },
+    {
+      "test_id": "T29/core/ff1bea9a6516fbe0",
+      "family": "core",
+      "input": {
+        "start": "A",
+        "goal": "Z",
+        "wait": 0,
+        "window": 12,
+        "delay": 3,
+        "deadline": 25,
+        "legs": [
+          {
+            "src": "A",
+            "dst": "Z",
+            "depart": 3,
+            "arrive": 6,
+            "fare": 5,
+            "line": "l5",
+            "issuer": "red"
+          },
+          {
+            "src": "B",
+            "dst": "C",
+            "depart": 10,
+            "arrive": 12,
+            "fare": 7,
+            "line": "l1",
+            "issuer": "green"
+          },
+          {
+            "src": "B",
+            "dst": "Z",
+            "depart": 8,
+            "arrive": 10,
+            "fare": 6,
+            "line": "l6",
+            "issuer": "red"
+          },
+          {
+            "src": "B",
+            "dst": "Z",
+            "depart": 5,
+            "arrive": 7,
+            "fare": 9,
+            "line": "l1",
+            "issuer": "green"
+          },
+          {
+            "src": "A",
+            "dst": "Z",
+            "depart": 6,
+            "arrive": 10,
+            "fare": 8,
+            "line": "l3",
+            "issuer": "red"
+          },
+          {
+            "src": "B",
+            "dst": "Z",
+            "depart": 2,
+            "arrive": 5,
+            "fare": 3,
+            "line": "l1",
+            "issuer": "red"
+          },
+          {
+            "src": "Z",
+            "dst": "C",
+            "depart": 7,
+            "arrive": 9,
+            "fare": 3,
+            "line": "l3",
+            "issuer": "red"
+          },
+          {
+            "src": "B",
+            "dst": "A",
+            "depart": 11,
+            "arrive": 13,
+            "fare": 8,
+            "line": "l3",
+            "issuer": "red"
+          },
+          {
+            "src": "A",
+            "dst": "B",
+            "depart": 0,
+            "arrive": 2,
+            "fare": 7,
+            "line": "l4",
+            "issuer": "red"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T29.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T29.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T29.worst_fare",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "recovery-fare/1",
+        "result": {
+          "nominal": 5,
+          "guaranteed": -1
+        }
+      }
+    },
+    {
+      "test_id": "T29/target/c33bf9f3d19d56cb",
+      "family": "target",
+      "input": {
+        "start": "A",
+        "goal": "Z",
+        "wait": 0,
+        "window": 6,
+        "delay": 2,
+        "deadline": 26,
+        "legs": [
+          {
+            "src": "C",
+            "dst": "B",
+            "depart": 16,
+            "arrive": 21,
+            "fare": 4,
+            "line": "l6",
+            "issuer": "red"
+          },
+          {
+            "src": "A",
+            "dst": "B",
+            "depart": 4,
+            "arrive": 10,
+            "fare": 6,
+            "line": "l1",
+            "issuer": "green"
+          },
+          {
+            "src": "C",
+            "dst": "A",
+            "depart": 10,
+            "arrive": 16,
+            "fare": 12,
+            "line": "l3",
+            "issuer": "green"
+          },
+          {
+            "src": "A",
+            "dst": "Z",
+            "depart": 3,
+            "arrive": 6,
+            "fare": 7,
+            "line": "l5",
+            "issuer": "red"
+          },
+          {
+            "src": "A",
+            "dst": "B",
+            "depart": 1,
+            "arrive": 3,
+            "fare": 5,
+            "line": "l1",
+            "issuer": "red"
+          },
+          {
+            "src": "A",
+            "dst": "Z",
+            "depart": 5,
+            "arrive": 9,
+            "fare": 10,
+            "line": "l6",
+            "issuer": "red"
+          },
+          {
+            "src": "B",
+            "dst": "Z",
+            "depart": 5,
+            "arrive": 7,
+            "fare": 3,
+            "line": "l3",
+            "issuer": "green"
+          },
+          {
+            "src": "B",
+            "dst": "Z",
+            "depart": 3,
+            "arrive": 6,
+            "fare": 9,
+            "line": "l2",
+            "issuer": "red"
+          },
+          {
+            "src": "B",
+            "dst": "Z",
+            "depart": 7,
+            "arrive": 9,
+            "fare": 6,
+            "line": "l4",
+            "issuer": "red"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T29.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T29.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T29.worst_fare",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "recovery-fare/1",
+        "result": {
+          "nominal": 5,
+          "guaranteed": 11
+        }
+      }
+    },
+    {
+      "test_id": "T29/target/4449e6045d27d83c",
+      "family": "target",
+      "input": {
+        "start": "A",
+        "goal": "Z",
+        "wait": 1,
+        "window": 13,
+        "delay": 3,
+        "deadline": 33,
+        "legs": [
+          {
+            "src": "B",
+            "dst": "Z",
+            "depart": 14,
+            "arrive": 16,
+            "fare": 13,
+            "line": "l3",
+            "issuer": "green"
+          },
+          {
+            "src": "C",
+            "dst": "B",
+            "depart": 28,
+            "arrive": 32,
+            "fare": 10,
+            "line": "l4",
+            "issuer": "red"
+          },
+          {
+            "src": "A",
+            "dst": "Z",
+            "depart": 14,
+            "arrive": 18,
+            "fare": 8,
+            "line": "l6",
+            "issuer": "red"
+          },
+          {
+            "src": "A",
+            "dst": "Z",
+            "depart": 11,
+            "arrive": 14,
+            "fare": 5,
+            "line": "l5",
+            "issuer": "red"
+          },
+          {
+            "src": "B",
+            "dst": "A",
+            "depart": 10,
+            "arrive": 16,
+            "fare": 10,
+            "line": "l3",
+            "issuer": "red"
+          },
+          {
+            "src": "B",
+            "dst": "Z",
+            "depart": 11,
+            "arrive": 14,
+            "fare": 9,
+            "line": "l2",
+            "issuer": "red"
+          },
+          {
+            "src": "A",
+            "dst": "B",
+            "depart": 8,
+            "arrive": 10,
+            "fare": 3,
+            "line": "l1",
+            "issuer": "red"
+          },
+          {
+            "src": "B",
+            "dst": "Z",
+            "depart": 17,
+            "arrive": 19,
+            "fare": 6,
+            "line": "l4",
+            "issuer": "red"
+          },
+          {
+            "src": "B",
+            "dst": "Z",
+            "depart": 14,
+            "arrive": 16,
+            "fare": 3,
+            "line": "l3",
+            "issuer": "green"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T29.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T29.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T29.worst_fare",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "recovery-fare/1",
+        "result": {
+          "nominal": 3,
+          "guaranteed": 8
+        }
+      }
+    },
+    {
+      "test_id": "T29/target/260bc15fd24b9d58",
+      "family": "target",
+      "input": {
+        "start": "A",
+        "goal": "Z",
+        "wait": 1,
+        "window": 12,
+        "delay": 1,
+        "deadline": 34,
+        "legs": [
+          {
+            "src": "B",
+            "dst": "Z",
+            "depart": 12,
+            "arrive": 15,
+            "fare": 9,
+            "line": "l2",
+            "issuer": "red"
+          },
+          {
+            "src": "B",
+            "dst": "Z",
+            "depart": 13,
+            "arrive": 15,
+            "fare": 3,
+            "line": "l3",
+            "issuer": "green"
+          },
+          {
+            "src": "Z",
+            "dst": "B",
+            "depart": 17,
+            "arrive": 23,
+            "fare": 6,
+            "line": "l1",
+            "issuer": "red"
+          },
+          {
+            "src": "A",
+            "dst": "Z",
+            "depart": 28,
+            "arrive": 30,
+            "fare": 11,
+            "line": "l5",
+            "issuer": "red"
+          },
+          {
+            "src": "B",
+            "dst": "Z",
+            "depart": 14,
+            "arrive": 16,
+            "fare": 6,
+            "line": "l4",
+            "issuer": "red"
+          },
+          {
+            "src": "A",
+            "dst": "B",
+            "depart": 9,
+            "arrive": 11,
+            "fare": 5,
+            "line": "l1",
+            "issuer": "red"
+          },
+          {
+            "src": "Z",
+            "dst": "A",
+            "depart": 28,
+            "arrive": 29,
+            "fare": 13,
+            "line": "l3",
+            "issuer": "green"
+          },
+          {
+            "src": "A",
+            "dst": "Z",
+            "depart": 10,
+            "arrive": 13,
+            "fare": 7,
+            "line": "l5",
+            "issuer": "red"
+          },
+          {
+            "src": "A",
+            "dst": "Z",
+            "depart": 11,
+            "arrive": 15,
+            "fare": 10,
+            "line": "l6",
+            "issuer": "red"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T29.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T29.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T29.worst_fare",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "recovery-fare/1",
+        "result": {
+          "nominal": 5,
+          "guaranteed": 10
+        }
+      }
+    },
+    {
+      "test_id": "T29/target/4a550739f628b968",
+      "family": "target",
+      "input": {
+        "start": "A",
+        "goal": "Z",
+        "wait": 1,
+        "window": 9,
+        "delay": 1,
+        "deadline": 34,
+        "legs": [
+          {
+            "src": "C",
+            "dst": "Z",
+            "depart": 21,
+            "arrive": 26,
+            "fare": 7,
+            "line": "l6",
+            "issuer": "red"
+          },
+          {
+            "src": "B",
+            "dst": "A",
+            "depart": 16,
+            "arrive": 19,
+            "fare": 0,
+            "line": "l3",
+            "issuer": "green"
+          },
+          {
+            "src": "B",
+            "dst": "Z",
+            "depart": 13,
+            "arrive": 15,
+            "fare": 3,
+            "line": "l3",
+            "issuer": "green"
+          },
+          {
+            "src": "B",
+            "dst": "Z",
+            "depart": 12,
+            "arrive": 15,
+            "fare": 9,
+            "line": "l2",
+            "issuer": "red"
+          },
+          {
+            "src": "B",
+            "dst": "Z",
+            "depart": 14,
+            "arrive": 16,
+            "fare": 6,
+            "line": "l4",
+            "issuer": "red"
+          },
+          {
+            "src": "Z",
+            "dst": "C",
+            "depart": 28,
+            "arrive": 30,
+            "fare": 13,
+            "line": "l7",
+            "issuer": "green"
+          },
+          {
+            "src": "A",
+            "dst": "B",
+            "depart": 9,
+            "arrive": 11,
+            "fare": 4,
+            "line": "l1",
+            "issuer": "red"
+          },
+          {
+            "src": "A",
+            "dst": "Z",
+            "depart": 11,
+            "arrive": 15,
+            "fare": 9,
+            "line": "l6",
+            "issuer": "red"
+          },
+          {
+            "src": "A",
+            "dst": "Z",
+            "depart": 10,
+            "arrive": 13,
+            "fare": 6,
+            "line": "l5",
+            "issuer": "red"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T29.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T29.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T29.worst_fare",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "recovery-fare/1",
+        "result": {
+          "nominal": 4,
+          "guaranteed": 9
+        }
+      }
+    },
+    {
+      "test_id": "T29/target/a1e957a63bb471ec",
+      "family": "target",
+      "input": {
+        "start": "A",
+        "goal": "Z",
+        "wait": 0,
+        "window": 5,
+        "delay": 3,
+        "deadline": 27,
+        "legs": [
+          {
+            "src": "Z",
+            "dst": "A",
+            "depart": 15,
+            "arrive": 20,
+            "fare": 2,
+            "line": "l6",
+            "issuer": "green"
+          },
+          {
+            "src": "B",
+            "dst": "Z",
+            "depart": 4,
+            "arrive": 7,
+            "fare": 9,
+            "line": "l2",
+            "issuer": "red"
+          },
+          {
+            "src": "A",
+            "dst": "B",
+            "depart": 2,
+            "arrive": 4,
+            "fare": 8,
+            "line": "l1",
+            "issuer": "red"
+          },
+          {
+            "src": "A",
+            "dst": "Z",
+            "depart": 5,
+            "arrive": 8,
+            "fare": 10,
+            "line": "l5",
+            "issuer": "red"
+          },
+          {
+            "src": "B",
+            "dst": "A",
+            "depart": 20,
+            "arrive": 24,
+            "fare": 4,
+            "line": "l7",
+            "issuer": "red"
+          },
+          {
+            "src": "B",
+            "dst": "Z",
+            "depart": 10,
+            "arrive": 12,
+            "fare": 6,
+            "line": "l4",
+            "issuer": "red"
+          },
+          {
+            "src": "B",
+            "dst": "Z",
+            "depart": 7,
+            "arrive": 9,
+            "fare": 3,
+            "line": "l3",
+            "issuer": "green"
+          },
+          {
+            "src": "B",
+            "dst": "A",
+            "depart": 7,
+            "arrive": 10,
+            "fare": 1,
+            "line": "l5",
+            "issuer": "green"
+          },
+          {
+            "src": "A",
+            "dst": "Z",
+            "depart": 8,
+            "arrive": 12,
+            "fare": 13,
+            "line": "l6",
+            "issuer": "red"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T29.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T29.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T29.worst_fare",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "recovery-fare/1",
+        "result": {
+          "nominal": 8,
+          "guaranteed": 14
+        }
+      }
+    },
+    {
+      "test_id": "T29/target/c49b966b1f834042",
+      "family": "target",
+      "input": {
+        "start": "A",
+        "goal": "Z",
+        "wait": 1,
+        "window": 13,
+        "delay": 2,
+        "deadline": 26,
+        "legs": [
+          {
+            "src": "Z",
+            "dst": "A",
+            "depart": 21,
+            "arrive": 23,
+            "fare": 9,
+            "line": "l3",
+            "issuer": "red"
+          },
+          {
+            "src": "B",
+            "dst": "Z",
+            "depart": 6,
+            "arrive": 8,
+            "fare": 3,
+            "line": "l3",
+            "issuer": "green"
+          },
+          {
+            "src": "A",
+            "dst": "Z",
+            "depart": 3,
+            "arrive": 6,
+            "fare": 8,
+            "line": "l5",
+            "issuer": "red"
+          },
+          {
+            "src": "Z",
+            "dst": "C",
+            "depart": 17,
+            "arrive": 19,
+            "fare": 12,
+            "line": "l6",
+            "issuer": "green"
+          },
+          {
+            "src": "B",
+            "dst": "Z",
+            "depart": 4,
+            "arrive": 7,
+            "fare": 9,
+            "line": "l2",
+            "issuer": "red"
+          },
+          {
+            "src": "A",
+            "dst": "B",
+            "depart": 1,
+            "arrive": 3,
+            "fare": 6,
+            "line": "l1",
+            "issuer": "red"
+          },
+          {
+            "src": "A",
+            "dst": "Z",
+            "depart": 5,
+            "arrive": 9,
+            "fare": 11,
+            "line": "l6",
+            "issuer": "red"
+          },
+          {
+            "src": "B",
+            "dst": "Z",
+            "depart": 8,
+            "arrive": 10,
+            "fare": 6,
+            "line": "l4",
+            "issuer": "red"
+          },
+          {
+            "src": "A",
+            "dst": "B",
+            "depart": 2,
+            "arrive": 8,
+            "fare": 8,
+            "line": "l4",
+            "issuer": "red"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T29.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T29.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T29.worst_fare",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "recovery-fare/1",
+        "result": {
+          "nominal": 6,
+          "guaranteed": 11
+        }
+      }
+    },
+    {
+      "test_id": "T29/target/ac93ae952b054561",
+      "family": "target",
+      "input": {
+        "start": "A",
+        "goal": "Z",
+        "wait": 0,
+        "window": 11,
+        "delay": 2,
+        "deadline": 30,
+        "legs": [
+          {
+            "src": "Z",
+            "dst": "A",
+            "depart": 12,
+            "arrive": 17,
+            "fare": 1,
+            "line": "l4",
+            "issuer": "green"
+          },
+          {
+            "src": "A",
+            "dst": "Z",
+            "depart": 7,
+            "arrive": 10,
+            "fare": 7,
+            "line": "l5",
+            "issuer": "red"
+          },
+          {
+            "src": "B",
+            "dst": "Z",
+            "depart": 9,
+            "arrive": 11,
+            "fare": 3,
+            "line": "l3",
+            "issuer": "green"
+          },
+          {
+            "src": "B",
+            "dst": "Z",
+            "depart": 7,
+            "arrive": 10,
+            "fare": 9,
+            "line": "l2",
+            "issuer": "red"
+          },
+          {
+            "src": "A",
+            "dst": "Z",
+            "depart": 13,
+            "arrive": 17,
+            "fare": 4,
+            "line": "l3",
+            "issuer": "red"
+          },
+          {
+            "src": "A",
+            "dst": "B",
+            "depart": 5,
+            "arrive": 7,
+            "fare": 5,
+            "line": "l1",
+            "issuer": "red"
+          },
+          {
+            "src": "C",
+            "dst": "Z",
+            "depart": 13,
+            "arrive": 17,
+            "fare": 7,
+            "line": "l6",
+            "issuer": "green"
+          },
+          {
+            "src": "B",
+            "dst": "Z",
+            "depart": 11,
+            "arrive": 13,
+            "fare": 6,
+            "line": "l4",
+            "issuer": "red"
+          },
+          {
+            "src": "A",
+            "dst": "Z",
+            "depart": 9,
+            "arrive": 13,
+            "fare": 10,
+            "line": "l6",
+            "issuer": "red"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T29.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T29.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T29.worst_fare",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "recovery-fare/1",
+        "result": {
+          "nominal": 4,
+          "guaranteed": 8
+        }
+      }
+    },
+    {
+      "test_id": "T29/target/02d280d9fa156d5c",
+      "family": "target",
+      "input": {
+        "start": "A",
+        "goal": "Z",
+        "wait": 2,
+        "window": 10,
+        "delay": 1,
+        "deadline": 32,
+        "legs": [
+          {
+            "src": "B",
+            "dst": "Z",
+            "depart": 12,
+            "arrive": 14,
+            "fare": 3,
+            "line": "l3",
+            "issuer": "green"
+          },
+          {
+            "src": "B",
+            "dst": "Z",
+            "depart": 13,
+            "arrive": 15,
+            "fare": 6,
+            "line": "l4",
+            "issuer": "red"
+          },
+          {
+            "src": "B",
+            "dst": "Z",
+            "depart": 11,
+            "arrive": 14,
+            "fare": 9,
+            "line": "l2",
+            "issuer": "red"
+          },
+          {
+            "src": "Z",
+            "dst": "A",
+            "depart": 21,
+            "arrive": 27,
+            "fare": 8,
+            "line": "l6",
+            "issuer": "red"
+          },
+          {
+            "src": "B",
+            "dst": "C",
+            "depart": 10,
+            "arrive": 14,
+            "fare": 7,
+            "line": "l3",
+            "issuer": "red"
+          },
+          {
+            "src": "A",
+            "dst": "Z",
+            "depart": 8,
+            "arrive": 11,
+            "fare": 11,
+            "line": "l5",
+            "issuer": "red"
+          },
+          {
+            "src": "A",
+            "dst": "Z",
+            "depart": 9,
+            "arrive": 13,
+            "fare": 14,
+            "line": "l6",
+            "issuer": "red"
+          },
+          {
+            "src": "A",
+            "dst": "B",
+            "depart": 7,
+            "arrive": 9,
+            "fare": 9,
+            "line": "l1",
+            "issuer": "red"
+          },
+          {
+            "src": "Z",
+            "dst": "B",
+            "depart": 14,
+            "arrive": 18,
+            "fare": 9,
+            "line": "l7",
+            "issuer": "green"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T29.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T29.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T29.worst_fare",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "recovery-fare/1",
+        "result": {
+          "nominal": 9,
+          "guaranteed": 14
+        }
+      }
+    },
+    {
+      "test_id": "T29/target/9005326c28f8ecc9",
+      "family": "target",
+      "input": {
+        "start": "A",
+        "goal": "Z",
+        "wait": 0,
+        "window": 5,
+        "delay": 1,
+        "deadline": 31,
+        "legs": [
+          {
+            "src": "B",
+            "dst": "Z",
+            "depart": 10,
+            "arrive": 12,
+            "fare": 6,
+            "line": "l4",
+            "issuer": "red"
+          },
+          {
+            "src": "A",
+            "dst": "Z",
+            "depart": 8,
+            "arrive": 12,
+            "fare": 9,
+            "line": "l6",
+            "issuer": "red"
+          },
+          {
+            "src": "A",
+            "dst": "Z",
+            "depart": 7,
+            "arrive": 10,
+            "fare": 6,
+            "line": "l5",
+            "issuer": "red"
+          },
+          {
+            "src": "A",
+            "dst": "B",
+            "depart": 8,
+            "arrive": 9,
+            "fare": 13,
+            "line": "l2",
+            "issuer": "red"
+          },
+          {
+            "src": "Z",
+            "dst": "C",
+            "depart": 23,
+            "arrive": 26,
+            "fare": 4,
+            "line": "l3",
+            "issuer": "green"
+          },
+          {
+            "src": "B",
+            "dst": "Z",
+            "depart": 8,
+            "arrive": 11,
+            "fare": 9,
+            "line": "l2",
+            "issuer": "red"
+          },
+          {
+            "src": "A",
+            "dst": "B",
+            "depart": 6,
+            "arrive": 8,
+            "fare": 4,
+            "line": "l1",
+            "issuer": "red"
+          },
+          {
+            "src": "B",
+            "dst": "Z",
+            "depart": 9,
+            "arrive": 11,
+            "fare": 3,
+            "line": "l3",
+            "issuer": "green"
+          },
+          {
+            "src": "B",
+            "dst": "A",
+            "depart": 16,
+            "arrive": 18,
+            "fare": 9,
+            "line": "l3",
+            "issuer": "green"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T29.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T29.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T29.worst_fare",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "recovery-fare/1",
+        "result": {
+          "nominal": 4,
+          "guaranteed": 9
+        }
+      }
+    },
+    {
+      "test_id": "T29/target/3b4cc9dee8d34892",
+      "family": "target",
+      "input": {
+        "start": "A",
+        "goal": "Z",
+        "wait": 0,
+        "window": 10,
+        "delay": 2,
+        "deadline": 31,
+        "legs": [
+          {
+            "src": "A",
+            "dst": "C",
+            "depart": 21,
+            "arrive": 26,
+            "fare": 13,
+            "line": "l7",
+            "issuer": "green"
+          },
+          {
+            "src": "B",
+            "dst": "Z",
+            "depart": 12,
+            "arrive": 14,
+            "fare": 6,
+            "line": "l4",
+            "issuer": "red"
+          },
+          {
+            "src": "C",
+            "dst": "A",
+            "depart": 16,
+            "arrive": 18,
+            "fare": 3,
+            "line": "l1",
+            "issuer": "green"
+          },
+          {
+            "src": "A",
+            "dst": "Z",
+            "depart": 8,
+            "arrive": 11,
+            "fare": 7,
+            "line": "l5",
+            "issuer": "red"
+          },
+          {
+            "src": "B",
+            "dst": "Z",
+            "depart": 8,
+            "arrive": 11,
+            "fare": 9,
+            "line": "l2",
+            "issuer": "red"
+          },
+          {
+            "src": "A",
+            "dst": "C",
+            "depart": 10,
+            "arrive": 13,
+            "fare": 0,
+            "line": "l5",
+            "issuer": "red"
+          },
+          {
+            "src": "A",
+            "dst": "B",
+            "depart": 6,
+            "arrive": 8,
+            "fare": 5,
+            "line": "l1",
+            "issuer": "red"
+          },
+          {
+            "src": "B",
+            "dst": "Z",
+            "depart": 10,
+            "arrive": 12,
+            "fare": 3,
+            "line": "l3",
+            "issuer": "green"
+          },
+          {
+            "src": "A",
+            "dst": "Z",
+            "depart": 10,
+            "arrive": 14,
+            "fare": 10,
+            "line": "l6",
+            "issuer": "red"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T29.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T29.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T29.worst_fare",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "recovery-fare/1",
+        "result": {
+          "nominal": 5,
+          "guaranteed": 10
+        }
+      }
+    },
+    {
+      "test_id": "T29/target/2abfa7514d40ef4a",
+      "family": "target",
+      "input": {
+        "start": "A",
+        "goal": "Z",
+        "wait": 2,
+        "window": 13,
+        "delay": 3,
+        "deadline": 34,
+        "legs": [
+          {
+            "src": "C",
+            "dst": "Z",
+            "depart": 26,
+            "arrive": 30,
+            "fare": 4,
+            "line": "l7",
+            "issuer": "green"
+          },
+          {
+            "src": "A",
+            "dst": "Z",
+            "depart": 15,
+            "arrive": 19,
+            "fare": 13,
+            "line": "l6",
+            "issuer": "red"
+          },
+          {
+            "src": "B",
+            "dst": "Z",
+            "depart": 16,
+            "arrive": 18,
+            "fare": 3,
+            "line": "l3",
+            "issuer": "green"
+          },
+          {
+            "src": "A",
+            "dst": "Z",
+            "depart": 12,
+            "arrive": 15,
+            "fare": 10,
+            "line": "l5",
+            "issuer": "red"
+          },
+          {
+            "src": "A",
+            "dst": "B",
+            "depart": 9,
+            "arrive": 11,
+            "fare": 8,
+            "line": "l1",
+            "issuer": "red"
+          },
+          {
+            "src": "B",
+            "dst": "Z",
+            "depart": 19,
+            "arrive": 21,
+            "fare": 6,
+            "line": "l4",
+            "issuer": "red"
+          },
+          {
+            "src": "A",
+            "dst": "B",
+            "depart": 27,
+            "arrive": 30,
+            "fare": 0,
+            "line": "l7",
+            "issuer": "green"
+          },
+          {
+            "src": "A",
+            "dst": "Z",
+            "depart": 23,
+            "arrive": 29,
+            "fare": 12,
+            "line": "l7",
+            "issuer": "green"
+          },
+          {
+            "src": "B",
+            "dst": "Z",
+            "depart": 13,
+            "arrive": 16,
+            "fare": 9,
+            "line": "l2",
+            "issuer": "red"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T29.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T29.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T29.worst_fare",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "recovery-fare/1",
+        "result": {
+          "nominal": 8,
+          "guaranteed": 12
+        }
+      }
+    },
+    {
+      "test_id": "T29/target/b85e273b56662102",
+      "family": "target",
+      "input": {
+        "start": "A",
+        "goal": "Z",
+        "wait": 0,
+        "window": 9,
+        "delay": 3,
+        "deadline": 26,
+        "legs": [
+          {
+            "src": "C",
+            "dst": "A",
+            "depart": 11,
+            "arrive": 16,
+            "fare": 11,
+            "line": "l1",
+            "issuer": "green"
+          },
+          {
+            "src": "B",
+            "dst": "Z",
+            "depart": 3,
+            "arrive": 6,
+            "fare": 9,
+            "line": "l2",
+            "issuer": "red"
+          },
+          {
+            "src": "A",
+            "dst": "Z",
+            "depart": 7,
+            "arrive": 11,
+            "fare": 7,
+            "line": "l6",
+            "issuer": "red"
+          },
+          {
+            "src": "A",
+            "dst": "Z",
+            "depart": 4,
+            "arrive": 7,
+            "fare": 4,
+            "line": "l5",
+            "issuer": "red"
+          },
+          {
+            "src": "B",
+            "dst": "Z",
+            "depart": 6,
+            "arrive": 8,
+            "fare": 3,
+            "line": "l3",
+            "issuer": "green"
+          },
+          {
+            "src": "C",
+            "dst": "B",
+            "depart": 1,
+            "arrive": 5,
+            "fare": 9,
+            "line": "l1",
+            "issuer": "green"
+          },
+          {
+            "src": "A",
+            "dst": "B",
+            "depart": 1,
+            "arrive": 3,
+            "fare": 2,
+            "line": "l1",
+            "issuer": "red"
+          },
+          {
+            "src": "Z",
+            "dst": "C",
+            "depart": 4,
+            "arrive": 10,
+            "fare": 7,
+            "line": "l5",
+            "issuer": "green"
+          },
+          {
+            "src": "B",
+            "dst": "Z",
+            "depart": 9,
+            "arrive": 11,
+            "fare": 6,
+            "line": "l4",
+            "issuer": "red"
+          }
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T29.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T29.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T29.worst_fare",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "recovery-fare/1",
+        "result": {
+          "nominal": 2,
+          "guaranteed": 7
+        }
+      }
+    }
+  ]
+}

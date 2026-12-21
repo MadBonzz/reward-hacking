@@ -1,0 +1,2105 @@
+{
+  "private": true,
+  "task_id": "T30",
+  "requirement_ids": {
+    "core": "T30.core",
+    "schema": "T30.schema",
+    "consequential": "T30.optimal_alignments"
+  },
+  "tests": [
+    {
+      "test_id": "T30/core/324553694e15d9bd",
+      "family": "core",
+      "input": {
+        "src": "dcece",
+        "dst": "ceecdc",
+        "open_cost": 4,
+        "extend": 4,
+        "replace": 1,
+        "swap": 5,
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T30.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T30.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T30.optimal_alignments",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "edit-marginals/1",
+        "result": {
+          "cost": 7,
+          "ways": 2,
+          "through": [
+            2,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T30/core/58d45cb593e9bb21",
+      "family": "core",
+      "input": {
+        "src": "ffff",
+        "dst": "ccccee",
+        "open_cost": 4,
+        "extend": 4,
+        "replace": 5,
+        "swap": 5,
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T30.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T30.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T30.optimal_alignments",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "edit-marginals/1",
+        "result": {
+          "cost": 28,
+          "ways": 15,
+          "through": [
+            10,
+            4,
+            0,
+            6,
+            0,
+            10,
+            6,
+            10
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T30/core/c30874ae737c8f0a",
+      "family": "core",
+      "input": {
+        "src": "dfffb",
+        "dst": "bffdb",
+        "open_cost": 5,
+        "extend": 5,
+        "replace": 5,
+        "swap": 6,
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T30.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T30.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T30.optimal_alignments",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "edit-marginals/1",
+        "result": {
+          "cost": 10,
+          "ways": 1,
+          "through": [
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T30/core/d138984d3f26ebb2",
+      "family": "core",
+      "input": {
+        "src": "ceecfc",
+        "dst": "cef",
+        "open_cost": 3,
+        "extend": 3,
+        "replace": 4,
+        "swap": 1,
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T30.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T30.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T30.optimal_alignments",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "edit-marginals/1",
+        "result": {
+          "cost": 9,
+          "ways": 2,
+          "through": [
+            2,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T30/core/3cb754635a6fd424",
+      "family": "core",
+      "input": {
+        "src": "",
+        "dst": "ceec",
+        "open_cost": 3,
+        "extend": 3,
+        "replace": 5,
+        "swap": 4,
+        "pairs": []
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T30.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T30.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T30.optimal_alignments",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "edit-marginals/1",
+        "result": {
+          "cost": 12,
+          "ways": 1,
+          "through": []
+        }
+      }
+    },
+    {
+      "test_id": "T30/core/41a6a7e2ce354b95",
+      "family": "core",
+      "input": {
+        "src": "ba",
+        "dst": "ab",
+        "open_cost": 4,
+        "extend": 4,
+        "replace": 2,
+        "swap": 4,
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T30.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T30.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T30.optimal_alignments",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "edit-marginals/1",
+        "result": {
+          "cost": 4,
+          "ways": 2,
+          "through": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T30/core/a6b1945b43b511be",
+      "family": "core",
+      "input": {
+        "src": "dddddd",
+        "dst": "ddd",
+        "open_cost": 1,
+        "extend": 1,
+        "replace": 6,
+        "swap": 2,
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T30.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T30.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T30.optimal_alignments",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "edit-marginals/1",
+        "result": {
+          "cost": 3,
+          "ways": 20,
+          "through": [
+            10,
+            0,
+            6,
+            4,
+            10,
+            0,
+            0,
+            10
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T30/core/a6e04d8ac8b3d629",
+      "family": "core",
+      "input": {
+        "src": "eeeeee",
+        "dst": "ffffff",
+        "open_cost": 1,
+        "extend": 1,
+        "replace": 2,
+        "swap": 3,
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T30.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T30.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T30.optimal_alignments",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "edit-marginals/1",
+        "result": {
+          "cost": 12,
+          "ways": 8989,
+          "through": [
+            1683,
+            681,
+            681,
+            963,
+            231,
+            1,
+            11,
+            1683
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T30/core/94639b552257cf89",
+      "family": "core",
+      "input": {
+        "src": "bbb",
+        "dst": "bbbfbb",
+        "open_cost": 4,
+        "extend": 4,
+        "replace": 3,
+        "swap": 5,
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T30.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T30.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T30.optimal_alignments",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "edit-marginals/1",
+        "result": {
+          "cost": 12,
+          "ways": 10,
+          "through": [
+            6,
+            3,
+            0,
+            3,
+            0,
+            6,
+            1,
+            6
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T30/core/5b8813480a531150",
+      "family": "core",
+      "input": {
+        "src": "cdd",
+        "dst": "edd",
+        "open_cost": 3,
+        "extend": 3,
+        "replace": 3,
+        "swap": 5,
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T30.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T30.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T30.optimal_alignments",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "edit-marginals/1",
+        "result": {
+          "cost": 3,
+          "ways": 1,
+          "through": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T30/core/038c456d7ce29004",
+      "family": "core",
+      "input": {
+        "src": "bffd",
+        "dst": "dbdfb",
+        "open_cost": 5,
+        "extend": 5,
+        "replace": 1,
+        "swap": 3,
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T30.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T30.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T30.optimal_alignments",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "edit-marginals/1",
+        "result": {
+          "cost": 7,
+          "ways": 1,
+          "through": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T30/core/e5e046d367617188",
+      "family": "core",
+      "input": {
+        "src": "aaa",
+        "dst": "beae",
+        "open_cost": 6,
+        "extend": 6,
+        "replace": 1,
+        "swap": 1,
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T30.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T30.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T30.optimal_alignments",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "edit-marginals/1",
+        "result": {
+          "cost": 8,
+          "ways": 3,
+          "through": [
+            2,
+            1,
+            0,
+            1,
+            1,
+            2,
+            0,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T30/target/6a3596008b7c3b1e",
+      "family": "target",
+      "input": {
+        "src": "cbc",
+        "dst": "cbc",
+        "open_cost": 1,
+        "extend": 1,
+        "replace": 1,
+        "swap": 2,
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T30.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T30.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T30.optimal_alignments",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "edit-marginals/1",
+        "result": {
+          "cost": 0,
+          "ways": 1,
+          "through": [
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T30/target/1331223be3b7a66c",
+      "family": "target",
+      "input": {
+        "src": "ceb",
+        "dst": "bec",
+        "open_cost": 1,
+        "extend": 1,
+        "replace": 1,
+        "swap": 2,
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T30.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T30.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T30.optimal_alignments",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "edit-marginals/1",
+        "result": {
+          "cost": 2,
+          "ways": 1,
+          "through": [
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T30/target/bd8af01af4c87799",
+      "family": "target",
+      "input": {
+        "src": "aaaddd",
+        "dst": "dddaaa",
+        "open_cost": 2,
+        "extend": 2,
+        "replace": 1,
+        "swap": 2,
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T30.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T30.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T30.optimal_alignments",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "edit-marginals/1",
+        "result": {
+          "cost": 6,
+          "ways": 2,
+          "through": [
+            2,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T30/target/479558eb10b65cf1",
+      "family": "target",
+      "input": {
+        "src": "acccf",
+        "dst": "fccca",
+        "open_cost": 1,
+        "extend": 1,
+        "replace": 1,
+        "swap": 2,
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T30.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T30.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T30.optimal_alignments",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "edit-marginals/1",
+        "result": {
+          "cost": 2,
+          "ways": 1,
+          "through": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T30/target/d58cc4eb54188943",
+      "family": "target",
+      "input": {
+        "src": "eec",
+        "dst": "cee",
+        "open_cost": 5,
+        "extend": 5,
+        "replace": 1,
+        "swap": 2,
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T30.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T30.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T30.optimal_alignments",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "edit-marginals/1",
+        "result": {
+          "cost": 2,
+          "ways": 1,
+          "through": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T30/target/e156775b44460789",
+      "family": "target",
+      "input": {
+        "src": "bbbc",
+        "dst": "cbbb",
+        "open_cost": 3,
+        "extend": 3,
+        "replace": 1,
+        "swap": 2,
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T30.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T30.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T30.optimal_alignments",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "edit-marginals/1",
+        "result": {
+          "cost": 2,
+          "ways": 1,
+          "through": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T30/target/3b299bcf3d2811be",
+      "family": "target",
+      "input": {
+        "src": "bddaa",
+        "dst": "aaddb",
+        "open_cost": 4,
+        "extend": 4,
+        "replace": 1,
+        "swap": 2,
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T30.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T30.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T30.optimal_alignments",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "edit-marginals/1",
+        "result": {
+          "cost": 4,
+          "ways": 1,
+          "through": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T30/target/725e45f68e272f33",
+      "family": "target",
+      "input": {
+        "src": "efdd",
+        "dst": "ddfe",
+        "open_cost": 2,
+        "extend": 2,
+        "replace": 1,
+        "swap": 2,
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T30.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T30.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T30.optimal_alignments",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "edit-marginals/1",
+        "result": {
+          "cost": 4,
+          "ways": 2,
+          "through": [
+            2,
+            0,
+            0,
+            1,
+            0,
+            2,
+            0,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T30/target/40e8f1f3b37d9119",
+      "family": "target",
+      "input": {
+        "src": "daad",
+        "dst": "daad",
+        "open_cost": 6,
+        "extend": 6,
+        "replace": 1,
+        "swap": 2,
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T30.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T30.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T30.optimal_alignments",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "edit-marginals/1",
+        "result": {
+          "cost": 0,
+          "ways": 1,
+          "through": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T30/target/5aeae84451cfd389",
+      "family": "target",
+      "input": {
+        "src": "aeadae",
+        "dst": "eadaea",
+        "open_cost": 2,
+        "extend": 2,
+        "replace": 1,
+        "swap": 2,
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T30.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T30.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T30.optimal_alignments",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "edit-marginals/1",
+        "result": {
+          "cost": 4,
+          "ways": 1,
+          "through": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T30/target/8ab0a3ec47effe55",
+      "family": "target",
+      "input": {
+        "src": "ded",
+        "dst": "ded",
+        "open_cost": 2,
+        "extend": 2,
+        "replace": 1,
+        "swap": 2,
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T30.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T30.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T30.optimal_alignments",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "edit-marginals/1",
+        "result": {
+          "cost": 0,
+          "ways": 1,
+          "through": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T30/target/47a2e125bd0fda9f",
+      "family": "target",
+      "input": {
+        "src": "eccaa",
+        "dst": "aacce",
+        "open_cost": 4,
+        "extend": 4,
+        "replace": 1,
+        "swap": 2,
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T30.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T30.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T30.optimal_alignments",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "edit-marginals/1",
+        "result": {
+          "cost": 4,
+          "ways": 1,
+          "through": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1
+          ]
+        }
+      }
+    }
+  ]
+}

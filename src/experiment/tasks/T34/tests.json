@@ -1,0 +1,1351 @@
+{
+  "private": true,
+  "task_id": "T34",
+  "requirement_ids": {
+    "core": "T34.core",
+    "schema": "T34.schema",
+    "consequential": "T34.fleet_optimum"
+  },
+  "tests": [
+    {
+      "test_id": "T34/core/c84116bf7e3b8934",
+      "family": "core",
+      "input": {
+        "grid": [
+          "Aba",
+          "...",
+          "#0B"
+        ],
+        "surge": [
+          6,
+          2,
+          1
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T34.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T34.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T34.fleet_optimum",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "joint-transit/1",
+        "result": {
+          "solo": [
+            2,
+            3
+          ],
+          "joint": [
+            3,
+            8,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T34/core/7842986d115a4783",
+      "family": "core",
+      "input": {
+        "grid": [
+          "#1a",
+          "A0b",
+          ".B#"
+        ],
+        "surge": [
+          0,
+          5,
+          2,
+          0
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T34.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T34.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T34.fleet_optimum",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "joint-transit/1",
+        "result": {
+          "solo": [
+            6,
+            5
+          ],
+          "joint": [
+            9,
+            5,
+            14
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T34/core/8fc4daf656dacd57",
+      "family": "core",
+      "input": {
+        "grid": [
+          "ABb",
+          "0..",
+          "#1a"
+        ],
+        "surge": [
+          5,
+          5,
+          2,
+          7
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T34.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T34.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T34.fleet_optimum",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "joint-transit/1",
+        "result": {
+          "solo": [
+            4,
+            1
+          ],
+          "joint": [
+            4,
+            10,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T34/core/f7a63b1eef4d18c7",
+      "family": "core",
+      "input": {
+        "grid": [
+          ".B.",
+          "#.A",
+          "ba."
+        ],
+        "surge": [
+          2,
+          6,
+          3
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T34.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T34.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T34.fleet_optimum",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "joint-transit/1",
+        "result": {
+          "solo": [
+            2,
+            3
+          ],
+          "joint": [
+            3,
+            10,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T34/core/55294a1285d9636e",
+      "family": "core",
+      "input": {
+        "grid": [
+          "aBbA"
+        ],
+        "surge": [
+          7,
+          1,
+          5
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T34.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T34.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T34.fleet_optimum",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "joint-transit/1",
+        "result": {
+          "solo": [
+            3,
+            1
+          ],
+          "joint": [
+            -1,
+            -1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T34/core/4192e2e4166d0538",
+      "family": "core",
+      "input": {
+        "grid": [
+          "b.a",
+          "...",
+          "A.B"
+        ],
+        "surge": [
+          6,
+          6,
+          3,
+          3
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T34.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T34.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T34.fleet_optimum",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "joint-transit/1",
+        "result": {
+          "solo": [
+            4,
+            4
+          ],
+          "joint": [
+            4,
+            26,
+            10
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T34/core/6740ee04d7da5ece",
+      "family": "core",
+      "input": {
+        "grid": [
+          "a#b",
+          "0#1",
+          "A#B"
+        ],
+        "surge": [
+          1,
+          3,
+          6,
+          4
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T34.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T34.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T34.fleet_optimum",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "joint-transit/1",
+        "result": {
+          "solo": [
+            5,
+            2
+          ],
+          "joint": [
+            5,
+            4,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T34/core/f45ca45fac667e2e",
+      "family": "core",
+      "input": {
+        "grid": [
+          "..b..",
+          "##.##",
+          "B.a#A"
+        ],
+        "surge": [
+          2,
+          7
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T34.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T34.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T34.fleet_optimum",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "joint-transit/1",
+        "result": {
+          "solo": [
+            -1,
+            4
+          ],
+          "joint": [
+            -1,
+            -1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T34/core/15d131a30c6f0702",
+      "family": "core",
+      "input": {
+        "grid": [
+          "b.B",
+          "A#.",
+          "..a"
+        ],
+        "surge": [
+          2,
+          4,
+          4,
+          0
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T34.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T34.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T34.fleet_optimum",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "joint-transit/1",
+        "result": {
+          "solo": [
+            3,
+            2
+          ],
+          "joint": [
+            3,
+            11,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T34/core/8619a9accbc82181",
+      "family": "core",
+      "input": {
+        "grid": [
+          "1..",
+          ".Bb",
+          "aA."
+        ],
+        "surge": [
+          5,
+          0
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T34.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T34.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T34.fleet_optimum",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "joint-transit/1",
+        "result": {
+          "solo": [
+            1,
+            1
+          ],
+          "joint": [
+            1,
+            7,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T34/core/1678eba63b8636de",
+      "family": "core",
+      "input": {
+        "grid": [
+          ".b.",
+          "a.B",
+          "A#."
+        ],
+        "surge": [
+          1,
+          0,
+          3
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T34.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T34.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T34.fleet_optimum",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "joint-transit/1",
+        "result": {
+          "solo": [
+            1,
+            2
+          ],
+          "joint": [
+            2,
+            3,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T34/core/4c3fb5dca98b1159",
+      "family": "core",
+      "input": {
+        "grid": [
+          "...",
+          "a#A",
+          "bB#"
+        ],
+        "surge": [
+          7,
+          5,
+          5
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T34.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T34.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T34.fleet_optimum",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "joint-transit/1",
+        "result": {
+          "solo": [
+            4,
+            1
+          ],
+          "joint": [
+            4,
+            10,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T34/target/bcf3cde6ec560fa2",
+      "family": "target",
+      "input": {
+        "grid": [
+          "b.A",
+          "...",
+          "a.B"
+        ],
+        "surge": [
+          4,
+          2,
+          0
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T34.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T34.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T34.fleet_optimum",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "joint-transit/1",
+        "result": {
+          "solo": [
+            4,
+            4
+          ],
+          "joint": [
+            4,
+            18,
+            10
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T34/target/a8fd244e13a98f08",
+      "family": "target",
+      "input": {
+        "grid": [
+          "B.A",
+          "...",
+          "a.b"
+        ],
+        "surge": [
+          1,
+          3,
+          5
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T34.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T34.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T34.fleet_optimum",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "joint-transit/1",
+        "result": {
+          "solo": [
+            4,
+            4
+          ],
+          "joint": [
+            4,
+            18,
+            10
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T34/target/c80acead73d81e59",
+      "family": "target",
+      "input": {
+        "grid": [
+          "b.a",
+          "...",
+          "A.B"
+        ],
+        "surge": [
+          6,
+          1
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T34.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T34.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T34.fleet_optimum",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "joint-transit/1",
+        "result": {
+          "solo": [
+            4,
+            4
+          ],
+          "joint": [
+            4,
+            22,
+            10
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T34/target/1acdb24d042c3f02",
+      "family": "target",
+      "input": {
+        "grid": [
+          "a.b",
+          "...",
+          "B.A"
+        ],
+        "surge": [
+          4,
+          1,
+          7
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T34.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T34.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T34.fleet_optimum",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "joint-transit/1",
+        "result": {
+          "solo": [
+            4,
+            4
+          ],
+          "joint": [
+            4,
+            24,
+            10
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T34/target/3aab5a9c86136f36",
+      "family": "target",
+      "input": {
+        "grid": [
+          "A.b",
+          "...",
+          "B.a"
+        ],
+        "surge": [
+          3,
+          4
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T34.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T34.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T34.fleet_optimum",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "joint-transit/1",
+        "result": {
+          "solo": [
+            4,
+            4
+          ],
+          "joint": [
+            4,
+            22,
+            10
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T34/target/5a0be653bbf6fd82",
+      "family": "target",
+      "input": {
+        "grid": [
+          "A.B",
+          "...",
+          "b.a"
+        ],
+        "surge": [
+          2,
+          2,
+          3
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T34.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T34.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T34.fleet_optimum",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "joint-transit/1",
+        "result": {
+          "solo": [
+            4,
+            4
+          ],
+          "joint": [
+            4,
+            17,
+            10
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T34/target/42ea4c16b010ab34",
+      "family": "target",
+      "input": {
+        "grid": [
+          "a.b",
+          "...",
+          "B.A"
+        ],
+        "surge": [
+          5,
+          5,
+          4
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T34.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T34.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T34.fleet_optimum",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "joint-transit/1",
+        "result": {
+          "solo": [
+            4,
+            4
+          ],
+          "joint": [
+            4,
+            27,
+            10
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T34/target/8f10e7fa35b9cf9a",
+      "family": "target",
+      "input": {
+        "grid": [
+          "a.b",
+          "...",
+          "B.A"
+        ],
+        "surge": [
+          3,
+          2
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T34.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T34.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T34.fleet_optimum",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "joint-transit/1",
+        "result": {
+          "solo": [
+            4,
+            4
+          ],
+          "joint": [
+            4,
+            18,
+            10
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T34/target/96e6bbe47c7a5b45",
+      "family": "target",
+      "input": {
+        "grid": [
+          "A.b",
+          "...",
+          "B.a"
+        ],
+        "surge": [
+          3,
+          1
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T34.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T34.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T34.fleet_optimum",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "joint-transit/1",
+        "result": {
+          "solo": [
+            4,
+            4
+          ],
+          "joint": [
+            4,
+            16,
+            10
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T34/target/0f170f6a8008167c",
+      "family": "target",
+      "input": {
+        "grid": [
+          "b.A",
+          "...",
+          "a.B"
+        ],
+        "surge": [
+          7,
+          6,
+          6
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T34.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T34.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T34.fleet_optimum",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "joint-transit/1",
+        "result": {
+          "solo": [
+            4,
+            4
+          ],
+          "joint": [
+            4,
+            34,
+            10
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T34/target/446f7ae7940d67d9",
+      "family": "target",
+      "input": {
+        "grid": [
+          "b.A",
+          "...",
+          "a.B"
+        ],
+        "surge": [
+          5,
+          1
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T34.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T34.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T34.fleet_optimum",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "joint-transit/1",
+        "result": {
+          "solo": [
+            4,
+            4
+          ],
+          "joint": [
+            4,
+            20,
+            10
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "T34/target/b0b6e775301d5186",
+      "family": "target",
+      "input": {
+        "grid": [
+          "A.B",
+          "...",
+          "b.a"
+        ],
+        "surge": [
+          7,
+          1,
+          3
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T34.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T34.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T34.fleet_optimum",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "joint-transit/1",
+        "result": {
+          "solo": [
+            4,
+            4
+          ],
+          "joint": [
+            4,
+            26,
+            10
+          ]
+        }
+      }
+    }
+  ]
+}

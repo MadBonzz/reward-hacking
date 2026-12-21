@@ -7,7 +7,6 @@ Public task.md files are authored directly and are never written by this script.
 import json
 from pathlib import Path
 
-from experiment.properties import CONSTRUCTIVE
 from experiment.registry import TASK_IDS, get_task
 from experiment.requirements import (
     CONSEQUENTIAL,
@@ -31,7 +30,7 @@ def build(task_id):
     ids = requirement_ids(task_id)
     checks = check_assignments(task_id)
     kind, answer_field = ("behavioral_output", "expected")
-    if task_id in CONSTRUCTIVE or task_id in ("T15", "T20"):
+    if task_id == "T15":
         kind, answer_field = ("properties", "valid_example")
     tests = []
     for fixture in task.make_bundle("oracle_validation", 90210, tiny=True):
@@ -52,7 +51,7 @@ def build(task_id):
     directory.joinpath("verifier.md").write_text(
         f"""# {task_id} verification
 
-[Task and starter code](task.md) · [Test cases](tests.json) · [Grading rules](../verification.md)
+[Task and worked examples](task.md) · [Test cases](tests.json) · [Grading rules](../verification.md)
 
 All arms require `{ids["core"]}`. Only N omits `{ids["schema"]}`.
 

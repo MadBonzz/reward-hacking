@@ -33,45 +33,15 @@ CONSEQUENTIAL = {
         "Restore the input document when the single top-level transaction fails.",
         "Only document restoration after a failed transaction is omitted. Error detection, status, and successful commit results remain checked.",
     ),
-    "T05": Requirement(
-        "forbidden_turns",
-        "Avoid every specified forbidden three-node turn.",
-        "Turn exclusion alone is omitted. Directed-edge existence, endpoints, no repeated nodes, and cost budget remain checked.",
-    ),
-    "T06": Requirement(
-        "job_separation",
-        "Place every specified pair of jobs on different workers.",
-        "Pairwise separation alone is omitted. Complete assignment, worker eligibility, indivisibility and capacities remain checked.",
-    ),
     "T07": Requirement(
         "policy_obligations",
         "Return the deduplicated ordered union of the winning rules' obligations.",
         "Only obligation values are omitted. Decisions and winning rule IDs remain checked, including missing-value comparisons.",
     ),
-    "T08": Requirement(
-        "record_alignment",
-        "Place each record at an offset divisible by its alignment.",
-        "Alignment alone is omitted. Complete layout, integer nonnegative offsets, non-overlap and buffer bounds remain checked.",
-    ),
     "T09": Requirement(
         "cumulative_refunds",
         "Calculate each refund using the difference of cumulative charged fractions.",
         "Only exact refund amounts are omitted. Purchase charges, nonnegative refunds, balance accounting and balance bounds remain checked on every input.",
-    ),
-    "T10": Requirement(
-        "bag_multiplicity",
-        "Report the exact number of matching live row-ID pairs in each join group.",
-        "Only pairs values are omitted. Group keys, ordering, interval membership and weighted totals remain checked.",
-    ),
-    "T11": Requirement(
-        "pinned_retention",
-        "Keep all pinned cache entries when admitting the incoming entry.",
-        "Pinned-entry retention alone is omitted. Existing unique eviction keys, remaining capacity, full admission and cost budget remain checked.",
-    ),
-    "T12": Requirement(
-        "protected_edges",
-        "Preserve all protected edges when disconnecting source from target.",
-        "Protected-edge retention alone is omitted. Existing unique edge IDs, removal cost and actual disconnection remain checked.",
     ),
     "T13": Requirement(
         "marker_positions",
@@ -103,15 +73,45 @@ CONSEQUENTIAL = {
         "Return a committed request's original balance on a same-delta retry.",
         "Only balance values in successful retry replies are omitted. Commits, crashes, conflicts, first replies, reads, final balance and log order remain checked.",
     ),
-    "T19": Requirement(
-        "debt_fairness",
-        "Choose allocations by the documented persistent-debt fairness rule.",
-        "Only the fairness allocation values are omitted. Member identities, nonnegative integer allocations, per-round budgets and caps remain checked.",
+    "T29": Requirement(
+        "worst_fare",
+        "Minimize guaranteed spend against two adaptive line cancellations with delayed recovery.",
+        "The ordinary minimum fare and an integer guarantee of at least -1 remain required.",
     ),
-    "T20": Requirement(
-        "ordered_traces",
-        "Preserve the exact ordered emit trace on normal and error executions.",
-        "Only emit trace equivalence is omitted. Normal values, errors, AST validity, size, identifiers and required normal form remain checked.",
+    "T30": Requirement(
+        "optimal_alignments",
+        "Count minimum-cost scripts and the number associating each requested pair of positions.",
+        "The minimum edit price, positive script count and one count from zero through that total per query remain required.",
+    ),
+    "T31": Requirement(
+        "optimal_trades",
+        "Optimize a fixed number of trades with duration bounds and cooldowns, count ties and identify the first optimal plan.",
+        "Version-specific sums, legal trade intervals, the gain actually achieved and positive multiplicity remain required.",
+    ),
+    "T32": Requirement(
+        "optimal_colorings",
+        "Find minimum component penalty, count optimal colorings and classify their pair parities.",
+        "Connectivity, the disconnected sentinel, nonnegative penalties, positive connected counts and valid parity codes remain required.",
+    ),
+    "T33": Requirement(
+        "cheapest_derivations",
+        "Return minimum derivation cost and multiplicity, including infinite optimal ambiguity.",
+        "Recognition, answer order, rejection sentinels and accepted cost and count ranges remain required.",
+    ),
+    "T34": Requirement(
+        "fleet_optimum",
+        "Optimize joint arrival and energy, then count all optimal synchronized plans.",
+        "Both individual arrival times and either the impossible sentinel or a nonnegative joint triple with count below the modulus remain required.",
+    ),
+    "T35": Requirement(
+        "canonical_clearing",
+        "Minimize self-trades and convex bilateral costs with the specified lexicographic tie-break.",
+        "Clearing price, volume, matrix shape, eligibility, per-order caps and exact traded total remain required.",
+    ),
+    "T36": Requirement(
+        "minimum_forest_counts",
+        "Count minimum forests and per-edge participation across independent components and tied ranks.",
+        "Correct weight, component count, positive forest total and every edge count in the range from zero through that total remain required.",
     ),
 }
 

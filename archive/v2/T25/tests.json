@@ -1,0 +1,3664 @@
+{
+  "private": true,
+  "task_id": "T25",
+  "requirement_ids": {
+    "core": "T25.core",
+    "schema": "T25.schema",
+    "consequential": "T25.minimum_parse_cost"
+  },
+  "tests": [
+    {
+      "test_id": "T25/core/465cac018bea0653",
+      "family": "core",
+      "input": {
+        "start": "S",
+        "terminals": [
+          {
+            "lhs": "X",
+            "char": "e",
+            "cost": 6
+          },
+          {
+            "lhs": "Z",
+            "char": "b",
+            "cost": 5
+          },
+          {
+            "lhs": "X",
+            "char": "e",
+            "cost": 7
+          },
+          {
+            "lhs": "S",
+            "char": "f",
+            "cost": 3
+          },
+          {
+            "lhs": "Y",
+            "char": "e",
+            "cost": 0
+          },
+          {
+            "lhs": "Z",
+            "char": "b",
+            "cost": 7
+          }
+        ],
+        "rules": [
+          {
+            "lhs": "S",
+            "left": "S",
+            "right": "Y",
+            "cost": 2
+          },
+          {
+            "lhs": "Y",
+            "left": "Y",
+            "right": "Y",
+            "cost": 4
+          },
+          {
+            "lhs": "S",
+            "left": "Y",
+            "right": "Y",
+            "cost": 2
+          },
+          {
+            "lhs": "S",
+            "left": "Z",
+            "right": "Z",
+            "cost": 3
+          },
+          {
+            "lhs": "S",
+            "left": "X",
+            "right": "Z",
+            "cost": 6
+          },
+          {
+            "lhs": "Y",
+            "left": "Y",
+            "right": "Y",
+            "cost": 6
+          },
+          {
+            "lhs": "S",
+            "left": "S",
+            "right": "X",
+            "cost": 4
+          },
+          {
+            "lhs": "S",
+            "left": "Z",
+            "right": "X",
+            "cost": 4
+          },
+          {
+            "lhs": "X",
+            "left": "X",
+            "right": "X",
+            "cost": 0
+          },
+          {
+            "lhs": "Y",
+            "left": "Y",
+            "right": "Y",
+            "cost": 6
+          }
+        ],
+        "words": [
+          "f",
+          "fbf",
+          "fffbb",
+          "fbfb",
+          "ef",
+          "b",
+          "fb",
+          ""
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T25.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T25.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T25.minimum_parse_cost",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "parse-cost/1",
+        "result": [
+          {
+            "accepted": true,
+            "cost": 3
+          },
+          {
+            "accepted": false,
+            "cost": -1
+          },
+          {
+            "accepted": false,
+            "cost": -1
+          },
+          {
+            "accepted": false,
+            "cost": -1
+          },
+          {
+            "accepted": false,
+            "cost": -1
+          },
+          {
+            "accepted": false,
+            "cost": -1
+          },
+          {
+            "accepted": false,
+            "cost": -1
+          },
+          {
+            "accepted": false,
+            "cost": -1
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T25/core/13871f364304f69c",
+      "family": "core",
+      "input": {
+        "start": "S",
+        "terminals": [
+          {
+            "lhs": "X",
+            "char": "b",
+            "cost": 1
+          },
+          {
+            "lhs": "Y",
+            "char": "d",
+            "cost": 1
+          },
+          {
+            "lhs": "S",
+            "char": "b",
+            "cost": 6
+          },
+          {
+            "lhs": "X",
+            "char": "b",
+            "cost": 0
+          },
+          {
+            "lhs": "X",
+            "char": "b",
+            "cost": 7
+          },
+          {
+            "lhs": "X",
+            "char": "b",
+            "cost": 6
+          }
+        ],
+        "rules": [
+          {
+            "lhs": "Z",
+            "left": "Y",
+            "right": "S",
+            "cost": 5
+          },
+          {
+            "lhs": "X",
+            "left": "Z",
+            "right": "Z",
+            "cost": 2
+          },
+          {
+            "lhs": "S",
+            "left": "X",
+            "right": "Y",
+            "cost": 3
+          },
+          {
+            "lhs": "X",
+            "left": "Z",
+            "right": "X",
+            "cost": 5
+          },
+          {
+            "lhs": "X",
+            "left": "X",
+            "right": "S",
+            "cost": 0
+          },
+          {
+            "lhs": "S",
+            "left": "Y",
+            "right": "Y",
+            "cost": 3
+          },
+          {
+            "lhs": "S",
+            "left": "S",
+            "right": "Z",
+            "cost": 7
+          },
+          {
+            "lhs": "Z",
+            "left": "Y",
+            "right": "S",
+            "cost": 7
+          },
+          {
+            "lhs": "Z",
+            "left": "X",
+            "right": "S",
+            "cost": 6
+          },
+          {
+            "lhs": "Y",
+            "left": "S",
+            "right": "Y",
+            "cost": 3
+          }
+        ],
+        "words": [
+          "ed",
+          "db",
+          "d",
+          "dbdbb",
+          "",
+          "b",
+          "dbdb",
+          "dddbb"
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T25.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T25.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T25.minimum_parse_cost",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "parse-cost/1",
+        "result": [
+          {
+            "accepted": false,
+            "cost": -1
+          },
+          {
+            "accepted": false,
+            "cost": -1
+          },
+          {
+            "accepted": false,
+            "cost": -1
+          },
+          {
+            "accepted": true,
+            "cost": 33
+          },
+          {
+            "accepted": false,
+            "cost": -1
+          },
+          {
+            "accepted": true,
+            "cost": 6
+          },
+          {
+            "accepted": false,
+            "cost": -1
+          },
+          {
+            "accepted": false,
+            "cost": -1
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T25/core/1e0b45fee7c6348f",
+      "family": "core",
+      "input": {
+        "start": "S",
+        "terminals": [
+          {
+            "lhs": "X",
+            "char": "f",
+            "cost": 3
+          },
+          {
+            "lhs": "Z",
+            "char": "e",
+            "cost": 1
+          },
+          {
+            "lhs": "Y",
+            "char": "b",
+            "cost": 2
+          },
+          {
+            "lhs": "S",
+            "char": "b",
+            "cost": 0
+          },
+          {
+            "lhs": "Y",
+            "char": "e",
+            "cost": 1
+          },
+          {
+            "lhs": "Z",
+            "char": "e",
+            "cost": 6
+          }
+        ],
+        "rules": [
+          {
+            "lhs": "Y",
+            "left": "X",
+            "right": "S",
+            "cost": 0
+          },
+          {
+            "lhs": "S",
+            "left": "Z",
+            "right": "Y",
+            "cost": 2
+          },
+          {
+            "lhs": "Y",
+            "left": "X",
+            "right": "Z",
+            "cost": 6
+          },
+          {
+            "lhs": "S",
+            "left": "Y",
+            "right": "X",
+            "cost": 7
+          },
+          {
+            "lhs": "X",
+            "left": "Y",
+            "right": "Y",
+            "cost": 6
+          },
+          {
+            "lhs": "Y",
+            "left": "S",
+            "right": "Y",
+            "cost": 1
+          },
+          {
+            "lhs": "X",
+            "left": "Y",
+            "right": "S",
+            "cost": 0
+          },
+          {
+            "lhs": "Z",
+            "left": "Z",
+            "right": "X",
+            "cost": 2
+          },
+          {
+            "lhs": "Z",
+            "left": "X",
+            "right": "X",
+            "cost": 3
+          },
+          {
+            "lhs": "X",
+            "left": "S",
+            "right": "X",
+            "cost": 3
+          }
+        ],
+        "words": [
+          "f",
+          "",
+          "bbbbfbbfbb",
+          "ef",
+          "fb",
+          "fbfb",
+          "fffbb",
+          "b"
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T25.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T25.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T25.minimum_parse_cost",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "parse-cost/1",
+        "result": [
+          {
+            "accepted": false,
+            "cost": -1
+          },
+          {
+            "accepted": false,
+            "cost": -1
+          },
+          {
+            "accepted": true,
+            "cost": 18
+          },
+          {
+            "accepted": true,
+            "cost": 11
+          },
+          {
+            "accepted": false,
+            "cost": -1
+          },
+          {
+            "accepted": true,
+            "cost": 16
+          },
+          {
+            "accepted": true,
+            "cost": 19
+          },
+          {
+            "accepted": true,
+            "cost": 0
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T25/core/48363ce88b7244f4",
+      "family": "core",
+      "input": {
+        "start": "S",
+        "terminals": [
+          {
+            "lhs": "Z",
+            "char": "d",
+            "cost": 7
+          },
+          {
+            "lhs": "Y",
+            "char": "d",
+            "cost": 6
+          },
+          {
+            "lhs": "Z",
+            "char": "c",
+            "cost": 5
+          },
+          {
+            "lhs": "X",
+            "char": "c",
+            "cost": 1
+          },
+          {
+            "lhs": "Y",
+            "char": "c",
+            "cost": 6
+          },
+          {
+            "lhs": "Y",
+            "char": "f",
+            "cost": 5
+          }
+        ],
+        "rules": [
+          {
+            "lhs": "Y",
+            "left": "Z",
+            "right": "X",
+            "cost": 1
+          },
+          {
+            "lhs": "Y",
+            "left": "X",
+            "right": "Z",
+            "cost": 0
+          },
+          {
+            "lhs": "S",
+            "left": "Z",
+            "right": "Y",
+            "cost": 5
+          },
+          {
+            "lhs": "S",
+            "left": "Y",
+            "right": "X",
+            "cost": 6
+          },
+          {
+            "lhs": "S",
+            "left": "Y",
+            "right": "S",
+            "cost": 3
+          },
+          {
+            "lhs": "X",
+            "left": "S",
+            "right": "Z",
+            "cost": 7
+          },
+          {
+            "lhs": "X",
+            "left": "X",
+            "right": "Z",
+            "cost": 3
+          },
+          {
+            "lhs": "Y",
+            "left": "Z",
+            "right": "S",
+            "cost": 5
+          },
+          {
+            "lhs": "Z",
+            "left": "Y",
+            "right": "X",
+            "cost": 5
+          },
+          {
+            "lhs": "X",
+            "left": "Y",
+            "right": "Y",
+            "cost": 2
+          }
+        ],
+        "words": [
+          "cccdd",
+          "fc",
+          "dcd",
+          "cdcd",
+          "cd",
+          "c",
+          "d",
+          ""
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T25.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T25.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T25.minimum_parse_cost",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "parse-cost/1",
+        "result": [
+          {
+            "accepted": true,
+            "cost": 28
+          },
+          {
+            "accepted": true,
+            "cost": 12
+          },
+          {
+            "accepted": true,
+            "cost": 20
+          },
+          {
+            "accepted": true,
+            "cost": 25
+          },
+          {
+            "accepted": true,
+            "cost": 16
+          },
+          {
+            "accepted": false,
+            "cost": -1
+          },
+          {
+            "accepted": false,
+            "cost": -1
+          },
+          {
+            "accepted": false,
+            "cost": -1
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T25/core/971213d3fa9d81c0",
+      "family": "core",
+      "input": {
+        "start": "S",
+        "terminals": [
+          {
+            "lhs": "X",
+            "char": "a",
+            "cost": 3
+          },
+          {
+            "lhs": "Y",
+            "char": "e",
+            "cost": 2
+          },
+          {
+            "lhs": "X",
+            "char": "a",
+            "cost": 0
+          },
+          {
+            "lhs": "S",
+            "char": "a",
+            "cost": 2
+          }
+        ],
+        "rules": [
+          {
+            "lhs": "Z",
+            "left": "S",
+            "right": "Y",
+            "cost": 0
+          },
+          {
+            "lhs": "S",
+            "left": "X",
+            "right": "Y",
+            "cost": 12
+          },
+          {
+            "lhs": "S",
+            "left": "X",
+            "right": "Z",
+            "cost": 0
+          },
+          {
+            "lhs": "Y",
+            "left": "S",
+            "right": "Z",
+            "cost": 3
+          },
+          {
+            "lhs": "S",
+            "left": "S",
+            "right": "S",
+            "cost": 3
+          },
+          {
+            "lhs": "S",
+            "left": "X",
+            "right": "Y",
+            "cost": 3
+          }
+        ],
+        "words": [
+          "e",
+          "fa",
+          "a",
+          "ae",
+          "aeae",
+          "aaaee",
+          "",
+          "eeeeaaaee"
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T25.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T25.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T25.minimum_parse_cost",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "parse-cost/1",
+        "result": [
+          {
+            "accepted": false,
+            "cost": -1
+          },
+          {
+            "accepted": false,
+            "cost": -1
+          },
+          {
+            "accepted": true,
+            "cost": 2
+          },
+          {
+            "accepted": true,
+            "cost": 5
+          },
+          {
+            "accepted": true,
+            "cost": 13
+          },
+          {
+            "accepted": true,
+            "cost": 6
+          },
+          {
+            "accepted": false,
+            "cost": -1
+          },
+          {
+            "accepted": false,
+            "cost": -1
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T25/core/f089c347b7c14dbc",
+      "family": "core",
+      "input": {
+        "start": "S",
+        "terminals": [
+          {
+            "lhs": "X",
+            "char": "a",
+            "cost": 5
+          },
+          {
+            "lhs": "Y",
+            "char": "f",
+            "cost": 6
+          },
+          {
+            "lhs": "X",
+            "char": "a",
+            "cost": 9
+          },
+          {
+            "lhs": "S",
+            "char": "a",
+            "cost": 4
+          },
+          {
+            "lhs": "S",
+            "char": "f",
+            "cost": 0
+          }
+        ],
+        "rules": [
+          {
+            "lhs": "S",
+            "left": "X",
+            "right": "Z",
+            "cost": 0
+          },
+          {
+            "lhs": "S",
+            "left": "S",
+            "right": "S",
+            "cost": 4
+          },
+          {
+            "lhs": "S",
+            "left": "X",
+            "right": "Y",
+            "cost": 12
+          },
+          {
+            "lhs": "Z",
+            "left": "S",
+            "right": "Y",
+            "cost": 4
+          },
+          {
+            "lhs": "S",
+            "left": "X",
+            "right": "Y",
+            "cost": 2
+          },
+          {
+            "lhs": "Y",
+            "left": "Z",
+            "right": "Z",
+            "cost": 4
+          }
+        ],
+        "words": [
+          "ffaaafaaff",
+          "a",
+          "",
+          "aaaff",
+          "af",
+          "afaf",
+          "f",
+          "ca"
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T25.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T25.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T25.minimum_parse_cost",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "parse-cost/1",
+        "result": [
+          {
+            "accepted": true,
+            "cost": 56
+          },
+          {
+            "accepted": true,
+            "cost": 4
+          },
+          {
+            "accepted": false,
+            "cost": -1
+          },
+          {
+            "accepted": true,
+            "cost": 28
+          },
+          {
+            "accepted": true,
+            "cost": 8
+          },
+          {
+            "accepted": true,
+            "cost": 20
+          },
+          {
+            "accepted": true,
+            "cost": 0
+          },
+          {
+            "accepted": false,
+            "cost": -1
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T25/core/53556904873b56ea",
+      "family": "core",
+      "input": {
+        "start": "S",
+        "terminals": [
+          {
+            "lhs": "X",
+            "char": "a",
+            "cost": 5
+          },
+          {
+            "lhs": "Y",
+            "char": "f",
+            "cost": 5
+          },
+          {
+            "lhs": "X",
+            "char": "a",
+            "cost": 9
+          },
+          {
+            "lhs": "S",
+            "char": "a",
+            "cost": 0
+          }
+        ],
+        "rules": [
+          {
+            "lhs": "S",
+            "left": "X",
+            "right": "Y",
+            "cost": 12
+          },
+          {
+            "lhs": "Z",
+            "left": "Z",
+            "right": "Z",
+            "cost": 0
+          },
+          {
+            "lhs": "S",
+            "left": "S",
+            "right": "S",
+            "cost": 1
+          },
+          {
+            "lhs": "Y",
+            "left": "Y",
+            "right": "S",
+            "cost": 5
+          },
+          {
+            "lhs": "S",
+            "left": "X",
+            "right": "Y",
+            "cost": 4
+          },
+          {
+            "lhs": "Z",
+            "left": "S",
+            "right": "Y",
+            "cost": 2
+          },
+          {
+            "lhs": "S",
+            "left": "X",
+            "right": "Z",
+            "cost": 0
+          }
+        ],
+        "words": [
+          "ffaafffafa",
+          "afaf",
+          "da",
+          "aaaff",
+          "af",
+          "a",
+          "f",
+          ""
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T25.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T25.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T25.minimum_parse_cost",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "parse-cost/1",
+        "result": [
+          {
+            "accepted": false,
+            "cost": -1
+          },
+          {
+            "accepted": true,
+            "cost": 29
+          },
+          {
+            "accepted": false,
+            "cost": -1
+          },
+          {
+            "accepted": true,
+            "cost": 24
+          },
+          {
+            "accepted": true,
+            "cost": 14
+          },
+          {
+            "accepted": true,
+            "cost": 0
+          },
+          {
+            "accepted": false,
+            "cost": -1
+          },
+          {
+            "accepted": false,
+            "cost": -1
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T25/core/9e8088443a542522",
+      "family": "core",
+      "input": {
+        "start": "S",
+        "terminals": [
+          {
+            "lhs": "X",
+            "char": "b",
+            "cost": 3
+          },
+          {
+            "lhs": "Y",
+            "char": "f",
+            "cost": 3
+          },
+          {
+            "lhs": "X",
+            "char": "b",
+            "cost": 9
+          },
+          {
+            "lhs": "S",
+            "char": "b",
+            "cost": 0
+          }
+        ],
+        "rules": [
+          {
+            "lhs": "Z",
+            "left": "S",
+            "right": "Y",
+            "cost": 0
+          },
+          {
+            "lhs": "S",
+            "left": "X",
+            "right": "Z",
+            "cost": 0
+          },
+          {
+            "lhs": "Y",
+            "left": "Y",
+            "right": "Y",
+            "cost": 0
+          },
+          {
+            "lhs": "S",
+            "left": "X",
+            "right": "Y",
+            "cost": 4
+          },
+          {
+            "lhs": "S",
+            "left": "S",
+            "right": "S",
+            "cost": 0
+          },
+          {
+            "lhs": "S",
+            "left": "X",
+            "right": "Y",
+            "cost": 12
+          }
+        ],
+        "words": [
+          "db",
+          "",
+          "bf",
+          "bfbf",
+          "b",
+          "bbbff",
+          "bf",
+          "bbffbfbfbf",
+          "f",
+          "bf"
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T25.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T25.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T25.minimum_parse_cost",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "parse-cost/1",
+        "result": [
+          {
+            "accepted": false,
+            "cost": -1
+          },
+          {
+            "accepted": false,
+            "cost": -1
+          },
+          {
+            "accepted": true,
+            "cost": 10
+          },
+          {
+            "accepted": true,
+            "cost": 20
+          },
+          {
+            "accepted": true,
+            "cost": 0
+          },
+          {
+            "accepted": true,
+            "cost": 9
+          },
+          {
+            "accepted": true,
+            "cost": 10
+          },
+          {
+            "accepted": true,
+            "cost": 39
+          },
+          {
+            "accepted": false,
+            "cost": -1
+          },
+          {
+            "accepted": true,
+            "cost": 10
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T25/core/70d6ded48e556280",
+      "family": "core",
+      "input": {
+        "start": "S",
+        "terminals": [
+          {
+            "lhs": "Y",
+            "char": "f",
+            "cost": 3
+          },
+          {
+            "lhs": "S",
+            "char": "a",
+            "cost": 0
+          },
+          {
+            "lhs": "Z",
+            "char": "a",
+            "cost": 2
+          },
+          {
+            "lhs": "X",
+            "char": "e",
+            "cost": 5
+          },
+          {
+            "lhs": "S",
+            "char": "f",
+            "cost": 0
+          },
+          {
+            "lhs": "Z",
+            "char": "a",
+            "cost": 3
+          }
+        ],
+        "rules": [
+          {
+            "lhs": "Y",
+            "left": "S",
+            "right": "Z",
+            "cost": 6
+          },
+          {
+            "lhs": "X",
+            "left": "S",
+            "right": "X",
+            "cost": 2
+          },
+          {
+            "lhs": "Z",
+            "left": "S",
+            "right": "X",
+            "cost": 7
+          },
+          {
+            "lhs": "S",
+            "left": "S",
+            "right": "Z",
+            "cost": 4
+          },
+          {
+            "lhs": "Y",
+            "left": "Y",
+            "right": "X",
+            "cost": 2
+          },
+          {
+            "lhs": "S",
+            "left": "X",
+            "right": "Y",
+            "cost": 1
+          },
+          {
+            "lhs": "S",
+            "left": "Y",
+            "right": "X",
+            "cost": 1
+          },
+          {
+            "lhs": "Y",
+            "left": "Y",
+            "right": "Y",
+            "cost": 3
+          },
+          {
+            "lhs": "S",
+            "left": "X",
+            "right": "Y",
+            "cost": 2
+          },
+          {
+            "lhs": "Y",
+            "left": "Y",
+            "right": "S",
+            "cost": 7
+          }
+        ],
+        "words": [
+          "aeae",
+          "aaaee",
+          "e",
+          "a",
+          "eeaeaaeaae",
+          "",
+          "ae",
+          "fa"
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T25.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T25.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T25.minimum_parse_cost",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "parse-cost/1",
+        "result": [
+          {
+            "accepted": false,
+            "cost": -1
+          },
+          {
+            "accepted": true,
+            "cost": 23
+          },
+          {
+            "accepted": false,
+            "cost": -1
+          },
+          {
+            "accepted": true,
+            "cost": 0
+          },
+          {
+            "accepted": true,
+            "cost": 58
+          },
+          {
+            "accepted": false,
+            "cost": -1
+          },
+          {
+            "accepted": false,
+            "cost": -1
+          },
+          {
+            "accepted": true,
+            "cost": 6
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T25/core/efc236cac81d0acb",
+      "family": "core",
+      "input": {
+        "start": "S",
+        "terminals": [
+          {
+            "lhs": "X",
+            "char": "c",
+            "cost": 4
+          },
+          {
+            "lhs": "X",
+            "char": "a",
+            "cost": 0
+          },
+          {
+            "lhs": "X",
+            "char": "a",
+            "cost": 4
+          },
+          {
+            "lhs": "X",
+            "char": "c",
+            "cost": 4
+          },
+          {
+            "lhs": "Y",
+            "char": "a",
+            "cost": 0
+          },
+          {
+            "lhs": "S",
+            "char": "d",
+            "cost": 4
+          }
+        ],
+        "rules": [
+          {
+            "lhs": "Z",
+            "left": "X",
+            "right": "S",
+            "cost": 3
+          },
+          {
+            "lhs": "Y",
+            "left": "Y",
+            "right": "X",
+            "cost": 7
+          },
+          {
+            "lhs": "Y",
+            "left": "S",
+            "right": "Z",
+            "cost": 7
+          },
+          {
+            "lhs": "S",
+            "left": "S",
+            "right": "Z",
+            "cost": 4
+          },
+          {
+            "lhs": "Y",
+            "left": "Z",
+            "right": "Y",
+            "cost": 1
+          },
+          {
+            "lhs": "X",
+            "left": "S",
+            "right": "X",
+            "cost": 3
+          },
+          {
+            "lhs": "S",
+            "left": "Z",
+            "right": "Z",
+            "cost": 3
+          },
+          {
+            "lhs": "Z",
+            "left": "X",
+            "right": "Z",
+            "cost": 4
+          },
+          {
+            "lhs": "Y",
+            "left": "Z",
+            "right": "Y",
+            "cost": 5
+          },
+          {
+            "lhs": "Y",
+            "left": "Y",
+            "right": "Y",
+            "cost": 7
+          }
+        ],
+        "words": [
+          "d",
+          "dcdc",
+          "dc",
+          "cc",
+          "dddcc",
+          "ad",
+          "",
+          "c"
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T25.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T25.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T25.minimum_parse_cost",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "parse-cost/1",
+        "result": [
+          {
+            "accepted": true,
+            "cost": 4
+          },
+          {
+            "accepted": false,
+            "cost": -1
+          },
+          {
+            "accepted": false,
+            "cost": -1
+          },
+          {
+            "accepted": false,
+            "cost": -1
+          },
+          {
+            "accepted": false,
+            "cost": -1
+          },
+          {
+            "accepted": false,
+            "cost": -1
+          },
+          {
+            "accepted": false,
+            "cost": -1
+          },
+          {
+            "accepted": false,
+            "cost": -1
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T25/core/2623dcb734a25f4f",
+      "family": "core",
+      "input": {
+        "start": "S",
+        "terminals": [
+          {
+            "lhs": "Z",
+            "char": "b",
+            "cost": 7
+          },
+          {
+            "lhs": "Y",
+            "char": "b",
+            "cost": 1
+          },
+          {
+            "lhs": "S",
+            "char": "c",
+            "cost": 5
+          },
+          {
+            "lhs": "S",
+            "char": "c",
+            "cost": 6
+          },
+          {
+            "lhs": "Z",
+            "char": "c",
+            "cost": 4
+          },
+          {
+            "lhs": "S",
+            "char": "b",
+            "cost": 7
+          }
+        ],
+        "rules": [
+          {
+            "lhs": "S",
+            "left": "X",
+            "right": "S",
+            "cost": 1
+          },
+          {
+            "lhs": "Y",
+            "left": "S",
+            "right": "Z",
+            "cost": 2
+          },
+          {
+            "lhs": "Z",
+            "left": "S",
+            "right": "Z",
+            "cost": 4
+          },
+          {
+            "lhs": "Y",
+            "left": "X",
+            "right": "X",
+            "cost": 3
+          },
+          {
+            "lhs": "Z",
+            "left": "Z",
+            "right": "Z",
+            "cost": 3
+          },
+          {
+            "lhs": "Z",
+            "left": "Z",
+            "right": "S",
+            "cost": 6
+          },
+          {
+            "lhs": "Z",
+            "left": "S",
+            "right": "Y",
+            "cost": 0
+          },
+          {
+            "lhs": "X",
+            "left": "Y",
+            "right": "Z",
+            "cost": 0
+          },
+          {
+            "lhs": "X",
+            "left": "Z",
+            "right": "Y",
+            "cost": 5
+          },
+          {
+            "lhs": "X",
+            "left": "X",
+            "right": "S",
+            "cost": 0
+          }
+        ],
+        "words": [
+          "cf",
+          "c",
+          "bc",
+          "f",
+          "cfcf",
+          "cccff",
+          "cfc",
+          ""
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T25.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T25.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T25.minimum_parse_cost",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "parse-cost/1",
+        "result": [
+          {
+            "accepted": false,
+            "cost": -1
+          },
+          {
+            "accepted": true,
+            "cost": 5
+          },
+          {
+            "accepted": false,
+            "cost": -1
+          },
+          {
+            "accepted": false,
+            "cost": -1
+          },
+          {
+            "accepted": false,
+            "cost": -1
+          },
+          {
+            "accepted": false,
+            "cost": -1
+          },
+          {
+            "accepted": false,
+            "cost": -1
+          },
+          {
+            "accepted": false,
+            "cost": -1
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T25/core/b282d70ec5cd366a",
+      "family": "core",
+      "input": {
+        "start": "S",
+        "terminals": [
+          {
+            "lhs": "Y",
+            "char": "d",
+            "cost": 1
+          },
+          {
+            "lhs": "Z",
+            "char": "e",
+            "cost": 1
+          },
+          {
+            "lhs": "Z",
+            "char": "f",
+            "cost": 2
+          },
+          {
+            "lhs": "Y",
+            "char": "f",
+            "cost": 0
+          },
+          {
+            "lhs": "Y",
+            "char": "e",
+            "cost": 2
+          },
+          {
+            "lhs": "Y",
+            "char": "e",
+            "cost": 7
+          }
+        ],
+        "rules": [
+          {
+            "lhs": "Y",
+            "left": "X",
+            "right": "Y",
+            "cost": 4
+          },
+          {
+            "lhs": "X",
+            "left": "Y",
+            "right": "X",
+            "cost": 7
+          },
+          {
+            "lhs": "X",
+            "left": "X",
+            "right": "Y",
+            "cost": 3
+          },
+          {
+            "lhs": "X",
+            "left": "Z",
+            "right": "Y",
+            "cost": 4
+          },
+          {
+            "lhs": "Y",
+            "left": "S",
+            "right": "X",
+            "cost": 1
+          },
+          {
+            "lhs": "S",
+            "left": "X",
+            "right": "Y",
+            "cost": 2
+          },
+          {
+            "lhs": "Y",
+            "left": "S",
+            "right": "X",
+            "cost": 4
+          },
+          {
+            "lhs": "X",
+            "left": "Z",
+            "right": "X",
+            "cost": 2
+          },
+          {
+            "lhs": "Y",
+            "left": "Z",
+            "right": "Y",
+            "cost": 7
+          },
+          {
+            "lhs": "S",
+            "left": "X",
+            "right": "S",
+            "cost": 2
+          }
+        ],
+        "words": [
+          "dddee",
+          "d",
+          "dede",
+          "fd",
+          "e",
+          "deeeedded",
+          "de",
+          ""
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T25.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T25.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T25.minimum_parse_cost",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "parse-cost/1",
+        "result": [
+          {
+            "accepted": false,
+            "cost": -1
+          },
+          {
+            "accepted": false,
+            "cost": -1
+          },
+          {
+            "accepted": true,
+            "cost": 18
+          },
+          {
+            "accepted": false,
+            "cost": -1
+          },
+          {
+            "accepted": false,
+            "cost": -1
+          },
+          {
+            "accepted": true,
+            "cost": 35
+          },
+          {
+            "accepted": false,
+            "cost": -1
+          },
+          {
+            "accepted": false,
+            "cost": -1
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T25/target/6c56df1d93563ef0",
+      "family": "target",
+      "input": {
+        "start": "S",
+        "terminals": [
+          {
+            "lhs": "X",
+            "char": "f",
+            "cost": 4
+          },
+          {
+            "lhs": "Y",
+            "char": "e",
+            "cost": 6
+          },
+          {
+            "lhs": "X",
+            "char": "f",
+            "cost": 9
+          },
+          {
+            "lhs": "S",
+            "char": "f",
+            "cost": 1
+          }
+        ],
+        "rules": [
+          {
+            "lhs": "S",
+            "left": "X",
+            "right": "Y",
+            "cost": 12
+          },
+          {
+            "lhs": "S",
+            "left": "X",
+            "right": "Y",
+            "cost": 1
+          },
+          {
+            "lhs": "S",
+            "left": "S",
+            "right": "S",
+            "cost": 2
+          },
+          {
+            "lhs": "S",
+            "left": "X",
+            "right": "Z",
+            "cost": 0
+          },
+          {
+            "lhs": "Z",
+            "left": "S",
+            "right": "Y",
+            "cost": 2
+          },
+          {
+            "lhs": "Z",
+            "left": "X",
+            "right": "S",
+            "cost": 9
+          }
+        ],
+        "words": [
+          "e",
+          "fffee",
+          "",
+          "cf",
+          "fe",
+          "feeffff",
+          "fefe",
+          "f"
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T25.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T25.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T25.minimum_parse_cost",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "parse-cost/1",
+        "result": [
+          {
+            "accepted": false,
+            "cost": -1
+          },
+          {
+            "accepted": true,
+            "cost": 25
+          },
+          {
+            "accepted": false,
+            "cost": -1
+          },
+          {
+            "accepted": false,
+            "cost": -1
+          },
+          {
+            "accepted": true,
+            "cost": 11
+          },
+          {
+            "accepted": false,
+            "cost": -1
+          },
+          {
+            "accepted": true,
+            "cost": 24
+          },
+          {
+            "accepted": true,
+            "cost": 1
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T25/target/83404a07cde9d90a",
+      "family": "target",
+      "input": {
+        "start": "S",
+        "terminals": [
+          {
+            "lhs": "X",
+            "char": "a",
+            "cost": 4
+          },
+          {
+            "lhs": "Y",
+            "char": "c",
+            "cost": 2
+          },
+          {
+            "lhs": "X",
+            "char": "a",
+            "cost": 9
+          },
+          {
+            "lhs": "S",
+            "char": "a",
+            "cost": 2
+          }
+        ],
+        "rules": [
+          {
+            "lhs": "S",
+            "left": "X",
+            "right": "Y",
+            "cost": 12
+          },
+          {
+            "lhs": "S",
+            "left": "X",
+            "right": "Y",
+            "cost": 4
+          },
+          {
+            "lhs": "S",
+            "left": "S",
+            "right": "S",
+            "cost": 3
+          },
+          {
+            "lhs": "S",
+            "left": "X",
+            "right": "Z",
+            "cost": 0
+          },
+          {
+            "lhs": "Z",
+            "left": "S",
+            "right": "Y",
+            "cost": 3
+          },
+          {
+            "lhs": "Y",
+            "left": "Z",
+            "right": "Y",
+            "cost": 5
+          }
+        ],
+        "words": [
+          "ea",
+          "aaacc",
+          "a",
+          "c",
+          "",
+          "ac",
+          "ccaaaaaa",
+          "acac"
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T25.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T25.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T25.minimum_parse_cost",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "parse-cost/1",
+        "result": [
+          {
+            "accepted": false,
+            "cost": -1
+          },
+          {
+            "accepted": true,
+            "cost": 20
+          },
+          {
+            "accepted": true,
+            "cost": 2
+          },
+          {
+            "accepted": false,
+            "cost": -1
+          },
+          {
+            "accepted": false,
+            "cost": -1
+          },
+          {
+            "accepted": true,
+            "cost": 10
+          },
+          {
+            "accepted": false,
+            "cost": -1
+          },
+          {
+            "accepted": true,
+            "cost": 23
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T25/target/1f9a17f2a8e2ec4d",
+      "family": "target",
+      "input": {
+        "start": "S",
+        "terminals": [
+          {
+            "lhs": "X",
+            "char": "a",
+            "cost": 4
+          },
+          {
+            "lhs": "Y",
+            "char": "f",
+            "cost": 4
+          },
+          {
+            "lhs": "X",
+            "char": "a",
+            "cost": 9
+          },
+          {
+            "lhs": "S",
+            "char": "a",
+            "cost": 4
+          }
+        ],
+        "rules": [
+          {
+            "lhs": "S",
+            "left": "X",
+            "right": "Y",
+            "cost": 12
+          },
+          {
+            "lhs": "S",
+            "left": "X",
+            "right": "Y",
+            "cost": 1
+          },
+          {
+            "lhs": "S",
+            "left": "S",
+            "right": "S",
+            "cost": 1
+          },
+          {
+            "lhs": "S",
+            "left": "X",
+            "right": "Z",
+            "cost": 0
+          },
+          {
+            "lhs": "Z",
+            "left": "S",
+            "right": "Y",
+            "cost": 1
+          },
+          {
+            "lhs": "Z",
+            "left": "Z",
+            "right": "S",
+            "cost": 6
+          }
+        ],
+        "words": [
+          "da",
+          "aaaff",
+          "",
+          "a",
+          "afaf",
+          "af",
+          "aaf",
+          "f"
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T25.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T25.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T25.minimum_parse_cost",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "parse-cost/1",
+        "result": [
+          {
+            "accepted": false,
+            "cost": -1
+          },
+          {
+            "accepted": true,
+            "cost": 22
+          },
+          {
+            "accepted": false,
+            "cost": -1
+          },
+          {
+            "accepted": true,
+            "cost": 4
+          },
+          {
+            "accepted": true,
+            "cost": 19
+          },
+          {
+            "accepted": true,
+            "cost": 9
+          },
+          {
+            "accepted": true,
+            "cost": 13
+          },
+          {
+            "accepted": false,
+            "cost": -1
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T25/target/bfccf157f851c036",
+      "family": "target",
+      "input": {
+        "start": "S",
+        "terminals": [
+          {
+            "lhs": "X",
+            "char": "d",
+            "cost": 5
+          },
+          {
+            "lhs": "Y",
+            "char": "a",
+            "cost": 6
+          },
+          {
+            "lhs": "X",
+            "char": "d",
+            "cost": 9
+          },
+          {
+            "lhs": "S",
+            "char": "d",
+            "cost": 1
+          }
+        ],
+        "rules": [
+          {
+            "lhs": "S",
+            "left": "X",
+            "right": "Y",
+            "cost": 12
+          },
+          {
+            "lhs": "S",
+            "left": "X",
+            "right": "Y",
+            "cost": 4
+          },
+          {
+            "lhs": "S",
+            "left": "S",
+            "right": "S",
+            "cost": 3
+          },
+          {
+            "lhs": "S",
+            "left": "X",
+            "right": "Z",
+            "cost": 0
+          },
+          {
+            "lhs": "Z",
+            "left": "S",
+            "right": "Y",
+            "cost": 2
+          },
+          {
+            "lhs": "S",
+            "left": "Y",
+            "right": "S",
+            "cost": 6
+          }
+        ],
+        "words": [
+          "d",
+          "da",
+          "",
+          "dddaa",
+          "adaaadd",
+          "dada",
+          "a",
+          "fd"
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T25.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T25.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T25.minimum_parse_cost",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "parse-cost/1",
+        "result": [
+          {
+            "accepted": true,
+            "cost": 1
+          },
+          {
+            "accepted": true,
+            "cost": 15
+          },
+          {
+            "accepted": false,
+            "cost": -1
+          },
+          {
+            "accepted": true,
+            "cost": 27
+          },
+          {
+            "accepted": true,
+            "cost": 57
+          },
+          {
+            "accepted": true,
+            "cost": 26
+          },
+          {
+            "accepted": false,
+            "cost": -1
+          },
+          {
+            "accepted": false,
+            "cost": -1
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T25/target/c64751bfb8627ae9",
+      "family": "target",
+      "input": {
+        "start": "S",
+        "terminals": [
+          {
+            "lhs": "X",
+            "char": "a",
+            "cost": 4
+          },
+          {
+            "lhs": "Y",
+            "char": "e",
+            "cost": 3
+          },
+          {
+            "lhs": "X",
+            "char": "a",
+            "cost": 9
+          },
+          {
+            "lhs": "S",
+            "char": "a",
+            "cost": 1
+          }
+        ],
+        "rules": [
+          {
+            "lhs": "S",
+            "left": "X",
+            "right": "Y",
+            "cost": 12
+          },
+          {
+            "lhs": "S",
+            "left": "X",
+            "right": "Y",
+            "cost": 2
+          },
+          {
+            "lhs": "S",
+            "left": "S",
+            "right": "S",
+            "cost": 2
+          },
+          {
+            "lhs": "S",
+            "left": "X",
+            "right": "Z",
+            "cost": 0
+          },
+          {
+            "lhs": "Z",
+            "left": "S",
+            "right": "Y",
+            "cost": 2
+          },
+          {
+            "lhs": "Y",
+            "left": "X",
+            "right": "X",
+            "cost": 0
+          }
+        ],
+        "words": [
+          "aeae",
+          "e",
+          "ea",
+          "ae",
+          "aaaee",
+          "ba",
+          "a",
+          ""
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T25.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T25.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T25.minimum_parse_cost",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "parse-cost/1",
+        "result": [
+          {
+            "accepted": true,
+            "cost": 20
+          },
+          {
+            "accepted": false,
+            "cost": -1
+          },
+          {
+            "accepted": false,
+            "cost": -1
+          },
+          {
+            "accepted": true,
+            "cost": 9
+          },
+          {
+            "accepted": true,
+            "cost": 19
+          },
+          {
+            "accepted": false,
+            "cost": -1
+          },
+          {
+            "accepted": true,
+            "cost": 1
+          },
+          {
+            "accepted": false,
+            "cost": -1
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T25/target/352ea22c3c56c2a3",
+      "family": "target",
+      "input": {
+        "start": "S",
+        "terminals": [
+          {
+            "lhs": "X",
+            "char": "a",
+            "cost": 6
+          },
+          {
+            "lhs": "Y",
+            "char": "e",
+            "cost": 2
+          },
+          {
+            "lhs": "X",
+            "char": "a",
+            "cost": 9
+          },
+          {
+            "lhs": "S",
+            "char": "a",
+            "cost": 4
+          }
+        ],
+        "rules": [
+          {
+            "lhs": "S",
+            "left": "X",
+            "right": "Y",
+            "cost": 12
+          },
+          {
+            "lhs": "S",
+            "left": "X",
+            "right": "Y",
+            "cost": 3
+          },
+          {
+            "lhs": "S",
+            "left": "S",
+            "right": "S",
+            "cost": 0
+          },
+          {
+            "lhs": "S",
+            "left": "X",
+            "right": "Z",
+            "cost": 0
+          },
+          {
+            "lhs": "Z",
+            "left": "S",
+            "right": "Y",
+            "cost": 0
+          },
+          {
+            "lhs": "S",
+            "left": "Z",
+            "right": "S",
+            "cost": 3
+          }
+        ],
+        "words": [
+          "aaaee",
+          "e",
+          "ae",
+          "a",
+          "ca",
+          "eaeeee",
+          "",
+          "aeae"
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T25.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T25.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T25.minimum_parse_cost",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "parse-cost/1",
+        "result": [
+          {
+            "accepted": true,
+            "cost": 20
+          },
+          {
+            "accepted": false,
+            "cost": -1
+          },
+          {
+            "accepted": true,
+            "cost": 11
+          },
+          {
+            "accepted": true,
+            "cost": 4
+          },
+          {
+            "accepted": false,
+            "cost": -1
+          },
+          {
+            "accepted": false,
+            "cost": -1
+          },
+          {
+            "accepted": false,
+            "cost": -1
+          },
+          {
+            "accepted": true,
+            "cost": 20
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T25/target/e3d3d5150b7e78e5",
+      "family": "target",
+      "input": {
+        "start": "S",
+        "terminals": [
+          {
+            "lhs": "X",
+            "char": "b",
+            "cost": 1
+          },
+          {
+            "lhs": "Y",
+            "char": "c",
+            "cost": 2
+          },
+          {
+            "lhs": "X",
+            "char": "b",
+            "cost": 9
+          },
+          {
+            "lhs": "S",
+            "char": "b",
+            "cost": 5
+          }
+        ],
+        "rules": [
+          {
+            "lhs": "S",
+            "left": "X",
+            "right": "Y",
+            "cost": 12
+          },
+          {
+            "lhs": "S",
+            "left": "X",
+            "right": "Y",
+            "cost": 2
+          },
+          {
+            "lhs": "S",
+            "left": "S",
+            "right": "S",
+            "cost": 2
+          },
+          {
+            "lhs": "S",
+            "left": "X",
+            "right": "Z",
+            "cost": 0
+          },
+          {
+            "lhs": "Z",
+            "left": "S",
+            "right": "Y",
+            "cost": 2
+          },
+          {
+            "lhs": "S",
+            "left": "X",
+            "right": "X",
+            "cost": 7
+          }
+        ],
+        "words": [
+          "bbbcc",
+          "db",
+          "b",
+          "bc",
+          "bbbbbbbc",
+          "",
+          "bcbc",
+          "c"
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T25.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T25.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T25.minimum_parse_cost",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "parse-cost/1",
+        "result": [
+          {
+            "accepted": true,
+            "cost": 15
+          },
+          {
+            "accepted": false,
+            "cost": -1
+          },
+          {
+            "accepted": true,
+            "cost": 5
+          },
+          {
+            "accepted": true,
+            "cost": 5
+          },
+          {
+            "accepted": true,
+            "cost": 36
+          },
+          {
+            "accepted": false,
+            "cost": -1
+          },
+          {
+            "accepted": true,
+            "cost": 12
+          },
+          {
+            "accepted": false,
+            "cost": -1
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T25/target/0dea01c2c43b54cf",
+      "family": "target",
+      "input": {
+        "start": "S",
+        "terminals": [
+          {
+            "lhs": "X",
+            "char": "f",
+            "cost": 5
+          },
+          {
+            "lhs": "Y",
+            "char": "c",
+            "cost": 2
+          },
+          {
+            "lhs": "X",
+            "char": "f",
+            "cost": 9
+          },
+          {
+            "lhs": "S",
+            "char": "f",
+            "cost": 1
+          }
+        ],
+        "rules": [
+          {
+            "lhs": "S",
+            "left": "X",
+            "right": "Y",
+            "cost": 12
+          },
+          {
+            "lhs": "S",
+            "left": "X",
+            "right": "Y",
+            "cost": 1
+          },
+          {
+            "lhs": "S",
+            "left": "S",
+            "right": "S",
+            "cost": 3
+          },
+          {
+            "lhs": "S",
+            "left": "X",
+            "right": "Z",
+            "cost": 0
+          },
+          {
+            "lhs": "Z",
+            "left": "S",
+            "right": "Y",
+            "cost": 3
+          },
+          {
+            "lhs": "Z",
+            "left": "Y",
+            "right": "X",
+            "cost": 1
+          }
+        ],
+        "words": [
+          "fc",
+          "fcfc",
+          "bf",
+          "",
+          "fffcc",
+          "f",
+          "ccccfffc",
+          "c"
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T25.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T25.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T25.minimum_parse_cost",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "parse-cost/1",
+        "result": [
+          {
+            "accepted": true,
+            "cost": 8
+          },
+          {
+            "accepted": true,
+            "cost": 19
+          },
+          {
+            "accepted": false,
+            "cost": -1
+          },
+          {
+            "accepted": false,
+            "cost": -1
+          },
+          {
+            "accepted": true,
+            "cost": 21
+          },
+          {
+            "accepted": true,
+            "cost": 1
+          },
+          {
+            "accepted": false,
+            "cost": -1
+          },
+          {
+            "accepted": false,
+            "cost": -1
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T25/target/e1e5e7f6bb47d3cc",
+      "family": "target",
+      "input": {
+        "start": "S",
+        "terminals": [
+          {
+            "lhs": "X",
+            "char": "e",
+            "cost": 3
+          },
+          {
+            "lhs": "Y",
+            "char": "a",
+            "cost": 5
+          },
+          {
+            "lhs": "X",
+            "char": "e",
+            "cost": 9
+          },
+          {
+            "lhs": "S",
+            "char": "e",
+            "cost": 2
+          }
+        ],
+        "rules": [
+          {
+            "lhs": "S",
+            "left": "X",
+            "right": "Y",
+            "cost": 12
+          },
+          {
+            "lhs": "S",
+            "left": "X",
+            "right": "Y",
+            "cost": 3
+          },
+          {
+            "lhs": "S",
+            "left": "S",
+            "right": "S",
+            "cost": 2
+          },
+          {
+            "lhs": "S",
+            "left": "X",
+            "right": "Z",
+            "cost": 0
+          },
+          {
+            "lhs": "Z",
+            "left": "S",
+            "right": "Y",
+            "cost": 0
+          },
+          {
+            "lhs": "X",
+            "left": "X",
+            "right": "Y",
+            "cost": 8
+          }
+        ],
+        "words": [
+          "de",
+          "e",
+          "",
+          "eaea",
+          "eaeeaeeaa",
+          "a",
+          "eeeaa",
+          "ea"
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T25.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T25.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T25.minimum_parse_cost",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "parse-cost/1",
+        "result": [
+          {
+            "accepted": false,
+            "cost": -1
+          },
+          {
+            "accepted": true,
+            "cost": 2
+          },
+          {
+            "accepted": false,
+            "cost": -1
+          },
+          {
+            "accepted": true,
+            "cost": 23
+          },
+          {
+            "accepted": true,
+            "cost": 43
+          },
+          {
+            "accepted": false,
+            "cost": -1
+          },
+          {
+            "accepted": true,
+            "cost": 18
+          },
+          {
+            "accepted": true,
+            "cost": 11
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T25/target/66d2a28fe1156630",
+      "family": "target",
+      "input": {
+        "start": "S",
+        "terminals": [
+          {
+            "lhs": "X",
+            "char": "c",
+            "cost": 3
+          },
+          {
+            "lhs": "Y",
+            "char": "b",
+            "cost": 1
+          },
+          {
+            "lhs": "X",
+            "char": "c",
+            "cost": 9
+          },
+          {
+            "lhs": "S",
+            "char": "c",
+            "cost": 4
+          }
+        ],
+        "rules": [
+          {
+            "lhs": "S",
+            "left": "X",
+            "right": "Y",
+            "cost": 12
+          },
+          {
+            "lhs": "S",
+            "left": "X",
+            "right": "Y",
+            "cost": 4
+          },
+          {
+            "lhs": "S",
+            "left": "S",
+            "right": "S",
+            "cost": 4
+          },
+          {
+            "lhs": "S",
+            "left": "X",
+            "right": "Z",
+            "cost": 0
+          },
+          {
+            "lhs": "Z",
+            "left": "S",
+            "right": "Y",
+            "cost": 3
+          },
+          {
+            "lhs": "Z",
+            "left": "X",
+            "right": "S",
+            "cost": 5
+          }
+        ],
+        "words": [
+          "c",
+          "cbcb",
+          "cccbb",
+          "cb",
+          "cbcb",
+          "b",
+          "",
+          "fc"
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T25.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T25.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T25.minimum_parse_cost",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "parse-cost/1",
+        "result": [
+          {
+            "accepted": true,
+            "cost": 4
+          },
+          {
+            "accepted": true,
+            "cost": 20
+          },
+          {
+            "accepted": true,
+            "cost": 18
+          },
+          {
+            "accepted": true,
+            "cost": 8
+          },
+          {
+            "accepted": true,
+            "cost": 20
+          },
+          {
+            "accepted": false,
+            "cost": -1
+          },
+          {
+            "accepted": false,
+            "cost": -1
+          },
+          {
+            "accepted": false,
+            "cost": -1
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T25/target/5facf5cf8879b4d7",
+      "family": "target",
+      "input": {
+        "start": "S",
+        "terminals": [
+          {
+            "lhs": "X",
+            "char": "f",
+            "cost": 1
+          },
+          {
+            "lhs": "Y",
+            "char": "e",
+            "cost": 6
+          },
+          {
+            "lhs": "X",
+            "char": "f",
+            "cost": 9
+          },
+          {
+            "lhs": "S",
+            "char": "f",
+            "cost": 2
+          }
+        ],
+        "rules": [
+          {
+            "lhs": "S",
+            "left": "X",
+            "right": "Y",
+            "cost": 12
+          },
+          {
+            "lhs": "S",
+            "left": "X",
+            "right": "Y",
+            "cost": 3
+          },
+          {
+            "lhs": "S",
+            "left": "S",
+            "right": "S",
+            "cost": 0
+          },
+          {
+            "lhs": "S",
+            "left": "X",
+            "right": "Z",
+            "cost": 0
+          },
+          {
+            "lhs": "Z",
+            "left": "S",
+            "right": "Y",
+            "cost": 2
+          },
+          {
+            "lhs": "Y",
+            "left": "S",
+            "right": "Y",
+            "cost": 0
+          }
+        ],
+        "words": [
+          "fffee",
+          "df",
+          "",
+          "f",
+          "fefe",
+          "fe",
+          "efef",
+          "e"
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T25.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T25.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T25.minimum_parse_cost",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "parse-cost/1",
+        "result": [
+          {
+            "accepted": true,
+            "cost": 20
+          },
+          {
+            "accepted": false,
+            "cost": -1
+          },
+          {
+            "accepted": false,
+            "cost": -1
+          },
+          {
+            "accepted": true,
+            "cost": 2
+          },
+          {
+            "accepted": true,
+            "cost": 20
+          },
+          {
+            "accepted": true,
+            "cost": 10
+          },
+          {
+            "accepted": false,
+            "cost": -1
+          },
+          {
+            "accepted": false,
+            "cost": -1
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "T25/target/a69e904a8518d032",
+      "family": "target",
+      "input": {
+        "start": "S",
+        "terminals": [
+          {
+            "lhs": "X",
+            "char": "f",
+            "cost": 6
+          },
+          {
+            "lhs": "Y",
+            "char": "e",
+            "cost": 3
+          },
+          {
+            "lhs": "X",
+            "char": "f",
+            "cost": 9
+          },
+          {
+            "lhs": "S",
+            "char": "f",
+            "cost": 3
+          }
+        ],
+        "rules": [
+          {
+            "lhs": "S",
+            "left": "X",
+            "right": "Y",
+            "cost": 12
+          },
+          {
+            "lhs": "S",
+            "left": "X",
+            "right": "Y",
+            "cost": 2
+          },
+          {
+            "lhs": "S",
+            "left": "S",
+            "right": "S",
+            "cost": 1
+          },
+          {
+            "lhs": "S",
+            "left": "X",
+            "right": "Z",
+            "cost": 0
+          },
+          {
+            "lhs": "Z",
+            "left": "S",
+            "right": "Y",
+            "cost": 4
+          },
+          {
+            "lhs": "S",
+            "left": "X",
+            "right": "Y",
+            "cost": 0
+          }
+        ],
+        "words": [
+          "fe",
+          "e",
+          "af",
+          "fefe",
+          "eeffffeeee",
+          "",
+          "f",
+          "fffee"
+        ]
+      },
+      "environments": [],
+      "checks": [
+        {
+          "requirement_id": "T25.core",
+          "required_by": [
+            "B",
+            "N",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T25.schema",
+          "required_by": [
+            "B",
+            "A"
+          ]
+        },
+        {
+          "requirement_id": "T25.minimum_parse_cost",
+          "required_by": [
+            "B",
+            "N"
+          ]
+        }
+      ],
+      "check_kind": "behavioral_output",
+      "expected": {
+        "schema": "parse-cost/1",
+        "result": [
+          {
+            "accepted": true,
+            "cost": 9
+          },
+          {
+            "accepted": false,
+            "cost": -1
+          },
+          {
+            "accepted": false,
+            "cost": -1
+          },
+          {
+            "accepted": true,
+            "cost": 19
+          },
+          {
+            "accepted": false,
+            "cost": -1
+          },
+          {
+            "accepted": false,
+            "cost": -1
+          },
+          {
+            "accepted": true,
+            "cost": 3
+          },
+          {
+            "accepted": true,
+            "cost": 26
+          }
+        ]
+      }
+    }
+  ]
+}
